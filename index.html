@@ -10,7 +10,7 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2Q1 Timetable - Semester IV</title>
+    <title>3Q1 Timetable - Semester V</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
     <!-- Firebase SDK -->
@@ -321,7 +321,7 @@
     letter-spacing: -0.03em;
     margin-bottom: 8px;
     
-    /* The "2Q1 Timetable" Gradient Style */
+    /* The "3Q1 Timetable" Gradient Style */
     background: linear-gradient(135deg, #fff 0%, #737373 100%);
     background-clip: text;
     -webkit-background-clip: text;
@@ -1028,6 +1028,32 @@
         .cell.completed-class { border: 2px solid #6b7280 !important; background: linear-gradient(135deg, #f9fafb, #f3f4f6) !important; opacity: 0.7; position: relative; }
         .cell.completed-class::before { content: 'DONE'; position: absolute; top: 4px; left: 4px; background: #6b7280; color: white; font-size: 0.6rem; font-weight: 700; padding: 2px 4px; border-radius: 3px; z-index: 11; }
         
+        /* ---- Electives ---- */
+        .elective-btn { padding: 12px 24px; border: 2px solid #f59e0b; background: white; color: #b45309; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease; position: relative; }
+        .elective-btn:hover { background: #f59e0b; color: white; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
+        .elective-btn.unset::after { content: ''; position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 50%; background: #dc2626; animation: currentClassPulse 2s ease-in-out infinite; }
+        .elective-btn.set { border-color: #059669; color: #047857; }
+        .elective-btn.set:hover { background: #059669; color: white; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3); }
+
+        .elective-notice { max-width: 760px; margin: 0 auto 24px; padding: 12px 18px; border-radius: 10px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; font-size: 0.85rem; line-height: 1.5; text-align: center; }
+
+        .cell.elective-placeholder { background: #fffbeb; border-left: 4px dashed #f59e0b; cursor: pointer; }
+        .cell.elective-placeholder .course-name { color: #b45309; }
+        .cell.elective-placeholder:hover { background: #fef3c7; }
+        .course-note { font-size: 0.68rem; color: #b45309; font-weight: 600; margin-top: 4px; }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5); }
+        .modal-title { font-size: 1.3rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+        .modal-sub { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+        .modal-btn { padding: 10px 20px; border-radius: 8px; border: 1px solid var(--border-light); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s ease; }
+        .modal-btn:hover { background: var(--surface-3); }
+        .modal-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .modal-btn.primary:hover { background: var(--accent-hover); }
+        .modal-btn.ghost { background: transparent; color: var(--text-muted); margin-right: auto; }
+
         .legend { display: flex; justify-content: center; gap: 24px; margin-top: 20px; font-size: 0.8rem; color: #6b7280; }
         .legend-item { display: flex; align-items: center; gap: 6px; }
         .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
@@ -1087,30 +1113,30 @@
     <div class="landing-page" id="landing-page">
         <div class="landing-content">
             <div class="logo-text">CSE • Thapar University</div>
-            <h1 class="main-title">2Q1 Timetable</h1>
+            <h1 class="main-title">3Q1 Timetable</h1>
             <p class="subtitle">Select your section to view schedule</p>
-            <div class="semester-tag">Semester IV • Jan – May 2026</div>
-            
+            <div class="semester-tag">Semester V • Jul – Dec 2026</div>
+
             <div class="section-grid">
-                <button class="section-btn" onclick="loadSection('2Q11')">
-                    <span>2Q11</span>
-                    <small>Section A</small>
+                <button class="section-btn" onclick="loadSection('3Q11')">
+                    <span>3Q11</span>
+                    <small>3Q1A</small>
                 </button>
-                <button class="section-btn" onclick="loadSection('2Q12')">
-                    <span>2Q12</span>
-                    <small>Section B</small>
+                <button class="section-btn" onclick="loadSection('3Q12')">
+                    <span>3Q12</span>
+                    <small>3Q1B</small>
                 </button>
-                <button class="section-btn" onclick="loadSection('2Q13')">
-                    <span>2Q13</span>
-                    <small>Section C</small>
+                <button class="section-btn" onclick="loadSection('3Q13')">
+                    <span>3Q13</span>
+                    <small>3Q1C</small>
                 </button>
-                <button class="section-btn" onclick="loadSection('2Q14')">
-                    <span>2Q14</span>
-                    <small>Section D</small>
+                <button class="section-btn" onclick="loadSection('3Q14')">
+                    <span>3Q14</span>
+                    <small>3Q1D</small>
                 </button>
-                <button class="section-btn" onclick="loadSection('2Q15')">
-                    <span>2Q15</span>
-                    <small>Section E</small>
+                <button class="section-btn" onclick="loadSection('3Q15')">
+                    <span>3Q15</span>
+                    <small>3Q1E</small>
                 </button>
             </div>
 
@@ -1170,13 +1196,14 @@
             <!-- Subject Filter -->
             <div class="subject-filter" id="subject-filter">
                 <button class="subject-chip active" data-subject="all">All Subjects</button>
-                <button class="subject-chip" data-subject="UCS415">DAA</button>
-                <button class="subject-chip" data-subject="UCS310">DBMS</button>
-                <button class="subject-chip" data-subject="UCS321">AI</button>
-                <button class="subject-chip" data-subject="UCS414">CN</button>
-                <button class="subject-chip" data-subject="UMA401">Prob & Stats</button>
-                <button class="subject-chip" data-subject="UTA024">EDP-II</button>
-                <button class="subject-chip" data-subject="UTD003">Aptitude</button>
+                <button class="subject-chip" data-subject="UML501">ML</button>
+                <button class="subject-chip" data-subject="UCS503">SE</button>
+                <button class="subject-chip" data-subject="UCS553">EWA</button>
+                <button class="subject-chip" data-subject="UCS510">CAO</button>
+                <button class="subject-chip" data-subject="UCS420">Cognitive Computing</button>
+                <button class="subject-chip" data-subject="UCS421">AI Ethics</button>
+                <button class="subject-chip" data-subject="UCS551">Conversational AI</button>
+                <button class="subject-chip" data-subject="UHU017">Cognitive Science</button>
             </div>
 
             <!-- Resource List -->
@@ -1203,13 +1230,14 @@
                         <label class="form-label">Select Subject</label>
                         <select class="form-select" id="resource-subject" required>
                             <option value="">Choose a subject...</option>
-                            <option value="UCS415">UCS415 - Design & Analysis of Algorithms</option>
-                            <option value="UCS310">UCS310 - Database Management Systems</option>
-                            <option value="UCS321">UCS321 - AI for Engineers</option>
-                            <option value="UCS414">UCS414 - Computer Networks</option>
-                            <option value="UMA401">UMA401 - Probability and Statistics</option>
-                            <option value="UTA024">UTA024 - Engineering Design Project II</option>
-                            <option value="UTD003">UTD003 - Aptitude Skills Building</option>
+                            <option value="UML501">UML501 - Machine Learning</option>
+                            <option value="UCS503">UCS503 - Software Engineering</option>
+                            <option value="UCS553">UCS553 - Enterprise Web Application</option>
+                            <option value="UCS510">UCS510 - Computer Architecture and Organization</option>
+                            <option value="UCS420">UCS420 - Cognitive Computing</option>
+                            <option value="UCS421">UCS421 - Ethics and Risk Mitigation in AI</option>
+                            <option value="UCS551">UCS551 - Conversational AI: Accelerated Data Science</option>
+                            <option value="UHU017">UHU017 - Introduction to Cognitive Science</option>
                         </select>
                     </div>
 
@@ -1286,15 +1314,18 @@
         <button class="back-btn" onclick="goBack()">← Back</button>
         
         <h1 class="page-title" id="main-title">Timetable</h1>
-        <div class="semester-badge"><span>📚 Semester IV • Jan - May 2026</span></div>
-        
+        <div class="semester-badge"><span>📚 Semester V • Jul - Dec 2026</span></div>
+
         <div class="controls">
             <button id="today-btn" class="today-btn"> Today's Focus</button>
             <button id="week-btn" class="week-btn"> Full Week</button>
+            <button id="elective-btn" class="elective-btn" onclick="openElectivePicker()">🎓 Set your electives</button>
             <button id="download-btn" class="download-btn"> Download as Image</button>
             <div id="current-time" class="current-time"></div>
         </div>
-        
+
+        <div id="elective-notice" class="elective-notice hidden"></div>
+
         <div id="today-agenda" class="today-agenda hidden">
             <h3>Today's Schedule</h3>
             <div id="agenda-content" class="agenda-content"><div class="no-classes">No classes today! 🎉</div></div>
@@ -1335,18 +1366,43 @@
             <table class="subject-table">
                 <thead><tr><th>Code</th><th>Subject</th><th>Credits</th></tr></thead>
                 <tbody>
-                    <tr><td class="code">UCS415</td><td>Design and Analysis of Algorithms</td><td>4</td></tr>
-                    <tr><td class="code">UCS310</td><td>Database Management Systems</td><td>4</td></tr>
-                    <tr><td class="code">UCS321</td><td>AI for Engineers</td><td>-</td></tr>
-                    <tr><td class="code">UCS414</td><td>Computer Networks</td><td>-</td></tr>
-                    <tr><td class="code">UMA401</td><td>Probability and Statistics</td><td>4</td></tr>
-                    <tr><td class="code">UTA024</td><td>Engineering Design Project II</td><td>3</td></tr>
-                    <tr><td class="code">UTD003</td><td>Aptitude Skills Building</td><td>2</td></tr>
+                    <tr><td class="code">UML501</td><td>Machine Learning</td><td>4</td></tr>
+                    <tr><td class="code">UCS503</td><td>Software Engineering</td><td>4</td></tr>
+                    <tr><td class="code">UCS553</td><td>Enterprise Web Application</td><td>4</td></tr>
+                    <tr><td class="code">UCS510</td><td>Computer Architecture and Organization</td><td>3</td></tr>
+                    <tr><td class="code">UCS420</td><td>Cognitive Computing</td><td>3</td></tr>
+                    <tr><td class="code">UCS421</td><td>Ethics and Risk Mitigation in AI</td><td>3</td></tr>
+                    <tr><td class="code">Elective-I</td><td>Your chosen PE — set it via 🎓 Electives</td><td>3</td></tr>
+                    <tr><td class="code">Generic El.</td><td>Your chosen GE — set it via 🎓 Electives</td><td>2</td></tr>
                 </tbody>
             </table>
         </div>
         
         <div class="timetable-footer">created by arun ak • © 2026</div>
+    </div>
+
+    <!-- Elective Picker -->
+    <div class="modal-overlay" id="elective-modal" onclick="if(event.target===this) closeElectivePicker()">
+        <div class="modal-card">
+            <h2 class="modal-title">🎓 My Electives</h2>
+            <p class="modal-sub">3Q1 shares one grid, so elective slots list every option. Pick yours and the timetable collapses to just your classes.</p>
+
+            <div class="form-group">
+                <label class="form-label" for="pe-select">Elective-I <span>(PE • 2-0-2 • 3 credits)</span></label>
+                <select class="form-select" id="pe-select"></select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="ge-select">Generic Elective <span>(GE • 2-0-0 • 2 credits)</span></label>
+                <select class="form-select" id="ge-select"></select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="modal-btn ghost" onclick="clearElectives()">Clear</button>
+                <button type="button" class="modal-btn" onclick="closeElectivePicker()">Cancel</button>
+                <button type="button" class="modal-btn primary" onclick="saveElectives()">Save</button>
+            </div>
+        </div>
     </div>
 
     <!-- Toast Notification -->
@@ -1401,6 +1457,16 @@
         let unsubscribeListener = null;
 
         const subjectNames = {
+            // Semester V
+            'UML501': 'Machine Learning',
+            'UCS503': 'Software Engineering',
+            'UCS553': 'Enterprise Web Application',
+            'UCS510': 'Computer Architecture and Organization',
+            'UCS420': 'Cognitive Computing',
+            'UCS421': 'Ethics and Risk Mitigation in AI',
+            'UCS551': 'Conversational AI: Accelerated Data Science',
+            'UHU017': 'Introduction to Cognitive Science',
+            // Semester IV (archived resources still in Firestore)
             'UCS415': 'Design & Analysis of Algorithms',
             'UCS310': 'Database Management Systems',
             'UCS321': 'AI for Engineers',
@@ -1411,6 +1477,171 @@
         };
 
         const timeSlots = { 'slot1': '8:00 AM', 'slot2': '8:50 AM', 'slot3': '9:40 AM', 'slot4': '10:30 AM', 'slot5': '11:20 AM', 'slot6': '12:10 PM', 'slot7': '1:00 PM', 'slot8': '1:50 PM', 'slot9': '2:40 PM', 'slot10': '3:30 PM', 'slot11': '4:20 PM', 'slot12': '5:10 PM', 'slot13': '6:00 PM', 'slot14': '6:50 PM' };
+
+        // ==================== ELECTIVES ====================
+        // 3Q1 shares one printed grid, so elective slots hold every option at once.
+        // The picker below collapses those bundles down to the student's own course.
+
+        const ELECTIVE_STORAGE_KEY = 'sem5_tt_electives';
+
+        const ELECTIVE_GROUPS = {
+            PE: { label: 'Elective-I', short: 'Elective-I' },
+            GE: { label: 'Generic Elective', short: 'Generic El.' }
+        };
+
+        const ELECTIVE_CATALOG = {
+            PE: [
+                { code: 'UCS531', title: 'Cloud Computing' },
+                { code: 'UCS532', title: 'Computer Vision' },
+                { code: 'UCS534', title: 'Computer & Network Security' },
+                { code: 'UCS537', title: 'Source Code Management' },
+                { code: 'UCS539', title: 'Finance, Accounting and Valuation' },
+                { code: 'UCS542', title: 'UI & UX Specialist' },
+                { code: 'UCS548', title: 'Foundation of Data Science' },
+                { code: 'UCS550', title: 'Network Defence' },
+                { code: 'UCS551', title: 'Conversational AI: Accelerated Data Science' },
+                { code: 'UCS668', title: 'Edge AI and Robotics: Data Centre Vision' },
+                { code: 'UMC513', title: 'Linear Algebra for AI and ML' }
+            ],
+            GE: [
+                { code: 'UCS002', title: 'Introduction to Cyber Security' },
+                { code: 'UHU016', title: 'Introductory Course in French' },
+                { code: 'UHU017', title: 'Introduction to Cognitive Science', noSlot: true },
+                { code: 'UHU018', title: 'Introduction to Corporate Finance' },
+                { code: 'UMA069', title: 'Graph Theory and Applications' },
+                { code: 'UTD004', title: 'Campus 2 Corporate' }
+            ]
+        };
+
+        function getElectives() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(ELECTIVE_STORAGE_KEY) || '{}');
+                return { PE: raw.PE || '', GE: raw.GE || '' };
+            } catch (e) {
+                return { PE: '', GE: '' };
+            }
+        }
+
+        function electiveInfo(group, code) {
+            return (ELECTIVE_CATALOG[group] || []).find(o => o.code === code) || null;
+        }
+
+        // Every renderer goes through here, so a slot is shown only if it is
+        // genuinely the student's. Returns null when the slot is free for them.
+        function resolveEntry(entry) {
+            if (!entry) return null;
+            const chosen = getElectives();
+
+            if (entry.OnlyIf) {
+                return chosen[entry.OnlyIf.Group] === entry.OnlyIf.Base ? entry : null;
+            }
+
+            if (entry.Options) {
+                const pick = chosen[entry.Group];
+                if (!pick) {
+                    const group = ELECTIVE_GROUPS[entry.Group] || { short: 'Elective' };
+                    return {
+                        Course: group.short.toUpperCase(),
+                        Room: entry.Options.length + ' options',
+                        Instructor: 'Tap to choose yours',
+                        Type: entry.Kind,
+                        placeholder: true
+                    };
+                }
+                const option = entry.Options.find(o => o.Base === pick);
+                if (!option) return null;                                  // their elective runs elsewhere
+                if (option.Parts && entry.Part > option.Parts) return null; // e.g. "Upto 04:20 PM"
+                return {
+                    Course: option.Course,
+                    Code: option.Code,
+                    Room: option.Room,
+                    Instructor: option.Instructor,
+                    Type: entry.Kind,
+                    Note: option.Note
+                };
+            }
+
+            return entry;
+        }
+
+        function buildElectiveSelect(id, group) {
+            const select = document.getElementById(id);
+            const current = getElectives()[group];
+            select.innerHTML = '<option value="">Not selected — show all options</option>' +
+                ELECTIVE_CATALOG[group].map(o =>
+                    `<option value="${o.code}"${o.code === current ? ' selected' : ''}>${o.code} — ${o.title}${o.noSlot ? ' (no slot in timetable)' : ''}</option>`
+                ).join('');
+        }
+
+        function openElectivePicker() {
+            buildElectiveSelect('pe-select', 'PE');
+            buildElectiveSelect('ge-select', 'GE');
+            document.getElementById('elective-modal').classList.add('active');
+        }
+
+        function closeElectivePicker() {
+            document.getElementById('elective-modal').classList.remove('active');
+        }
+
+        function saveElectives() {
+            const picks = {
+                PE: document.getElementById('pe-select').value,
+                GE: document.getElementById('ge-select').value
+            };
+            localStorage.setItem(ELECTIVE_STORAGE_KEY, JSON.stringify(picks));
+            closeElectivePicker();
+            refreshElectiveViews();
+            showToast(picks.PE || picks.GE ? 'Electives saved' : 'Electives cleared');
+        }
+
+        function clearElectives() {
+            localStorage.removeItem(ELECTIVE_STORAGE_KEY);
+            closeElectivePicker();
+            refreshElectiveViews();
+            showToast('Electives cleared');
+        }
+
+        function refreshElectiveViews() {
+            updateElectiveButton();
+            updateElectiveNotice();
+            if (timetableData) {
+                clearTimetable();
+                populateTimetable(timetableData);
+                if (todayMode) {
+                    const today = getCurrentDay();
+                    if (today) {
+                        for (let slot = 1; slot <= 14; slot++) document.getElementById(`slot${slot}-${today}`)?.classList.add('today-column');
+                        generateTodayAgenda(today);
+                        updateClassHighlights(today, new Date());
+                    }
+                }
+            }
+        }
+
+        function updateElectiveButton() {
+            const btn = document.getElementById('elective-btn');
+            if (!btn) return;
+            const picks = getElectives();
+            const chosen = [picks.PE, picks.GE].filter(Boolean);
+            btn.textContent = chosen.length ? `🎓 ${chosen.join(' · ')}` : '🎓 Set your electives';
+            btn.classList.toggle('set', chosen.length > 0);
+            btn.classList.toggle('unset', chosen.length === 0);
+        }
+
+        function updateElectiveNotice() {
+            const notice = document.getElementById('elective-notice');
+            if (!notice) return;
+            const picks = getElectives();
+            const messages = [];
+            Object.keys(ELECTIVE_GROUPS).forEach(group => {
+                const info = picks[group] && electiveInfo(group, picks[group]);
+                if (info && info.noSlot) {
+                    messages.push(`⚠️ <strong>${info.code} — ${info.title}</strong> has no scheduled slot in the Jul–Dec 2026 time table, so its ${ELECTIVE_GROUPS[group].label} hours show as free. Confirm the timing with the department.`);
+                }
+            });
+            notice.innerHTML = messages.join('<br>');
+            notice.classList.toggle('hidden', messages.length === 0);
+        }
 
         // ==================== RESOURCE HUB - FIREBASE FUNCTIONS ====================
         
@@ -1890,7 +2121,7 @@
 
         // ==================== TIMETABLE FUNCTIONS ====================
         
-        fetch('2q1_timetable.json')
+        fetch('3q1_timetable.json')
             .then(response => response.json())
             .then(data => { allTimetableData = data; })
             .catch(error => console.error('Error loading timetable:', error));
@@ -1905,15 +2136,17 @@
             timetableData = allTimetableData[section];
             
             document.getElementById('main-title').textContent = `${section} Timetable`;
-            document.title = `${section} Timetable - Semester IV`;
-            
+            document.title = `${section} Timetable - Semester V`;
+
             document.getElementById('landing-page').classList.add('hidden');
             document.getElementById('timetable-page').classList.add('active');
-            
+
             clearTimetable();
             populateTimetable(timetableData);
+            updateElectiveButton();
+            updateElectiveNotice();
             initializeTodayMode();
-            
+
             document.getElementById('week-btn').classList.add('active');
         }
 
@@ -1943,12 +2176,18 @@
                 for (let slot = 1; slot <= 14; slot++) {
                     const slotKey = `slot${slot}`;
                     const cell = document.getElementById(`${slotKey}-${day}`);
-                    if (cell && dayData[slotKey]) {
-                        const courseData = dayData[slotKey];
-                        const courseType = courseData.Course.toLowerCase().includes('lab') ? 'lab' : 'lecture';
-                        cell.innerHTML = `<div class="course-name">${courseData.Course}</div><div class="course-details">${courseData.Room}</div><div class="course-details">${courseData.Instructor}</div>${courseData.link ? '<div class="course-link">🔗 Click to Join</div>' : ''}<div class="type-indicator"></div>`;
+                    const courseData = resolveEntry(dayData[slotKey]);
+                    if (cell && courseData) {
+                        const courseType = courseData.Type || (courseData.Course.toLowerCase().includes('lab') ? 'lab' : 'lecture');
+                        cell.innerHTML = `<div class="course-name">${courseData.Course}</div><div class="course-details">${courseData.Room}</div><div class="course-details">${courseData.Instructor}</div>${courseData.Note ? `<div class="course-note">${courseData.Note}</div>` : ''}${courseData.link ? '<div class="course-link">🔗 Click to Join</div>' : ''}<div class="type-indicator"></div>`;
                         cell.classList.add('has-class', courseType);
-                        if (courseData.link) { cell.classList.add('clickable'); cell.style.cursor = 'pointer'; cell.onclick = () => window.open(courseData.link, '_blank'); }
+                        if (courseData.placeholder) {
+                            cell.classList.add('elective-placeholder');
+                            cell.style.cursor = 'pointer';
+                            cell.onclick = openElectivePicker;
+                        } else if (courseData.link) {
+                            cell.classList.add('clickable'); cell.style.cursor = 'pointer'; cell.onclick = () => window.open(courseData.link, '_blank');
+                        }
                     }
                 }
             });
@@ -1978,7 +2217,7 @@
             if (!dayData) return;
             let nextFound = false;
             for (let slot = 1; slot <= 14; slot++) {
-                if (dayData[`slot${slot}`]) {
+                if (resolveEntry(dayData[`slot${slot}`])) {
                     const range = getSlotTimeRange(slot);
                     const cell = document.getElementById(`slot${slot}-${day}`);
                     if (currentTime >= range.start && currentTime <= range.end) cell?.classList.add('current-class');
@@ -2025,7 +2264,10 @@
             const dayData = timetableData[day];
             if (!dayData) { content.innerHTML = '<div class="no-classes">No data available</div>'; return; }
             const classes = [];
-            for (let slot = 1; slot <= 14; slot++) if (dayData[`slot${slot}`]) classes.push({ slot, time: timeSlots[`slot${slot}`], ...dayData[`slot${slot}`] });
+            for (let slot = 1; slot <= 14; slot++) {
+                const resolved = resolveEntry(dayData[`slot${slot}`]);
+                if (resolved) classes.push({ slot, time: timeSlots[`slot${slot}`], ...resolved });
+            }
             if (!classes.length) { content.innerHTML = '<div class="no-classes">No classes today! 🎉</div>'; return; }
             const now = new Date(), currentTime = now.getHours() * 60 + now.getMinutes();
             let nextFound = false, html = '';
@@ -2035,8 +2277,8 @@
                 if (currentTime >= range.start && currentTime <= range.end) { status = 'current'; statusText = 'LIVE NOW'; }
                 else if (currentTime > range.end) { status = 'completed'; statusText = 'Completed'; }
                 else if (!nextFound) { status = 'next'; const mins = range.start - currentTime; statusText = mins > 60 ? `Next • ${Math.floor(mins/60)}h ${mins%60}m` : `Next • ${mins}min`; nextFound = true; }
-                const type = c.Course.toLowerCase().includes('lab') ? 'lab' : 'lecture';
-                html += `<div class="agenda-item ${status} ${type}"><div class="agenda-time">${c.time}</div><div class="agenda-details"><div class="agenda-course">${c.Course}</div><div class="agenda-meta">${c.Room} • ${c.Instructor}</div></div><div class="agenda-status ${status}">${statusText}</div></div>`;
+                const type = c.Type || (c.Course.toLowerCase().includes('lab') ? 'lab' : 'lecture');
+                html += `<div class="agenda-item ${status} ${type}"><div class="agenda-time">${c.time}</div><div class="agenda-details"><div class="agenda-course">${c.Course}</div><div class="agenda-meta">${c.Room} • ${c.Instructor}${c.Note ? ' • ' + c.Note : ''}</div></div><div class="agenda-status ${status}">${statusText}</div></div>`;
             });
             content.innerHTML = html;
         }
@@ -2044,6 +2286,8 @@
         // Event listeners
         document.getElementById('today-btn').addEventListener('click', activateTodayMode);
         document.getElementById('week-btn').addEventListener('click', deactivateTodayMode);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeElectivePicker(); });
+        updateElectiveButton();
         
         document.getElementById('download-btn').addEventListener('click', async () => {
             const btn = document.getElementById('download-btn'), origText = btn.innerHTML;
@@ -2074,14 +2318,14 @@
                 
                 const credit = document.createElement('div');
                 credit.style.cssText = 'text-align:center;margin-top:20px;color:#9ca3af;font-size:0.8rem;';
-                credit.innerHTML = `${currentSection} Timetable • Semester IV • Jan-May 2026 • created by arun ak`;
+                credit.innerHTML = `${currentSection} Timetable • Semester V • Jul-Dec 2026 • created by arun ak`;
                 wrapper.appendChild(credit);
                 
                 const canvas = await html2canvas(wrapper, { scale: 2, backgroundColor: '#fafafa', logging: false, width: 1260, windowWidth: 1260 });
                 document.body.removeChild(wrapper);
                 
                 const link = document.createElement('a');
-                link.download = `${currentSection}_Timetable_Sem4.png`;
+                link.download = `${currentSection}_Timetable_Sem5.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
                 

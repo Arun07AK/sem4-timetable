@@ -1,0 +1,3512 @@
+{
+ "3Q11": {
+  "monday": {
+   "slot1": null,
+   "slot2": null,
+   "slot3": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT402",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT402",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": {
+    "Course": "ENTERPRISE WEB APPLICATION LAB",
+    "Code": "UCS553P",
+    "Room": "ES1(L401)",
+    "Instructor": "NRD-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot6": {
+    "Course": "ENTERPRISE WEB APPLICATION LAB",
+    "Code": "UCS553P",
+    "Room": "ES1(L401)",
+    "Instructor": "NRD-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot7": null,
+   "slot8": {
+    "Course": "COGNITIVE COMPUTING LAB",
+    "Code": "UCS420P",
+    "Room": "CIS(L301)",
+    "Instructor": "AMO",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "COGNITIVE COMPUTING LAB",
+    "Code": "UCS420P",
+    "Room": "CIS(L301)",
+    "Instructor": "AMO",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot10": {
+    "Group": "PE",
+    "Kind": "lab",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531P",
+      "Course": "CLOUD COMPUTING LAB",
+      "Room": "L430",
+      "Instructor": "SAM"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532P",
+      "Course": "COMPUTER VISION LAB",
+      "Room": "L429",
+      "Instructor": "PRK-RA"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548P",
+      "Course": "FOUNDATION OF DATA SCIENCE LAB",
+      "Room": "L308",
+      "Instructor": "ANT-CRA"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513P",
+      "Course": "LINEAR ALGEBRA FOR AI & ML LAB",
+      "Room": "TBA",
+      "Instructor": "TBA"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534P",
+      "Course": "COMPUTER & NETWORK SECURITY LAB",
+      "Room": "L409",
+      "Instructor": "KNK-RA"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537P",
+      "Course": "SOURCE CODE MANAGEMENT LAB",
+      "Room": "L106",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542P",
+      "Course": "UI & UX SPECIALIST LAB",
+      "Room": "L206",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668P",
+      "Course": "EDGE AI & ROBOTICS LAB",
+      "Room": "L004",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550P",
+      "Course": "NETWORK DEFENCE LAB",
+      "Room": "L102",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UCS539",
+      "Code": "UCS539L",
+      "Course": "FINANCE, ACCOUNTING & VALUATION",
+      "Room": "LT102",
+      "Instructor": "ROS",
+      "Note": "Upto 04:20 PM",
+      "Parts": 1
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551P",
+      "Course": "CONVERSATIONAL AI LAB",
+      "Room": "LP108",
+      "Instructor": "JS"
+     }
+    ],
+    "Part": 1
+   },
+   "slot11": {
+    "Group": "PE",
+    "Kind": "lab",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531P",
+      "Course": "CLOUD COMPUTING LAB",
+      "Room": "L430",
+      "Instructor": "SAM"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532P",
+      "Course": "COMPUTER VISION LAB",
+      "Room": "L429",
+      "Instructor": "PRK-RA"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548P",
+      "Course": "FOUNDATION OF DATA SCIENCE LAB",
+      "Room": "L308",
+      "Instructor": "ANT-CRA"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513P",
+      "Course": "LINEAR ALGEBRA FOR AI & ML LAB",
+      "Room": "TBA",
+      "Instructor": "TBA"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534P",
+      "Course": "COMPUTER & NETWORK SECURITY LAB",
+      "Room": "L409",
+      "Instructor": "KNK-RA"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537P",
+      "Course": "SOURCE CODE MANAGEMENT LAB",
+      "Room": "L106",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542P",
+      "Course": "UI & UX SPECIALIST LAB",
+      "Room": "L206",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668P",
+      "Course": "EDGE AI & ROBOTICS LAB",
+      "Room": "L004",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550P",
+      "Course": "NETWORK DEFENCE LAB",
+      "Room": "L102",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UCS539",
+      "Code": "UCS539L",
+      "Course": "FINANCE, ACCOUNTING & VALUATION",
+      "Room": "LT102",
+      "Instructor": "ROS",
+      "Note": "Upto 04:20 PM",
+      "Parts": 1
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551P",
+      "Course": "CONVERSATIONAL AI LAB",
+      "Room": "LP108",
+      "Instructor": "JS"
+     }
+    ],
+    "Part": 2
+   },
+   "slot12": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION LAB",
+    "Code": "UCS539P",
+    "Room": "L004",
+    "Instructor": "ROS",
+    "Type": "lab",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 1
+   },
+   "slot13": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION LAB",
+    "Code": "UCS539P",
+    "Room": "L004",
+    "Instructor": "ROS",
+    "Type": "lab",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 2
+   },
+   "slot14": null
+  },
+  "tuesday": {
+   "slot1": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT402",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "COGNITIVE COMPUTING",
+    "Code": "UCS420L",
+    "Room": "LT402",
+    "Instructor": "AMO",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot3": {
+    "Course": "SOFTWARE ENGINEERING LAB",
+    "Code": "UCS503P",
+    "Room": "SE1(L104)",
+    "Instructor": "RGB",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING LAB",
+    "Code": "UCS503P",
+    "Room": "SE1(L104)",
+    "Instructor": "RGB",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot5": null,
+   "slot6": null,
+   "slot7": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT401",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot8": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot10": null,
+   "slot11": null,
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  },
+  "wednesday": {
+   "slot1": null,
+   "slot2": null,
+   "slot3": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": {
+    "Group": "GE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS002",
+      "Code": "UCS002",
+      "Course": "INTRO TO CYBER SECURITY",
+      "Room": "LT101",
+      "Instructor": "SUS"
+     },
+     {
+      "Base": "UTD004",
+      "Code": "UTD004",
+      "Course": "CAMPUS 2 CORPORATE",
+      "Room": "LT102",
+      "Instructor": "VK"
+     },
+     {
+      "Base": "UHU016",
+      "Code": "UHU016",
+      "Course": "INTRODUCTORY FRENCH",
+      "Room": "B303",
+      "Instructor": "PS"
+     },
+     {
+      "Base": "UMA069",
+      "Code": "UMA069L",
+      "Course": "GRAPH THEORY & APPLICATIONS",
+      "Room": "F201",
+      "Instructor": "AM"
+     }
+    ],
+    "Part": 1
+   },
+   "slot7": {
+    "Course": "INTRO TO CORPORATE FINANCE",
+    "Code": "UHU018L",
+    "Room": "LT101",
+    "Instructor": "ANS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "GE",
+     "Base": "UHU018"
+    },
+    "Part": 1
+   },
+   "slot8": null,
+   "slot9": null,
+   "slot10": null,
+   "slot11": null,
+   "slot12": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION",
+    "Code": "UCS539L",
+    "Room": "LP101",
+    "Instructor": "ROS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 1
+   },
+   "slot13": null,
+   "slot14": null
+  },
+  "thursday": {
+   "slot1": {
+    "Group": "GE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS002",
+      "Code": "UCS002",
+      "Course": "INTRO TO CYBER SECURITY",
+      "Room": "LT101",
+      "Instructor": "SUS"
+     },
+     {
+      "Base": "UTD004",
+      "Code": "UTD004",
+      "Course": "CAMPUS 2 CORPORATE",
+      "Room": "LT102",
+      "Instructor": "VK"
+     },
+     {
+      "Base": "UHU016",
+      "Code": "UHU016",
+      "Course": "INTRODUCTORY FRENCH",
+      "Room": "B303",
+      "Instructor": "PS"
+     },
+     {
+      "Base": "UMA069",
+      "Code": "UMA069L",
+      "Course": "GRAPH THEORY & APPLICATIONS",
+      "Room": "F201",
+      "Instructor": "AM"
+     }
+    ],
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "INTRO TO CORPORATE FINANCE",
+    "Code": "UHU018L",
+    "Room": "LT101",
+    "Instructor": "ANS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "GE",
+     "Base": "UHU018"
+    },
+    "Part": 1
+   },
+   "slot3": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT401",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": {
+    "Group": "PE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531L",
+      "Course": "CLOUD COMPUTING",
+      "Room": "LT303",
+      "Instructor": "ANS"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548L",
+      "Course": "FOUNDATION OF DATA SCIENCE",
+      "Room": "LT403",
+      "Instructor": "SHV"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532L",
+      "Course": "COMPUTER VISION",
+      "Room": "LP109",
+      "Instructor": "ST"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534L",
+      "Course": "COMPUTER & NETWORK SECURITY",
+      "Room": "LP108",
+      "Instructor": "MAN"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537L",
+      "Course": "SOURCE CODE MANAGEMENT",
+      "Room": "E101",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542L",
+      "Course": "UI & UX SPECIALIST",
+      "Room": "LT101",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551L",
+      "Course": "CONVERSATIONAL AI",
+      "Room": "LT101",
+      "Instructor": "JS"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668L",
+      "Course": "EDGE AI & ROBOTICS",
+      "Room": "LT102",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550L",
+      "Course": "NETWORK DEFENCE",
+      "Room": "E104",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513L",
+      "Course": "LINEAR ALGEBRA FOR AI & ML",
+      "Room": "T106",
+      "Instructor": "YK"
+     }
+    ],
+    "Part": 1
+   },
+   "slot6": {
+    "Group": "PE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531L",
+      "Course": "CLOUD COMPUTING",
+      "Room": "LT303",
+      "Instructor": "ANS"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548L",
+      "Course": "FOUNDATION OF DATA SCIENCE",
+      "Room": "LT403",
+      "Instructor": "SHV"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532L",
+      "Course": "COMPUTER VISION",
+      "Room": "LP109",
+      "Instructor": "ST"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534L",
+      "Course": "COMPUTER & NETWORK SECURITY",
+      "Room": "LP108",
+      "Instructor": "MAN"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537L",
+      "Course": "SOURCE CODE MANAGEMENT",
+      "Room": "E101",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542L",
+      "Course": "UI & UX SPECIALIST",
+      "Room": "LT101",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551L",
+      "Course": "CONVERSATIONAL AI",
+      "Room": "LT101",
+      "Instructor": "JS"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668L",
+      "Course": "EDGE AI & ROBOTICS",
+      "Room": "LT102",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550L",
+      "Course": "NETWORK DEFENCE",
+      "Room": "E104",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513L",
+      "Course": "LINEAR ALGEBRA FOR AI & ML",
+      "Room": "T106",
+      "Instructor": "YK"
+     }
+    ],
+    "Part": 1
+   },
+   "slot7": null,
+   "slot8": null,
+   "slot9": null,
+   "slot10": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot11": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  },
+  "friday": {
+   "slot1": null,
+   "slot2": null,
+   "slot3": {
+    "Course": "COGNITIVE COMPUTING",
+    "Code": "UCS420L",
+    "Room": "LT401",
+    "Instructor": "AMO",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT401",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": {
+    "Course": "MACHINE LEARNING LAB",
+    "Code": "UML501P",
+    "Room": "HPC(L312)",
+    "Instructor": "MHK",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot6": {
+    "Course": "MACHINE LEARNING LAB",
+    "Code": "UML501P",
+    "Room": "HPC(L312)",
+    "Instructor": "MHK",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot7": null,
+   "slot8": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot10": null,
+   "slot11": null,
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  }
+ },
+ "3Q12": {
+  "monday": {
+   "slot1": {
+    "Course": "MACHINE LEARNING LAB",
+    "Code": "UML501P",
+    "Room": "ML(L009)",
+    "Instructor": "SHK-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "MACHINE LEARNING LAB",
+    "Code": "UML501P",
+    "Room": "ML(L009)",
+    "Instructor": "SHK-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot3": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT402",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT402",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": null,
+   "slot7": null,
+   "slot8": null,
+   "slot9": null,
+   "slot10": {
+    "Group": "PE",
+    "Kind": "lab",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531P",
+      "Course": "CLOUD COMPUTING LAB",
+      "Room": "L430",
+      "Instructor": "SAM"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532P",
+      "Course": "COMPUTER VISION LAB",
+      "Room": "L429",
+      "Instructor": "PRK-RA"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548P",
+      "Course": "FOUNDATION OF DATA SCIENCE LAB",
+      "Room": "L308",
+      "Instructor": "ANT-CRA"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513P",
+      "Course": "LINEAR ALGEBRA FOR AI & ML LAB",
+      "Room": "TBA",
+      "Instructor": "TBA"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534P",
+      "Course": "COMPUTER & NETWORK SECURITY LAB",
+      "Room": "L409",
+      "Instructor": "KNK-RA"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537P",
+      "Course": "SOURCE CODE MANAGEMENT LAB",
+      "Room": "L106",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542P",
+      "Course": "UI & UX SPECIALIST LAB",
+      "Room": "L206",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668P",
+      "Course": "EDGE AI & ROBOTICS LAB",
+      "Room": "L004",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550P",
+      "Course": "NETWORK DEFENCE LAB",
+      "Room": "L102",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UCS539",
+      "Code": "UCS539L",
+      "Course": "FINANCE, ACCOUNTING & VALUATION",
+      "Room": "LT102",
+      "Instructor": "ROS",
+      "Note": "Upto 04:20 PM",
+      "Parts": 1
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551P",
+      "Course": "CONVERSATIONAL AI LAB",
+      "Room": "LP108",
+      "Instructor": "JS"
+     }
+    ],
+    "Part": 1
+   },
+   "slot11": {
+    "Group": "PE",
+    "Kind": "lab",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531P",
+      "Course": "CLOUD COMPUTING LAB",
+      "Room": "L430",
+      "Instructor": "SAM"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532P",
+      "Course": "COMPUTER VISION LAB",
+      "Room": "L429",
+      "Instructor": "PRK-RA"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548P",
+      "Course": "FOUNDATION OF DATA SCIENCE LAB",
+      "Room": "L308",
+      "Instructor": "ANT-CRA"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513P",
+      "Course": "LINEAR ALGEBRA FOR AI & ML LAB",
+      "Room": "TBA",
+      "Instructor": "TBA"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534P",
+      "Course": "COMPUTER & NETWORK SECURITY LAB",
+      "Room": "L409",
+      "Instructor": "KNK-RA"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537P",
+      "Course": "SOURCE CODE MANAGEMENT LAB",
+      "Room": "L106",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542P",
+      "Course": "UI & UX SPECIALIST LAB",
+      "Room": "L206",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668P",
+      "Course": "EDGE AI & ROBOTICS LAB",
+      "Room": "L004",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550P",
+      "Course": "NETWORK DEFENCE LAB",
+      "Room": "L102",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UCS539",
+      "Code": "UCS539L",
+      "Course": "FINANCE, ACCOUNTING & VALUATION",
+      "Room": "LT102",
+      "Instructor": "ROS",
+      "Note": "Upto 04:20 PM",
+      "Parts": 1
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551P",
+      "Course": "CONVERSATIONAL AI LAB",
+      "Room": "LP108",
+      "Instructor": "JS"
+     }
+    ],
+    "Part": 2
+   },
+   "slot12": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION LAB",
+    "Code": "UCS539P",
+    "Room": "L004",
+    "Instructor": "ROS",
+    "Type": "lab",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 1
+   },
+   "slot13": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION LAB",
+    "Code": "UCS539P",
+    "Room": "L004",
+    "Instructor": "ROS",
+    "Type": "lab",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 2
+   },
+   "slot14": null
+  },
+  "tuesday": {
+   "slot1": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT402",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "COGNITIVE COMPUTING",
+    "Code": "UCS420L",
+    "Room": "LT402",
+    "Instructor": "AMO",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot3": {
+    "Course": "SOFTWARE ENGINEERING LAB",
+    "Code": "UCS503P",
+    "Room": "SE2(L105)",
+    "Instructor": "SOR",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING LAB",
+    "Code": "UCS503P",
+    "Room": "SE2(L105)",
+    "Instructor": "SOR",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot5": null,
+   "slot6": null,
+   "slot7": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT401",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot8": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot10": null,
+   "slot11": null,
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  },
+  "wednesday": {
+   "slot1": {
+    "Course": "ENTERPRISE WEB APPLICATION LAB",
+    "Code": "UCS553P",
+    "Room": "ES1(L401)",
+    "Instructor": "SOR",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "ENTERPRISE WEB APPLICATION LAB",
+    "Code": "UCS553P",
+    "Room": "ES1(L401)",
+    "Instructor": "SOR",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot3": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": {
+    "Group": "GE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS002",
+      "Code": "UCS002",
+      "Course": "INTRO TO CYBER SECURITY",
+      "Room": "LT101",
+      "Instructor": "SUS"
+     },
+     {
+      "Base": "UTD004",
+      "Code": "UTD004",
+      "Course": "CAMPUS 2 CORPORATE",
+      "Room": "LT102",
+      "Instructor": "VK"
+     },
+     {
+      "Base": "UHU016",
+      "Code": "UHU016",
+      "Course": "INTRODUCTORY FRENCH",
+      "Room": "B303",
+      "Instructor": "PS"
+     },
+     {
+      "Base": "UMA069",
+      "Code": "UMA069L",
+      "Course": "GRAPH THEORY & APPLICATIONS",
+      "Room": "F201",
+      "Instructor": "AM"
+     }
+    ],
+    "Part": 1
+   },
+   "slot7": {
+    "Course": "INTRO TO CORPORATE FINANCE",
+    "Code": "UHU018L",
+    "Room": "LT101",
+    "Instructor": "ANS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "GE",
+     "Base": "UHU018"
+    },
+    "Part": 1
+   },
+   "slot8": null,
+   "slot9": null,
+   "slot10": null,
+   "slot11": null,
+   "slot12": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION",
+    "Code": "UCS539L",
+    "Room": "LP101",
+    "Instructor": "ROS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 1
+   },
+   "slot13": null,
+   "slot14": null
+  },
+  "thursday": {
+   "slot1": {
+    "Group": "GE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS002",
+      "Code": "UCS002",
+      "Course": "INTRO TO CYBER SECURITY",
+      "Room": "LT101",
+      "Instructor": "SUS"
+     },
+     {
+      "Base": "UTD004",
+      "Code": "UTD004",
+      "Course": "CAMPUS 2 CORPORATE",
+      "Room": "LT102",
+      "Instructor": "VK"
+     },
+     {
+      "Base": "UHU016",
+      "Code": "UHU016",
+      "Course": "INTRODUCTORY FRENCH",
+      "Room": "B303",
+      "Instructor": "PS"
+     },
+     {
+      "Base": "UMA069",
+      "Code": "UMA069L",
+      "Course": "GRAPH THEORY & APPLICATIONS",
+      "Room": "F201",
+      "Instructor": "AM"
+     }
+    ],
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "INTRO TO CORPORATE FINANCE",
+    "Code": "UHU018L",
+    "Room": "LT101",
+    "Instructor": "ANS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "GE",
+     "Base": "UHU018"
+    },
+    "Part": 1
+   },
+   "slot3": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT401",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": {
+    "Group": "PE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531L",
+      "Course": "CLOUD COMPUTING",
+      "Room": "LT303",
+      "Instructor": "ANS"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548L",
+      "Course": "FOUNDATION OF DATA SCIENCE",
+      "Room": "LT403",
+      "Instructor": "SHV"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532L",
+      "Course": "COMPUTER VISION",
+      "Room": "LP109",
+      "Instructor": "ST"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534L",
+      "Course": "COMPUTER & NETWORK SECURITY",
+      "Room": "LP108",
+      "Instructor": "MAN"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537L",
+      "Course": "SOURCE CODE MANAGEMENT",
+      "Room": "E101",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542L",
+      "Course": "UI & UX SPECIALIST",
+      "Room": "LT101",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551L",
+      "Course": "CONVERSATIONAL AI",
+      "Room": "LT101",
+      "Instructor": "JS"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668L",
+      "Course": "EDGE AI & ROBOTICS",
+      "Room": "LT102",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550L",
+      "Course": "NETWORK DEFENCE",
+      "Room": "E104",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513L",
+      "Course": "LINEAR ALGEBRA FOR AI & ML",
+      "Room": "T106",
+      "Instructor": "YK"
+     }
+    ],
+    "Part": 1
+   },
+   "slot6": {
+    "Group": "PE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531L",
+      "Course": "CLOUD COMPUTING",
+      "Room": "LT303",
+      "Instructor": "ANS"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548L",
+      "Course": "FOUNDATION OF DATA SCIENCE",
+      "Room": "LT403",
+      "Instructor": "SHV"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532L",
+      "Course": "COMPUTER VISION",
+      "Room": "LP109",
+      "Instructor": "ST"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534L",
+      "Course": "COMPUTER & NETWORK SECURITY",
+      "Room": "LP108",
+      "Instructor": "MAN"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537L",
+      "Course": "SOURCE CODE MANAGEMENT",
+      "Room": "E101",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542L",
+      "Course": "UI & UX SPECIALIST",
+      "Room": "LT101",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551L",
+      "Course": "CONVERSATIONAL AI",
+      "Room": "LT101",
+      "Instructor": "JS"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668L",
+      "Course": "EDGE AI & ROBOTICS",
+      "Room": "LT102",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550L",
+      "Course": "NETWORK DEFENCE",
+      "Room": "E104",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513L",
+      "Course": "LINEAR ALGEBRA FOR AI & ML",
+      "Room": "T106",
+      "Instructor": "YK"
+     }
+    ],
+    "Part": 1
+   },
+   "slot7": null,
+   "slot8": null,
+   "slot9": null,
+   "slot10": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot11": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  },
+  "friday": {
+   "slot1": {
+    "Course": "COGNITIVE COMPUTING LAB",
+    "Code": "UCS420P",
+    "Room": "CIS(L301)",
+    "Instructor": "AKN-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "COGNITIVE COMPUTING LAB",
+    "Code": "UCS420P",
+    "Room": "CIS(L301)",
+    "Instructor": "AKN-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot3": {
+    "Course": "COGNITIVE COMPUTING",
+    "Code": "UCS420L",
+    "Room": "LT401",
+    "Instructor": "AMO",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT401",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": null,
+   "slot7": null,
+   "slot8": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot10": null,
+   "slot11": null,
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  }
+ },
+ "3Q13": {
+  "monday": {
+   "slot1": null,
+   "slot2": null,
+   "slot3": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT402",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT402",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": {
+    "Course": "ENTERPRISE WEB APPLICATION LAB",
+    "Code": "UCS553P",
+    "Room": "ES2(L402)",
+    "Instructor": "DIM-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot6": {
+    "Course": "ENTERPRISE WEB APPLICATION LAB",
+    "Code": "UCS553P",
+    "Room": "ES2(L402)",
+    "Instructor": "DIM-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot7": null,
+   "slot8": null,
+   "slot9": null,
+   "slot10": {
+    "Group": "PE",
+    "Kind": "lab",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531P",
+      "Course": "CLOUD COMPUTING LAB",
+      "Room": "L430",
+      "Instructor": "SAM"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532P",
+      "Course": "COMPUTER VISION LAB",
+      "Room": "L429",
+      "Instructor": "PRK-RA"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548P",
+      "Course": "FOUNDATION OF DATA SCIENCE LAB",
+      "Room": "L308",
+      "Instructor": "ANT-CRA"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513P",
+      "Course": "LINEAR ALGEBRA FOR AI & ML LAB",
+      "Room": "TBA",
+      "Instructor": "TBA"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534P",
+      "Course": "COMPUTER & NETWORK SECURITY LAB",
+      "Room": "L409",
+      "Instructor": "KNK-RA"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537P",
+      "Course": "SOURCE CODE MANAGEMENT LAB",
+      "Room": "L106",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542P",
+      "Course": "UI & UX SPECIALIST LAB",
+      "Room": "L206",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668P",
+      "Course": "EDGE AI & ROBOTICS LAB",
+      "Room": "L004",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550P",
+      "Course": "NETWORK DEFENCE LAB",
+      "Room": "L102",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UCS539",
+      "Code": "UCS539L",
+      "Course": "FINANCE, ACCOUNTING & VALUATION",
+      "Room": "LT102",
+      "Instructor": "ROS",
+      "Note": "Upto 04:20 PM",
+      "Parts": 1
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551P",
+      "Course": "CONVERSATIONAL AI LAB",
+      "Room": "LP108",
+      "Instructor": "JS"
+     }
+    ],
+    "Part": 1
+   },
+   "slot11": {
+    "Group": "PE",
+    "Kind": "lab",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531P",
+      "Course": "CLOUD COMPUTING LAB",
+      "Room": "L430",
+      "Instructor": "SAM"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532P",
+      "Course": "COMPUTER VISION LAB",
+      "Room": "L429",
+      "Instructor": "PRK-RA"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548P",
+      "Course": "FOUNDATION OF DATA SCIENCE LAB",
+      "Room": "L308",
+      "Instructor": "ANT-CRA"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513P",
+      "Course": "LINEAR ALGEBRA FOR AI & ML LAB",
+      "Room": "TBA",
+      "Instructor": "TBA"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534P",
+      "Course": "COMPUTER & NETWORK SECURITY LAB",
+      "Room": "L409",
+      "Instructor": "KNK-RA"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537P",
+      "Course": "SOURCE CODE MANAGEMENT LAB",
+      "Room": "L106",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542P",
+      "Course": "UI & UX SPECIALIST LAB",
+      "Room": "L206",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668P",
+      "Course": "EDGE AI & ROBOTICS LAB",
+      "Room": "L004",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550P",
+      "Course": "NETWORK DEFENCE LAB",
+      "Room": "L102",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UCS539",
+      "Code": "UCS539L",
+      "Course": "FINANCE, ACCOUNTING & VALUATION",
+      "Room": "LT102",
+      "Instructor": "ROS",
+      "Note": "Upto 04:20 PM",
+      "Parts": 1
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551P",
+      "Course": "CONVERSATIONAL AI LAB",
+      "Room": "LP108",
+      "Instructor": "JS"
+     }
+    ],
+    "Part": 2
+   },
+   "slot12": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION LAB",
+    "Code": "UCS539P",
+    "Room": "L004",
+    "Instructor": "ROS",
+    "Type": "lab",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 1
+   },
+   "slot13": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION LAB",
+    "Code": "UCS539P",
+    "Room": "L004",
+    "Instructor": "ROS",
+    "Type": "lab",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 2
+   },
+   "slot14": null
+  },
+  "tuesday": {
+   "slot1": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT402",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "COGNITIVE COMPUTING",
+    "Code": "UCS420L",
+    "Room": "LT402",
+    "Instructor": "AMO",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot3": null,
+   "slot4": null,
+   "slot5": null,
+   "slot6": null,
+   "slot7": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT401",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot8": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot10": {
+    "Course": "COGNITIVE COMPUTING LAB",
+    "Code": "UCS420P",
+    "Room": "CIS(L301)",
+    "Instructor": "JSC-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot11": {
+    "Course": "COGNITIVE COMPUTING LAB",
+    "Code": "UCS420P",
+    "Room": "CIS(L301)",
+    "Instructor": "JSC-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  },
+  "wednesday": {
+   "slot1": {
+    "Course": "SOFTWARE ENGINEERING LAB",
+    "Code": "UCS503P",
+    "Room": "SE(L104)",
+    "Instructor": "SKH-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "SOFTWARE ENGINEERING LAB",
+    "Code": "UCS503P",
+    "Room": "SE(L104)",
+    "Instructor": "SKH-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot3": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": {
+    "Group": "GE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS002",
+      "Code": "UCS002",
+      "Course": "INTRO TO CYBER SECURITY",
+      "Room": "LT101",
+      "Instructor": "SUS"
+     },
+     {
+      "Base": "UTD004",
+      "Code": "UTD004",
+      "Course": "CAMPUS 2 CORPORATE",
+      "Room": "LT102",
+      "Instructor": "VK"
+     },
+     {
+      "Base": "UHU016",
+      "Code": "UHU016",
+      "Course": "INTRODUCTORY FRENCH",
+      "Room": "B303",
+      "Instructor": "PS"
+     },
+     {
+      "Base": "UMA069",
+      "Code": "UMA069L",
+      "Course": "GRAPH THEORY & APPLICATIONS",
+      "Room": "F201",
+      "Instructor": "AM"
+     }
+    ],
+    "Part": 1
+   },
+   "slot7": {
+    "Course": "INTRO TO CORPORATE FINANCE",
+    "Code": "UHU018L",
+    "Room": "LT101",
+    "Instructor": "ANS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "GE",
+     "Base": "UHU018"
+    },
+    "Part": 1
+   },
+   "slot8": null,
+   "slot9": null,
+   "slot10": null,
+   "slot11": null,
+   "slot12": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION",
+    "Code": "UCS539L",
+    "Room": "LP101",
+    "Instructor": "ROS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 1
+   },
+   "slot13": null,
+   "slot14": null
+  },
+  "thursday": {
+   "slot1": {
+    "Group": "GE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS002",
+      "Code": "UCS002",
+      "Course": "INTRO TO CYBER SECURITY",
+      "Room": "LT101",
+      "Instructor": "SUS"
+     },
+     {
+      "Base": "UTD004",
+      "Code": "UTD004",
+      "Course": "CAMPUS 2 CORPORATE",
+      "Room": "LT102",
+      "Instructor": "VK"
+     },
+     {
+      "Base": "UHU016",
+      "Code": "UHU016",
+      "Course": "INTRODUCTORY FRENCH",
+      "Room": "B303",
+      "Instructor": "PS"
+     },
+     {
+      "Base": "UMA069",
+      "Code": "UMA069L",
+      "Course": "GRAPH THEORY & APPLICATIONS",
+      "Room": "F201",
+      "Instructor": "AM"
+     }
+    ],
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "INTRO TO CORPORATE FINANCE",
+    "Code": "UHU018L",
+    "Room": "LT101",
+    "Instructor": "ANS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "GE",
+     "Base": "UHU018"
+    },
+    "Part": 1
+   },
+   "slot3": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT401",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": {
+    "Group": "PE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531L",
+      "Course": "CLOUD COMPUTING",
+      "Room": "LT303",
+      "Instructor": "ANS"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548L",
+      "Course": "FOUNDATION OF DATA SCIENCE",
+      "Room": "LT403",
+      "Instructor": "SHV"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532L",
+      "Course": "COMPUTER VISION",
+      "Room": "LP109",
+      "Instructor": "ST"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534L",
+      "Course": "COMPUTER & NETWORK SECURITY",
+      "Room": "LP108",
+      "Instructor": "MAN"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537L",
+      "Course": "SOURCE CODE MANAGEMENT",
+      "Room": "E101",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542L",
+      "Course": "UI & UX SPECIALIST",
+      "Room": "LT101",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551L",
+      "Course": "CONVERSATIONAL AI",
+      "Room": "LT101",
+      "Instructor": "JS"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668L",
+      "Course": "EDGE AI & ROBOTICS",
+      "Room": "LT102",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550L",
+      "Course": "NETWORK DEFENCE",
+      "Room": "E104",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513L",
+      "Course": "LINEAR ALGEBRA FOR AI & ML",
+      "Room": "T106",
+      "Instructor": "YK"
+     }
+    ],
+    "Part": 1
+   },
+   "slot6": {
+    "Group": "PE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531L",
+      "Course": "CLOUD COMPUTING",
+      "Room": "LT303",
+      "Instructor": "ANS"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548L",
+      "Course": "FOUNDATION OF DATA SCIENCE",
+      "Room": "LT403",
+      "Instructor": "SHV"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532L",
+      "Course": "COMPUTER VISION",
+      "Room": "LP109",
+      "Instructor": "ST"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534L",
+      "Course": "COMPUTER & NETWORK SECURITY",
+      "Room": "LP108",
+      "Instructor": "MAN"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537L",
+      "Course": "SOURCE CODE MANAGEMENT",
+      "Room": "E101",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542L",
+      "Course": "UI & UX SPECIALIST",
+      "Room": "LT101",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551L",
+      "Course": "CONVERSATIONAL AI",
+      "Room": "LT101",
+      "Instructor": "JS"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668L",
+      "Course": "EDGE AI & ROBOTICS",
+      "Room": "LT102",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550L",
+      "Course": "NETWORK DEFENCE",
+      "Room": "E104",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513L",
+      "Course": "LINEAR ALGEBRA FOR AI & ML",
+      "Room": "T106",
+      "Instructor": "YK"
+     }
+    ],
+    "Part": 1
+   },
+   "slot7": null,
+   "slot8": null,
+   "slot9": null,
+   "slot10": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot11": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  },
+  "friday": {
+   "slot1": {
+    "Course": "MACHINE LEARNING LAB",
+    "Code": "UML501P",
+    "Room": "DT(L308)",
+    "Instructor": "AKS-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "MACHINE LEARNING LAB",
+    "Code": "UML501P",
+    "Room": "DT(L308)",
+    "Instructor": "AKS-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot3": {
+    "Course": "COGNITIVE COMPUTING",
+    "Code": "UCS420L",
+    "Room": "LT401",
+    "Instructor": "AMO",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT401",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": null,
+   "slot7": null,
+   "slot8": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot10": null,
+   "slot11": null,
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  }
+ },
+ "3Q14": {
+  "monday": {
+   "slot1": null,
+   "slot2": null,
+   "slot3": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT402",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT402",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": {
+    "Course": "COGNITIVE COMPUTING LAB",
+    "Code": "UCS420P",
+    "Room": "CIS(L301)",
+    "Instructor": "AMY-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot6": {
+    "Course": "COGNITIVE COMPUTING LAB",
+    "Code": "UCS420P",
+    "Room": "CIS(L301)",
+    "Instructor": "AMY-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot7": null,
+   "slot8": null,
+   "slot9": null,
+   "slot10": {
+    "Group": "PE",
+    "Kind": "lab",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531P",
+      "Course": "CLOUD COMPUTING LAB",
+      "Room": "L430",
+      "Instructor": "SAM"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532P",
+      "Course": "COMPUTER VISION LAB",
+      "Room": "L429",
+      "Instructor": "PRK-RA"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548P",
+      "Course": "FOUNDATION OF DATA SCIENCE LAB",
+      "Room": "L308",
+      "Instructor": "ANT-CRA"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513P",
+      "Course": "LINEAR ALGEBRA FOR AI & ML LAB",
+      "Room": "TBA",
+      "Instructor": "TBA"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534P",
+      "Course": "COMPUTER & NETWORK SECURITY LAB",
+      "Room": "L409",
+      "Instructor": "KNK-RA"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537P",
+      "Course": "SOURCE CODE MANAGEMENT LAB",
+      "Room": "L106",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542P",
+      "Course": "UI & UX SPECIALIST LAB",
+      "Room": "L206",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668P",
+      "Course": "EDGE AI & ROBOTICS LAB",
+      "Room": "L004",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550P",
+      "Course": "NETWORK DEFENCE LAB",
+      "Room": "L102",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UCS539",
+      "Code": "UCS539L",
+      "Course": "FINANCE, ACCOUNTING & VALUATION",
+      "Room": "LT102",
+      "Instructor": "ROS",
+      "Note": "Upto 04:20 PM",
+      "Parts": 1
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551P",
+      "Course": "CONVERSATIONAL AI LAB",
+      "Room": "LP108",
+      "Instructor": "JS"
+     }
+    ],
+    "Part": 1
+   },
+   "slot11": {
+    "Group": "PE",
+    "Kind": "lab",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531P",
+      "Course": "CLOUD COMPUTING LAB",
+      "Room": "L430",
+      "Instructor": "SAM"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532P",
+      "Course": "COMPUTER VISION LAB",
+      "Room": "L429",
+      "Instructor": "PRK-RA"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548P",
+      "Course": "FOUNDATION OF DATA SCIENCE LAB",
+      "Room": "L308",
+      "Instructor": "ANT-CRA"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513P",
+      "Course": "LINEAR ALGEBRA FOR AI & ML LAB",
+      "Room": "TBA",
+      "Instructor": "TBA"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534P",
+      "Course": "COMPUTER & NETWORK SECURITY LAB",
+      "Room": "L409",
+      "Instructor": "KNK-RA"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537P",
+      "Course": "SOURCE CODE MANAGEMENT LAB",
+      "Room": "L106",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542P",
+      "Course": "UI & UX SPECIALIST LAB",
+      "Room": "L206",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668P",
+      "Course": "EDGE AI & ROBOTICS LAB",
+      "Room": "L004",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550P",
+      "Course": "NETWORK DEFENCE LAB",
+      "Room": "L102",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UCS539",
+      "Code": "UCS539L",
+      "Course": "FINANCE, ACCOUNTING & VALUATION",
+      "Room": "LT102",
+      "Instructor": "ROS",
+      "Note": "Upto 04:20 PM",
+      "Parts": 1
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551P",
+      "Course": "CONVERSATIONAL AI LAB",
+      "Room": "LP108",
+      "Instructor": "JS"
+     }
+    ],
+    "Part": 2
+   },
+   "slot12": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION LAB",
+    "Code": "UCS539P",
+    "Room": "L004",
+    "Instructor": "ROS",
+    "Type": "lab",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 1
+   },
+   "slot13": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION LAB",
+    "Code": "UCS539P",
+    "Room": "L004",
+    "Instructor": "ROS",
+    "Type": "lab",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 2
+   },
+   "slot14": null
+  },
+  "tuesday": {
+   "slot1": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT402",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "COGNITIVE COMPUTING",
+    "Code": "UCS420L",
+    "Room": "LT402",
+    "Instructor": "AMO",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot3": {
+    "Course": "ENTERPRISE WEB APPLICATION LAB",
+    "Code": "UCS553P",
+    "Room": "NS1(L102)",
+    "Instructor": "CHN",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "ENTERPRISE WEB APPLICATION LAB",
+    "Code": "UCS553P",
+    "Room": "NS1(L102)",
+    "Instructor": "CHN",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot5": null,
+   "slot6": null,
+   "slot7": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT401",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot8": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot10": null,
+   "slot11": null,
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  },
+  "wednesday": {
+   "slot1": {
+    "Course": "SOFTWARE ENGINEERING LAB",
+    "Code": "UCS503P",
+    "Room": "SE(L105)",
+    "Instructor": "ABH-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "SOFTWARE ENGINEERING LAB",
+    "Code": "UCS503P",
+    "Room": "SE(L105)",
+    "Instructor": "ABH-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot3": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": {
+    "Group": "GE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS002",
+      "Code": "UCS002",
+      "Course": "INTRO TO CYBER SECURITY",
+      "Room": "LT101",
+      "Instructor": "SUS"
+     },
+     {
+      "Base": "UTD004",
+      "Code": "UTD004",
+      "Course": "CAMPUS 2 CORPORATE",
+      "Room": "LT102",
+      "Instructor": "VK"
+     },
+     {
+      "Base": "UHU016",
+      "Code": "UHU016",
+      "Course": "INTRODUCTORY FRENCH",
+      "Room": "B303",
+      "Instructor": "PS"
+     },
+     {
+      "Base": "UMA069",
+      "Code": "UMA069L",
+      "Course": "GRAPH THEORY & APPLICATIONS",
+      "Room": "F201",
+      "Instructor": "AM"
+     }
+    ],
+    "Part": 1
+   },
+   "slot7": {
+    "Course": "INTRO TO CORPORATE FINANCE",
+    "Code": "UHU018L",
+    "Room": "LT101",
+    "Instructor": "ANS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "GE",
+     "Base": "UHU018"
+    },
+    "Part": 1
+   },
+   "slot8": null,
+   "slot9": null,
+   "slot10": null,
+   "slot11": null,
+   "slot12": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION",
+    "Code": "UCS539L",
+    "Room": "LP101",
+    "Instructor": "ROS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 1
+   },
+   "slot13": null,
+   "slot14": null
+  },
+  "thursday": {
+   "slot1": {
+    "Group": "GE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS002",
+      "Code": "UCS002",
+      "Course": "INTRO TO CYBER SECURITY",
+      "Room": "LT101",
+      "Instructor": "SUS"
+     },
+     {
+      "Base": "UTD004",
+      "Code": "UTD004",
+      "Course": "CAMPUS 2 CORPORATE",
+      "Room": "LT102",
+      "Instructor": "VK"
+     },
+     {
+      "Base": "UHU016",
+      "Code": "UHU016",
+      "Course": "INTRODUCTORY FRENCH",
+      "Room": "B303",
+      "Instructor": "PS"
+     },
+     {
+      "Base": "UMA069",
+      "Code": "UMA069L",
+      "Course": "GRAPH THEORY & APPLICATIONS",
+      "Room": "F201",
+      "Instructor": "AM"
+     }
+    ],
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "INTRO TO CORPORATE FINANCE",
+    "Code": "UHU018L",
+    "Room": "LT101",
+    "Instructor": "ANS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "GE",
+     "Base": "UHU018"
+    },
+    "Part": 1
+   },
+   "slot3": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT401",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": {
+    "Group": "PE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531L",
+      "Course": "CLOUD COMPUTING",
+      "Room": "LT303",
+      "Instructor": "ANS"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548L",
+      "Course": "FOUNDATION OF DATA SCIENCE",
+      "Room": "LT403",
+      "Instructor": "SHV"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532L",
+      "Course": "COMPUTER VISION",
+      "Room": "LP109",
+      "Instructor": "ST"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534L",
+      "Course": "COMPUTER & NETWORK SECURITY",
+      "Room": "LP108",
+      "Instructor": "MAN"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537L",
+      "Course": "SOURCE CODE MANAGEMENT",
+      "Room": "E101",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542L",
+      "Course": "UI & UX SPECIALIST",
+      "Room": "LT101",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551L",
+      "Course": "CONVERSATIONAL AI",
+      "Room": "LT101",
+      "Instructor": "JS"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668L",
+      "Course": "EDGE AI & ROBOTICS",
+      "Room": "LT102",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550L",
+      "Course": "NETWORK DEFENCE",
+      "Room": "E104",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513L",
+      "Course": "LINEAR ALGEBRA FOR AI & ML",
+      "Room": "T106",
+      "Instructor": "YK"
+     }
+    ],
+    "Part": 1
+   },
+   "slot6": {
+    "Group": "PE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531L",
+      "Course": "CLOUD COMPUTING",
+      "Room": "LT303",
+      "Instructor": "ANS"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548L",
+      "Course": "FOUNDATION OF DATA SCIENCE",
+      "Room": "LT403",
+      "Instructor": "SHV"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532L",
+      "Course": "COMPUTER VISION",
+      "Room": "LP109",
+      "Instructor": "ST"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534L",
+      "Course": "COMPUTER & NETWORK SECURITY",
+      "Room": "LP108",
+      "Instructor": "MAN"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537L",
+      "Course": "SOURCE CODE MANAGEMENT",
+      "Room": "E101",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542L",
+      "Course": "UI & UX SPECIALIST",
+      "Room": "LT101",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551L",
+      "Course": "CONVERSATIONAL AI",
+      "Room": "LT101",
+      "Instructor": "JS"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668L",
+      "Course": "EDGE AI & ROBOTICS",
+      "Room": "LT102",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550L",
+      "Course": "NETWORK DEFENCE",
+      "Room": "E104",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513L",
+      "Course": "LINEAR ALGEBRA FOR AI & ML",
+      "Room": "T106",
+      "Instructor": "YK"
+     }
+    ],
+    "Part": 1
+   },
+   "slot7": null,
+   "slot8": null,
+   "slot9": null,
+   "slot10": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot11": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  },
+  "friday": {
+   "slot1": {
+    "Course": "MACHINE LEARNING LAB",
+    "Code": "UML501P",
+    "Room": "AI(L307)",
+    "Instructor": "SHW-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "MACHINE LEARNING LAB",
+    "Code": "UML501P",
+    "Room": "AI(L307)",
+    "Instructor": "SHW-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot3": {
+    "Course": "COGNITIVE COMPUTING",
+    "Code": "UCS420L",
+    "Room": "LT401",
+    "Instructor": "AMO",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT401",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": null,
+   "slot7": null,
+   "slot8": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot10": null,
+   "slot11": null,
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  }
+ },
+ "3Q15": {
+  "monday": {
+   "slot1": {
+    "Course": "SOFTWARE ENGINEERING LAB",
+    "Code": "UCS503P",
+    "Room": "SD(L501)",
+    "Instructor": "SKH-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "SOFTWARE ENGINEERING LAB",
+    "Code": "UCS503P",
+    "Room": "SD(L501)",
+    "Instructor": "SKH-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot3": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT402",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT402",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": null,
+   "slot7": null,
+   "slot8": null,
+   "slot9": null,
+   "slot10": {
+    "Group": "PE",
+    "Kind": "lab",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531P",
+      "Course": "CLOUD COMPUTING LAB",
+      "Room": "L402",
+      "Instructor": "ISN-RA"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532P",
+      "Course": "COMPUTER VISION LAB",
+      "Room": "L429",
+      "Instructor": "PRK-RA"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548P",
+      "Course": "FOUNDATION OF DATA SCIENCE LAB",
+      "Room": "L313",
+      "Instructor": "SAK-CRA"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513P",
+      "Course": "LINEAR ALGEBRA FOR AI & ML LAB",
+      "Room": "TBA",
+      "Instructor": "TBA"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534P",
+      "Course": "COMPUTER & NETWORK SECURITY LAB",
+      "Room": "L409",
+      "Instructor": "KNK-RA"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537P",
+      "Course": "SOURCE CODE MANAGEMENT LAB",
+      "Room": "L106",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542P",
+      "Course": "UI & UX SPECIALIST LAB",
+      "Room": "L206",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668P",
+      "Course": "EDGE AI & ROBOTICS LAB",
+      "Room": "L004",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550P",
+      "Course": "NETWORK DEFENCE LAB",
+      "Room": "L102",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UCS539",
+      "Code": "UCS539L",
+      "Course": "FINANCE, ACCOUNTING & VALUATION",
+      "Room": "LT102",
+      "Instructor": "ROS",
+      "Note": "Upto 04:20 PM",
+      "Parts": 1
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551P",
+      "Course": "CONVERSATIONAL AI LAB",
+      "Room": "LP108",
+      "Instructor": "JS"
+     }
+    ],
+    "Part": 1
+   },
+   "slot11": {
+    "Group": "PE",
+    "Kind": "lab",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531P",
+      "Course": "CLOUD COMPUTING LAB",
+      "Room": "L402",
+      "Instructor": "ISN-RA"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532P",
+      "Course": "COMPUTER VISION LAB",
+      "Room": "L429",
+      "Instructor": "PRK-RA"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548P",
+      "Course": "FOUNDATION OF DATA SCIENCE LAB",
+      "Room": "L313",
+      "Instructor": "SAK-CRA"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513P",
+      "Course": "LINEAR ALGEBRA FOR AI & ML LAB",
+      "Room": "TBA",
+      "Instructor": "TBA"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534P",
+      "Course": "COMPUTER & NETWORK SECURITY LAB",
+      "Room": "L409",
+      "Instructor": "KNK-RA"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537P",
+      "Course": "SOURCE CODE MANAGEMENT LAB",
+      "Room": "L106",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542P",
+      "Course": "UI & UX SPECIALIST LAB",
+      "Room": "L206",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668P",
+      "Course": "EDGE AI & ROBOTICS LAB",
+      "Room": "L004",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550P",
+      "Course": "NETWORK DEFENCE LAB",
+      "Room": "L102",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UCS539",
+      "Code": "UCS539L",
+      "Course": "FINANCE, ACCOUNTING & VALUATION",
+      "Room": "LT102",
+      "Instructor": "ROS",
+      "Note": "Upto 04:20 PM",
+      "Parts": 1
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551P",
+      "Course": "CONVERSATIONAL AI LAB",
+      "Room": "LP108",
+      "Instructor": "JS"
+     }
+    ],
+    "Part": 2
+   },
+   "slot12": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION LAB",
+    "Code": "UCS539P",
+    "Room": "L004",
+    "Instructor": "ROS",
+    "Type": "lab",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 1
+   },
+   "slot13": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION LAB",
+    "Code": "UCS539P",
+    "Room": "L004",
+    "Instructor": "ROS",
+    "Type": "lab",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 2
+   },
+   "slot14": null
+  },
+  "tuesday": {
+   "slot1": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT402",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "COGNITIVE COMPUTING",
+    "Code": "UCS420L",
+    "Room": "LT402",
+    "Instructor": "AMO",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot3": null,
+   "slot4": null,
+   "slot5": null,
+   "slot6": null,
+   "slot7": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT401",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot8": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot10": null,
+   "slot11": null,
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  },
+  "wednesday": {
+   "slot1": {
+    "Course": "COGNITIVE COMPUTING LAB",
+    "Code": "UCS420P",
+    "Room": "CIS(L301)",
+    "Instructor": "JSC-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "COGNITIVE COMPUTING LAB",
+    "Code": "UCS420P",
+    "Room": "CIS(L301)",
+    "Instructor": "JSC-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot3": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": {
+    "Group": "GE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS002",
+      "Code": "UCS002",
+      "Course": "INTRO TO CYBER SECURITY",
+      "Room": "LT101",
+      "Instructor": "SUS"
+     },
+     {
+      "Base": "UTD004",
+      "Code": "UTD004",
+      "Course": "CAMPUS 2 CORPORATE",
+      "Room": "LT102",
+      "Instructor": "VK"
+     },
+     {
+      "Base": "UHU016",
+      "Code": "UHU016",
+      "Course": "INTRODUCTORY FRENCH",
+      "Room": "B303",
+      "Instructor": "PS"
+     },
+     {
+      "Base": "UMA069",
+      "Code": "UMA069L",
+      "Course": "GRAPH THEORY & APPLICATIONS",
+      "Room": "F201",
+      "Instructor": "AM"
+     }
+    ],
+    "Part": 1
+   },
+   "slot7": {
+    "Course": "INTRO TO CORPORATE FINANCE",
+    "Code": "UHU018L",
+    "Room": "LT101",
+    "Instructor": "ANS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "GE",
+     "Base": "UHU018"
+    },
+    "Part": 1
+   },
+   "slot8": {
+    "Course": "ENTERPRISE WEB APPLICATION LAB",
+    "Code": "UCS553P",
+    "Room": "NS1(L102)",
+    "Instructor": "CHN",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "ENTERPRISE WEB APPLICATION LAB",
+    "Code": "UCS553P",
+    "Room": "NS1(L102)",
+    "Instructor": "CHN",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot10": null,
+   "slot11": null,
+   "slot12": {
+    "Course": "FINANCE, ACCOUNTING & VALUATION",
+    "Code": "UCS539L",
+    "Room": "LP101",
+    "Instructor": "ROS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "PE",
+     "Base": "UCS539"
+    },
+    "Part": 1
+   },
+   "slot13": null,
+   "slot14": null
+  },
+  "thursday": {
+   "slot1": {
+    "Group": "GE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS002",
+      "Code": "UCS002",
+      "Course": "INTRO TO CYBER SECURITY",
+      "Room": "LT101",
+      "Instructor": "SUS"
+     },
+     {
+      "Base": "UTD004",
+      "Code": "UTD004",
+      "Course": "CAMPUS 2 CORPORATE",
+      "Room": "LT102",
+      "Instructor": "VK"
+     },
+     {
+      "Base": "UHU016",
+      "Code": "UHU016",
+      "Course": "INTRODUCTORY FRENCH",
+      "Room": "B303",
+      "Instructor": "PS"
+     },
+     {
+      "Base": "UMA069",
+      "Code": "UMA069L",
+      "Course": "GRAPH THEORY & APPLICATIONS",
+      "Room": "F201",
+      "Instructor": "AM"
+     }
+    ],
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "INTRO TO CORPORATE FINANCE",
+    "Code": "UHU018L",
+    "Room": "LT101",
+    "Instructor": "ANS",
+    "Type": "lecture",
+    "OnlyIf": {
+     "Group": "GE",
+     "Base": "UHU018"
+    },
+    "Part": 1
+   },
+   "slot3": {
+    "Course": "ETHICS & RISK MITIGATION IN AI",
+    "Code": "UCS421L",
+    "Room": "LT401",
+    "Instructor": "SMR",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "MACHINE LEARNING",
+    "Code": "UML501L",
+    "Room": "LT401",
+    "Instructor": "JBD",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": {
+    "Group": "PE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531L",
+      "Course": "CLOUD COMPUTING",
+      "Room": "LT303",
+      "Instructor": "ANS"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548L",
+      "Course": "FOUNDATION OF DATA SCIENCE",
+      "Room": "LT403",
+      "Instructor": "SHV"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532L",
+      "Course": "COMPUTER VISION",
+      "Room": "LP109",
+      "Instructor": "ST"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534L",
+      "Course": "COMPUTER & NETWORK SECURITY",
+      "Room": "LP108",
+      "Instructor": "MAN"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537L",
+      "Course": "SOURCE CODE MANAGEMENT",
+      "Room": "E101",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542L",
+      "Course": "UI & UX SPECIALIST",
+      "Room": "LT101",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551L",
+      "Course": "CONVERSATIONAL AI",
+      "Room": "LT101",
+      "Instructor": "JS"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668L",
+      "Course": "EDGE AI & ROBOTICS",
+      "Room": "LT102",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550L",
+      "Course": "NETWORK DEFENCE",
+      "Room": "E104",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513L",
+      "Course": "LINEAR ALGEBRA FOR AI & ML",
+      "Room": "T106",
+      "Instructor": "YK"
+     }
+    ],
+    "Part": 1
+   },
+   "slot6": {
+    "Group": "PE",
+    "Kind": "lecture",
+    "Options": [
+     {
+      "Base": "UCS531",
+      "Code": "UCS531L",
+      "Course": "CLOUD COMPUTING",
+      "Room": "LT303",
+      "Instructor": "ANS"
+     },
+     {
+      "Base": "UCS548",
+      "Code": "UCS548L",
+      "Course": "FOUNDATION OF DATA SCIENCE",
+      "Room": "LT403",
+      "Instructor": "SHV"
+     },
+     {
+      "Base": "UCS532",
+      "Code": "UCS532L",
+      "Course": "COMPUTER VISION",
+      "Room": "LP109",
+      "Instructor": "ST"
+     },
+     {
+      "Base": "UCS534",
+      "Code": "UCS534L",
+      "Course": "COMPUTER & NETWORK SECURITY",
+      "Room": "LP108",
+      "Instructor": "MAN"
+     },
+     {
+      "Base": "UCS537",
+      "Code": "UCS537L",
+      "Course": "SOURCE CODE MANAGEMENT",
+      "Room": "E101",
+      "Instructor": "GS"
+     },
+     {
+      "Base": "UCS542",
+      "Code": "UCS542L",
+      "Course": "UI & UX SPECIALIST",
+      "Room": "LT101",
+      "Instructor": "MKB"
+     },
+     {
+      "Base": "UCS551",
+      "Code": "UCS551L",
+      "Course": "CONVERSATIONAL AI",
+      "Room": "LT101",
+      "Instructor": "JS"
+     },
+     {
+      "Base": "UCS668",
+      "Code": "UCS668L",
+      "Course": "EDGE AI & ROBOTICS",
+      "Room": "LT102",
+      "Instructor": "JHB"
+     },
+     {
+      "Base": "UCS550",
+      "Code": "UCS550L",
+      "Course": "NETWORK DEFENCE",
+      "Room": "E104",
+      "Instructor": "SAL"
+     },
+     {
+      "Base": "UMC513",
+      "Code": "UMC513L",
+      "Course": "LINEAR ALGEBRA FOR AI & ML",
+      "Room": "T106",
+      "Instructor": "YK"
+     }
+    ],
+    "Part": 1
+   },
+   "slot7": null,
+   "slot8": null,
+   "slot9": null,
+   "slot10": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot11": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  },
+  "friday": {
+   "slot1": {
+    "Course": "MACHINE LEARNING LAB",
+    "Code": "UML501P",
+    "Room": "PG(L313)",
+    "Instructor": "DPK-RA",
+    "Type": "lab",
+    "Part": 1
+   },
+   "slot2": {
+    "Course": "MACHINE LEARNING LAB",
+    "Code": "UML501P",
+    "Room": "PG(L313)",
+    "Instructor": "DPK-RA",
+    "Type": "lab",
+    "Part": 2
+   },
+   "slot3": {
+    "Course": "COGNITIVE COMPUTING",
+    "Code": "UCS420L",
+    "Room": "LT401",
+    "Instructor": "AMO",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot4": {
+    "Course": "SOFTWARE ENGINEERING",
+    "Code": "UCS503L",
+    "Room": "LT401",
+    "Instructor": "TAG",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot5": null,
+   "slot6": null,
+   "slot7": null,
+   "slot8": {
+    "Course": "COMPUTER ARCHITECTURE & ORGANIZATION",
+    "Code": "UCS510L",
+    "Room": "LT401",
+    "Instructor": "SHI",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot9": {
+    "Course": "ENTERPRISE WEB APPLICATION",
+    "Code": "UCS553L",
+    "Room": "LT401",
+    "Instructor": "CHN",
+    "Type": "lecture",
+    "Part": 1
+   },
+   "slot10": null,
+   "slot11": null,
+   "slot12": null,
+   "slot13": null,
+   "slot14": null
+  }
+ }
+}
