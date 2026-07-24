@@ -1001,6 +1001,8 @@
     document.addEventListener('DOMContentLoaded',()=>{
         mountBrunoSVGs(); updateLandingElectives(); ensureBuddy();
         try{ if(localStorage.getItem('bruno_off')==='1') document.body.classList.add('bruno-off'); }catch(e){}
+        // First-run: open the elective picker up front so the grid is personal from the start
+        if(!electivesSet()) setTimeout(()=>{ if(!electivesSet()) openElectivePicker(); },700);
         document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeElectivePicker(); });
         document.getElementById('timeline-slot').addEventListener('click',(e)=>{
             const item=e.target.closest('.tl-item'); if(!item) return;
