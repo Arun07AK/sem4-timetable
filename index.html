@@ -282,6 +282,10 @@
         #week-view .lg-box.live{background:var(--lime);box-shadow:0 0 0 1.5px var(--ink);border-radius:3px;width:14px;height:14px;transform:none;-webkit-mask:none;mask:none}
         #week-view .lg-box.next{background:var(--pink);border-radius:3px;width:14px;height:14px;transform:none;-webkit-mask:none;mask:none}
 
+        /* export mode: html2canvas paints inset shadows as solid bands — outer shadows only */
+        .x-export #week-view{box-shadow:0 26px 64px rgba(23,20,15,.17)}
+        .x-export .wk-cell.has{box-shadow:0 4px 12px rgba(23,20,15,.07)}
+
         .ref{margin-top:26px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
         .ref summary{list-style:none;cursor:pointer;padding:15px 18px;font-family:var(--fd);font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:space-between}
         .ref summary::-webkit-details-marker{display:none}
@@ -1118,15 +1122,23 @@
             const btn=document.getElementById('download-btn'),orig=btn.innerHTML; btn.innerHTML='<span>Generating…</span>'; btn.style.pointerEvents='none';
             try{
                 const h2c=await loadHtml2Canvas();
-                const wrapper=document.createElement('div'); wrapper.style.cssText='position:absolute;left:-9999px;top:0;background:#EAE4D3;padding:34px;font-family:'+getComputedStyle(document.body).fontFamily;
-                const title=document.createElement('div'); title.style.cssText='font-weight:700;font-size:42px;letter-spacing:-1px;color:#17140F;margin-bottom:4px;'; title.textContent=`${currentSection} · Semester V`; wrapper.appendChild(title);
-                const sub=document.createElement('div'); sub.style.cssText='font-family:monospace;font-size:13px;color:#8A836F;margin-bottom:18px;'; sub.textContent='Jul – Dec 2026 · 3Q1 Timetable'; wrapper.appendChild(sub);
-                const grid=document.querySelector('.timetable-container').cloneNode(true); grid.style.cssText='min-width:0;width:1120px;border:1.5px solid #17140F;border-radius:16px;overflow:hidden;';
-                grid.querySelectorAll('.st-current,.st-next,.st-done').forEach(c=>c.classList.remove('st-current','st-next','st-done')); grid.querySelectorAll('.wk-flag').forEach(f=>f.remove()); grid.querySelectorAll('.is-today').forEach(c=>c.classList.remove('is-today'));
-                wrapper.appendChild(grid);
-                const credit=document.createElement('div'); credit.style.cssText='font-family:monospace;font-size:11px;color:#8A836F;margin-top:16px;text-align:right;'; credit.textContent=`${currentSection} · Sem V · made by arun ak`; wrapper.appendChild(credit);
+                const wrapper=document.createElement('div');
+                wrapper.className='x-export';
+                wrapper.style.cssText='position:absolute;left:-9999px;top:0;width:1320px;background:#EAE4D3;background-image:repeating-linear-gradient(180deg,transparent 0 37px,rgba(23,20,15,.045) 37px 38px);padding:40px;font-family:'+getComputedStyle(document.body).fontFamily;
+                // clone the live liquid-glass panel so the PNG matches the on-screen view
+                const panel=document.getElementById('week-view').cloneNode(true);
+                panel.classList.remove('hidden');
+                panel.style.cssText='margin:0;width:100%';
+                panel.querySelectorAll('.swipe-hint,.actions,.week-head .act-btn').forEach(n=>n.remove());
+                const ws=panel.querySelector('.week-head .ws'); if(ws) ws.textContent=`${currentSection} · Semester V · Jul–Dec 2026`;
+                const sc=panel.querySelector('.wk-scroll'); if(sc) sc.style.overflow='visible';
+                panel.querySelectorAll('.st-current,.st-next,.st-done').forEach(c=>c.classList.remove('st-current','st-next','st-done'));
+                panel.querySelectorAll('.wk-flag').forEach(f=>f.remove());
+                panel.querySelectorAll('.is-today').forEach(c=>c.classList.remove('is-today'));
+                wrapper.appendChild(panel);
+                const credit=document.createElement('div'); credit.style.cssText='font-family:monospace;font-size:12px;color:#8A836F;margin-top:18px;text-align:right;'; credit.textContent=`${currentSection} · Sem V · made by arun ak`; wrapper.appendChild(credit);
                 document.body.appendChild(wrapper);
-                const canvas=await h2c(wrapper,{scale:2,backgroundColor:'#EAE4D3',logging:false,width:1188,windowWidth:1188}); document.body.removeChild(wrapper);
+                const canvas=await h2c(wrapper,{scale:2,backgroundColor:'#EAE4D3',logging:false,width:1320,windowWidth:1400}); document.body.removeChild(wrapper);
                 const link=document.createElement('a'); link.download=`${currentSection}_Timetable_SemV.png`; link.href=canvas.toDataURL('image/png'); link.click();
                 btn.innerHTML='<span>Saved ✓</span>'; setTimeout(()=>{btn.innerHTML=orig;btn.style.pointerEvents='';},1800);
             }catch(e){ console.error(e); btn.innerHTML='<span>Error</span>'; setTimeout(()=>{btn.innerHTML=orig;btn.style.pointerEvents='';},1800); }
