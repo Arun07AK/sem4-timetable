@@ -606,6 +606,9 @@
     function updateLandingElectives(){ const t=document.getElementById('land-elective-t'),pill=document.getElementById('land-elective-pill'); if(!t)return; const chosen=[getElectives().PE,getElectives().GE].filter(Boolean); if(chosen.length){t.textContent=chosen.join(' · ');pill.textContent='Set';pill.className='pill ok';}else{t.textContent='Set your electives';pill.textContent='Do this first';pill.className='pill warn';} }
     function updateElectiveNotice(){ const notice=document.getElementById('elective-notice'); if(!notice)return; const picks=getElectives(); const msgs=[]; Object.keys(ELECTIVE_GROUPS).forEach(g=>{const info=picks[g]&&electiveInfo(g,picks[g]); if(info&&info.noSlot) msgs.push(`<b>${info.code} — ${info.title}</b> has no scheduled slot in the Jul–Dec 2026 timetable, so its ${ELECTIVE_GROUPS[g].label} hours show as free. Confirm the timing with the department.`);}); notice.innerHTML=msgs.join('<br><br>'); notice.classList.toggle('hidden',msgs.length===0); }
     function electivesSet(){ const p=getElectives(); return !!(p.PE||p.GE); }
+    function weekHasPlaceholders(){ if(!timetableData) return false;
+        for(const d of DAYS){ for(let s=1;s<=14;s++){ const r=resolveEntry(timetableData[d]['slot'+s]); if(r&&r.placeholder) return true; } }
+        return false; }
 
     // ==================== TIME HELPERS ====================
     function getSlotTimeRange(slot){ const r={1:{start:480,end:530},2:{start:530,end:580},3:{start:580,end:630},4:{start:630,end:680},5:{start:680,end:730},6:{start:730,end:780},7:{start:780,end:830},8:{start:830,end:880},9:{start:880,end:930},10:{start:930,end:980},11:{start:980,end:1030},12:{start:1030,end:1080},13:{start:1080,end:1130},14:{start:1130,end:1180}}; return r[slot]||{start:0,end:0}; }
@@ -935,11 +938,15 @@
 
     // ==================== STORY CARD (9:16 share image) ====================
     async function makeStoryCard(){
+        const day=selDay||getCurrentDay()||'monday';
+        if(dayBlocks(day).some(b=>b.placeholder)){
+            showToast('Please select your electives first — then the card shows your classes','warning');
+            openElectivePicker(); return;
+        }
         const btn=document.getElementById('story-btn'); const orig=btn.innerHTML;
         btn.innerHTML='<span>Making…</span>'; btn.style.pointerEvents='none';
         try{
             const h2c=await loadHtml2Canvas();
-            const day=selDay||getCurrentDay()||'monday';
             const blocks=dayBlocks(day);
             const now=new Date(); const isToday=day===getCurrentDay();
             const P={paper:'#EAE4D3',card:'#F4EFE3',ink:'#17140F',soft:'#4A4437',ash:'#8A836F',lime:'#D8FF33',pink:'#FF4E96'};
@@ -1012,6 +1019,10 @@
         });
         window.addEventListener('resize',()=>{ if(appActive()&&currentView==='today') moveBuddyToActive(true); });
         document.getElementById('download-btn').addEventListener('click',async()=>{
+            if(weekHasPlaceholders()){
+                showToast('Please select your electives first — the grid still shows every option','warning');
+                openElectivePicker(); return;
+            }
             const btn=document.getElementById('download-btn'),orig=btn.innerHTML; btn.innerHTML='<span>Generating…</span>'; btn.style.pointerEvents='none';
             try{
                 const h2c=await loadHtml2Canvas();
