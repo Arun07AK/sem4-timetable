@@ -11,6 +11,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#EAE4D3">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>3Q1 Timetable · Sem V</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,8 +118,14 @@
 
         /* ============ TODAY ============ */
         .today-head{margin:26px 0 4px}
+        .greet{font-family:var(--fm);font-size:.72rem;color:var(--ash);letter-spacing:.04em;background:none;border:none;padding:0;margin-bottom:8px;display:inline-flex;align-items:center;gap:5px}
+        .greet b{color:var(--ink)}
+        .greet:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
         .today-head .dow{font-family:var(--fd);font-weight:700;font-size:2.1rem;letter-spacing:-.03em;line-height:1}
         .today-head .dt{font-family:var(--fm);font-size:.82rem;color:var(--ash);margin-top:4px;letter-spacing:.02em}
+        .exam-cd{display:inline-block;font-family:var(--fm);font-size:.66rem;color:var(--ink-soft);border:1.5px dashed var(--ash);border-radius:100px;padding:4px 12px;margin-top:10px}
+        .exam-cd b{color:var(--pink)}
+        input.fs{cursor:text;font-family:var(--fb);font-size:.9rem}
 
         /* day rail */
         .dayrail{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0 6px;position:relative}
@@ -428,8 +438,10 @@
         <div id="today-view">
             <div class="t-left">
                 <div class="today-head">
+                    <button class="greet" id="greet" onclick="openNameModal()" title="Set your name"></button>
                     <div class="dow" id="today-dow">Today</div>
                     <div class="dt" id="today-date"></div>
+                    <div class="exam-cd hidden" id="exam-cd"></div>
                 </div>
                 <div class="dayrail" id="dayrail"></div>
                 <div class="preview-note hidden" id="preview-note"></div>
@@ -450,6 +462,10 @@
                     <button class="act-btn" id="story-btn" onclick="makeStoryCard()">
                         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
                         Story card
+                    </button>
+                    <button class="act-btn" id="notify-btn" onclick="toggleNotify()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                        <span id="notify-label">Remind me</span>
                     </button>
                 </div>
                 <div class="notice hidden" id="elective-notice"></div>
@@ -508,6 +524,20 @@
             <button type="button" class="mbtn ghost" onclick="clearElectives()">Clear</button>
             <button type="button" class="mbtn" onclick="closeElectivePicker()">Cancel</button>
             <button type="button" class="mbtn primary" onclick="saveElectives()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Name modal -->
+<div class="overlay" id="name-modal" onclick="if(event.target===this) closeNameModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nm-title">
+        <h2 id="nm-title">What do we call you?</h2>
+        <p class="msub">Just for the greeting. Stays on this device — goes nowhere else.</p>
+        <div class="fg"><input class="fs" id="name-input" maxlength="20" placeholder="Your name" autocomplete="off"></div>
+        <div class="modal-actions">
+            <button type="button" class="mbtn ghost" onclick="clearName()">Clear</button>
+            <button type="button" class="mbtn" onclick="closeNameModal()">Cancel</button>
+            <button type="button" class="mbtn primary" onclick="saveName()">Save</button>
         </div>
     </div>
 </div>
@@ -646,6 +676,7 @@
     function loadSection(section){
         if(!allTimetableData){ showToast('Data still loading, one sec…','warning'); return; }
         currentSection=section; timetableData=allTimetableData[section];
+        try{ localStorage.setItem(SECTION_KEY,section); }catch(e){}
         document.getElementById('tb-title').innerHTML=`${section}<small>Semester V</small>`; document.title=`${section} · Sem V`;
         selDay=getCurrentDay()||'monday';
         updateElectiveButton(); updateElectiveNotice();
@@ -759,7 +790,7 @@
         applyStagger._t=setTimeout(()=>{tl.classList.remove('anim');ns.classList.remove('anim');},1200);
     }
     function renderToday(animate){
-        renderDayRail();
+        renderDayRail(); renderGreet(); renderExamChip();
         const today=getCurrentDay();
         const now=new Date(); const t=nowMinutes();
         document.getElementById('today-dow').textContent = selDay===today ? DAY_FULL[selDay] : DAY_FULL[selDay];
@@ -936,6 +967,57 @@
     }
     function buddyPoke(){ if(!buddyEl)return; buddyEl.classList.add('moving'); setTimeout(()=>buddyEl&&buddyEl.classList.remove('moving'),520); buddySay(POKES[Math.floor(Math.random()*POKES.length)]); }
 
+    // ==================== PERSONAL: name, greeting, exams, reminders ====================
+    const NAME_KEY='sem5_tt_name', SECTION_KEY='sem5_tt_section', NOTIFY_KEY='sem5_tt_notify';
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function getName(){ try{return localStorage.getItem(NAME_KEY)||'';}catch(e){return '';} }
+    function greetWord(){ const h=new Date().getHours(); if(h<5) return 'Up late'; if(h<12) return 'Good morning'; if(h<17) return 'Good afternoon'; if(h<21) return 'Good evening'; return 'Late night'; }
+    function renderGreet(){ const el=document.getElementById('greet'); if(!el) return; const n=getName();
+        el.innerHTML=n?`${greetWord()}, <b>${escapeHtml(n)}</b> 👋`:`${greetWord()} — add your name?`; }
+    function openNameModal(){ document.getElementById('name-input').value=getName(); document.getElementById('name-modal').classList.add('active'); setTimeout(()=>document.getElementById('name-input').focus(),80); }
+    function closeNameModal(){ document.getElementById('name-modal').classList.remove('active'); }
+    function saveName(){ const v=document.getElementById('name-input').value.trim().slice(0,20);
+        try{ v?localStorage.setItem(NAME_KEY,v):localStorage.removeItem(NAME_KEY); }catch(e){}
+        closeNameModal(); renderGreet(); showToast(v?`Noted, ${v}.`:'Name cleared'); }
+    function clearName(){ try{localStorage.removeItem(NAME_KEY);}catch(e){} closeNameModal(); renderGreet(); showToast('Name cleared'); }
+
+    function examCountdown(){
+        const today=dateOnly(new Date()); const dTo=dt=>Math.round((dt-today)/864e5); const fmt=n=>n===1?'1 day':`${n} days`;
+        const mstS=on(2026,9,21), mstE=on(2026,10,1), estS=on(2026,12,7), estE=on(2026,12,19);
+        if(today>estE) return '';
+        if(today>=estS) return '<b>EST week</b> · till 19 Dec — read your exam slip';
+        if(today>mstE) return `<b>EST</b> in ${fmt(dTo(estS))} · from 7 Dec`;
+        if(today>=mstS) return '<b>MST week</b> · till 1 Oct — read your exam slip';
+        return `<b>MST</b> in ${fmt(dTo(mstS))} · from 21 Sep`;
+    }
+    function renderExamChip(){ const el=document.getElementById('exam-cd'); if(!el) return; const t=examCountdown();
+        el.innerHTML=t; el.classList.toggle('hidden',!t); }
+
+    function notifyOn(){ try{return localStorage.getItem(NOTIFY_KEY)==='1';}catch(e){return false;} }
+    function updateNotifyBtn(){ const b=document.getElementById('notify-btn'),l=document.getElementById('notify-label'); if(!b) return;
+        const active=notifyOn()&&('Notification' in window)&&Notification.permission==='granted';
+        l.textContent=active?'Reminders on':'Remind me'; b.classList.toggle('set',active); }
+    async function toggleNotify(){
+        if(!('Notification' in window)){ showToast('Notifications not supported in this browser','warning'); return; }
+        if(notifyOn()&&Notification.permission==='granted'){ try{localStorage.setItem(NOTIFY_KEY,'0');}catch(e){} updateNotifyBtn(); showToast('Reminders off'); return; }
+        const p=await Notification.requestPermission();
+        if(p==='granted'){ try{localStorage.setItem(NOTIFY_KEY,'1');}catch(e){} updateNotifyBtn(); showToast('Will nudge you 10 min before class — while the app is open'); }
+        else showToast('Notifications blocked — allow them in browser settings','warning');
+    }
+    const notifiedSlots=new Set();
+    function notifyCheck(){
+        if(!notifyOn()||!('Notification' in window)||Notification.permission!=='granted'||!timetableData) return;
+        const day=getCurrentDay(); if(!day) return;
+        const t=nowMinutes();
+        const next=dayBlocks(day).filter(b=>!b.placeholder).find(b=>b.range.start>t);
+        if(!next) return;
+        const mins=next.range.start-t; const key=day+':'+next.slot;
+        if(mins<=10&&!notifiedSlots.has(key)){
+            notifiedSlots.add(key);
+            try{ new Notification(`${shortCourse(next.Course)} in ${mins} min`,{body:`${next.Room} · ${next.Instructor}`,icon:'icons/icon-192.png',tag:'3q1-next'}); }catch(e){}
+        }
+    }
+
     // ==================== STORY CARD (9:16 share image) ====================
     async function makeStoryCard(){
         const day=selDay||getCurrentDay()||'monday';
@@ -995,6 +1077,7 @@
         if(clockTimer) return;
         function tick(){ const now=new Date(); const cl=document.getElementById('clock');
             if(cl) cl.innerHTML=`${now.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})}<br><span class="ck-t">${now.toLocaleTimeString('en-US',{hour12:true,hour:'numeric',minute:'2-digit'})}</span>`;
+            notifyCheck();
             if(!appActive()) return;
             if(currentView==='today') renderToday(); else renderWeek();
         }
@@ -1004,13 +1087,22 @@
     function showToast(m,type='success'){ const t=document.getElementById('toast'); document.getElementById('toast-message').textContent=m; t.className=`toast ${type} show`; setTimeout(()=>t.classList.remove('show'),3000); }
 
     // ==================== INIT ====================
-    fetch('3q1_timetable.json').then(r=>r.json()).then(d=>{allTimetableData=d;}).catch(e=>console.error('Error loading timetable:',e));
+    fetch('3q1_timetable.json').then(r=>r.json()).then(d=>{
+        allTimetableData=d;
+        // Returning visitor: skip the landing, go straight to their section
+        let saved=null; try{ saved=localStorage.getItem(SECTION_KEY); }catch(e){}
+        if(saved&&d[saved]&&!appActive()) loadSection(saved);
+    }).catch(e=>console.error('Error loading timetable:',e));
     document.addEventListener('DOMContentLoaded',()=>{
-        mountBrunoSVGs(); updateLandingElectives(); ensureBuddy();
+        mountBrunoSVGs(); updateLandingElectives(); ensureBuddy(); updateNotifyBtn();
         try{ if(localStorage.getItem('bruno_off')==='1') document.body.classList.add('bruno-off'); }catch(e){}
+        if('serviceWorker' in navigator && (location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname))){
+            navigator.serviceWorker.register('sw.js').catch(()=>{});
+        }
         // First-run: open the elective picker up front so the grid is personal from the start
         if(!electivesSet()) setTimeout(()=>{ if(!electivesSet()) openElectivePicker(); },700);
-        document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeElectivePicker(); });
+        document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeElectivePicker(); closeNameModal(); } });
+        document.getElementById('name-input').addEventListener('keydown',e=>{ if(e.key==='Enter') saveName(); });
         document.getElementById('timeline-slot').addEventListener('click',(e)=>{
             const item=e.target.closest('.tl-item'); if(!item) return;
             const b=curBlocks[+item.dataset.bi];
