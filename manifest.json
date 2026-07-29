@@ -1,6 +1,6 @@
 {
-  "name": "3Q1 Timetable · Sem V",
-  "short_name": "3Q1",
+  "name": "3Q Timetable · Sem V",
+  "short_name": "3Q",
   "description": "The timetable that tells you where to be. CSE · Thapar · Jul–Dec 2026.",
   "start_url": "./",
   "scope": "./",

@@ -85,6 +85,20 @@
         .sec-btn:hover::after,.sec-btn:focus-visible::after{color:var(--lime);transform:translateX(3px)}
         .sec-btn:active{transform:translateY(-1px)}
         .sec-btn:nth-child(5){grid-column:span 2}
+        .sec-btn.sel{border-color:rgba(23,20,15,.9);box-shadow:inset 0 0 0 2px var(--lime),var(--shadow)}
+        .sec-btn.loading{opacity:.55;pointer-events:none}
+        .batchbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border:2px solid rgba(23,20,15,.82);border-radius:16px;padding:5px;box-shadow:var(--shadow)}
+        .seg{font-family:var(--fd);font-weight:700;font-size:1.05rem;letter-spacing:-.02em;padding:12px 8px;border:none;border-radius:11px;background:transparent;color:var(--ash);transition:background .18s,color .18s,transform .12s}
+        .seg:hover,.seg:focus-visible{color:var(--ink)}
+        .seg.sel{background:rgba(23,20,15,.94);color:var(--lime)}
+        .seg:active{transform:scale(.97)}
+        .sections.compact{grid-template-columns:repeat(2,1fr);gap:9px}
+        .sections.compact .sec-btn{padding:14px 13px;border-radius:13px}
+        .sections.compact .sec-btn .code{font-size:1.25rem}
+        .sections.compact .sec-btn::after{display:none}
+        /* the modal is narrow at every width, so keep the 2-up + full-width-5th layout
+           even above the 560px breakpoint that widens the landing grid */
+        .sections.compact .sec-btn:nth-child(5){grid-column:span 2}
         .land-row{margin-top:12px;display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:2px solid rgba(23,20,15,.82);border-radius:16px;padding:16px 18px;text-align:left;box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s,background .16s;position:relative;overflow:hidden}
         .land-row::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.5) 50%,transparent 64%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
         .land-row:hover::before,.land-row:focus-visible::before{transform:translateX(120%)}
@@ -110,7 +124,9 @@
         .icon-btn{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--card);border:1.5px solid var(--line);transition:background .16s,color .16s}
         .icon-btn:hover{background:var(--ink);color:var(--paper)}
         .icon-btn svg{width:18px;height:18px}
-        .tb-title{font-family:var(--fd);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;line-height:1}
+        .tb-title{font-family:var(--fd);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;line-height:1;background:none;border:none;padding:0;text-align:left;color:inherit}
+        .tb-title .tb-chev{font-size:.72rem;color:var(--ash);margin-left:5px;transition:color .16s}
+        .tb-title:hover .tb-chev,.tb-title:focus-visible .tb-chev{color:var(--ink)}
         .tb-title small{font-family:var(--fm);font-weight:400;font-size:.56rem;color:var(--ash);display:block;letter-spacing:.1em;margin-top:2px;text-transform:uppercase}
         .spacer{flex:1}
         .clock{font-family:var(--fm);font-size:.72rem;color:var(--ink-soft);text-align:right;line-height:1.25;white-space:nowrap}
@@ -400,18 +416,15 @@
         <div class="stamp"><b>Sem V</b></div>
     </div>
     <div class="land-hero">
-        <h1 class="wordmark"><span class="hl">3Q1</span></h1>
+        <h1 class="wordmark"><span class="hl" id="wordmark-mark">3Q1</span></h1>
         <p class="land-sub">The timetable that tells you where to be.</p>
-        <p class="land-meta">Jul – Dec 2026 · pick your section ↓</p>
+        <p class="land-meta">Jul – Dec 2026 · pick your batch &amp; section ↓</p>
     </div>
+    <div class="pick-label">Your batch</div>
+    <div class="batchbar" id="batchbar" role="group" aria-label="Batch"></div>
     <div class="pick-label">Your section</div>
-    <div class="sections">
-        <button class="sec-btn" onclick="loadSection('3Q11')"><span class="code">3Q11</span><span class="batch">Batch 3Q1A</span></button>
-        <button class="sec-btn" onclick="loadSection('3Q12')"><span class="code">3Q12</span><span class="batch">Batch 3Q1B</span></button>
-        <button class="sec-btn" onclick="loadSection('3Q13')"><span class="code">3Q13</span><span class="batch">Batch 3Q1C</span></button>
-        <button class="sec-btn" onclick="loadSection('3Q14')"><span class="code">3Q14</span><span class="batch">Batch 3Q1D</span></button>
-        <button class="sec-btn" onclick="loadSection('3Q15')"><span class="code">3Q15</span><span class="batch">Batch 3Q1E</span></button>
-    </div>
+    <!-- exactly five .sec-btn children, no wrapper: .sec-btn:nth-child(5) spans 2 cols -->
+    <div class="sections" id="sections"></div>
     <button class="land-row" id="land-elective" onclick="openElectivePicker()">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg>
         <span class="lr-txt"><span class="lr-t" id="land-elective-t">Set your electives</span><span class="lr-s">One grid, every option — pick yours, see only your classes</span></span>
@@ -419,7 +432,7 @@
     </button>
     <div class="land-dog">
         <div class="bruno-svg" id="land-bruno" data-mood="sleepy" aria-hidden="true"></div>
-        <p class="dog-say"><b>Bruno:</b> <span id="land-bruno-line">Pick a section. I'll take it from there.</span></p>
+        <p class="dog-say"><b>Bruno:</b> <span id="land-bruno-line">Pick your batch, then your section. I'll take it from there.</span></p>
     </div>
     <div class="credit">made by <a href="https://www.instagram.com/__arun_a_k/" target="_blank" rel="noopener">arun ak</a> · © 2026</div>
 </div>
@@ -431,7 +444,7 @@
             <button class="icon-btn" onclick="goHome()" aria-label="Back to sections">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <div class="tb-title" id="tb-title">3Q11<small>Semester V</small></div>
+            <button class="tb-title" id="tb-title" onclick="openSectionPicker()" aria-haspopup="dialog" title="Switch batch or section">3Q11<small>Semester V</small></button>
             <div class="spacer"></div>
             <div class="clock" id="clock"></div>
         </div>
@@ -513,7 +526,7 @@
                 <div class="ref-row"><span class="rc">Generic El.</span><span>Your chosen GE — set it above</span><span class="cr">2 cr</span></div>
             </div>
         </details>
-        <div class="foot">3Q1 · Semester V · Jul–Dec 2026 · made by arun ak</div>
+        <div class="foot" id="foot">3Q1 · Semester V · Jul–Dec 2026 · made by arun ak</div>
     </div>
 </div>
 
@@ -521,13 +534,27 @@
 <div class="overlay" id="elective-modal" onclick="if(event.target===this) closeElectivePicker()">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="em-title">
         <h2 id="em-title">Your electives</h2>
-        <p class="msub">3Q1 shares one printed grid, so elective slots list every option at once. Pick yours and the timetable collapses to just your classes.</p>
+        <p class="msub" id="em-sub">3Q1 shares one printed grid, so elective slots list every option at once. Pick yours and the timetable collapses to just your classes.</p>
         <div class="fg"><label class="fl" for="pe-select">Elective-I <span>(PE · 2-0-2 · 3 cr)</span></label><select class="fs" id="pe-select"></select></div>
         <div class="fg"><label class="fl" for="ge-select">Generic Elective <span>(GE · 2-0-0 · 2 cr)</span></label><select class="fs" id="ge-select"></select></div>
         <div class="modal-actions">
             <button type="button" class="mbtn ghost" onclick="clearElectives()">Clear</button>
             <button type="button" class="mbtn" onclick="closeElectivePicker()">Cancel</button>
             <button type="button" class="mbtn primary" onclick="saveElectives()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Batch & section modal -->
+<div class="overlay" id="section-modal" onclick="if(event.target===this) closeSectionPicker()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sm-title">
+        <h2 id="sm-title">Batch &amp; section</h2>
+        <p class="msub">Switching keeps your electives, your name and your reminders.</p>
+        <div class="batchbar" id="batchbar-m" role="group" aria-label="Batch"></div>
+        <div class="pick-label">Your section</div>
+        <div class="sections compact" id="sections-m"></div>
+        <div class="modal-actions">
+            <button type="button" class="mbtn" onclick="closeSectionPicker()">Cancel</button>
         </div>
     </div>
 </div>
@@ -605,6 +632,60 @@
     const subjectNames={'UML501':'Machine Learning','UCS503':'Software Engineering','UCS553':'Enterprise Web Application','UCS510':'Computer Architecture and Organization','UCS420':'Cognitive Computing','UCS421':'Ethics and Risk Mitigation in AI','UCS551':'Conversational AI: Accelerated Data Science','UHU017':'Introduction to Cognitive Science','UCS415':'Design & Analysis of Algorithms','UCS310':'Database Management Systems','UCS321':'AI for Engineers','UCS414':'Computer Networks','UMA401':'Probability and Statistics','UTA024':'Engineering Design Project II','UTD003':'Aptitude Skills Building'};
     const timeSlots={'slot1':'8:00 AM','slot2':'8:50 AM','slot3':'9:40 AM','slot4':'10:30 AM','slot5':'11:20 AM','slot6':'12:10 PM','slot7':'1:00 PM','slot8':'1:50 PM','slot9':'2:40 PM','slot10':'3:30 PM','slot11':'4:20 PM','slot12':'5:10 PM','slot13':'6:00 PM','slot14':'6:50 PM'};
 
+    // ==================== BATCH / SECTION ====================
+    // 3Q1 shipped first and its data file is frozen. 3Q2/3Q3 are siblings, each
+    // fetched only when someone picks that batch, then kept in memory.
+    const BATCH_LIST=['3Q1','3Q2','3Q3'];
+    const DEFAULT_BATCH='3Q1';
+    const SECTION_LETTERS='ABCDE';
+    const SECTION_RE=/^3Q[123][1-5]$/;
+    const DATA_FILE={'3Q1':'3q1_timetable.json','3Q2':'3q2_timetable.json','3Q3':'3q3_timetable.json'};
+    // <title> (head), manifest.json and sw.js hold their own copies of this wording.
+    const BRAND={product:'Timetable',sem:'Semester V',semShort:'Sem V',term:'Jul–Dec 2026',author:'arun ak'};
+    let currentBatch=null;                    // batch of the LOADED section
+    let pickerBatch=DEFAULT_BATCH;            // batch the picker is SHOWING
+    const batchCache=Object.create(null), batchInflight=Object.create(null);
+
+    function batchOf(s){ return SECTION_RE.test(s||'') ? s.slice(0,3) : null; }
+    function sectionsOf(b){ return [1,2,3,4,5].map(i=>b+i); }
+    function loadBatchData(batch){
+        if(batchCache[batch]) return Promise.resolve(batchCache[batch]);
+        if(batchInflight[batch]) return batchInflight[batch];
+        const p=fetch(DATA_FILE[batch])
+            .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+            .then(d=>{ batchCache[batch]=d; delete batchInflight[batch]; return d; })
+            .catch(e=>{ delete batchInflight[batch]; throw e; });
+        batchInflight[batch]=p; return p;
+    }
+    function prefetchBatch(b){ loadBatchData(b).catch(()=>{}); }
+
+    function renderPicker(){
+        const mark=document.getElementById('wordmark-mark');
+        if(mark) mark.textContent=pickerBatch;
+        // Once a section is committed it owns the title; before that, mirror the picker.
+        if(!currentSection) document.title=`${pickerBatch} ${BRAND.product} · ${BRAND.semShort}`;
+        [['batchbar','sections'],['batchbar-m','sections-m']].forEach(([bid,sid])=>{
+            const bar=document.getElementById(bid), sec=document.getElementById(sid);
+            if(!bar||!sec) return;
+            bar.innerHTML=BATCH_LIST.map(b=>`<button type="button" class="seg${b===pickerBatch?' sel':''}" aria-pressed="${b===pickerBatch}" onclick="pickBatch('${b}')">${b}</button>`).join('');
+            // exactly five .sec-btn children, no wrapper — .sec-btn:nth-child(5) depends on it
+            sec.innerHTML=sectionsOf(pickerBatch).map((code,i)=>`<button type="button" class="sec-btn${code===currentSection?' sel':''}" onclick="loadSection('${code}')"><span class="code">${code}</span><span class="batch">Batch ${pickerBatch}${SECTION_LETTERS[i]}</span></button>`).join('');
+        });
+    }
+    // Tapping a batch only re-renders the five section buttons and warms its data.
+    // The commit is always an explicit section tap — nothing switches under you.
+    function pickBatch(b){ if(!BATCH_LIST.includes(b)) return; pickerBatch=b; renderPicker(); prefetchBatch(b); }
+    function openSectionPicker(){ pickerBatch=currentBatch||pickerBatch; renderPicker(); document.getElementById('section-modal').classList.add('active'); }
+    function closeSectionPicker(){ const m=document.getElementById('section-modal'); if(m) m.classList.remove('active'); }
+    function renderFoot(){ const f=document.getElementById('foot'); if(f) f.textContent=`${currentBatch||pickerBatch} · ${BRAND.sem} · ${BRAND.term} · made by ${BRAND.author}`; }
+    function setSectionBtnBusy(code,on){
+        document.querySelectorAll('.sec-btn').forEach(b=>{
+            const c=b.querySelector('.code');
+            if(!c||c.textContent!==code) return;
+            b.classList.toggle('loading',!!on);
+        });
+    }
+
     // ==================== ELECTIVES ====================
     const ELECTIVE_STORAGE_KEY='sem5_tt_electives';
     const ELECTIVE_GROUPS={PE:{label:'Elective-I',short:'Elective-I'},GE:{label:'Generic Elective',short:'Generic El.'}};
@@ -632,7 +713,9 @@
     }
     function buildElectiveSelect(id,group){ const s=document.getElementById(id); const cur=getElectives()[group];
         s.innerHTML='<option value="">Not selected — show all options</option>'+ELECTIVE_CATALOG[group].map(o=>`<option value="${o.code}"${o.code===cur?' selected':''}>${o.code} — ${o.title}${o.noSlot?' (no slot in timetable)':''}</option>`).join(''); }
-    function openElectivePicker(){ buildElectiveSelect('pe-select','PE'); buildElectiveSelect('ge-select','GE'); document.getElementById('elective-modal').classList.add('active'); }
+    function openElectivePicker(){ buildElectiveSelect('pe-select','PE'); buildElectiveSelect('ge-select','GE');
+        const sub=document.getElementById('em-sub'); if(sub) sub.textContent=`${currentBatch||pickerBatch} shares one printed grid, so elective slots list every option at once. Pick yours and the timetable collapses to just your classes.`;
+        document.getElementById('elective-modal').classList.add('active'); }
     function closeElectivePicker(){ document.getElementById('elective-modal').classList.remove('active'); }
     function saveElectives(){ const picks={PE:document.getElementById('pe-select').value,GE:document.getElementById('ge-select').value}; localStorage.setItem(ELECTIVE_STORAGE_KEY,JSON.stringify(picks)); closeElectivePicker(); refreshAll(); showToast(picks.PE||picks.GE?'Electives saved':'Electives cleared'); }
     function clearElectives(){ localStorage.removeItem(ELECTIVE_STORAGE_KEY); closeElectivePicker(); refreshAll(); showToast('Electives cleared'); }
@@ -677,18 +760,35 @@
         } else fn();
     }
     function showScreen(id){ ['landing','app'].forEach(s=>document.getElementById(s).classList.toggle('active',s===id)); if(id!=='app') buddyVisible(false); window.scrollTo(0,0); }
-    function loadSection(section){
-        if(!allTimetableData){ showToast('Data still loading, one sec…','warning'); return; }
-        currentSection=section; timetableData=allTimetableData[section];
-        try{ localStorage.setItem(SECTION_KEY,section); }catch(e){}
-        document.getElementById('tb-title').innerHTML=`${section}<small>Semester V</small>`; document.title=`${section} · Sem V`;
+    // Everything the old loadSection() did, once the batch's data is in hand.
+    function commitSection(section,data){
+        currentSection=section; currentBatch=batchOf(section); pickerBatch=currentBatch;
+        allTimetableData=data; timetableData=data[section];
+        try{ localStorage.setItem(SECTION_KEY,section); localStorage.setItem(BATCH_KEY,currentBatch); }catch(e){}
+        document.getElementById('tb-title').innerHTML=`${section}<small>${BRAND.sem}</small><span class="tb-chev">▾</span>`; document.title=`${section} · ${BRAND.semShort}`;
         selDay=getCurrentDay()||'monday';
-        updateElectiveButton(); updateElectiveNotice();
+        updateElectiveButton(); updateElectiveNotice(); renderFoot();
+        closeSectionPicker(); renderPicker();
         withTransition(()=>{ showScreen('app'); setView('today',true); });
         startClock();
         setTimeout(()=>moveBuddyToActive(false),260);
     }
-    function goHome(){ withTransition(()=>showScreen('landing')); }
+    function loadSection(section){
+        const batch=batchOf(section);
+        if(!batch){ showToast('Unknown section','warning'); return; }
+        const cached=batchCache[batch];
+        if(cached){                                     // same timing as before for a warm batch
+            if(!cached[section]){ showToast('That section isn’t in the timetable','warning'); return; }
+            commitSection(section,cached); return;
+        }
+        setSectionBtnBusy(section,true);
+        loadBatchData(batch).then(d=>{
+            if(!d[section]){ showToast('That section isn’t in the timetable','warning'); return; }
+            commitSection(section,d);
+        }).catch(()=>showToast(`Couldn’t load ${batch} — check your connection`,'warning'))
+          .finally(()=>setSectionBtnBusy(section,false));
+    }
+    function goHome(){ pickerBatch=currentBatch||pickerBatch; renderPicker(); withTransition(()=>showScreen('landing')); }
     function switchView(v){ withTransition(()=>setView(v, v==='today')); }
     function setView(v,animate){
         currentView=v;
@@ -972,7 +1072,7 @@
     function buddyPoke(){ if(!buddyEl)return; buddyEl.classList.add('moving'); setTimeout(()=>buddyEl&&buddyEl.classList.remove('moving'),520); buddySay(POKES[Math.floor(Math.random()*POKES.length)]); }
 
     // ==================== PERSONAL: name, greeting, exams, reminders ====================
-    const NAME_KEY='sem5_tt_name', SECTION_KEY='sem5_tt_section', NOTIFY_KEY='sem5_tt_notify';
+    const NAME_KEY='sem5_tt_name', SECTION_KEY='sem5_tt_section', NOTIFY_KEY='sem5_tt_notify', BATCH_KEY='sem5_tt_batch';
     function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     function getName(){ try{return localStorage.getItem(NAME_KEY)||'';}catch(e){return '';} }
     function greetWord(){ const h=new Date().getHours(); if(h<5) return 'Up late'; if(h<12) return 'Good morning'; if(h<17) return 'Good afternoon'; if(h<21) return 'Good evening'; return 'Late night'; }
@@ -1053,7 +1153,7 @@
             w.innerHTML=`
                 <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:24px;letter-spacing:3px;text-transform:uppercase;">
                     <span style="border:3px solid rgba(23,20,15,.7);background:${P.card};border-radius:12px;padding:12px 22px;">CSE · Thapar</span>
-                    <span style="border:3px solid rgba(23,20,15,.7);background:${P.card};border-radius:12px;padding:12px 22px;font-weight:700;">${currentSection||'3Q1'}</span>
+                    <span style="border:3px solid rgba(23,20,15,.7);background:${P.card};border-radius:12px;padding:12px 22px;font-weight:700;">${currentSection||currentBatch||pickerBatch}</span>
                 </div>
                 <div style="margin:64px 0 44px;">
                     <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:128px;letter-spacing:-5px;line-height:.9;">${DAY_FULL[day]}<span style="color:${P.pink}">.</span></div>
@@ -1061,7 +1161,7 @@
                 </div>
                 <div style="flex:1;overflow:hidden;">${rows||`<div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:52px;">No classes. Free day.</div>`}</div>
                 <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:30px;">
-                    <div style="font-family:'Space Mono',monospace;font-size:24px;color:${P.ash};">3Q1 · Sem V · made by arun ak</div>
+                    <div style="font-family:'Space Mono',monospace;font-size:24px;color:${P.ash};">${currentBatch||pickerBatch} · ${BRAND.semShort} · made by ${BRAND.author}</div>
                     <div id="story-bruno" style="width:170px;"></div>
                 </div>`;
             const tpl=document.getElementById('bruno-template');
@@ -1069,7 +1169,7 @@
             document.body.appendChild(w);
             const canvas=await h2c(w,{scale:1,backgroundColor:P.paper,width:1080,height:1920,windowWidth:1080,logging:false});
             document.body.removeChild(w);
-            const link=document.createElement('a'); link.download=`${currentSection||'3Q1'}_${DAY_SHORT[day]}_story.png`; link.href=canvas.toDataURL('image/png'); link.click();
+            const link=document.createElement('a'); link.download=`${currentSection||currentBatch||pickerBatch}_${DAY_SHORT[day]}_story.png`; link.href=canvas.toDataURL('image/png'); link.click();
             btn.innerHTML='<span>Saved ✓</span>';
         }catch(e){ console.error(e); btn.innerHTML='<span>Error</span>'; }
         setTimeout(()=>{btn.innerHTML=orig;btn.style.pointerEvents='';},1800);
@@ -1091,21 +1191,33 @@
     function showToast(m,type='success'){ const t=document.getElementById('toast'); document.getElementById('toast-message').textContent=m; t.className=`toast ${type} show`; setTimeout(()=>t.classList.remove('show'),3000); }
 
     // ==================== INIT ====================
-    fetch('3q1_timetable.json').then(r=>r.json()).then(d=>{
-        allTimetableData=d;
+    // Users from before the batch toggle have sem5_tt_section but no sem5_tt_batch.
+    // The saved section is the stronger signal — it names the file we are about to
+    // fetch — so it wins, and the batch key is back-filled silently. A 3Q1 user
+    // therefore issues the same first request to the same URL as they always have.
+    function initBatchState(){
+        let savedSection=null, savedBatch=null;
+        try{ savedSection=localStorage.getItem(SECTION_KEY); savedBatch=localStorage.getItem(BATCH_KEY); }catch(e){}
+        const fromSection=batchOf(savedSection);
+        pickerBatch=fromSection||(BATCH_LIST.includes(savedBatch)?savedBatch:DEFAULT_BATCH);
+        if(fromSection&&savedBatch!==fromSection){ try{ localStorage.setItem(BATCH_KEY,fromSection); }catch(e){} }
+        return SECTION_RE.test(savedSection||'') ? savedSection : null;
+    }
+    const bootSection=initBatchState();
+    renderPicker();   // synchronous: the landing must never be button-less
+    loadBatchData(pickerBatch).then(d=>{
         // Returning visitor: skip the landing, go straight to their section
-        let saved=null; try{ saved=localStorage.getItem(SECTION_KEY); }catch(e){}
-        if(saved&&d[saved]&&!appActive()) loadSection(saved);
-    }).catch(e=>console.error('Error loading timetable:',e));
+        if(bootSection&&d[bootSection]&&!appActive()) commitSection(bootSection,d);
+    }).catch(e=>{ console.error('Error loading timetable:',e); showToast('Couldn’t load the timetable — check your connection','warning'); });
     document.addEventListener('DOMContentLoaded',()=>{
-        mountBrunoSVGs(); updateLandingElectives(); ensureBuddy(); updateNotifyBtn();
+        mountBrunoSVGs(); updateLandingElectives(); ensureBuddy(); updateNotifyBtn(); renderPicker(); renderFoot();
         try{ if(localStorage.getItem('bruno_off')==='1') document.body.classList.add('bruno-off'); }catch(e){}
         if('serviceWorker' in navigator && (location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname))){
             navigator.serviceWorker.register('sw.js').catch(()=>{});
         }
         // First-run: open the elective picker up front so the grid is personal from the start
         if(!electivesSet()) setTimeout(()=>{ if(!electivesSet()) openElectivePicker(); },700);
-        document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeElectivePicker(); closeNameModal(); } });
+        document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeElectivePicker(); closeNameModal(); closeSectionPicker(); } });
         document.getElementById('name-input').addEventListener('keydown',e=>{ if(e.key==='Enter') saveName(); });
         document.getElementById('timeline-slot').addEventListener('click',(e)=>{
             const item=e.target.closest('.tl-item'); if(!item) return;

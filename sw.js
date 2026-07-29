@@ -1,9 +1,18 @@
-// 3Q1 Timetable service worker — app shell + offline timetable
-const CACHE = '3q1-sem5-v1';
+// 3Q Timetable service worker — app shell + offline timetable
+const CACHE = '3q-sem5-v2';
+// Atomic: addAll() rejects as a whole if any URL 404s, so this stays limited to
+// what has always shipped. 3q1_timetable.json is the frozen first-batch data.
 const SHELL = ['./', 'index.html', '3q1_timetable.json', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
+// Best-effort: a miss here must not strand anyone on the old service worker.
+// The .json stale-while-revalidate rule below self-heals these on first use.
+const EXTRA = ['3q2_timetable.json', '3q3_timetable.json'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(SHELL).then(() => Promise.all(EXTRA.map(u => c.add(u).catch(() => {})))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
