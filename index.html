@@ -849,7 +849,7 @@
                 <div class="now-sub">A free day. Suspicious — enjoy it.</div>${brunoFoot()}</div>`;
             return;
         }
-        const cur=blocks.find(b=>t>=b.range.start&&t<=b.range.end);
+        const cur=blocks.find(b=>t>=b.range.start&&t<b.range.end);
         const next=blocks.find(b=>b.range.start>t);
         if(cur){
             const lab=isLabEntry(cur); const pct=Math.min(100,Math.max(3,Math.round((t-cur.range.start)/(cur.range.end-cur.range.start)*100))); const left=cur.range.end-t;
@@ -952,8 +952,8 @@
             const lab=isLabEntry(b);
             let cls='',flag='';
             if(applyStatus){
-                if(t>=b.range.start&&t<=b.range.end){ cls='now'; flag='<span class="statusflag now">Now</span>'; }
-                else if(t>b.range.end){ cls='done'; }
+                if(t>=b.range.start&&t<b.range.end){ cls='now'; flag='<span class="statusflag now">Now</span>'; }
+                else if(t>=b.range.end){ cls='done'; }
                 else if(!nextTaken){ cls='next'; nextTaken=true; flag='<span class="statusflag next">Next</span>'; }
             }
             const endLbl=minsToLabel(b.range.end);
@@ -990,8 +990,8 @@
                 if(r.placeholder){ html+=`<div class="wk-cell has ph" onclick="openElectivePicker()"><div class="wc-name">${ELECTIVE_GROUPS[r.Course==='ELECTIVE-I'?'PE':'GE']?.short||'Elective'} ▾</div><div class="wc-sub">${r.Room}</div></div>`; return; }
                 let cls='has '+(lab?'lab':'lecture'),flag='';
                 if(d===today){ const range=getSlotTimeRange(s);
-                    if(t>=range.start&&t<=range.end){cls+=' st-current';flag='Live';}
-                    else if(t>range.end){cls+=' st-done';}
+                    if(t>=range.start&&t<range.end){cls+=' st-current';flag='Live';}
+                    else if(t>=range.end){cls+=' st-done';}
                     else if(!nextTaken[d].v){cls+=' st-next';nextTaken[d].v=true;flag='Next';}
                 }
                 html+=`<div class="wk-cell ${cls}">${flag?`<div class="wk-flag">${flag}</div>`:''}<div class="wc-name">${shortCourse(r.Course)}</div><div class="wc-sub">${r.Room}<br>${r.Instructor}${r.Note?'<br>'+r.Note:''}</div></div>`;
@@ -1022,7 +1022,7 @@
         const blocks=dayBlocks(day).filter(b=>!b.placeholder);
         if(t<300){ const f=blocks[0]; return f?{mood:'sleepy',line:`It's ${hourLabel(t)}. First up is ${shortCourse(f.Course)} at ${f.startTime}. Sleep.`}:{mood:'sleepy',line:`It's ${hourLabel(t)} and today's clear. Sleep in.`}; }
         if(!blocks.length) return {mood:'meh',line:"Nothing on your grid today. Suspicious. I won't argue."};
-        const cur=blocks.find(b=>t>=b.range.start&&t<=b.range.end);
+        const cur=blocks.find(b=>t>=b.range.start&&t<b.range.end);
         if(cur){ const lab=isLabEntry(cur),e=minsToLabel(cur.range.end);
             if(lab&&cur.range.start>=1030) return {mood:'meh',line:`The 5:10 lab. Brutal. I'll be asleep outside ${cur.Room} till ${e}.`};
             if(lab) return {mood:'watch',line:`${shortCourse(cur.Course)} lab till ${e}. Long one — pace the chai.`};
