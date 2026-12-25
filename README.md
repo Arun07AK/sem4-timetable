@@ -47,6 +47,7 @@ pretending the hours are free — confirm the timing with the department.
 | `3q3_timetable.json` | Batch 3Q3 data |
 | `scripts/xlsx_to_json.py` | The generator |
 | `scripts/verify_json.py` | Independent round-trip checker for the generated JSON |
+| `scripts/test_sw.mjs` | Service worker tests — `node --test scripts/test_sw.mjs` |
 | `2q1_timetable.json` | Semester IV data, kept as an archive |
 
 Each batch is a separate file, fetched only when someone selects that batch and

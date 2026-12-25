@@ -6,6 +6,8 @@ const SHELL = ['./', 'index.html', '3q1_timetable.json', 'manifest.json', 'icons
 // Best-effort: a miss here must not strand anyone on the old service worker.
 // The .json stale-while-revalidate rule below self-heals these on first use.
 const EXTRA = ['3q2_timetable.json', '3q3_timetable.json'];
+// How long an unanswered page request may keep someone waiting before the saved copy opens.
+const SLOW_MS = 3000;
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -37,11 +39,17 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // shell: network-first so updates land immediately, cache fallback when offline
-  e.respondWith(
-    fetch(e.request).then(r => {
-      if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); }
-      return r;
-    }).catch(() => caches.match(e.request).then(m => m || caches.match('index.html')))
-  );
+  // shell: network-first so updates land immediately. The saved copy covers being offline,
+  // and also a connection that is up but not answering — the late reply still refreshes it.
+  const network = fetch(e.request).then(r => {
+    if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); }
+    return r;
+  });
+  const slow = new Promise(done => setTimeout(done, SLOW_MS))
+    .then(() => caches.match(e.request))
+    .then(m => m || (e.request.mode === 'navigate' ? caches.match('index.html') : undefined))
+    .then(m => m || network);
+  e.respondWith(Promise.race([network, slow])
+    .catch(() => caches.match(e.request).then(m => m || caches.match('index.html'))));
+  e.waitUntil(network.catch(() => {}));
 });
