@@ -29,13 +29,20 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
 
-  // timetable data: stale-while-revalidate — instant open, refreshes in background
+  // timetable data: stale-while-revalidate — instant open, refreshes in background.
+  // If the refresh brings different data, the page is told so it can redraw.
   if (url.pathname.endsWith('.json')) {
-    e.respondWith(caches.open(CACHE).then(async c => {
+    const work = caches.open(CACHE).then(async c => {
       const cached = await c.match(e.request);
-      const fresh = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => cached);
-      return cached || fresh;
-    }));
+      const before = cached && cached.clone();
+      let saving;
+      const fresh = fetch(e.request)
+        .then(r => { if (r.ok) saving = saveAndTell(c, e, before, r.clone()); return r; })
+        .catch(() => cached);
+      return { cached, fresh, saved: fresh.then(() => saving) };
+    });
+    e.respondWith(work.then(w => w.cached || w.fresh));
+    e.waitUntil(work.then(w => w.saved).catch(() => {}));
     return;
   }
 
@@ -53,3 +60,10 @@ self.addEventListener('fetch', e => {
     .catch(() => caches.match(e.request).then(m => m || caches.match('index.html'))));
   e.waitUntil(network.catch(() => {}));
 });
+
+async function saveAndTell(cache, e, before, r) {
+  await cache.put(e.request, r.clone());
+  if (!before || await before.text() === await r.text()) return;
+  const page = await self.clients.get(e.clientId);
+  if (page) page.postMessage({ timetableChanged: e.request.url });
+}

@@ -658,6 +658,14 @@
         batchInflight[batch]=p; return p;
     }
     function prefetchBatch(b){ loadBatchData(b).catch(()=>{}); }
+    // sw.js answers with the saved timetable first. When the live file turns out to be
+    // different it says so, and the grid on screen is redrawn from the new data.
+    function reloadBatch(batch){
+        Promise.resolve(batchInflight[batch]).catch(()=>{})
+            .then(()=>{ delete batchCache[batch]; return loadBatchData(batch); })
+            .then(d=>{ if(currentBatch!==batch||!d[currentSection]) return; allTimetableData=d; timetableData=d[currentSection]; refreshAll(); })
+            .catch(()=>{});
+    }
 
     function renderPicker(){
         const mark=document.getElementById('wordmark-mark');
@@ -1214,6 +1222,9 @@
         try{ if(localStorage.getItem('bruno_off')==='1') document.body.classList.add('bruno-off'); }catch(e){}
         if('serviceWorker' in navigator && (location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname))){
             navigator.serviceWorker.register('sw.js').catch(()=>{});
+            navigator.serviceWorker.addEventListener('message',e=>{ const url=e.data&&e.data.timetableChanged||''; const b=BATCH_LIST.find(x=>url.endsWith(DATA_FILE[x])); if(b) reloadBatch(b); });
+            // An installed app can stay open for days, so check again each time it comes to the front.
+            document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&currentBatch) fetch(DATA_FILE[currentBatch]).catch(()=>{}); });
         }
         // First-run: open the elective picker up front so the grid is personal from the start
         if(!electivesSet()) setTimeout(()=>{ if(!electivesSet()) openElectivePicker(); },700);

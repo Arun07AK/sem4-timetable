@@ -86,3 +86,36 @@ test('a slow file that was never saved is waited for, not swapped for the page',
   reply(new Response('png'));
   assert.equal(await answer, 'png');
 });
+
+const DATA = '3q1_timetable.json';
+const dataUrl = new URL(DATA, ORIGIN).href;
+
+test('data: the saved copy opens at once; a changed file is saved and the page is told', async () => {
+  const sw = boot({ saved: { [DATA]: '{"room":"old"}' }, network: async () => new Response('{"room":"new"}') });
+  const req = sw.get(DATA, 'cors');
+  assert.equal(await req.answer, '{"room":"old"}');
+  await req.done();
+  assert.equal(sw.store.get(dataUrl), '{"room":"new"}');
+  assert.deepEqual(JSON.parse(JSON.stringify(sw.messages)), [['page-1', { timetableChanged: dataUrl }]]);
+});
+
+test('data: an unchanged file, a first download and a server error stay quiet', async () => {
+  const same = boot({ saved: { [DATA]: '{}' }, network: async () => new Response('{}') });
+  const first = boot({ network: async () => new Response('{"a":1}') });
+  const error = boot({ saved: { [DATA]: '{}' }, network: async () => new Response('oops', { status: 500 }) });
+  for (const [sw, shown, kept] of [[same, '{}', '{}'], [first, '{"a":1}', '{"a":1}'], [error, '{}', '{}']]) {
+    const req = sw.get(DATA, 'cors');
+    assert.equal(await req.answer, shown);
+    await req.done();
+    assert.equal(sw.store.get(dataUrl), kept);
+    assert.equal(sw.messages.length, 0);
+  }
+});
+
+test('data: offline or stalled, the saved copy still opens', async () => {
+  for (const network of [async () => { throw new TypeError('offline'); }, never]) {
+    const sw = boot({ saved: { [DATA]: '{}' }, network });
+    assert.equal(await sw.get(DATA, 'cors').answer, '{}');
+    assert.equal(sw.messages.length, 0);
+  }
+});

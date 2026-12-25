@@ -53,7 +53,9 @@ pretending the hours are free — confirm the timing with the department.
 Each batch is a separate file, fetched only when someone selects that batch and
 then kept in memory, so switching batches costs one small request the first time
 and nothing afterwards. The service worker precaches all three, so switching also
-works offline.
+works offline. The app opens with the saved timetable and checks for a newer one
+in the background; if the data changed, the grid on screen is redrawn. The same
+check runs when an open app comes back to the front.
 
 ### Why `3q1_timetable.json` is frozen
 
