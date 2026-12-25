@@ -47,12 +47,16 @@ pretending the hours are free — confirm the timing with the department.
 | `3q3_timetable.json` | Batch 3Q3 data |
 | `scripts/xlsx_to_json.py` | The generator |
 | `scripts/verify_json.py` | Independent round-trip checker for the generated JSON |
+| `scripts/test_sw.mjs` | Service worker tests — `node --test scripts/test_sw.mjs` |
+| `scripts/test_now.mjs` | Checks that one class at a time shows as on now — `node --test scripts/test_now.mjs` |
 | `2q1_timetable.json` | Semester IV data, kept as an archive |
 
 Each batch is a separate file, fetched only when someone selects that batch and
 then kept in memory, so switching batches costs one small request the first time
 and nothing afterwards. The service worker precaches all three, so switching also
-works offline.
+works offline. The app opens with the saved timetable and checks for a newer one
+in the background; if the data changed, the grid on screen is redrawn. The same
+check runs when an open app comes back to the front.
 
 ### Why `3q1_timetable.json` is frozen
 
