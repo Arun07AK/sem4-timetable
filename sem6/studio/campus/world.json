@@ -596,6 +596,28 @@
    "tradeoff": "On a small phone the single openings are only just visible.",
    "basis": "measured",
    "askAK": false
+  },
+  {
+   "title": "He rests like somebody after a long day",
+   "level": "meso",
+   "problem": "He sat upright and even, like a figure that was put there.",
+   "options": [
+    {
+     "name": "Even, both sides the same",
+     "note": "neat, but a toy",
+     "img": "world-open-eyes.webp"
+    },
+    {
+     "name": "Weight on one hand, leaning to the campus",
+     "note": "chosen",
+     "img": "world-rest-after.webp"
+    }
+   ],
+   "choice": "The new body in the pose of the living one: one hand carries him, the head is tipped, one leg hangs further out.",
+   "why": "The pose is read from the living stage, never set by hand here, so the still and the moving one agree. Only the cloth has its own small help, so that no skin comes through the trousers.",
+   "tradeoff": "On the page he comes from the living stage itself, so that nothing jumps when he wakes up. This still is the picture to measure it against.",
+   "basis": "seen on screen",
+   "askAK": false
   }
  ],
  "experiments": [

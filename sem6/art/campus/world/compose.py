@@ -76,7 +76,7 @@ def scene(kind):
         m = meta[n]; box, ppu = m['box'], m['ppu']; p = L.SCRATCH + '/work/%s-%s-' % (kind, n); thing = K.cut_out(grade(K.load(p + 'thing.exr'), kind, n)); h, w = thing.shape[:2]
         s = settle(K.shadow_layer(K.load(p + 'bare.exr'), K.load(p + 'dark.exr'), floor=0)); s = K.resize(s, w, h) if s.shape[1] != w else s
         if kind == 'terrace':                              # evening shade leans to gold, not to pink, and its soft border has the colour of its heart
-            a = s[..., 3:]; heart = (s[..., :3] * a * (a > .25)).sum((0, 1)) / max(1e-6, (a * (a > .25)).sum()) if (a > .25).any() else s[..., :3].mean((0, 1)); m = np.clip(a / .34, 0, 1) ** 2; s[..., :3] = np.clip(heart * (1 - m) + s[..., :3] * m + [0, .032, 0], 0, 1)
+            a = s[..., 3:]; heart = (s[..., :3] * a * (a > .25)).sum((0, 1)) / max(1e-6, (a * (a > .25)).sum()) if (a > .25).any() else s[..., :3].mean((0, 1)); m = np.clip(a / .34, 0, 1) ** 2; c = heart * (1 - m) + s[..., :3] * m; c[..., 1] += .032 * np.clip(c[..., 0] / .22, 0, 1); s[..., :3] = np.clip(np.maximum(c, [.21, .095, .02]), 0, 1)          # where things touch it stays a warm brown, neither green nor grey
         for k, a in ((n + '-shadow', s), (n, thing)): r = K.crop_save('%s/png/%s/%s.png' % (L.SCRATCH, kind, k), a, box, ppu); rows.append(moved(r) if kind == 'morning' and n != 'bruno' else r)
     K.layout_json(L.SCRATCH + '/png/layout.json', kind, [dict(r) for r in rows]); small = []
     for r in rows:

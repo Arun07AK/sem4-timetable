@@ -21,6 +21,11 @@ def legs(thigh):
     import poses; return poses.leg_shapes(thigh)
 
 
+def inside(me, co, much=float(os.environ.get('INSIDE', .010)), lo=.135, hi=.170):
+    """the part of the leg that hides in the trousers, drawn in a little, so that no skin comes through the cloth when he sits. The living one does the same"""
+    nr = np.empty(len(co) * 3, np.float32); me.vertex_normals.foreach_get('vector', nr); t = np.clip((co[:, 2] - lo) / (hi - lo), 0, 1); return co - nr.reshape(-1, 3) * (much * t * t * (3 - 2 * t))[:, None]
+
+
 def bruno(pose, file, wink=None, smile=None, sit=0, packed=None, fix=None):
     """link him in, bend him, freeze him. Returns his meshes."""
     import scenes
@@ -28,7 +33,7 @@ def bruno(pose, file, wink=None, smile=None, sit=0, packed=None, fix=None):
     J = json.load(open(os.environ.get('POSES', L.SCRATCH + '/poses/stage.json')))[pose]; out = []; face, hand = J['face'], J['hand']; packed = J['pack'] if packed is None else packed
     val = dict(blinkL=0, blinkR=wink, smile=face['smile'] if smile is None else smile, oh=0, **(dict(sit=sit) if sit else {})); S = {n: ours(b['skin']) for n, b in J['bones'].items()}
     if fix: fix(S)
-    h = np.linalg.inv(S['hips'][0]); val.update(legs({k: h @ S['thigh' + k][0] for k in 'LR'}))   # how the cloth folds follows from how the thighs stand
+    h = np.linalg.inv(S['hips'][0]); val.update(legs({k: h @ S['thigh' + k][0] for k in 'LR'}))   # the sculptor's rule for the folds. The living one knows only the seat and lifts the shirt over it; here the rule alone is clean
     for o in scenes.bring(file):
         if o.type != 'MESH' or (o.name.split('.')[0] in ('pack', 'straps') and not packed) or o.name.startswith('strapsDown'): bpy.data.objects.remove(o); continue
         n = o.name.split('.')[0]; me = o.data; co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3).astype(float); base = co.copy()
@@ -38,6 +43,7 @@ def bruno(pose, file, wink=None, smile=None, sit=0, packed=None, fix=None):
                 v = val.get(k.name, hand.get(k.name + n[-1], face.get(k.name, 0)))
                 if v: k.data.foreach_get('co', b); co += v * (b.reshape(-1, 3) - base)
             o.shape_key_clear()
+        if n.startswith('legs'): co = inside(me, co)
         names = [g.name for g in o.vertex_groups]; G = np.zeros((len(co), 3, 4)); W = np.zeros(len(co))
         if n in ('eyeL', 'eyeR'): R, t = ours(J['eyes'][n[-1]]); new = co @ R.T + t
         else:

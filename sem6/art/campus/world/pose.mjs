@@ -5,7 +5,8 @@ const at = process.argv[4] ? new URL(process.argv[4].replace(/\/?$/, '/'), 'file
 const { open } = await get('load.js'), { Bruno } = await get('bruno.js'), { STEP } = await get('motion.js'), { M } = await get('math.js'), { flight } = await get('act/flight.js'), { terrace } = await get('act/terrace.js'), { gunzipSync } = await import('node:zlib');
 let b = await readFile(process.argv[2]); if (b[0] === 0x1f && b[1] === 0x8b) b = gunzipSync(b); const model = open(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
 const gl = { mesh: () => ({}), quad: () => ({}), texture: () => ({}), refill() {} }, out = {};
-for (const [name, act] of Object.entries({ opening: flight({ seed: 5 }), wide: flight({ seed: 5, perch: [0, .78] }), terrace: terrace({ seed: 5 }), kick: terrace({ seed: 5 }) })) {
+const flies = !!model.props?.plane || Object.keys(model.props || {}).length > 0, morning = flies ? { opening: flight({ seed: 5 }), wide: flight({ seed: 5, perch: [0, .78] }) } : {}; if (!flies) console.log('no paper plane in this model: only the terrace');
+for (const [name, act] of Object.entries({ ...morning, terrace: terrace({ seed: 5 }), kick: terrace({ seed: 5 }) })) {
   const bruno = new Bruno(gl, model), ctx = { gl, bruno, rig: bruno.rig }, r = bruno.rig; let craft = null;
   const place = (t, a) => { r.clear(); bruno.reset(); act.pose(ctx, t, a); if (act.tails) r.tails = () => act.tails.pose(act.sim, r, a); r.solve(); };
   act.start(ctx); act.sim.begin(); act.step(0, ctx); if (act.tails) { place(0, 1); act.tails.step(act.sim, r); } act.sim.calm();
