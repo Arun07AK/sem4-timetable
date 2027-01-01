@@ -108,7 +108,7 @@ vec3 look(vec2 css,float ppt){
   vec3 cloth=khaddar(p+uDrift,ppt)*mix(1.,pool,.7);
   Thread l=thread(floor(p)+.5);
   float day=floor(p.x/uCell.z),off=day>=0.&&day<6.?uOff[int(day)]:0.;
-  float away=l.id<0.?0.:max(max(uVeil,off),uFocus.y*step(.5,abs(l.id-uFocus.x)));
+  float away=max(max(uVeil,off),l.id<0.?0.:uFocus.y*step(.5,abs(l.id-uFocus.x)));
   cloth=mix(cloth,uThread*pool,marks(p,l,ppt)*(1.-away));
   if(l.dir<.5||away>=1.)return cloth;
   bool across=l.dir<1.5;

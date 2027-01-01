@@ -2,7 +2,7 @@ import { me, timetable, store, now, onChange, TERM, isoOf, minuteOf, momentOf, m
 import { opening, value, onDraw, redraw, after, project, rubber, time as motionTime } from '../../core/motion.js';
 import { garden, plotAt, clothTime, T0, DAYS, CW, CORE, rowsOf } from './garden.js';
 import { createCloth } from './cloth.js';
-import { weekOf, ems } from './week.js';
+import { weekOf, ems, bound } from './week.js';
 import { gestures } from './hand.js';
 import { meSheet, askSheet, sampleSheet } from './sheets.js';
 import { sayNow, pagesOf, name, short, when, weekday, date } from './words.js';
@@ -71,7 +71,7 @@ function measure() {
       const y = top + Math.round(Math.max(94, H * .122)), rh = Math.min((H - nav - y - 10) / rows, 74), cw = clamp(rh * 1.14, 44, 96);
       g.day = { x: m + (W < 700 ? 53 : 58), y, cw, rh };
       const wy = top + Math.round(Math.max(100, H * .124)), wcw = Math.min((W - 2 * m) / 5, 130); const all = n > 5 && W < 350 ? W - 16 : wcw * 5; g.week = { x: (W - all) / 2, y: wy, cw: all / n, rh: Math.min((H - nav - wy - (wk?.empty && ems(wk.why) * 17 > W - 2 * m ? 166 : 138)) / rows, 84) }; // two lines of reasons need room
-      g.names = { ...g.week, rh: Math.min((H - nav - wy - (n > 5 ? 96 : 72)) / rows, 84) }; // with the names showing, the thread makes way
+      g.names = { ...g.week, rh: Math.min((H - nav - wy - (n > 5 ? 96 : 72) + (H < 700 ? 14 : 0)) / rows, 84) }; // with the names showing, the thread makes way
       g.stand = { x: (W - wcw * 5) / 2, y: top + 54, cw: wcw, rh: (wordsY - top - 54 - 44) / rows };
     }
   }
@@ -170,7 +170,7 @@ const button = (act, text, extra = '') => `<button data-act="${act}"${extra}>${t
 const sample = TERM.sample ? button('sample', esc(TERM.sample.short), ' class="aside"') : ''; // wherever rooms are read
 function writeNow() {
   const s = said, room = s.place && ems(s.place) - .035 * s.place.length, fit = room && (G.wide ? G.week.x - G.m - 40 : G.W - G.words.x - G.m) / room;
-  html($('now'), `${sample}<div class="words"><button class="answer${s.over ? ' over' : ''}" data-act="${s.ask ? `ask:${s.ask}` : s.near ? 'open' : s.over ? 'picture' : 'next'}"><strong class="${s.place ? 'place' : 'say'}"${fit && fit < G.big ? ` style="font-size:${Math.floor(fit)}px"` : ''}>${esc(s.place || s.say)}</strong><span class="what">${esc(s.what)}</span><span class="time">${esc(s.time)}</span></button>${s.then || s.aside ? `<p class="then">${s.aside ? `<em>${esc(s.aside)}</em>` : ''}${s.then ? `<span>${esc(s.then)}</span>` : ''}</p>` : ''}</div>`);
+  html($('now'), `${sample}<div class="words"><button class="answer${s.over ? ' over' : ''}" data-act="${s.ask ? `ask:${s.ask}` : s.near ? 'open' : s.over ? 'picture' : 'next'}"><strong class="${s.place ? 'place' : 'say'}"${fit && fit < G.big ? ` style="font-size:${Math.floor(fit)}px"` : ''}>${esc(s.place || s.say.replace(' Ji', '\u00a0Ji'))}</strong><span class="what">${esc(s.what)}</span><span class="time">${esc(s.time)}</span></button>${s.then || s.aside ? `<p class="then">${s.aside ? `<em>${esc(s.aside)}</em>` : ''}${s.then ? `<span>${esc(s.then)}</span>` : ''}</p>` : ''}</div>`);
 }
 const shown = new Map();
 function writeDays() {
@@ -179,31 +179,35 @@ function writeDays() {
   for (const i of want) { let el = shown.get(i); if (!el) { el = document.createElement('section'); el.className = 'page'; $('days').append(el); shown.set(i, el); } html(el, pageHtml(pages[i])); el.inert = i !== page || view !== 'day' && !G.wide; }
 }
 function pageHtml(p) {
-  const n = daysBetween(a.iso, p.iso), today = a.iso >= p.iso && a.iso <= p.to, head = today ? 'Today' : n === 1 ? 'Tomorrow' : p.kind === 'exam' || p.kind === 'break' ? '' : weekday(p.iso);
-  const sub = p.to !== p.iso ? `${formatDate(p.iso, { day: 'numeric', ...(p.iso.slice(5, 7) === p.to.slice(5, 7) ? {} : { month: 'long' }) })} to ${date(p.to)}` : today || n === 1 ? `${weekday(p.iso)}, ${date(p.iso)}` : date(p.iso);
+  const n = daysBetween(a.iso, p.iso), today = a.iso >= p.iso && a.iso <= p.to, head = today ? 'Today' : n === 1 ? 'Tomorrow' : weekday(p.iso);
+  const sub = p.to !== p.iso ? `${formatDate(p.iso, { day: 'numeric', ...(p.iso.slice(5, 7) === p.to.slice(5, 7) ? {} : { month: 'long' }) })} to ${date(p.to)}` : today || n === 1 ? `${weekday(p.iso).slice(0, G.W < 380 ? 3 : 9)}, ${date(p.iso)}` : date(p.iso); // the small phones need the room beside it
   const t = a.t, rows = p.day.blocks.map((b, k) => {
     const end = momentOf(p.iso, b.end), past = end <= t, on = !past && momentOf(p.iso, b.start) <= t, gone = missed.has(`${p.iso}@${b.slots[0]}`);
-    return `<li style="top:${((b.start - 480) / 50 + b.hours / 2) * G.day.rh}px" class="${past ? 'past' : on ? 'on' : ''}"><button data-act="class:${k}" aria-label="${esc(`${clock(b.start).text} ${name(b)}${b.room ? `, ${b.room}` : ''}${gone ? ', missed' : ''}`)}"><time>${clock(b.start).text}</time><span>${esc(short(b))}${gone ? '<i>missed</i>' : b.hours > 1 ? `<i>${b.lab ? 'lab ' : ''}till ${clock(b.end).text}</i>` : ''}</span><b>${esc(b.room || '')}</b></button></li>`;
+    return `<li style="top:${((b.start - 480) / 50 + b.hours / 2) * G.day.rh}px" class="${past ? 'past' : on ? 'on' : ''}"><button data-act="class:${k}" aria-label="${esc(`${clock(b.start).text} ${name(b)}${b.room ? `, ${b.room}` : ''}${gone ? ', missed' : ''}`)}"><time>${clock(b.start).text}</time><span>${esc(short(b))}${gone ? '<i>missed</i>' : b.hours > 1 ? `<i>${b.lab ? 'lab ' : ''}till ${clock(b.end).text}</i>` : ''}</span><b>${esc(bound(b.room || ''))}</b></button></li>`;
   }).join('');
   const note = p.day.swapped ? `Runs ${p.day.runs[0].toUpperCase() + p.day.runs.slice(1)}’s classes` : p.kind === 'class' ? '' : p.kind === 'weekend' ? 'Nothing on' : p.kind === 'before' ? '' : p.day.label === 'No teaching' ? 'No classes' : p.day.label;
-  return `${G.wide ? '' : sample}<header><h2>${esc(head || p.day.label)}</h2><p>${esc(sub)}${note && head ? `<em>${esc(note)}</em>` : ''}</p></header>${rows ? `<ol>${rows}</ol>` : gap(p)}`;
+  return `${G.wide ? '' : sample}<header><h2>${esc(head)}</h2><p>${esc(sub)}${note ? `<em>${esc(note)}</em>` : ''}</p></header>${rows ? `<ol>${rows}</ol>` : gap(p)}`;
 }
 // A day with nothing on it says when the next class is, and nothing else.
-function gap(p) { const n = pages.find(q => q.iso > p.to && q.day.blocks.length), b = n?.day.blocks[0]; return b ? `<p class="gap">${p.kind === 'before' ? 'Classes start' : 'Back'} on ${weekday(n.iso)}${daysBetween(p.to, n.iso) > 6 ? `, ${date(n.iso)}` : ''}<span>${clock(b.start).text}${b.room ? ` in ${esc(b.room)}` : ''}</span></p>` : ''; }
+function gap(p) { const n = pages.find(q => q.iso > p.to && q.day.blocks.length), b = n?.day.blocks[0]; return b ? `<p class="gap">${p.kind === 'before' ? 'Classes start' : 'Back'} on ${weekday(n.iso)}${daysBetween(a.iso, n.iso) > 6 ? `, ${date(n.iso).replace(' ', '\u00a0')}` : ''}<span>${clock(b.start).text}${b.room ? ` in ${esc(b.room)}` : ''}</span></p>` : ''; }
 const FIRST = TERM.teaching[0][0], TAUGHT = TERM.teaching.at(-1)[1], LAST = TERM.exams.at(-1).to, inTerm = iso => (iso < FIRST ? FIRST : iso > LAST ? LAST : iso);
 const shownIso = iso => scrub ?? (iso > LAST ? TAUGHT : inTerm(iso)); // once it is all over, the last week there was
-const weekIso = () => mondayOf(shownIso(pages[page].iso));
+const dayOf = p => (a.iso >= p.iso && a.iso <= p.to ? a.iso : p.iso); // the tests and a break are one long page, and today may be anywhere in it
+const weekIso = () => mondayOf(shownIso(dayOf(pages[page])));
 function writeWeek() {
   if (!wk) return;
   html($('about'), G.wide ? '' : sample);
-  html($('names'), wk.days.map(({ iso, why, i }) => { const is = iso === (G.wide ? pages[page].iso : a.iso); return `<button data-act="date:${iso}" class="${is ? 'on' : ''}" aria-label="${weekday(iso)} ${date(iso)}${why ? `, ${esc(why)}` : i > 4 ? `. ${esc(wk.swap)}` : ''}"><span>${weekday(iso).slice(0, 3)}</span><b>${+iso.slice(8)}</b></button>`; }).join(''));
-  html($('read'), wk.days.flatMap(d => plots.filter(p => p.col === d.src).map(p => `<div class="${p.block === a.current && d.iso === a.iso ? 'on' : ''}${roomClass(p)}" style="left:${d.i * G.week.cw}px;top:${p.row * G.names.rh}px;height:${p.hours * G.names.rh}px"><b>${esc(p.block.undecided ? '?' : p.block.tiny)}</b><span>${esc(p.block.room || '')}</span></div>`)).join(''));
+  html($('names'), wk.days.map(({ iso, why, i }) => { const is = iso === (G.wide ? dayOf(pages[page]) : a.iso); return `<button data-act="date:${iso}" class="${is ? 'on' : ''}" aria-label="${weekday(iso)} ${date(iso)}${why ? `, ${esc(why)}` : i > 4 ? `. ${esc(wk.swap)}` : ''}"><span>${weekday(iso).slice(0, 3)}</span><b>${+iso.slice(8)}</b></button>`; }).join(''));
+  html($('read'), wk.days.flatMap(d => plots.filter(p => p.col === d.src).map(p => `<div class="${p.block === a.current && d.iso === a.iso ? 'on' : ''}${cell(p)[0]}" style="left:${d.i * G.week.cw}px;top:${p.row * G.names.rh}px;height:${p.hours * G.names.rh}px${cell(p)[1]}"><b>${esc(p.block.undecided ? '?' : p.block.tiny)}</b><span>${esc(bound(p.block.room || ''))}</span></div>`)).join(''));
   // The reason stands on the plain cloth. Where a word is wider than its days, the words run down the column instead.
   const size = G.W >= 700 && G.H >= 600 ? 20 : 17, tight = s => Math.max(...s.why.replace(' Ji', '_Ji').split(' ').map(ems)) * size > s.n * G.week.cw - 4, down = wk.off.some(tight), long = Math.min(size + 2, (rows * G.week.rh - 24) / Math.max(1, ...wk.off.map(s => ems(s.why))));
   html($('off'), bare() ? '' : wk.off.map(s => `<p${down && (s.n < 3 || tight(s)) ? ' class="down"' : ''} style="left:${s.from * G.week.cw}px;width:${s.n * G.week.cw}px;font-size:${down && s.n < 3 ? long.toFixed(1) : size}px">${esc(s.why.replace(' Ji', '\u00a0Ji'))}</p>`).join('')); $('off').className = scrub ? 'new' : '';
 }
-// A room in a cell of the week: on one line if it fits, on two if there is height for them, and otherwise as much of it as there is room for.
-function roomClass(p) { const r = p.block.room; if (!r || ems(r) * G.type.room <= G.week.cw - 3) return ''; return G.type.name * 1.14 + 26 <= p.hours * G.names.rh ? ' two' : ' cut'; }
+// A room in a cell of the week: on one line if it fits, and if not on two, with the name and the room a little smaller where the cell is low.
+// Only a single word wider than the day itself is cut, and it is whole again under a finger.
+function cell(p) { const r = p.block.room, h = p.hours * G.names.rh, w = G.week.cw - 3; if (!r || ems(r) * G.type.room <= w) return ['', ''];
+  const parts = bound(r).split(' '), lines = parts.length < 2 ? 1 : 2, name = Math.min(G.type.name, h * .37), size = Math.min(G.type.room, 13, (h - name * 1.06) / lines, w / Math.max(...parts.map(ems)));
+  return size >= 9.2 ? [' two', `;--fn:${name.toFixed(1)}px;--fr:${size.toFixed(1)}px`] : [' cut', '']; }
 let touched = null, over = 0, touchedOn = 0; // the class under the finger, and its column
 function writeLabel() {
   if (view !== 'week' && !G.wide) return; // it keeps its words while it fades
@@ -281,7 +285,8 @@ onDraw(() => {
   // the words ride on the cloth
   const near1 = V.now.x, day = V.day.x, base = G.day.x + G.day.cw / 2;
   put($('now'), near1, view === 'now' ? 0 : 0, 0); put($('one'), V.one.x, 0, 0); put($('week'), V.week.x, 0, 0); put($('sheet'), V.sheet.x, 0, 0);
-  $('label').style.opacity = clamp(V.week.x, 0, 1); $('thread').style.opacity = clamp(V.week.x - (G.names === G.week ? 0 : V.flip.x * 2), 0, 1);
+  $('label').style.opacity = clamp(V.week.x, 0, 1); $('off').style.opacity = clamp(V.week.x * 5 - 4, 0, 1); // the reasons are written once the cloth lies still
+  $('thread').style.opacity = clamp(V.week.x - (G.names === G.week ? 0 : V.flip.x * 2), 0, 1);
   for (const [i, el] of shown) put(el, day, G.wide ? (i === page ? 0 : 1e4) : (sewn || slot === null ? 0 : X - base) + (i - (slot ?? leaf)) * Math.max(pitch, G.W), 0);
   const turn1 = sewn || slot === null || G.wide ? 0 : Math.abs(X - base) % Math.max(pitch, G.W), off = Math.min(turn1, Math.max(pitch, G.W) - turn1); const named = (view === 'day' || held ? 1 - clamp(off / 40, 0, 1) * clamp(V.day.x * 4 - 3, 0, 1) : 1) * (view === 'pick' ? 1 : clamp(1 - V.sheet.x * 2.5, 0, 1)); $('name').style.opacity = named; $('name').style.visibility = named < .01 ? 'hidden' : ''; // it steps aside while the days go past
   const f = V.flip.x; if (f > .01) { const r = G.names; $('read').style.transform = `translate3d(${(X - (c + .5) * cw - r.x).toFixed(2)}px,${(Y - hold * rh - r.y).toFixed(2)}px,0) scale(${(cw / r.cw).toFixed(4)},${(rh / r.rh).toFixed(4)})`; }

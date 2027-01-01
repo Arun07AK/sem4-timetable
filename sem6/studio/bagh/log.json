@@ -394,7 +394,7 @@
      "img": "r3-lab.webp"
     }
    ],
-   "choice": "'Semester 6, 3Q11' at 15 px at the top right, and it opens your section. 'Sample classes' sits opposite while the data is a sample.",
+   "choice": "'Semester 6, 3Q11' at 15 px at the top right, and it opens your section. 'Sample classes' stands near it, at the same size, on every phone screen that shows rooms, while the data is a sample. Until the review it was only on Now.",
    "why": "You know whose timetable it is, and the same words lead to changing it.",
    "tradeoff": "It is small. It is also the only way to the course list on a phone.",
    "basis": "seen on screen",
@@ -432,6 +432,63 @@
    "choice": "It zooms out around the class you were looking at, so the lozenge shrinks into its own place.",
    "why": "You never lose the thing you were looking at, and you learn where it sits in the week.",
    "tradeoff": "The zoom is slightly different for each class.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "A day without classes, in the week",
+   "level": "macro",
+   "problem": "The week had real dates over it and the same five days under it. Friday 15 January, a holiday, showed five classes with rooms. I had called the design finished. It was found in the coordinator's review afterwards.",
+   "options": [
+    {
+     "name": "The reason stacked under the date",
+     "note": "Fine where a day is wide. On a phone 'birthday' runs past its column, and in a six-day week at 320 px 'No classes' and 'Republic Day' ran into each other",
+     "img": "off-stacked.webp"
+    },
+    {
+     "name": "The reason in the line under the cloth",
+     "note": "Far from the day it is about, and it lay over the last classes",
+     "img": "off-under.webp"
+    }
+   ],
+   "choice": "A day off is plain cloth: no outline, no silk, no names. The reason is written on it in gold, down the column on a phone and upright where the words fit. Neighbouring days off for the same reason share it. In a week with no classes at all the cloth side keeps the silk earned so far, and the reason is written under it.",
+   "why": "Nothing under a date looks like a class unless there is one. For all 21 weeks, on a phone and on a computer, a script compared every column on both sides with the timetable itself. In the last run nothing differed.",
+   "tradeoff": "You turn your head a little to read a long holiday name on a phone. Silk earned on earlier Fridays is hidden in that week.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "The Saturday that runs another day's classes",
+   "level": "micro",
+   "problem": "On 30 January and 24 April the classes of another weekday run on a Saturday, and the week ended on Friday.",
+   "options": [
+    {
+     "name": "No other version was drawn",
+     "note": "The day has classes, so it needed a column like the others"
+    }
+   ],
+   "choice": "Those two weeks have a sixth column, in the same width as five. Under the cloth it says 'Saturday runs Monday’s classes'.",
+   "why": "You see the Saturday while planning the week, and whose classes it runs.",
+   "tradeoff": "The lozenges are narrower in those two weeks.",
+   "basis": "usability",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "A room with a long name",
+   "level": "micro",
+   "problem": "All the sample rooms are short, like LT402. Real ones may be 'Seminar Hall' or 'CSED Lab 3', or not be announced. Tried with made-up rooms in a copy of the data.",
+   "options": [
+    {
+     "name": "Cut with three dots on the smallest phones",
+     "note": "What I had at first. 'CSED L…' loses the number, which is the part you need"
+    }
+   ],
+   "choice": "A long room takes two lines in the week and in the day list, and the big room on Now shrinks to fit one line. A class without a room shows only its name, and Now says the room isn't announced yet.",
+   "why": "The whole room can be read at 320 px.",
+   "tradeoff": "In the week at 320 px a long room is only about 10 px tall. Today and Tomorrow show it larger.",
    "basis": "seen on screen",
    "askAK": false,
    "ask": ""
@@ -655,6 +712,32 @@
     }
    ],
    "finding": "Serifs fought with the stitch. A plain skeleton with a soft change of weight sat next to it."
+  },
+  {
+   "id": "off",
+   "title": "Three ways to say that a day is off",
+   "question": "Friday 15 January is a holiday. How does its column say so, on a 320 px screen, without a grey overlay?",
+   "variants": [
+    {
+     "name": "Stacked under the date",
+     "img": "off-stacked.webp",
+     "verdict": "Reads upright. 'birthday' is wider than its day, and on the smallest phone two days off side by side run together.",
+     "chosen": false
+    },
+    {
+     "name": "Running down the plain column",
+     "img": "off-down.webp",
+     "verdict": "Fits every reason in the calendar and belongs to its day. This render still had a gap after the apostrophe, mended since.",
+     "chosen": true
+    },
+    {
+     "name": "In the line under the cloth",
+     "img": "off-under.webp",
+     "verdict": "Far from Friday, and it covered the last classes of the day.",
+     "chosen": false
+    }
+   ],
+   "finding": "Down the column. Where a day is wide enough for its longest word, on a tablet or a computer, the same words stand upright."
   }
  ],
  "before_after": [
@@ -705,6 +788,12 @@
    "before": "open-return-before.webp",
    "after": "open-return-after.webp",
    "what": "The new silk catches the light while it lands."
+  },
+  {
+   "title": "The week of 15 January",
+   "before": "r5-week.webp",
+   "after": "week-names.webp",
+   "what": "Friday is Guru Gobind Singh Ji's birthday. It used to show five classes with rooms. Now the cloth is plain and says why."
   }
  ],
  "rejected": [

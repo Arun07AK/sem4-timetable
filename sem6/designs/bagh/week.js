@@ -22,4 +22,6 @@ export function weekOf(table, mon) {
 
 // How wide words are in Gotu, in ems, so that a room nobody has met yet can be given its size before it is on the page.
 const W = '26 30 38 71 63 87 80 20 35 35 49 59 23 38 22 41 66 46 61 64 63 62 63 55 63 61 22 24 50 52 50 53 95 68 68 70 77 63 61 77 78 30 31 70 58 92 77 82 65 82 68 64 63 76 72 100 68 67 64 34 39 34 55 47 35 57 64 55 63 56 40 57 64 27 27 57 27 96 63 63 64 62 48 52 43 62 56 86 55 57 50 34 29 34 60'.split(' ').map(Number);
+// A short last word stays with the one before it, so that a room never breaks as CSED Lab, 3.
+export const bound = s => String(s).replace(/ (\S{1,2})$/, '\u00a0$1');
 export const ems = s => [...String(s)].reduce((n, c) => n + (W[c.charCodeAt(0) - 32] ?? 62), 0) / 100;

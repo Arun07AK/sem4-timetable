@@ -1,6 +1,7 @@
 // Two pictures at story size. 'week': the names of your classes on bare cloth, with the silk worked round them.
 // 'cloth': your own cloth as it stands today, misses and all.
 import { TERM, isoOf, clock } from '../../core/app.js';
+import { ems, bound } from './week.js';
 import { COLS, CW, DAYS, clothTime, garden } from './garden.js';
 const INK = '#f3e6cf', SOFT = '#cfab8f';
 export async function paint(kind, { table, plots, missed, t, createCloth }) {
@@ -23,7 +24,8 @@ export async function paint(kind, { table, plots, missed, t, createCloth }) {
   if (week) for (let r = 0; r < rows; r++) text(clock(480 + (first + r) * 50).text, m - 6, top + (r + .5) * rh + 9, 26, SOFT);
   if (week) for (const p of plots) {
     const x = x0 + (p.col + .5) * cw, y = top + (p.row - first + p.hours / 2) * rh, b = p.block;
-    text(b.undecided ? b.short : b.tiny, x, y - 1, 38, INK, 'center', cw * .62); if (b.room) text(b.room, x, y + 30, 27, SOFT, 'center', cw * .5);
+    const parts = b.room && ems(b.room) * 20 > cw * .5 ? bound(b.room).split(' ') : [b.room || ''], head = parts.pop(), two = parts.length; // a long room takes two lines, and the name moves up for it
+    text(b.undecided ? b.short : b.tiny, x, y - (two ? 14 : 1), two ? 34 : 38, INK, 'center', cw * .62); if (two) text(parts.join(' '), x, y + 13, 23, SOFT, 'center', cw * .56); if (head) text(head, x, y + (two ? 36 : 30), two ? 23 : 27, SOFT, 'center', cw * .5);
   } else {
     const met = table.semester().filter(s => clothTime(t) >= plots.find(p => p.block === s.block).rings.find(r => r.key === s.key).end), held = met.filter(s => !missed.has(s.key)).length;
     text(held ? `${held} ${held === 1 ? 'class' : 'classes'}${met.length < table.semester().length ? ' so far' : ''}` : 'Ready for the first stitch', m, H - 96, 40, INK);
