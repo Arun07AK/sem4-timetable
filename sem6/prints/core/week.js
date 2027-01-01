@@ -3,7 +3,7 @@
 import { TERM, SLOT_START, SLOT_MINS, clock, duration, timetable, addDays, formatDate, isoOf } from '../../core/engine.js';
 
 const KEYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'], cap = s => s[0].toUpperCase() + s.slice(1);
-// 490 is '8:50'. Classes run from 8 in the morning to 7:40 in the evening, so no hour appears twice and am and pm are not needed.
+// 530 is '8:50'. Classes run from 8 in the morning to 7:40 in the evening, so no hour appears twice and am and pm are not needed.
 export const at = m => clock(m).text;
 
 export function weekOf(who, { site = '', rooms } = {}) {
