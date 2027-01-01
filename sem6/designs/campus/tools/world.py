@@ -54,7 +54,7 @@ def still(name, file, want, big=0):
     g = np.exp(-np.arange(-12, 13) ** 2 / 32.); g /= g.sum(); blur = lambda m: np.apply_along_axis(np.convolve, 1, np.apply_along_axis(np.convolve, 0, m, g, 'same'), g, 'same')
     n = np.maximum(blur(free), 1e-3); y = np.stack([blur(x[..., c] * free) / n for c in range(4)], -1); y = np.where(free[..., None] > 0, y * np.clip((y[..., 3:] - 3) / 5, 0, 1), x)
     im = Image.fromarray(np.clip(y + .5, 0, 255).astype('u1'), 'RGBa').convert('RGBA')
-    if name == 'wide': # his shadow on the ground ends before the hours begin; style.css does the same to the living one
+    if name == 'wide': # his shadow on the ground ends before the hours begin; opening.css does the same to the living one
         a = np.asarray(im).copy(); h, v = a.shape[:2]; X = x0 + np.arange(v) / p; Z = z1 - np.arange(h) / p; a[..., 3] = np.where(Z[:, None] < .28, a[..., 3] * np.clip((1.66 - X[None]) / .36, 0, 1), a[..., 3]); im = Image.fromarray(a)
     l, t, r, b = im.getchannel('A').point(lambda v: 255 if v > 3 else 0).getbbox(); im = im.crop((l, t, r, b))
     d = dict(src=put(im, file, p, want, 82), box=[round(v, 4) for v in (x0 + l / p, z1 - b / p, x0 + r / p, z1 - t / p)])

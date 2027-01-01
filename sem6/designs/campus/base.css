@@ -1,0 +1,51 @@
+/* What all pieces share: the typeface, the colours, the measures, the page with its light, and how the pieces stand on it. */
+@font-face { font-family: G; src: url(fonts/gsf.woff2) format('woff2'); font-weight: 500 900; font-stretch: 60% 100%; font-display: swap; }
+:root {
+  --page: #fdfdfd; --ink: #1b1c1a; --quiet: #5c605a; --early: #f9faf8; --dawn: #f4f2ec; --noon: #f9e8d7; --dusk: #f6dcc2; /* LIGHT.page in week/tokens.js */ --lime: #d8fb2c; --peach: #f3d3b0; --char: #2b2c2b; --hair: #2b2c2b1c;
+  --lit: linear-gradient(#dffd45, #cdf01f); --paper: linear-gradient(#fff, #fffefbe8); --spring: cubic-bezier(.3, 1.5, .5, 1);
+  --m: 16px; --g: 38px; --gap: 4px; --keys: 32px; --top: 12px; --side: 8px; --u: min(25vw, 13.4svh, 140px); --strip: calc(var(--u) * 1.47); --rows: 11;
+  --rh: clamp(44px, calc((100svh - var(--strip) - 110px) / var(--rows)), 50px);
+  --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--page); }
+body { font: 500 15px/1.35 G, ui-rounded, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; } svg .dot { fill: currentColor; stroke: none; }
+:focus { outline: none; } :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ruler { position: absolute; top: -9999px; left: 0; visibility: hidden; white-space: nowrap; font-size: 100px; line-height: 1; } .ruler span { display: inline-block; }
+#page { padding-top: var(--st); min-height: 100svh; box-shadow: 0 2px 0 #f1d1ae; }
+/* One day of light: morning white at the title, ivory by the last class, and the colour of the terrace wall where the page ends. */
+#page { --end: calc(var(--st) + var(--strip) + 70px + var(--keys) + var(--top) + var(--rows) * var(--rh)); background: linear-gradient(var(--page) 0, var(--page) 24%, var(--early) 33%, var(--dawn) 47%, var(--noon) 70%, var(--dusk) 100%) 0 0 / 100% var(--end) no-repeat, linear-gradient(var(--dusk) var(--end), var(--peach) calc(var(--end) + var(--fade, 260px))); }
+.wait { visibility: hidden; } #gift.wait { display: none; }
+
+/* ---------- an opening in front of the page (story.js) ---------- */
+/* The week lies finished under it, in its final place. It is covered and not hidden, because only then the browser paints it in advance and the first
+   frame of the movement costs nothing (hidden with opacity: 13 tiles to paint first; covered: none). So the opening has to be opaque until the movement
+   begins; its shadow covers what a phone shows behind its own bars. The room of a scroll bar is kept, so nothing moves when it comes. */
+html[data-place=opening], html[data-place=way] { overflow: hidden; scrollbar-gutter: stable; }
+html:not([data-place]) #page { visibility: hidden; } #week:focus { outline: none; }
+#front { position: fixed; z-index: 20; inset: 0; background: var(--page); box-shadow: 0 0 0 200px var(--page); overscroll-behavior: contain; }
+html[data-place=opening] #front { touch-action: none; }
+
+#keep, .do { background: var(--char); color: #fff; font-weight: 640; border-radius: 99px; box-shadow: inset 0 1px 0 #ffffff26, 0 1px 2px #1b1c1a59; transition: transform .2s var(--spring); } #keep:active, .do:active { transform: scale(.96); transition-duration: .05s; } #keep:focus-visible, .do:focus-visible { border-radius: 99px; }
+h2[tabindex]:focus-visible { outline: none; }
+#gift h2, .sheet h2 { font-size: 22px; font-weight: 760; line-height: 1.16; letter-spacing: -.01em; text-wrap: balance; }
+.do { min-height: 50px; padding: 0 24px; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; }
+#page { --head: calc(var(--st) + var(--strip) + 52px + var(--keys) + var(--top)); --full: calc(var(--rows) * var(--rh) + 8px); --msg: 212px; position: relative; }
+#page.rest { --end: calc(var(--head) + 70px); --fade: calc(var(--msg) - 70px); background: linear-gradient(var(--page) 0, var(--page) 40%, var(--dawn) 62%, var(--dusk) 100%) 0 0 / 100% var(--end) no-repeat, linear-gradient(var(--dusk) var(--end), var(--peach) calc(var(--end) + var(--fade)), var(--peach) calc(var(--end) + var(--fade) + 40px), #f1d1ae 0); }
+/* a phone on its side */
+@media (orientation: landscape) and (max-height: 559px) { :root { --u: 84px; --m: max(24px, env(safe-area-inset-left, 0px)); --side: max(16px, env(safe-area-inset-right, 0px)); --g: calc(var(--m) + 30px); --gap: 6px; } }
+/* A dark room: the same paper, less light on it. Labs stay the darkest thing, so the page is dimmed and not turned inside out. */
+@media (prefers-color-scheme: dark) { :root { --page: #e6e5e0; --early: #e3e2dd; --dawn: #dedbd2; --noon: #e6d6c2; --dusk: #e5cbaf; --paper: linear-gradient(#f7f6f2, #f6f4efeb); --sheet: #f3f1ec; } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; } .land .t, .t.new, .numeral.drop { animation: none !important; } }
+@media (min-width: 600px) and (min-height: 700px) { :root { --u: min(21vw, 170px); --m: 28px; --side: 20px; --g: 58px; --gap: 6px; --keys: 38px; --rh: clamp(46px, calc((100svh - var(--strip) - 130px) / var(--rows)), 64px); } }
+@media (min-width: 1000px) and (min-height: 560px) {
+  :root { --m: 40px; --g: 62px; --gap: 7px; --keys: 42px; --top: 14px; --side: 40px; --col: max(400px, 37vw); --u: min(calc(var(--col) / 3.36), 19vh); --strip: calc(var(--u) * 2.12 + 8px); --rh: clamp(42px, calc((100vh - 147px) / var(--rows)), 66px); }
+  #page { --fade: 76px; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); grid-template-rows: var(--strip) auto 1fr auto; padding-top: 0; --end: calc(32px + var(--keys) + var(--top) + var(--rows) * var(--rh)); }
+  #top { grid-area: 1 / 1; } #bar { grid-area: 2 / 1; } #gift { grid-area: 3 / 1 / 5 / 2; } #week { grid-area: 1 / 2 / 4 / 3; } #turn { grid-area: 4 / 2; } #terrace { grid-area: 5 / 1 / 6 / 3; }
+  /* a quiet week fills the screen: words on the right, him large on the ledge below them, and the picture to keep leans on the same ledge */
+  #page { --head: calc(32px + var(--keys) + var(--top)); --full: calc(100vh - var(--head) - 66px); --msg: calc(var(--strip) + 16px - var(--head)); } #page.rest { background: linear-gradient(var(--page) 0, var(--page) calc(var(--strip) * .62), var(--dawn) calc(var(--strip) * .95), var(--dusk) calc(var(--strip) + 120px), var(--peach) calc(var(--strip) + 220px), var(--peach) calc(100% - 120px), #f1d1ae 0); } .rest #gift, .rest #bar { position: relative; z-index: 1; }
+}

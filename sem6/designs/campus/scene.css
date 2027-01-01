@@ -1,0 +1,5 @@
+/* Things standing in one scene, still or living. --u is one unit on the screen (Bruno is 1 tall). */
+/* a layer in the scene: --u is one unit on the screen, the corner of the frame is at (--fx, --fz) */
+.l { position: absolute; display: block; width: calc((var(--x1) - var(--x0)) * var(--u)); height: calc((var(--z1) - var(--z0)) * var(--u)); bottom: calc((var(--z0) + .18) * var(--u)); left: calc((var(--x0) + 2) * var(--u)); }
+/* where he moves: exactly the scene's own frame, so the still and the living one stand in the same place */
+.actor { position: absolute; pointer-events: none; }

@@ -1,0 +1,16 @@
+/* Above the week: whose week it is, the answer, the button. */
+#top { position: relative; height: var(--strip); }
+#term { position: absolute; z-index: 2; left: var(--m); top: 7px; font-size: 13.5px; font-weight: 640; line-height: 18px; } #term > * { display: block; }
+#sample { position: relative; color: var(--quiet); font-weight: 500; text-decoration: underline; text-decoration-color: #b9beb6; text-decoration-thickness: 1px; text-underline-offset: 2.5px; font-size: 13px; line-height: 17px; } #sample::after { content: ''; position: absolute; inset: -13px -12px -14px; }
+h1 { font: inherit; position: absolute; z-index: 1; left: 0; bottom: 0; }
+#batch { position: relative; display: block; margin-left: calc(var(--m) - .125 * var(--u) - 1px); width: calc(1.84 * var(--u)); height: calc(1 * var(--u)); } #code { position: absolute; left: calc(.1 * var(--u)); bottom: calc(.05 * var(--u)); font-size: calc(.88 * var(--u)); font-weight: 900; line-height: .9; letter-spacing: -.05em; font-stretch: 64%; color: var(--char); transform-origin: 20% 100%; transition: transform .25s var(--spring); white-space: nowrap; } #code[data-solid] { opacity: 0; }
+#code i { font-style: normal; opacity: .16; }
+#batch:active #code { transform: scale(.97, .94); transition-duration: .06s; }
+#bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 52px; padding-right: var(--side); }
+#answer { min-width: 0; flex: 1; text-align: left; padding-left: var(--m); height: 48px; display: flex; flex-direction: column; justify-content: center; }
+#answer b { font-weight: 680; font-size: 16px; line-height: 20px; } #answer span { font-size: 13.5px; line-height: 17px; color: var(--quiet); } #answer b, #answer span { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#keep { position: relative; flex: none; height: 38px; padding: 0 15px; font-size: 14.5px; } #keep::after { content: ''; position: absolute; inset: -3px; }
+@media (min-width: 1000px) and (min-height: 560px) {
+  #term { top: 32px; font-size: 16px; line-height: 21px; } #sample { font-size: 15px; line-height: 20px; margin-top: 2px; }
+  #bar { padding: 12px var(--m) 0; height: 82px; } #answer { padding: 0; height: 60px; } #answer b { font-size: 23px; line-height: 29px; letter-spacing: -.01em; } #answer span { font-size: 16px; line-height: 22px; } #keep { display: none; }
+}

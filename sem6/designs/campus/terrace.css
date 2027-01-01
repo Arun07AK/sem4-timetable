@@ -1,0 +1,17 @@
+/* The end of the page. */
+.actor.terrace { width: calc(4.6 * var(--u)); height: calc(1.5 * var(--u)); left: calc(var(--mid) - 1.9 * var(--u)); bottom: calc(var(--foot) - .215 * var(--u)); }
+#terrace { --mid: 50%; --foot: var(--sb); --u: calc(100vw / 3.8); position: relative; height: calc(33.34vw + 42px + var(--sb)); height: round(up, calc(33.34vw + 42px + var(--sb)), 1px); overflow: clip; background: var(--peach); } #sunset { position: absolute; inset: 0; --ledge: calc(.385 * var(--u) + var(--foot));
+  /* the wall catches more light towards the ledge; the front of the ledge is a step darker */
+  background: linear-gradient(to top, #f1d1ae 0, #f2d3b0 calc(var(--ledge) - 2.5px), #fbd8b2 calc(var(--ledge) - 2px), #ffe3bd calc(var(--ledge) + 1px), #ffdab2 calc(var(--ledge) + .04 * var(--u)), #f8d6b1 calc(var(--ledge) + .5 * var(--u)), var(--peach) calc(var(--ledge) + 1 * var(--u))); }
+.evening { bottom: calc((var(--z0) + .385) * var(--u) + var(--foot)); left: calc(var(--mid) + (var(--x0) + var(--back, 0)) * var(--u)); } .evening[data-name=bruno], .evening[data-name=props] { --back: 0; }
+#terrace p { position: absolute; z-index: 1; left: var(--m); right: 46%; bottom: calc(13px + var(--sb)); display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 620; color: #3b2c1d; white-space: nowrap; }
+#seat { position: absolute; z-index: 1; left: calc(var(--mid) + .9 * var(--u)); width: calc(.7 * var(--u)); bottom: 0; height: calc(1.3 * var(--u)); }
+.rest .evening[data-name=birds] { --back: .78; translate: 0 calc(var(--high, -.3) * var(--u)); }
+.rest #sunset { -webkit-mask: linear-gradient(#0000, #000 90px); mask: linear-gradient(#0000, #000 90px); }
+.rest #terrace { background: none; --foot: 10px; --u: calc((var(--full) - var(--msg)) / 1.52); --mid: calc(68% - 1.08 * var(--u)); --back: 1.09; position: absolute; left: 0; right: 0; top: calc(var(--head) + var(--msg)); height: calc(var(--full) - var(--msg)); animation: words .45s; }
+@media (orientation: landscape) and (max-height: 559px) { #terrace { --u: 150px; height: 236px; } }
+@media (min-width: 600px) and (min-height: 700px) { #terrace { --u: 24vw; } }
+@media (min-width: 1000px) and (min-height: 560px) {
+  #terrace { --u: max(230px, 17.5vw); --foot: 20px; height: calc(max(230px, 17.5vw) * 1.42); } #terrace p { bottom: 24px; font-size: 15px; right: auto; gap: 40px; }
+  .rest #terrace { grid-area: auto; --foot: 16px; --mid: calc(var(--col) + (100vw - var(--col)) * .68 - 1.08 * var(--u)); --back: .86; --high: -.1; } .rest #terrace p { left: calc(var(--col) + var(--g)); bottom: 20px; }
+}

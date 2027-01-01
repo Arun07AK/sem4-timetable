@@ -1,0 +1,18 @@
+/* The opening, and choosing. */
+#opening { position: absolute; inset: 0; pointer-events: none; } #opening.front { z-index: 2; } /* the open places of the code are not things yet: he stands before them */
+.morning:not(.numeral) { left: auto; right: calc((2 - var(--x1)) * var(--u)); }
+.numeral { transform-origin: 50% 88%; transition: transform .25s var(--spring); } #batch:active .numeral { transform: scale(1.02, .93); transition-duration: .06s; }
+@keyframes drop { 0% { transform: translateY(-26%) scale(.97, 1.05); opacity: 0; } 30% { opacity: 1; } 46% { transform: scale(1.035, .92); } 68% { transform: scale(.99, 1.025); } } .numeral.drop { animation: drop .5s cubic-bezier(.35, 0, .4, 1); }
+#bruno { position: absolute; z-index: 1; right: 0; top: 0; width: 34%; height: 100%; }
+.actor.opening { width: calc(4 * var(--u)); height: calc(4 / 3 * var(--u)); right: 0; bottom: calc(-.06 * var(--u)); } .soon .him { visibility: hidden; }
+
+/* ---------- choosing ---------- */
+.digits { display: grid; gap: 10px; margin-top: 14px; } .digits div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; } .digits button, .options button { background: var(--paper); box-shadow: 0 1px 2.5px #3a423440, 0 0 0 .5px #56605030, inset 0 1px 0 #fff; border-radius: 15px; transition: transform .2s var(--spring), background .2s; } .digits button { height: 62px; font-size: 30px; font-weight: 800; } .digits button:active, .options button:active { transform: scale(.95); transition-duration: .05s; } .digits button[aria-pressed=true], .options button[aria-pressed=true] { background: var(--lit); } .digits button:disabled { opacity: .35; } .digits button:focus-visible, .options button:focus-visible { border-radius: 15px; }
+.digits p { font-size: 13.5px; color: var(--quiet); margin: 2px 0 -4px; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; } .options button { min-height: 46px; padding: 6px 12px; text-align: left; font-weight: 640; font-size: 15px; line-height: 18px; border-radius: 13px; } .options .later { background: none; box-shadow: none; color: var(--quiet); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: #b9beb6; }
+@media (min-width: 1000px) and (min-height: 560px) {
+  /* title and campus share the floor; Bruno flies over them and only the shadow stays down */
+  #opening { --in: calc(var(--m) - .125 * var(--u)); } .morning:not(.numeral) { right: auto; left: calc((var(--x0) + 2) * var(--u) + var(--in)); } .morning[data-name=bruno] { left: auto; right: calc((1.84 - var(--x1)) * var(--u)); } .actor.opening { right: auto; left: var(--in); height: calc(2 * var(--u)); } #bruno { height: 62%; width: 40%; }
+  /* once he is up there, his shadow on the ground ends before the hours begin */
+  .down .actor.opening canvas { --m2: linear-gradient(#000 0 0) 0 0 / 100% 75% no-repeat, linear-gradient(to right, #000 68%, #0000 79%) 0 100% / 100% 25.5% no-repeat; -webkit-mask: var(--m2); mask: var(--m2); }
+}

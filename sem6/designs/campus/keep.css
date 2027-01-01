@@ -1,0 +1,13 @@
+/* Keeping the week as a picture. */
+#gift { padding: 30px var(--m) 34px; display: grid; grid-template-columns: 38% 1fr; gap: 22px; align-items: center; }
+#gift p { margin-top: 8px; color: #55503f; text-wrap: pretty; }
+.print { display: block; position: relative; width: 100%; aspect-ratio: var(--ar, 1290 / 2796); border-radius: 9px; background: #f4f4f1; box-shadow: 0 1px 1px #6b4a2a30, 0 10px 22px -6px #6b4a2a59; overflow: clip; transform: rotate(-3deg); transition: transform .3s var(--spring); } .sketch { position: absolute; inset: 0; } .sketch i, .sketch img { position: absolute; display: block; } .sketch img { animation: none; }
+.print .file { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: words .5s; } @keyframes words { from { opacity: 0; } } .print:active { transform: rotate(-1deg) scale(.98); }
+#gift .do { margin-top: 16px; }
+.note { min-height: 20px; }
+.keeping .body { text-align: center; } .keeping .print { width: auto; height: min(56dvh, 560px); margin: 8px auto 18px; transform: none; border-radius: 12px; } .keeping .do { width: 100%; max-width: 340px; } .keeping .note { margin-top: 10px; font-size: 14px; color: var(--quiet); min-height: 20px; } .keeping .note.loud { font-size: 17px; font-weight: 680; color: var(--ink); padding-bottom: 6px; } .keeping .print .file { -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
+@media (min-width: 600px) and (min-height: 700px) { #gift { grid-template-columns: 230px 1fr; gap: 40px; padding-top: 50px; } }
+@media (min-width: 1000px) and (min-height: 560px) {
+  #gift { background: none; padding: 26px var(--m) 30px; grid-template-columns: 168px 1fr; gap: 30px; align-items: start; align-content: center; } #gift h2 { font-size: 27px; } #gift p { font-size: 16px; }
+  .keeping { left: 50%; margin-left: min(-220px, -17.5vw) !important; }
+}
