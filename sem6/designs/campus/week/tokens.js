@@ -44,10 +44,13 @@ export const LIGHT = {
 export const LEAN = {
   family: 'Google Sans Flex', round: 0, widths: [100, 86, 72], type: { name: [15, 600], room: [14.5, 500], lit: [14.5, 550], small: [11, 450], hour: [11.5, 450], code: [24, 650] },
   gap: 4, corner: 9, inset: 8, lead: 17.4, icon: 15, stroke: 2.1, // stroke on the icons' 24 grid
-  room: '#3a3c35', roomLit: '#eceee6', quiet: '#63665e', softLit: '#b9bcb2', hour: '#55584f', mark: '#8b8d84', dusk: '#6b5a48', duskInk: '#43372a', // dusk: small words on the evening end of the page
+  room: '#3a3c35', roomLit: '#eceee6', quiet: '#63665e', softLit: '#b9bcb2', hour: '#55584f', dusk: '#6b5a48', duskInk: '#43372a', // dusk: small words on the evening end of the page
   key: '#e3f571', // the days: a lime that stays quieter than a lab's icon. They lie flat, only classes are raised
+  hair: ['rgba(70,84,80,.19)', 'rgba(140,84,38,.27)'], // the line of an hour, morning and evening: through every free cell, never through a tile or between two classes that touch
   depth: .8,      // how much of LIGHT's shadows a tile throws
-  sky: [[0, '#b9c5be'], [.18, '#c4cec5'], [.28, '#dddfd3'], [.37, '#f2ece1'], [.62, '#f9e9d9'], [1, '#f2cda5']], // behind a phone's clock: light enough for black digits, deep enough for white ones
+  // Behind a phone's clock: dawn, soft blue, then cream, the white of the page behind the week, and its evening. The phone picks the colour of its
+  // digits: white ones have 2 to 1 or more down to the foot of the clock (.225), black ones 8 to 1. Deeper helps the one and costs the other.
+  sky: [[0, '#85b1d7'], [.1, '#8bb5d8'], [.17, '#90b7d9'], [.225, '#96bbda'], [.26, '#acc9e0'], [.29, '#cbdce7'], [.32, '#e4e8e6'], [.35, '#f4f0e7'], [.38, '#fbf9f2'], [.42, '#fdfbf6'], [.52, '#fcf5ed'], [.66, '#f9e9d9'], [.82, '#f6dcc2'], [1, '#f2cda5']],
 };
 
 // What this campus calls its subjects, where that differs from the data's own short code.

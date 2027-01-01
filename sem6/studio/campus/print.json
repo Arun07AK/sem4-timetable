@@ -109,7 +109,7 @@
    "askAK": false
   },
   {
-   "title": "An empty hour",
+   "title": "An empty hour (first composition)",
    "level": "micro",
    "problem": "29 empty hours in the example, each with a dot.",
    "options": [
@@ -406,19 +406,24 @@
      "note": "the clock covers Monday morning"
     },
     {
-     "name": "A sky as white as the page",
-     "note": "prettier, but white clock digits vanish on it",
+     "name": "The white of the page, a light mist, a grey green",
+     "note": "white digits vanish on the first two, and the third looks murky and belongs to no hour of our day",
      "img": "print-lean-skies.webp"
     },
     {
-     "name": "The week between widgets and buttons",
+     "name": "The same dawn, deeper",
+     "note": "better for white digits, worse for black ones, and heavy above a quiet week",
+     "img": "print-lean-dawns.webp"
+    },
+    {
+     "name": "A blue dawn",
      "note": "chosen",
      "img": "print-lean-lock.webp"
     }
    ],
-   "choice": "A second picture with the week between the widgets and the buttons, and a grey green morning above it that carries black digits easily and white ones just well enough.",
-   "why": "The phone chooses the colour of its clock, so both have to work.",
-   "tradeoff": "Smaller words: names at 13 points, 12 in a week of 13 hours. White digits have a contrast of only 1.7 to 1; they are 90 points tall, and still this is the weakest spot.",
+   "choice": "A second picture with the week between the widgets and the buttons. Above it is dawn: soft blue, then cream, then the white of the page behind the week, and its evening below.",
+   "why": "The phone chooses the colour of its digits, so both have to work. White ones have at least 2 to 1 down to the foot of the clock, black ones between 7 and 8 to 1.",
+   "tradeoff": "The two pull against each other: every bit deeper for white digits costs the black ones. Words are smaller than in the gallery picture, names 13 points, 12 in a week of 13 hours. Not yet seen on a real phone.",
    "basis": "drawn with a clock, widgets and buttons on top; not yet seen on a real phone",
    "askAK": false
   },
@@ -432,15 +437,69 @@
      "note": "far too much lime"
     },
     {
-     "name": "Small signs on the level of the names",
-     "note": "chosen",
+     "name": "Rows as tall as the page allows",
+     "note": "the lower half of every tile of one hour was empty, and the words were small for a laptop",
      "img": "print-lean-wide.webp"
+    },
+    {
+     "name": "Larger words in the same rows",
+     "note": "filled, but not composed: still empty below one hour, crowded in the labs",
+     "img": "print-lean-wide-big.webp"
+    },
+    {
+     "name": "Low rows, larger words",
+     "note": "chosen",
+     "img": "print-lean-wide-low.webp"
     }
    ],
-   "choice": "Hours across and days down, as before. The days are small lime signs on the level of the names, Bruno stands on the line of the hours, and the light runs from left to right.",
-   "why": "All names of a day stand on one line with the day itself.",
-   "tradeoff": "The lower part of a tile of one hour is empty.",
+   "choice": "A row is only as tall as a name and a room need, and the room that is left is margin around the week. Words grew by 16 percent, names to 28 points. In a lab the icon ends the line of the subject and the lab’s name ends the line of the room. The light runs from left to right.",
+   "why": "Two lines in every tile. All names of a day stand on one line with the day itself.",
+   "tradeoff": "The icon stands at the right here and at the foot in the upright picture.",
    "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "An hour runs through the whole week",
+   "level": "macro",
+   "problem": "A line stopped at the last class that starts or ends at its time. So Friday never had one, and some breaks had none either. Four AI readers, all new to it, gave only right answers, and all four said that the lines look random.",
+   "options": [
+    {
+     "name": "A line up to the last class that needs it",
+     "note": "logical for whoever made it, random for whoever reads it",
+     "img": "print-lean-lines-before.webp"
+    },
+    {
+     "name": "The new lines, fainter",
+     "note": "calmer, but nearly gone at the far end of the week, where the help is needed",
+     "img": "print-lean-lines-soft.webp"
+    },
+    {
+     "name": "A line through every free cell",
+     "note": "chosen",
+     "img": "print-lean-lines-after.webp"
+    }
+   ],
+   "choice": "On open page every hour has its line, through every free cell, to the last day. None through a tile, and none between two classes that touch.",
+   "why": "The help was missing exactly where the times are furthest away.",
+   "tradeoff": "More lines. They are half a point thin, and the page stays quiet.",
+   "basis": "four AI readers, 288 answers, then seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "An icon means a lab",
+   "level": "macro",
+   "problem": "A lecture of two hours had a small grey icon at its foot, to fill the tall tile. All four AI readers hesitated there: is it a lab?",
+   "options": [
+    {
+     "name": "A grey icon on long lectures",
+     "note": "pretty, and it said something untrue",
+     "img": "print-lean-lines-before.webp"
+    }
+   ],
+   "choice": "Only labs have an icon. A pale tile has a name and a room, and the rest of it stays empty.",
+   "why": "One sign, one meaning.",
+   "tradeoff": "The lower half of a long lecture is empty.",
+   "basis": "four AI readers",
    "askAK": false
   }
  ],
@@ -705,20 +764,33 @@
    "question": "Which sky carries black digits and white ones?",
    "variants": [
     {
-     "name": "From light to deeper",
+     "name": "White, mist and grey green",
      "img": "print-lean-skies.webp",
-     "verdict": "On the white of the page and on a light mist white digits are lost. Blue was too much weather. A grey green of about 80 percent lightness carries both.",
+     "verdict": "White digits are lost on the first two. Grey green carried them just so, and looked murky.",
+     "chosen": false
+    },
+    {
+     "name": "Blue dawn in two depths",
+     "img": "print-lean-dawns.webp",
+     "verdict": "The lighter one: white digits 2.0 to 1 or more, black ones 7 to 8. The deeper one: white 2.2 or more, black down to 6.",
      "chosen": true
     }
    ],
-   "finding": "A sky close to the white of the page and a white clock exclude each other. We chose the clock."
+   "finding": "A sky close to the white of the page and a white clock exclude each other. Only the depth had to be careful, not the colour: a clear blue that is just as light as the grey green looks like a morning."
   },
   {
    "id": "strict2",
    "title": "Every week again, in three shapes",
    "question": "Does the leaner week still put every word in its place?",
    "variants": [],
-   "finding": "1,275 weeks with 31,690 classes, read back from the printed words: 0 wrong upright, on a lock screen and on its side. A time stands at most 0.6 points off the middle of its gap upright and 1.4 on its side. New in the check: the head has one baseline, everything below the section begins on its left edge, no word touches him, and on a lock screen nothing stands behind the clock, the widgets or the buttons. Then we broke the picture on purpose, six ways, and the check refused all six."
+   "finding": "1,275 weeks with 31,690 classes, read back from the printed words: 0 wrong upright, on a lock screen and on its side. A time stands at most 0.6 points off the middle of its gap upright and 1.4 on its side. New in the check: the head has one baseline, everything below the section begins on its left edge, no word touches him, and on a lock screen nothing stands behind the clock, the widgets or the buttons. Then we broke the picture on purpose, six ways, and the check refused all six. Later two rules joined: every hour on open page has its line on every day, and only a lab has an icon. Broken on purpose again, and refused again."
+  },
+  {
+   "id": "readers5",
+   "title": "Can somebody new read it?",
+   "question": "Twelve questions on each of six weeks. Two AI readers had the gallery picture, two the lock screen with a clock drawn on top. None had seen the design, and each looked at a picture once, without enlarging it.",
+   "variants": [],
+   "finding": "288 answers, 288 right, none marked unsure. All four named the same two weak spots, the hour lines and the grey icon, and both were changed afterwards. The picture on its side was not in this test, and no person has been tested yet."
   }
  ],
  "before_after": [
