@@ -1,0 +1,754 @@
+{
+ "decisions": [
+  {
+   "title": "What the object is",
+   "level": "macro",
+   "problem": "One thing has to greet you, hold the class, show the rest and answer a finger, and still be itself.",
+   "options": [
+    {
+     "name": "A wedge standing on the minutes left",
+     "note": "The words fell out of it, and another study is made of black triangles.",
+     "img": "ten-wedge.webp"
+    },
+    {
+     "name": "A plane stretched from the clock on the left edge",
+     "note": "It shouted. The room fell out of this one too.",
+     "img": "ten-plane.webp"
+    },
+    {
+     "name": "A turned wooden shape, like a bedpost",
+     "note": "Handsome. It looks like a trophy and says nothing about now.",
+     "img": "ten-turned.webp"
+    },
+    {
+     "name": "A figure with posture",
+     "note": "It can stand, sit, lie and walk. It is one thing throughout.",
+     "img": "ten-chosen.webp"
+    }
+   ],
+   "choice": "A flat figure with seven corners: two shoulders, two feet with two corners each, and the place where the legs meet.",
+   "why": "You already know what standing, sitting and lying down mean. Nobody has to learn it.",
+   "tradeoff": "It is stranger than a card. That is a risk and also the reason to do it.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Posture is the zoom",
+   "level": "macro",
+   "problem": "You need now, today and the week, without three screens.",
+   "options": [
+    {
+     "name": "Tabs for now, day and week",
+     "note": "Three places to get lost in. Not drawn."
+    },
+    {
+     "name": "The lower it sits, the more you see over it: sitting",
+     "note": "Today and tomorrow.",
+     "img": "hand-sat.webp"
+    },
+    {
+     "name": "The same, lying down",
+     "note": "The week ahead.",
+     "img": "hand-lying.webp"
+    }
+   ],
+   "choice": "Three heights. On a tall phone the shoulders are at 76, 456 and 608 px from the top.",
+   "why": "The more time you have, the more of your time you see, and it happens by itself.",
+   "tradeoff": "In class you see only the class until you push.",
+   "basis": "usability",
+   "askAK": true,
+   "ask": "In class, do you want only the room, or the room with your day above it?"
+  },
+  {
+   "title": "How much of a person it is",
+   "level": "macro",
+   "problem": "Too little and it is a shape. Too much and it is a cartoon.",
+   "options": [
+    {
+     "name": "With a head",
+     "note": "A road sign.",
+     "img": "ten-person.webp"
+    },
+    {
+     "name": "Curved legs",
+     "note": "Trousers.",
+     "img": "ten-curves.webp"
+    },
+    {
+     "name": "A waist",
+     "note": "A robot.",
+     "img": "ten-waist.webp"
+    },
+    {
+     "name": "No head, straight sides",
+     "note": "It only becomes a body when it moves.",
+     "img": "ten-chosen.webp"
+    }
+   ],
+   "choice": "No head, no arms, no curves. The legs close when it stands still.",
+   "why": "It is calm for the 50 minutes you are in class and comes alive for half a second when something changes.",
+   "tradeoff": "In a still picture you might not see a figure at all.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "The foot is the class",
+   "level": "macro",
+   "problem": "A lab is twice as long as a lecture and you should feel that.",
+   "options": [
+    {
+     "name": "Same foot for every class",
+     "note": "Nothing to read. Not drawn."
+    },
+    {
+     "name": "Foot as wide as the class is long",
+     "note": "On a phone 2.46 px for every minute.",
+     "img": "day-lecture.webp"
+    }
+   ],
+   "choice": "A lab stands on 246 px, a lecture on 123. The start and end times are at the two ends, and a small mark shows now.",
+   "why": "You read the length from how firmly it stands.",
+   "tradeoff": "The slanted sides cut into the words, so each line follows the slope.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How it walks",
+   "level": "macro",
+   "problem": "The first version slid along and dragged its back foot.",
+   "options": [
+    {
+     "name": "Both feet slide",
+     "note": "A box moving."
+    },
+    {
+     "name": "The back foot creeps after",
+     "note": "It closed the last few pixels for another 0.3 seconds.",
+     "img": "film-walk-before.webp"
+    },
+    {
+     "name": "Front foot, then back foot",
+     "note": "Each one lifts, lands and stays.",
+     "img": "hand-step.webp"
+    }
+   ],
+   "choice": "The front foot uses the first 46% of the step, the back foot goes from 50% to 90%. Feet lift 42 px.",
+   "why": "A planted foot that stays planted is what makes it walk and not slide.",
+   "tradeoff": "It needs a wide stride, so the next class is always nearly a screen away.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The end of the step",
+   "level": "small",
+   "problem": "The feet had landed and the body was still creeping for another 0.3 seconds.",
+   "options": [
+    {
+     "name": "No bounce at all, 460 ms",
+     "note": "A long soft tail."
+    },
+    {
+     "name": "A trace of bounce, 430 ms",
+     "note": "It passes its place by about a pixel and is there.",
+     "img": "film-walk-after.webp"
+    }
+   ],
+   "choice": "430 ms with a bounce of .1.",
+   "why": "It arrives when its feet do.",
+   "tradeoff": "Strictly this breaks the rule about bounce only for hands. Nobody could see it as a bounce.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "One time for one moment",
+   "level": "small",
+   "problem": "When a class ends at 9:40 and the next begins at 9:40, the floor said 9:40 twice.",
+   "options": [
+    {
+     "name": "Every class brings its own two times",
+     "note": "Two labels for one moment.",
+     "img": "film-walk-before.webp"
+    },
+    {
+     "name": "The label crosses from foot to foot",
+     "note": "The end of one becomes the start of the next.",
+     "img": "film-walk-after.webp"
+    }
+   ],
+   "choice": "If the two are equal they are the same label.",
+   "why": "Nothing on the page is said twice, and the step has something to step over.",
+   "tradeoff": "None.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The last ten minutes",
+   "level": "macro",
+   "problem": "You need this room and the next one.",
+   "options": [
+    {
+     "name": "Swap when the class ends",
+     "note": "Too late to be useful."
+    },
+    {
+     "name": "One foot on each class",
+     "note": "Both rooms on the body, side by side.",
+     "img": "day-two.webp"
+    }
+   ],
+   "choice": "Legs apart, both rooms at 47% size. Only when the next class is somewhere else and there is no gap.",
+   "why": "It is already on its way, and so are you.",
+   "tradeoff": "Smaller letters exactly when you are leaving.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "A holiday",
+   "level": "macro",
+   "problem": "No room, nothing to stand on.",
+   "options": [
+    {
+     "name": "Standing, with the word Free",
+     "note": "That is a free hour, not a holiday. Not drawn."
+    },
+    {
+     "name": "Upside down, on its hands",
+     "note": "One turn, and everyone knows.",
+     "img": "day-holiday.webp"
+    }
+   ],
+   "choice": "A cartwheel on the way in, then a handstand with the word Free and what the holiday is.",
+   "why": "The one day it does something silly.",
+   "tradeoff": "The word sits lower than the room does on other days.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "The first frame",
+   "level": "macro",
+   "problem": "What is the very first pixel?",
+   "options": [
+    {
+     "name": "The floor and the days drawn over the colour",
+     "note": "Lines on top of the figure before it was a figure.",
+     "img": "film-first-before.webp"
+    },
+    {
+     "name": "Only the colour and the answer",
+     "note": "The room is already in its final place and never moves.",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "The screen opens as the figure, so close that it fills everything. It stands back and takes its feet.",
+   "why": "You read the room while the rest arrives around it.",
+   "tradeoff": "For the first 130 ms it is a still yellow poster with the room on it.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "When it opens in free time",
+   "level": "small",
+   "problem": "The same opening for every moment would be a trick.",
+   "options": [
+    {
+     "name": "Feet first, always",
+     "note": "Not true if you are sitting."
+    },
+    {
+     "name": "The shoulders come down and uncover the day",
+     "note": "No feet needed.",
+     "img": "film-days.webp"
+    }
+   ],
+   "choice": "In class it takes its feet. In a gap it sits down. Done for the day, it lies down. In the morning it gets up.",
+   "why": "What moves first is the thing you opened it for.",
+   "tradeoff": "A different opening for every kind of hour to keep right.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Typeface",
+   "level": "macro",
+   "problem": "Narrow enough for LT402 and heavy enough to feel like part of a body.",
+   "options": [
+    {
+     "name": "Anybody",
+     "note": "Square shoulders on every letter. Too much character for a second character.",
+     "img": "type-anybody.webp"
+    },
+    {
+     "name": "Geologica",
+     "note": "Cannot get narrow, so rooms end up small.",
+     "img": "type-geologica.webp"
+    },
+    {
+     "name": "Archivo",
+     "note": "The cut corner in the 4 matches the cut of the figure.",
+     "img": "type-archivo.webp"
+    }
+   ],
+   "choice": "Archivo, widths from 62 to 125, one file of 44 KB.",
+   "why": "The room always fills the chest.",
+   "tradeoff": "It is a well-known typeface. The size and the cut make it ours.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Colour",
+   "level": "macro",
+   "problem": "The figure covers half the screen, so its colour is the mood of the page.",
+   "options": [
+    {
+     "name": "Pink and maroon",
+     "note": "Gentle, and a little sweet.",
+     "img": "colour-pink.webp"
+    },
+    {
+     "name": "Plum",
+     "note": "The most restrained. Heavy when it lies down at night.",
+     "img": "colour-plum.webp"
+    },
+    {
+     "name": "Vermilion",
+     "note": "Alarming at eight in the morning.",
+     "img": "colour-vermilion.webp"
+    },
+    {
+     "name": "Mustard",
+     "note": "Mustard fields are what January looks like outside Patiala.",
+     "img": "colour-mustard.webp"
+    }
+   ],
+   "choice": "Figure #e4b04a, writing on it #2a2013, ground #d6dddf. At night the ground is #1b222c.",
+   "why": "Dark writing on it is easy to read in the sun.",
+   "tradeoff": "It is the loudest page of my two.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Mustard, or the quieter plum?"
+  },
+  {
+   "title": "Corners",
+   "level": "small",
+   "problem": "Rounding them would be the usual thing.",
+   "options": [
+    {
+     "name": "Soft corners",
+     "note": "It turned into a cushion.",
+     "img": "ten-soft.webp"
+    },
+    {
+     "name": "Sharp corners",
+     "note": "Cut from sheet.",
+     "img": "ten-chosen.webp"
+    }
+   ],
+   "choice": "Sharp, all seven.",
+   "why": "The corners are where the joints are. Sharp ones make the movement readable.",
+   "tradeoff": "Less friendly when it stands still.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The list behind it",
+   "level": "small",
+   "problem": "The list showed through between its legs and around its sides.",
+   "options": [
+    {
+     "name": "List behind everything",
+     "note": "Scraps of words by the knees.",
+     "img": "r1-lab.webp"
+    },
+    {
+     "name": "You only see what is over its shoulders",
+     "note": "Cut along the shoulder line, even while it tilts.",
+     "img": "hand-sat.webp"
+    }
+   ],
+   "choice": "The list is cut exactly at the slanted line of the shoulders.",
+   "why": "It looks like something the figure is standing in front of.",
+   "tradeoff": "The last row is always half covered. That tells you there is more.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "On a computer",
+   "level": "macro",
+   "problem": "A stretched phone would be one big yellow wedge.",
+   "options": [
+    {
+     "name": "The phone screen in the middle",
+     "note": "Empty on both sides. Not drawn."
+    },
+    {
+     "name": "The floor is the whole day",
+     "note": "Every class has its place, and the week is above.",
+     "img": "desktop.webp"
+    }
+   ],
+   "choice": "The floor runs from the first class to the last at true scale. The five days are always visible.",
+   "why": "On a big screen there is room for the whole truth, so posture is only mood there.",
+   "tradeoff": "Pushing it down does less on a computer than on a phone.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Where Semester 6 goes",
+   "level": "small",
+   "problem": "It must be readable and stay out of the opening.",
+   "options": [
+    {
+     "name": "On the figure",
+     "note": "It would move with it, and it is not about now."
+    },
+    {
+     "name": "Under the date with the section",
+     "note": "Uncovered as the figure stands back.",
+     "img": "ten-chosen.webp"
+    }
+   ],
+   "choice": "“Semester 6, 3Q11” in soft ink. Tap “Sample classes” and the figure lowers its shoulders to show the longer sentence.",
+   "why": "Even the small print obeys the rule: you see more when it gets lower.",
+   "tradeoff": "One more line at the top.",
+   "basis": "usability",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "day",
+   "title": "One figure, every kind of hour",
+   "question": "Can you tell the hour from how it holds itself?",
+   "variants": [
+    {
+     "name": "Before the first class",
+     "img": "day-morning.webp",
+     "verdict": "Sitting, the day above it.",
+     "chosen": true
+    },
+    {
+     "name": "In a lecture",
+     "img": "day-lecture.webp",
+     "verdict": "Standing on a narrow foot.",
+     "chosen": true
+    },
+    {
+     "name": "Free",
+     "img": "day-gap.webp",
+     "verdict": "Sitting.",
+     "chosen": true
+    },
+    {
+     "name": "Last ten minutes",
+     "img": "day-two.webp",
+     "verdict": "One foot on each class.",
+     "chosen": true
+    },
+    {
+     "name": "Done for the day",
+     "img": "day-done.webp",
+     "verdict": "Lying down, tomorrow on it.",
+     "chosen": true
+    },
+    {
+     "name": "Late at night",
+     "img": "day-late.webp",
+     "verdict": "Lying down, breathing out as it opens.",
+     "chosen": true
+    },
+    {
+     "name": "Weekend",
+     "img": "day-weekend.webp",
+     "verdict": "Up on one elbow.",
+     "chosen": true
+    },
+    {
+     "name": "Holiday",
+     "img": "day-holiday.webp",
+     "verdict": "On its hands.",
+     "chosen": true
+    }
+   ],
+   "finding": "Six of the eight are different shapes. Morning and free look the same, and so do done and late, because you need the same thing from them."
+  },
+  {
+   "id": "body",
+   "title": "Ten bodies for one object",
+   "question": "What does it have to look like to stand, sit, walk and still be calm?",
+   "variants": [
+    {
+     "name": "Seven sharp corners, no head",
+     "img": "ten-chosen.webp",
+     "verdict": "Plain when still, a body when it moves.",
+     "chosen": true
+    },
+    {
+     "name": "A wedge",
+     "img": "ten-wedge.webp",
+     "verdict": "The words do not fit. Too near another study.",
+     "chosen": false
+    },
+    {
+     "name": "A plane from the clock",
+     "img": "ten-plane.webp",
+     "verdict": "Shouts.",
+     "chosen": false
+    },
+    {
+     "name": "A turned shape",
+     "img": "ten-turned.webp",
+     "verdict": "A trophy.",
+     "chosen": false
+    },
+    {
+     "name": "Soft corners",
+     "img": "ten-soft.webp",
+     "verdict": "A cushion.",
+     "chosen": false
+    },
+    {
+     "name": "Only a line",
+     "img": "ten-outline.webp",
+     "verdict": "Weightless. It can’t stand on anything.",
+     "chosen": false
+    },
+    {
+     "name": "A slab",
+     "img": "ten-slab.webp",
+     "verdict": "A card. It has nothing to sit with.",
+     "chosen": false
+    },
+    {
+     "name": "Curved legs",
+     "img": "ten-curves.webp",
+     "verdict": "Trousers.",
+     "chosen": false
+    },
+    {
+     "name": "With a head",
+     "img": "ten-person.webp",
+     "verdict": "A road sign.",
+     "chosen": false
+    },
+    {
+     "name": "With a waist",
+     "img": "ten-waist.webp",
+     "verdict": "A robot.",
+     "chosen": false
+    }
+   ],
+   "finding": "The wedge, the plane and the turned shape came first, and the figure grew out of the wedge. The other six were drawn at the end to check that leaving things out was right. It was."
+  },
+  {
+   "id": "type",
+   "title": "Six typefaces on the chest",
+   "question": "Which letters belong to this body?",
+   "variants": [
+    {
+     "name": "Archivo",
+     "img": "type-archivo.webp",
+     "verdict": "Narrow, heavy, and cut like the figure.",
+     "chosen": true
+    },
+    {
+     "name": "Encode Sans",
+     "img": "type-encode.webp",
+     "verdict": "Very close. Softer.",
+     "chosen": false
+    },
+    {
+     "name": "Anybody",
+     "img": "type-anybody.webp",
+     "verdict": "Too much of a character.",
+     "chosen": false
+    },
+    {
+     "name": "Mona Sans",
+     "img": "type-mona.webp",
+     "verdict": "Good, and already in Dor.",
+     "chosen": false
+    },
+    {
+     "name": "Commissioner",
+     "img": "type-commissioner.webp",
+     "verdict": "Too wide, so the room gets smaller.",
+     "chosen": false
+    },
+    {
+     "name": "Geologica",
+     "img": "type-geologica.webp",
+     "verdict": "Too wide as well.",
+     "chosen": false
+    }
+   ],
+   "finding": "The narrow ones win because height is what makes the room readable from a distance. Drawn at the end, on the finished page."
+  },
+  {
+   "id": "colour",
+   "title": "Six colours",
+   "question": "What can cover half a screen every day?",
+   "variants": [
+    {
+     "name": "Mustard",
+     "img": "colour-mustard.webp",
+     "verdict": "Warm, and dark writing reads well on it.",
+     "chosen": true
+    },
+    {
+     "name": "Pink and maroon",
+     "img": "colour-pink.webp",
+     "verdict": "Gentle.",
+     "chosen": false
+    },
+    {
+     "name": "Plum",
+     "img": "colour-plum.webp",
+     "verdict": "The quiet one. My second choice.",
+     "chosen": false
+    },
+    {
+     "name": "Vermilion",
+     "img": "colour-vermilion.webp",
+     "verdict": "Too loud at 8:00.",
+     "chosen": false
+    },
+    {
+     "name": "Sage",
+     "img": "colour-sage.webp",
+     "verdict": "Calm, and a bit like a clinic.",
+     "chosen": false
+    },
+    {
+     "name": "Blue",
+     "img": "colour-blue.webp",
+     "verdict": "Could be any app.",
+     "chosen": false
+    }
+   ],
+   "finding": "I drew five of these before building anything, and mustard stayed from the first look. Here they are again on the finished page, with a blue added."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "The first frame",
+   "before": "film-first-before.webp",
+   "after": "film-first-after.webp",
+   "what": "Before, the floor and the days were drawn across the yellow. Now there is only the answer until the feet appear."
+  },
+  {
+   "title": "The walk",
+   "before": "film-walk-before.webp",
+   "after": "film-walk-after.webp",
+   "what": "Before, the back foot crept and 9:40 was there twice. Now it lands in step, and there is one 9:40."
+  },
+  {
+   "title": "Standing in a lab",
+   "before": "r1-lab.webp",
+   "after": "ten-chosen.webp",
+   "what": "Scraps of the list showed around the legs. Now you only see what is over its shoulders."
+  },
+  {
+   "title": "Holiday",
+   "before": "r1-holiday.webp",
+   "after": "day-holiday.webp",
+   "what": "The same fault, and the legs are closer together so it can hold the pose."
+  },
+  {
+   "title": "Weekend",
+   "before": "r1-weekend.webp",
+   "after": "day-weekend.webp",
+   "what": "The room had vanished because two classes in the same room shared one word."
+  },
+  {
+   "title": "Computer",
+   "before": "r2-desktop.webp",
+   "after": "desktop.webp",
+   "what": "The room was cut off by the sides. It is smaller now and stands inside the figure."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "A turned wooden post: each day is how it looks from one side",
+   "img": "ten-turned.webp",
+   "why": "It is a beautiful way to show a week and a poor way to show a minute.",
+   "promising": true
+  },
+  {
+   "name": "One plane with a corner on the clock",
+   "img": "ten-plane.webp",
+   "why": "The figure is what it became when it stood up.",
+   "promising": false
+  },
+  {
+   "name": "A lattice from bhangra: pull one joint and all of them move",
+   "why": "Lovely to pull, but every class would look the same. Never drawn.",
+   "promising": true
+  },
+  {
+   "name": "A hole in a sheet, over a timetable that never moves",
+   "why": "That is the patch of sunlight without the sun.",
+   "promising": false
+  },
+  {
+   "name": "A capsule that grows",
+   "why": "Belongs to Apple.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Rounded corners",
+   "now": "Seven sharp ones"
+  },
+  {
+   "was": "A sheet that slides up from the bottom",
+   "now": "The figure sits down and the day is behind it"
+  },
+  {
+   "was": "Tabs for day and week",
+   "now": "Posture"
+  },
+  {
+   "was": "Centre the big word",
+   "now": "It is set from the left, like everything else"
+  },
+  {
+   "was": "Fade between classes",
+   "now": "It walks. Nothing fades anywhere"
+  },
+  {
+   "was": "A list with lines between rows",
+   "now": "No lines. Space and one weight"
+  },
+  {
+   "was": "The same size of step for everything",
+   "now": "A standing step is short inside a day. A sitting step is longer"
+  }
+ ],
+ "five": [
+  {
+   "decision": "It is a figure",
+   "explored": "Ten bodies",
+   "found": "It needs joints more than it needs a face"
+  },
+  {
+   "decision": "Posture is the zoom",
+   "explored": "Standing, sitting and lying, by itself and by hand",
+   "found": "The three views became one thing that bends"
+  },
+  {
+   "decision": "Feet land one after the other",
+   "explored": "Four rounds of film strips at 33 to 66 ms",
+   "found": "The moment a planted foot slips, it stops being alive"
+  },
+  {
+   "decision": "The answer never moves in the first opening",
+   "explored": "The first frame with and without the floor",
+   "found": "The less there is on the first frame, the faster it feels"
+  },
+  {
+   "decision": "The list is cut by the shoulders",
+   "explored": "With and without the cut",
+   "found": "That edge is what puts the figure in front and the week behind"
+  }
+ ]
+}

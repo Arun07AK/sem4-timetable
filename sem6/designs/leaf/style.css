@@ -1,0 +1,49 @@
+@font-face { font-family: Rozha; src: url(fonts/rozha.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Anek; src: url(fonts/anek.woff2) format('woff2'); font-weight: 400 600; font-display: block; }
+:root { --board: #8fa5ad; --say: #13222e; --u: 1px; --top: env(safe-area-inset-top, 0px); --bottom: env(safe-area-inset-bottom, 0px); }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--board); color: var(--say); font: 400 17px/1.3 Anek, sans-serif; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+button { font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; -webkit-user-select: none; user-select: none; }
+#paper { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; pointer-events: none; }
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The leaf itself is drawn. What lies on top of it here is what fingers, keys and screen readers hold on to. */
+#leaf { position: fixed; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; }
+#leaf:active { cursor: grabbing; }
+#rows button, #corner, #edge { position: absolute; display: block; }
+#edge { cursor: ew-resize; touch-action: none; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--ring, #172a3c); outline-offset: -2px; border-radius: 1px; }
+
+#foot, #weeks { position: fixed; display: flex; justify-content: space-between; align-items: center; font-weight: 500; }
+@media (max-width: 380px) { nav, #range { font-size: 16px; } }
+@media (max-width: 340px) { nav, #range { font-size: 15px; } }
+@media (min-width: 640px) and (max-width: 999px) and (min-height: 700px), (min-width: 1700px) { nav, #range { font-size: 20px; } }
+nav button { min-height: 44px; min-width: 44px; padding: 0 2px; }
+nav button:last-child:not(:first-child) { text-align: right; }
+[hidden] { display: none !important; }
+
+#shut { position: fixed; top: 0; left: 0; right: 0; height: calc(var(--top) + 62px); }
+#board { position: fixed; inset: 0 0 calc(var(--bottom) + 54px); overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--top) + 88px) 24px 20px; -webkit-overflow-scrolling: touch; }
+#board > div { max-width: 440px; margin: 0 auto; }
+#board > .wide { margin: 0; }
+#board p { font-size: 20px; line-height: 1.36; text-wrap: pretty; margin-bottom: 26px; }
+#board ul { list-style: none; margin-bottom: 26px; }
+#board li button { display: flex; width: 100%; min-height: 46px; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 0; font-size: 20px; line-height: 1.3; }
+#board li button span:last-child:not(:first-child) { flex: none; font-size: 17px; }
+#board .what { display: block; font-size: 17px; margin-bottom: 1px; }
+#board .two { display: block; min-height: 0; padding: 10px 0; }
+#board .two b { display: block; font-weight: 500; }
+#board b { font-weight: 500; }
+#board [aria-pressed=true] b { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+#range { position: fixed; font-weight: 500; display: flex; justify-content: space-between; }
+#bare { position: fixed; }
+#bare p { font: 400 40px/1.1 Rozha, serif; text-wrap: balance; margin-bottom: 18px; }
+#bare span { display: block; font-size: 20px; line-height: 1.36; }
+@media (hover: hover) { nav button:hover, #board li button:not([aria-pressed=true]):hover b, #board li button:hover > span:first-child:not(.what) { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 5px; } }
+#bare span, #bare p { text-wrap: balance; }
+/* The heading of the week waits until the block has gone up from behind it. */
+@media (max-width: 999px) { #range { animation: range .2s .36s backwards; } }
+@keyframes range { from { opacity: 0; } }

@@ -1,0 +1,25 @@
+{
+ "name": "Dor",
+ "line": "One string runs through your whole week, and every class is a weight resting on it.",
+ "opens": "First visit: the room, the class and the time are already there when the screen appears. A string is pulled through from the left, under the room and on through Monday to Friday in one pull of 0.7 seconds. At about 0.2 seconds the room drops onto it, the string dips, swings once and holds. Each day’s row arrives straight and then gives under its classes. Still by 1.25 seconds. Coming back: the class you last saw rides off along the string, the one that is true now rides in, and the string takes the new weight.",
+ "signature": "Put a finger on any day and slide. That row is pulled like a string, and the class under your finger rides up to the top at full size. Let go and the row swings back.",
+ "motion": "Everything hangs from one thing. Nothing moves unless the string moves it. Words ride along it like cable cars, the dip travels under them, and the letters lean with the slope. It bounces only when something lands or a finger lets go.",
+ "knows": "The dip and the thickness of the letters are the minutes left, so a class gets lighter as it goes. A class that has not begun weighs nothing and is a hairline. In free time the string bows up. In the last ten minutes, if you have to move, both rooms are on it and the next one is heavier. In the morning it is pulled tight. At the weekend it goes slack. On a holiday it goes up and off the top of the screen, as if a kite is on it.",
+ "becomes": "The string that came in is the timetable. The five rows under the room are the same string, drawn to the real times of the day. Drag sideways for the next class, touch a row for any other. On a computer you also see the classes on either side.",
+ "good": [
+  "You can feel how long is left before you read it",
+  "Free, in class, nearly over, holiday: each one is a different shape of the same line",
+  "The answer is on the first frame. The movement happens around it, not before it",
+  "Touching a day is a pleasure, and it also answers the question",
+  "About 1 to 2 ms of work a frame with the processor slowed six times, and nothing running at rest"
+ ],
+ "weak": [
+  "The names in the week rows are short codes at 13 px on a phone. They have to be, but they are the smallest thing on the page",
+  "Coming back settles in about 0.9 seconds, a little over the 0.7 we aimed for. You can read it from 0.3",
+  "When you pull the string hard, neighbouring letters lean on each other and touch",
+  "A lecture and a lab with the same minutes left look the same at the top. The difference only shows in the rows",
+  "The dip is a feeling, not a measurement. The exact number is in the words",
+  "I have only felt it through simulated touches. The pull needs a real thumb"
+ ],
+ "poster": "poster.webp"
+}

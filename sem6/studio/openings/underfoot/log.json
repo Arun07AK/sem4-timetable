@@ -1,0 +1,755 @@
+{
+ "decisions": [
+  {
+   "title": "Which idea gets built",
+   "level": "macro",
+   "problem": "One camera that brings you to the right room and that you can keep. This came out of the same eleven ideas as Enfilade, and it had to be a different answer, not another set of doors.",
+   "options": [
+    {
+     "name": "Attention instead of travel: room numbers in and out of focus",
+     "note": "I roughed it out. Then I saw that Near already blurs rooms by how far away they are in time, and stopped",
+     "img": "focus.webp"
+    },
+    {
+     "name": "The timetable painted on the ground",
+     "note": "One flat plane. Looked at from above it is a week, looked at from a person’s height it is the next few hours",
+     "img": "ground-court.webp"
+    }
+   ],
+   "choice": "The ground.",
+   "why": "A timetable is already flat and already has lanes. You only have to put the camera somewhere else.",
+   "tradeoff": "Text in perspective is slower to read than text facing you. That is why the sentence below is flat.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "What is painted and from where you look",
+   "level": "macro",
+   "problem": "The same plane can be a map, a road or a poster, and it depends on the height of the eye.",
+   "options": [
+    {
+     "name": "Solid blocks with the number cut out",
+     "note": "Very readable and very heavy. The day is a row of stickers",
+     "img": "ground-open.webp"
+    },
+    {
+     "name": "Straight down, all the time",
+     "note": "A wall, not a ground. Nothing says where you are",
+     "img": "ground-overhead.webp"
+    },
+    {
+     "name": "Eye near the ground, sky in view",
+     "note": "Most of the screen is sky, and the afternoon is squashed",
+     "img": "ground-horizon.webp"
+    },
+    {
+     "name": "Letters only, head down by about 47 degrees",
+     "note": "The rest of the day fits above the room you are in",
+     "img": "ground-court.webp"
+    }
+   ],
+   "choice": "Only letters and thin lane lines, white on the ground. In a lab the camera looks down at 47 degrees, and your lane is as wide as the screen at the line.",
+   "why": "The biggest thing you see is the room, the next biggest is the next room, and you never have to look for either.",
+   "tradeoff": "Names and times are small and have to sit under the letters.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The length of the letters is the length of the class",
+   "level": "macro",
+   "problem": "A lab is twice as long as a lecture, and the ground should show it.",
+   "options": [
+    {
+     "name": "Same letters for every class",
+     "note": "A lab looks like a lecture with a gap after it",
+     "img": "length-same.webp"
+    },
+    {
+     "name": "A painted field as long as the class",
+     "note": "White fields shout over the numbers",
+     "img": "length-zone.webp"
+    },
+    {
+     "name": "A field with the number in the middle",
+     "note": "It is a calendar in perspective",
+     "img": "length-box.webp"
+    },
+    {
+     "name": "Letters stretched along the class",
+     "note": "One thing says both",
+     "img": "length-full.webp"
+    }
+   ],
+   "choice": "The room number fills the whole time of its class.",
+   "why": "Road markings do the same for the same reason: what is long on the ground looks normal from where you stand.",
+   "tradeoff": "From straight above, a lab is a very tall number.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Letters that don’t get fat when they get wide",
+   "level": "medium",
+   "problem": "L104 has four signs and LT401 has five. Stretching one drawing to fit makes the strokes uneven.",
+   "options": [],
+   "choice": "Every letter exists in a narrow and a wide form with the same points. Each number gets the mixture that fills its lane, so the strokes stay the same thickness across.",
+   "why": "L104 and LT401 look painted by the same person with the same brush.",
+   "tradeoff": "Two sets of outlines instead of one, in a page of 89 KB.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The colour of the ground",
+   "level": "macro",
+   "problem": "This is most of the screen, every day.",
+   "options": [
+    {
+     "name": "Green blue",
+     "note": "Where I started. Quiet, and also where most of my designs start",
+     "img": "colour-teal.webp"
+    },
+    {
+     "name": "Asphalt",
+     "note": "Everybody’s first thought, and a dark app again",
+     "img": "colour-asphalt.webp"
+    },
+    {
+     "name": "Clay",
+     "note": "Handsome, tiring as a whole screen",
+     "img": "colour-clay.webp"
+    },
+    {
+     "name": "Salt, with blue paint",
+     "note": "The freshest one. Bright at eleven at night",
+     "img": "colour-salt.webp"
+    },
+    {
+     "name": "Hard-court blue",
+     "note": "Clear white paint, calm in a large area, and the evening sky looks right next to it",
+     "img": "colour-blue.webp"
+    }
+   ],
+   "choice": "#2b5596 with a darker shade for what is over, #f3f5f0 for the paint. Late at night it is the same blue, nearly black.",
+   "why": "White on this blue has a contrast of 6.7 to 1, and it is dark enough not to sting at night.",
+   "tradeoff": "Blue is the safe one. Salt is the braver one.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Blue court with white paint, or pale salt with blue paint?"
+  },
+  {
+   "title": "Which way is the morning, seen from above",
+   "level": "macro",
+   "problem": "You walk forwards through the day, so later is further away. Lift the camera and later is further up.",
+   "options": [
+    {
+     "name": "Morning at the bottom",
+     "note": "It follows from the camera. Nothing turns around",
+     "img": "week-up.webp"
+    },
+    {
+     "name": "Morning at the top",
+     "note": "What every timetable on paper does. The camera would have to turn the ground over on the way up",
+     "img": "week-down.webp"
+    }
+   ],
+   "choice": "Morning at the bottom. The hours stand at the left, and the line of this minute is there to hold on to.",
+   "why": "The signature move only works like this: the room under your feet stays under your finger.",
+   "tradeoff": "You have to get used to it once.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "From above, can the morning be at the bottom, as if the day lies in front of you, or must it be at the top like on paper?"
+  },
+  {
+   "title": "How the first visit moves",
+   "level": "macro",
+   "problem": "It starts with the week and ends with the room, and it has to be one shot.",
+   "options": [
+    {
+     "name": "The first round",
+     "note": "The morning’s rooms ran straight through the sentence between 320 and 560 ms",
+     "img": "film-first-before.webp"
+    },
+    {
+     "name": "Now",
+     "note": "The ground clears before it reaches the words",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "One spring of 1.12 seconds after a pause of 90 ms. Height, angle and position all hang on it. The sentence is there from the first frame and doesn’t move.",
+   "why": "You see the whole week once, and you see where in it you are.",
+   "tradeoff": "The last few pixels take as long as the first half of the flight.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How a return says what kind of moment it is",
+   "level": "macro",
+   "problem": "Nobody wants to fly in from above ten times a day.",
+   "options": [
+    {
+     "name": "A shorter version of the first visit",
+     "note": "Every return was the same little zoom",
+     "img": "film-returns-before.webp"
+    },
+    {
+     "name": "One turn of the head",
+     "note": "A different direction for every kind of moment",
+     "img": "film-returns-after.webp"
+    }
+   ],
+   "choice": "620 ms for most of them, 760 for a lab and for the end of the day, a full second late at night.",
+   "why": "Looking up means there is time. Looking down means you are in the middle of it. My hope is that after a week you know it before you read it. Only a real week can show that.",
+   "tradeoff": "The difference between a lecture and a lab is small. A gap, a weekend and the end of the day are clear.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Keeping the camera",
+   "level": "macro",
+   "problem": "The move from the opening has to be yours afterwards.",
+   "options": [],
+   "choice": "Drag down lifts you up to the week. Sideways goes to the next lane, and from above to the next week. Tap a room to stand on it. “Whole week”, the arrow keys, the space bar and the mouse wheel do the same.",
+   "why": "You have seen that camera come down on the first visit, so lifting it again is not a new idea.",
+   "tradeoff": "Dragging down to go up is right for a camera and odd for half a second.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "How far the head is down",
+   "level": "medium",
+   "problem": "In a lab, how much of the floor and how much of the day?",
+   "options": [
+    {
+     "name": "12 degrees",
+     "note": "Mostly sky",
+     "img": "head-12.webp"
+    },
+    {
+     "name": "30 degrees",
+     "note": "The afternoon is flat",
+     "img": "head-30.webp"
+    },
+    {
+     "name": "47 degrees",
+     "note": "The room and the rest of the day",
+     "img": "head-47.webp"
+    },
+    {
+     "name": "62 degrees",
+     "note": "The next class is half gone",
+     "img": "head-62.webp"
+    },
+    {
+     "name": "85 degrees",
+     "note": "Only this room",
+     "img": "head-85.webp"
+    }
+   ],
+   "choice": "46 in a lecture, 47 in a lab, 37 in a gap, 35 before the first class, 33 in the last class, 7 when the day is done.",
+   "why": "The less there is left, the more sky you get.",
+   "tradeoff": "You have to compare two visits to notice.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What is over",
+   "level": "medium",
+   "problem": "A class that has ended shouldn’t compete, but it was your morning.",
+   "options": [],
+   "choice": "The ground turns a shade darker behind the line, and the paint is gone when you look ahead. Walk back and it is there again, dimmed.",
+   "why": "You always know which side of now you are on.",
+   "tradeoff": "From the normal position you don’t see your morning at all.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The sentence below",
+   "level": "medium",
+   "problem": "Perspective is nice to look at and slow to read.",
+   "options": [],
+   "choice": "Three flat lines under the ground: what it is, how long it still takes, what comes after. They never move during the opening.",
+   "why": "If you only have half a second, you read two lines in normal type and close the phone.",
+   "tradeoff": "The bottom third of the screen isn’t ground to play with.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Nothing passes behind words",
+   "level": "medium",
+   "problem": "Lanes and far letters used to run through the sentence during the flight.",
+   "options": [
+    {
+     "name": "Paint everywhere",
+     "note": "The first round",
+     "img": "film-first-before.webp"
+    },
+    {
+     "name": "Paint thins out before it gets there",
+     "note": "You don’t see it happen",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "The paint and the lines fade over the 38 pixels above the words.",
+   "why": "You can read the sentence in every single frame.",
+   "tradeoff": "In slow motion you can see the paint end a little early.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The last minutes of a class",
+   "level": "medium",
+   "problem": "The room slides under the line and its letters get shorter. At eight minutes they are a stripe.",
+   "options": [
+    {
+     "name": "As it is, with the room in the words",
+     "note": "“8 min left in L104”",
+     "img": "state-soon.webp"
+    }
+   ],
+   "choice": "From twelve minutes on, the sentence names the room.",
+   "why": "By then you are sitting in it, and what you need is the next one. That one is getting bigger.",
+   "tradeoff": "If you come late to a lab that is nearly over, you have to read.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The name of the semester",
+   "level": "medium",
+   "problem": "Semester 6 and the fact that this is a sample both belong on the settled screen.",
+   "options": [
+    {
+     "name": "The sample alone, top right",
+     "note": "It sat on the ground like a sticker and had nowhere to put the semester",
+     "img": "first-round.webp"
+    },
+    {
+     "name": "Two lines at the bottom",
+     "note": "The semester and the section, the date, the sample, the week",
+     "img": "colour-now.webp"
+    }
+   ],
+   "choice": "“Semester 6, 3Q11” and “Sample classes” in one line, the date and “Whole week” in the line below. Tap the sample and the full explanation takes the place of the sentence.",
+   "why": "Everything you rarely need is in one corner of the eye.",
+   "tradeoff": "On the first visit it is there from the first frame, quiet, because the words never move in this design.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Sky",
+   "level": "small",
+   "problem": "When do you get to see the horizon?",
+   "options": [
+    {
+     "name": "Done for today",
+     "img": "state-done.webp"
+    },
+    {
+     "name": "Saturday",
+     "img": "state-weekend.webp"
+    }
+   ],
+   "choice": "Only when there is nothing left to look down at: after the last class, at the weekend, in the early night. Its colour follows the hour.",
+   "why": "It is the reward at the end of a day, and it only works because you don’t have it at eleven in the morning.",
+   "tradeoff": "People who open the site only between classes may never see it.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "On a laptop",
+   "level": "medium",
+   "problem": "A wide screen shows more ground, and the question is what to do with it.",
+   "options": [
+    {
+     "name": "Your lane in the middle, the neighbours beside it",
+     "note": "Yesterday on the left, tomorrow on the right, in faded paint",
+     "img": "desktop.webp"
+    }
+   ],
+   "choice": "The lane is a little under half the width, and the words stand on it below the line.",
+   "why": "You can see the days around today without doing anything.",
+   "tradeoff": "The neighbours are decoration for most of the day.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A phone held sideways",
+   "level": "small",
+   "problem": "With 390 pixels of height the words covered the room.",
+   "options": [
+    {
+     "name": "Same layout, squeezed",
+     "note": "The ground is behind the words",
+     "img": "side-before.webp"
+    },
+    {
+     "name": "Words on the left, lane on the right",
+     "note": "Both have room",
+     "img": "side-after.webp"
+    }
+   ],
+   "choice": "Below 500 pixels of height the lane moves to two thirds of the width.",
+   "why": "The room stays the biggest thing in this position too.",
+   "tradeoff": "One more layout to keep in order.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Classes you walk back to",
+   "level": "small",
+   "problem": "Going back to the morning with the keys showed empty ground with a caption.",
+   "options": [
+    {
+     "name": "Empty ground",
+     "note": "The class was over, so it wasn’t painted",
+     "img": "past-before.webp"
+    },
+    {
+     "name": "Dimmed paint in the shade",
+     "note": "You can see what the words are about",
+     "img": "past-after.webp"
+    }
+   ],
+   "choice": "Classes that are over come back while you walk towards them.",
+   "why": "You can look up where you were at nine.",
+   "tradeoff": "None that I know of.",
+   "basis": "seen on screen",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "ground",
+   "title": "Ten ways to paint a day on the ground",
+   "question": "What do you paint, and how high is the eye? The first eight are rough pages without the right small type. The last two are the finished design with the camera somewhere else.",
+   "variants": [
+    {
+     "name": "Letters, eye at head height",
+     "img": "ground-letters.webp",
+     "verdict": "The idea is there at once. The number is wider than the screen.",
+     "chosen": false
+    },
+    {
+     "name": "This class as a solid block",
+     "img": "ground-blocks.webp",
+     "verdict": "You can’t miss it. It is a button.",
+     "chosen": false
+    },
+    {
+     "name": "Letters on a court, a wider lens",
+     "img": "ground-court.webp",
+     "verdict": "The whole number, the whole afternoon, a bit of both neighbours.",
+     "chosen": true
+    },
+    {
+     "name": "Solid blocks, higher up",
+     "img": "ground-open.webp",
+     "verdict": "Strong as a poster, too loud for every day.",
+     "chosen": false
+    },
+    {
+     "name": "Straight down, and close",
+     "img": "ground-overhead.webp",
+     "verdict": "Painted wall. You lose yourself.",
+     "chosen": false
+    },
+    {
+     "name": "Head far down, dark on pale",
+     "img": "ground-steep.webp",
+     "verdict": "A great picture of one room and nothing about the day.",
+     "chosen": false
+    },
+    {
+     "name": "Bold letters",
+     "img": "ground-bold.webp",
+     "verdict": "The paint gets heavy and the far rooms close up.",
+     "chosen": false
+    },
+    {
+     "name": "Tiles seen from above",
+     "img": "ground-tiles.webp",
+     "verdict": "It is a grid again.",
+     "chosen": false
+    },
+    {
+     "name": "Eye near the ground",
+     "img": "ground-horizon.webp",
+     "verdict": "Beautiful sky, unreadable afternoon. I kept it for the evening.",
+     "chosen": false
+    },
+    {
+     "name": "The whole week from high above",
+     "img": "ground-week.webp",
+     "verdict": "Not for the normal screen, but exactly right as the first frame and as the week.",
+     "chosen": false
+    }
+   ],
+   "finding": "The winner is a compromise of height, and two of the losers became places the camera goes to: the horizon for the evening, the view from above for the week."
+  },
+  {
+   "id": "colour",
+   "title": "Eleven grounds",
+   "question": "The same screen in eleven materials, in an earlier layout. Which one can you look at every day?",
+   "variants": [
+    {
+     "name": "Hard-court blue",
+     "img": "colour-blue.webp",
+     "verdict": "Calm, clear, and good with every sky.",
+     "chosen": true
+    },
+    {
+     "name": "Salt with blue paint",
+     "img": "colour-salt.webp",
+     "verdict": "The freshest. Too bright at night without a second set of colours.",
+     "chosen": false
+    },
+    {
+     "name": "Green blue",
+     "img": "colour-teal.webp",
+     "verdict": "My starting point. Fine, and a little expected.",
+     "chosen": false
+    },
+    {
+     "name": "Asphalt",
+     "img": "colour-asphalt.webp",
+     "verdict": "A dark app.",
+     "chosen": false
+    },
+    {
+     "name": "Asphalt with yellow paint",
+     "img": "colour-road.webp",
+     "verdict": "A road sign. Yellow on black looks like a warning.",
+     "chosen": false
+    },
+    {
+     "name": "Clay",
+     "img": "colour-clay.webp",
+     "verdict": "Warm in a small picture, tiring on a whole screen.",
+     "chosen": false
+    },
+    {
+     "name": "Grass",
+     "img": "colour-grass.webp",
+     "verdict": "A football pitch. The joke is over quickly.",
+     "chosen": false
+    },
+    {
+     "name": "Concrete",
+     "img": "colour-concrete.webp",
+     "verdict": "Good to read and a bit sad.",
+     "chosen": false
+    },
+    {
+     "name": "Running track",
+     "img": "colour-track.webp",
+     "verdict": "Everything looks urgent.",
+     "chosen": false
+    },
+    {
+     "name": "Warehouse yellow",
+     "img": "colour-yellow.webp",
+     "verdict": "Very much alive, and it shouts at eight in the morning.",
+     "chosen": false
+    },
+    {
+     "name": "Violet",
+     "img": "colour-violet.webp",
+     "verdict": "No ground is violet. You stop believing it.",
+     "chosen": false
+    }
+   ],
+   "finding": "The colour has to be believable as a ground. I had started with green blue out of habit and only saw it next to the other ten."
+  },
+  {
+   "id": "head",
+   "title": "How far the head is down",
+   "question": "I had set 47 degrees by feel. At the end I rendered four others to check it.",
+   "variants": [
+    {
+     "name": "12 degrees",
+     "img": "head-12.webp",
+     "verdict": "Sky. The afternoon is a pile.",
+     "chosen": false
+    },
+    {
+     "name": "30 degrees",
+     "img": "head-30.webp",
+     "verdict": "Close, but the small lines under the far rooms can’t be read.",
+     "chosen": false
+    },
+    {
+     "name": "47 degrees",
+     "img": "head-47.webp",
+     "verdict": "One big room, three rooms after it, all with their names.",
+     "chosen": true
+    },
+    {
+     "name": "62 degrees",
+     "img": "head-62.webp",
+     "verdict": "Only the next one is left, and it is cut.",
+     "chosen": false
+    },
+    {
+     "name": "85 degrees",
+     "img": "head-85.webp",
+     "verdict": "A wall.",
+     "chosen": false
+    }
+   ],
+   "finding": "It held. 30 and 62 both lose the small lines or the rest of the day."
+  },
+  {
+   "id": "length",
+   "title": "What fills the length of a class",
+   "question": "Does the length of the class need to be painted at all, and with what? Five answers at five past nine, with a lecture and a lab in view. Also rendered at the end.",
+   "variants": [
+    {
+     "name": "Letters as long as the class",
+     "img": "length-full.webp",
+     "verdict": "The lab is long because its number is long.",
+     "chosen": true
+    },
+    {
+     "name": "Same letters for all",
+     "img": "length-same.webp",
+     "verdict": "Nice numbers, and the lab looks like any lecture.",
+     "chosen": false
+    },
+    {
+     "name": "White fields",
+     "img": "length-zone.webp",
+     "verdict": "You see the fields first and the rooms second.",
+     "chosen": false
+    },
+    {
+     "name": "Number inside a field",
+     "img": "length-box.webp",
+     "verdict": "Correct, and it looks like a calendar app lying down.",
+     "chosen": false
+    },
+    {
+     "name": "Subjects instead of rooms",
+     "img": "length-names.webp",
+     "verdict": "“SE” and “CC” don’t tell you where to go.",
+     "chosen": false
+    }
+   ],
+   "finding": "The letters can carry the length alone. Every field I added made the numbers weaker."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "The flight down",
+   "before": "film-first-before.webp",
+   "after": "film-first-after.webp",
+   "what": "Round one at every 80 ms, and now at every 33 ms. The morning’s rooms no longer run through the sentence, and the neighbouring lanes step back."
+  },
+  {
+   "title": "Nine returns",
+   "before": "film-returns-before.webp",
+   "after": "film-returns-after.webp",
+   "what": "From the top: done, gap, holiday, lab, last class, late, lecture, morning, weekend. Now each one has its own direction."
+  },
+  {
+   "title": "The lab, first round and now",
+   "before": "first-round.webp",
+   "after": "colour-now.webp",
+   "what": "New ground, readable small lines, and the semester has its place."
+  },
+  {
+   "title": "Held sideways",
+   "before": "side-before.webp",
+   "after": "side-after.webp",
+   "what": "Republic Day, on a phone lying on its side. The day’s name was hidden behind the words."
+  },
+  {
+   "title": "Walking back to a class that is over",
+   "before": "past-before.webp",
+   "after": "past-after.webp",
+   "what": "The caption used to describe a class you couldn’t see."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Pull focus",
+   "img": "focus.webp",
+   "why": "Every room of the day on one spot, and your attention pulls the right one into focus. Near, by another designer, already has blurred rooms at a distance in time. Two of them would have been one too many.",
+   "promising": true
+  },
+  {
+   "name": "A lecture hall from above, every seat a minute",
+   "why": "The same height as my week from above, but you would have to count seats.",
+   "promising": true
+  },
+  {
+   "name": "Powers of ten, from the semester down to the minute",
+   "why": "Everybody’s first idea for this question.",
+   "promising": false
+  },
+  {
+   "name": "A whip pan from day to day",
+   "why": "What is left of it is the step to the next lane.",
+   "promising": false
+  },
+  {
+   "name": "The picture opening from a slit",
+   "why": "A title sequence. Nice once.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Green blue as the main colour",
+   "now": "Court blue, after looking at eleven"
+  },
+  {
+   "was": "A week grid with boxes",
+   "now": "The same ground from above. No boxes, only lane lines and letters"
+  },
+  {
+   "was": "A list of the next classes",
+   "now": "They are painted ahead of you"
+  },
+  {
+   "was": "Sky and a horizon as decoration",
+   "now": "Kept, but only when the day is over, so that it means something"
+  },
+  {
+   "was": "A progress bar for the class",
+   "now": "The line you stand on moves through the letters"
+  },
+  {
+   "was": "Night mode as the same page in black",
+   "now": "Kept close to that: the same ground at night, dimmed with the hour"
+  },
+  {
+   "was": "Small labels fading in after the flight",
+   "now": "The words are there from the first frame and stay where they are"
+  }
+ ],
+ "five": [
+  {
+   "decision": "The timetable is a ground you stand on",
+   "explored": "Ten ways to paint and look at it",
+   "found": "One height works for the day. Two others became the evening and the week"
+  },
+  {
+   "decision": "The opening is the way to the week and back",
+   "explored": "A strip after every change",
+   "found": "It only feels like one shot if the words don’t move at all"
+  },
+  {
+   "decision": "Long letters for long classes",
+   "explored": "Five ways to show the length",
+   "found": "Nothing else is needed"
+  },
+  {
+   "decision": "The colour of the ground",
+   "explored": "Eleven, in the real screen",
+   "found": "It has to be a colour you have seen on a ground"
+  },
+  {
+   "decision": "Which way you look is what kind of moment it is",
+   "explored": "Nine returns in three rounds",
+   "found": "Looking up says free time, looking down says class. Sideways is kept for the weekend"
+  }
+ ]
+}

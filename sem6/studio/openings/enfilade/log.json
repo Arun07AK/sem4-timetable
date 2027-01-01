@@ -1,0 +1,709 @@
+{
+ "decisions": [
+  {
+   "title": "Which idea gets built",
+   "level": "macro",
+   "problem": "The question was a single camera move that ends in the right room. I wrote down eleven ideas before drawing anything. These are the ones that came closest.",
+   "options": [
+    {
+     "name": "Zoom from the semester to the minute",
+     "note": "Everybody’s first answer to this question. Once you arrive there is nothing left to do with the camera"
+    },
+    {
+     "name": "Days receding in a tunnel",
+     "note": "It is Time Machine"
+    },
+    {
+     "name": "A lecture hall from above, every seat a minute",
+     "note": "A lovely picture that hides the room number"
+    },
+    {
+     "name": "A cut through the building, the camera tracking sideways",
+     "note": "Needs to know where the rooms are. We don’t, so it would be a made-up building"
+    },
+    {
+     "name": "A facade at night with your window lit",
+     "note": "Same problem, and it only works after dark"
+    },
+    {
+     "name": "Rooms with their doors open in a row",
+     "note": "The distance is time, and you can walk in it",
+     "img": "first-round.webp"
+    }
+   ],
+   "choice": "A row of rooms, one for every class and one for every gap, all with their doors on one axis.",
+   "why": "A student’s day really is a walk from room to room. The picture needs no explaining, and the same camera works for the opening and for getting around afterwards.",
+   "tradeoff": "You see about four rooms ahead, not the whole week at once. The wall of days has to do that job.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "How a room is drawn",
+   "level": "macro",
+   "problem": "Flat colour has to look like depth, with real type and no 3D engine.",
+   "options": [
+    {
+     "name": "Flat rectangles inside each other",
+     "note": "Looks like stacked cards",
+     "img": "door-01.webp"
+    },
+    {
+     "name": "Light falling through the door on to the floor",
+     "note": "The brightest shape on the screen is a floor with nothing on it",
+     "img": "door-02.webp"
+    },
+    {
+     "name": "Walls, floor and ceiling in perspective",
+     "note": "The lines run straight through the text",
+     "img": "door-09.webp"
+    },
+    {
+     "name": "Only the thickness of the wall around the door",
+     "note": "Enough for the eye, and the wall stays a clean page",
+     "img": "door-11.webp"
+    }
+   ],
+   "choice": "The thickness of the wall is the only drawn depth: an edge of 4.5 percent around the door, darker on the near side, lighter on top.",
+   "why": "You read it as an opening straight away, and there is nothing behind the words.",
+   "tradeoff": "It is a quiet effect. In a small screenshot somebody could take it for a frame.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Where the door stands",
+   "level": "macro",
+   "problem": "The place of the door decides what you see of the rooms behind it.",
+   "options": [
+    {
+     "name": "In the middle",
+     "note": "Symmetrical and a bit solemn, like a corridor in a game",
+     "img": "place-centre.webp"
+    },
+    {
+     "name": "One third from the right",
+     "note": "Words on the left, distance on the right",
+     "img": "place-third.webp"
+    },
+    {
+     "name": "At the right edge",
+     "note": "The far rooms get cut off",
+     "img": "place-edge.webp"
+    },
+    {
+     "name": "On the left",
+     "note": "The door stands under the words and both fight for the same corner",
+     "img": "place-left.webp"
+    },
+    {
+     "name": "Hanging in the wall",
+     "note": "It becomes a picture or a window. You can’t walk through it",
+     "img": "place-window.webp"
+    }
+   ],
+   "choice": "The vanishing point is two thirds across and close to the floor, and every door of the day lies on it.",
+   "why": "Your thumb is already on the door, and the big room number has the whole top left to itself.",
+   "tradeoff": "Nothing balances it on the left below the text. I left that wall empty on purpose.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What a colour means",
+   "level": "macro",
+   "problem": "There are six weekdays, about six rooms in a day, and a limited number of colours a person can learn.",
+   "options": [
+    {
+     "name": "One colour for the whole building",
+     "note": "The wall of days turns into wallpaper",
+     "img": "hue-one.webp"
+    },
+    {
+     "name": "No colour",
+     "note": "Clear, and nobody would open it twice",
+     "img": "hue-grey.webp"
+    },
+    {
+     "name": "A colour for the hour",
+     "note": "Every day looks the same from outside",
+     "img": "hue-hour.webp"
+    },
+    {
+     "name": "Pale mornings, deep evenings",
+     "note": "Then you start in white rooms and end in the dark, and white rooms don’t show a door",
+     "img": "hue-turn.webp"
+    },
+    {
+     "name": "A colour for the weekday, deep to pale through the day",
+     "note": "Two facts in one colour",
+     "img": "hue-week.webp"
+    }
+   ],
+   "choice": "Monday blue, Tuesday sea green, Wednesday plum, Thursday rust, Friday olive, a working Saturday violet. Inside a day the walls go from deep in the morning to pale at the last class.",
+   "why": "You know it is Thursday before you read anything, and a pale room means you are nearly done.",
+   "tradeoff": "Thursday brown and Friday olive will not be everybody’s favourite days.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Should every weekday have its own colour, or should the whole building be one colour you like?"
+  },
+  {
+   "title": "What is big in a gap",
+   "level": "macro",
+   "problem": "Between two classes there are two answers: how long you are free, and where you go next.",
+   "options": [
+    {
+     "name": "The time, with the next room on its door",
+     "note": "This room is the gap, so its name is the time you have",
+     "img": "gap-time.webp"
+    },
+    {
+     "name": "The next room, with the time under it",
+     "note": "The room number is on the screen twice, once on the wall and once on the door",
+     "img": "gap-room.webp"
+    }
+   ],
+   "choice": "55 min on the wall, LT401 on the door.",
+   "why": "The next room is still the second biggest thing on the screen, and it is on the door you would go through.",
+   "tradeoff": "If you only ever want the room, it is one size smaller than it could be.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "In a free hour, should the biggest thing be how long you have, or where you go next?"
+  },
+  {
+   "title": "The next door grows with the clock",
+   "level": "macro",
+   "problem": "The minutes left needed a shape of their own, without a ring or a bar.",
+   "options": [
+    {
+     "name": "35 minutes left",
+     "note": "The door is still a few steps away",
+     "img": "door-now.webp"
+    },
+    {
+     "name": "8 minutes left",
+     "note": "The door is as large as it gets",
+     "img": "state-soon.webp"
+    }
+   ],
+   "choice": "You move towards the door through the whole class, and at the end of it you go through. A longer class is a deeper room, so its door starts further away.",
+   "why": "Opening the page twice in one lab shows two different pictures, and the difference is the time that went by.",
+   "tradeoff": "The change in any one minute is too small to see. It tells you roughly, and the words tell you exactly.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How the first visit moves",
+   "level": "macro",
+   "problem": "It has to start with everything and end with one room, in about a second.",
+   "options": [
+    {
+     "name": "Wall, a stop at today’s door, then in",
+     "note": "The first version. The stop made it two animations",
+     "img": "film-first-before.webp"
+    },
+    {
+     "name": "One movement with no stop",
+     "note": "Only the weight changes: slower past the wall, then a pull, then it settles",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "The walk starts after 40 ms. A second, longer pull towards L104 takes over after 260 ms, while the first is still moving, so the speed never drops to zero.",
+   "why": "It feels like one person walking, and you get to see the other days of the month on the way past.",
+   "tradeoff": "You pass two rooms quickly enough that you can’t read everything in them.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How you walk",
+   "level": "macro",
+   "problem": "A camera you can hold is a promise. It has to be right under the finger.",
+   "options": [],
+   "choice": "The camera follows the finger, and when you let go it goes on to the room your throw would reach. Drag up walks on, drag down walks back. Tapping a door, the arrow keys and the mouse wheel do the same. Sideways goes through the wall to the next day.",
+   "why": "You are never between rooms when you look at the screen, and there is always a way that isn’t a gesture.",
+   "tradeoff": "Nothing on the screen tells you that you can drag. The door is the hint, and tapping it works.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Type",
+   "level": "medium",
+   "problem": "Room numbers are the picture here, so their shapes matter more than usual.",
+   "options": [
+    {
+     "name": "Sixteen settings of nine typefaces",
+     "note": "Put side by side with the real room numbers",
+     "img": "type.webp"
+    },
+    {
+     "name": "Old-style figures",
+     "note": "The first drawings had them, and L104 looked like letters instead of a number",
+     "img": "door-01.webp"
+    },
+    {
+     "name": "Ysabeau, light, with full-height figures",
+     "note": "Thin strokes that open up at large sizes",
+     "img": "door-now.webp"
+    }
+   ],
+   "choice": "Ysabeau at weight 290 for the room, 560 for the small text. 17 KB.",
+   "why": "Thin letters let the wall stay a wall. It has enough warmth not to look like a sign system.",
+   "tradeoff": "It is thin. That is why the small text is nearly twice as heavy.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Sharp letters at every distance",
+   "level": "medium",
+   "problem": "Scaling a layer with text on it goes blurry, and redrawing text costs time in every frame.",
+   "options": [],
+   "choice": "One canvas. Room numbers and names are drawn from the letter shapes at the size of each frame.",
+   "why": "A room number eight doors away is as crisp as the one in front of you.",
+   "tradeoff": "The words have to be written a second time for screen readers.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "On a laptop",
+   "level": "medium",
+   "problem": "A wide screen must not be a phone in the middle, and a door must not become a garage.",
+   "options": [
+    {
+     "name": "A wide wall with a tall door",
+     "note": "The room you are in is the whole screen. The next one keeps the shape of a door and widens as you go through",
+     "img": "desktop.webp"
+    }
+   ],
+   "choice": "The words stay top left, the door stands at three quarters of the width, and everything else goes into one line at the bottom.",
+   "why": "The empty wall in between is what makes it look like a room.",
+   "tradeoff": "A lot of it is empty. That is a lot of green on a Tuesday.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "When a room’s small text appears",
+   "level": "medium",
+   "problem": "Names and times in the far rooms were grey dust.",
+   "options": [
+    {
+     "name": "Always draw everything",
+     "note": "The early drawings did. It is dirt around the vanishing point",
+     "img": "door-07.webp"
+    },
+    {
+     "name": "Draw a line only when it is big enough to read",
+     "note": "Far rooms have a number, near rooms have a name and a time"
+    }
+   ],
+   "choice": "A line fades in when its letters would be readable, and not before.",
+   "why": "Walking closer gives you more information, which is what walking closer is for.",
+   "tradeoff": "In L104 you can see that LT401 comes up three times, but not yet for which subject.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The name of the semester",
+   "level": "medium",
+   "problem": "Semester 6 has to be readable on the settled screen without becoming part of the opening.",
+   "options": [
+    {
+     "name": "One line with the date, the sample and the days",
+     "note": "The first layout. There was no room left for the name, and the line ran across the door",
+     "img": "first-round.webp"
+    },
+    {
+     "name": "Two lines in the bottom corners",
+     "note": "A full finger’s height for each of the four",
+     "img": "door-now.webp"
+    }
+   ],
+   "choice": "“Semester 6, 3Q11” bottom left, above the date. “Sample classes” bottom right, above “All days”. All four wait until the camera has nearly stopped.",
+   "why": "The opening stays clean, and the facts are there when you look for them.",
+   "tradeoff": "Four small texts in the corners. That is the most this screen can take.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Telling people the classes are a sample",
+   "level": "medium",
+   "problem": "It has to be honest without spoiling every screen.",
+   "options": [],
+   "choice": "“Sample classes” is always on the screen. Tap it and the whole explanation stands on the wall until you tap again.",
+   "why": "You can’t miss it, and it doesn’t come between you and the room number.",
+   "tradeoff": "Somebody who never taps it only knows that it is a sample, not why.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "All the days on one wall",
+   "level": "medium",
+   "problem": "Other days and other weeks need a place, and it should be one you have already seen.",
+   "options": [
+    {
+     "name": "The wall from the first frame",
+     "note": "You step back out of the day and there it is",
+     "img": "wall.webp"
+    }
+   ],
+   "choice": "“All days” walks you back to the wall from the opening. Swipe it for other weeks, tap a door to go in. Days that are over are faded, days off are blank wall.",
+   "why": "The opening has already taught you where the days are.",
+   "tradeoff": "It shows which days are long, but not what is in them at eleven.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How you leave at the end of the day",
+   "level": "medium",
+   "problem": "After the last class the site should let go of you.",
+   "options": [
+    {
+     "name": "Outside in the dark, with tomorrow’s door at the far end",
+     "note": "What is there now",
+     "img": "state-done.webp"
+    }
+   ],
+   "choice": "“Done” on a dark wall. Tomorrow’s first rooms are already visible, small and low.",
+   "why": "You see that you are free and when it starts again, in one picture.",
+   "tradeoff": "There is no way to see today’s rooms from here except walking back into them.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "The door on a small phone",
+   "level": "small",
+   "problem": "At 360 by 640 the grown door touched the third line of text.",
+   "options": [],
+   "choice": "The door may take up at most 62 percent of the height, less on short screens.",
+   "why": "The text never touches the door, at any minute of the class.",
+   "tradeoff": "On a small phone the last ten minutes look a bit like the ten before.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A new minute must not interrupt",
+   "level": "small",
+   "problem": "If the minute changed during the opening, the camera jumped to the end. I found it because a picture of the first frame came out as the last one.",
+   "options": [
+    {
+     "name": "Set the new position at once",
+     "note": "Cuts the walk short once in every sixty seconds or so"
+    },
+    {
+     "name": "Give the moving camera its new target",
+     "note": "The walk bends a little and goes on"
+    }
+   ],
+   "choice": "While the camera is moving, a new minute only moves its target.",
+   "why": "You will never see it, which is the point.",
+   "tradeoff": "None that I know of.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The dates under the last row",
+   "level": "small",
+   "problem": "On an ordinary phone the last week on the wall lost its dates behind the small text at the bottom.",
+   "options": [
+    {
+     "name": "Doors 82 percent of their column",
+     "note": "Dates cut off",
+     "img": "wall-before.webp"
+    },
+    {
+     "name": "Doors 78 percent of their column",
+     "note": "Four whole weeks with their dates",
+     "img": "wall.webp"
+    }
+   ],
+   "choice": "78 percent, and two pixels less between the rows.",
+   "why": "The very first frame of the site now ends properly.",
+   "tradeoff": "The doors are 3 pixels narrower.",
+   "basis": "seen on screen",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "door",
+   "title": "Twelve ways to draw a room you can see through",
+   "question": "What is the least you have to draw before a flat screen looks like a row of rooms? The first six are rough, the other six were made after looking at them.",
+   "variants": [
+    {
+     "name": "Flat rooms inside each other",
+     "img": "door-01.webp",
+     "verdict": "Could be stacked cards. And the old-style figures turn L104 into a word.",
+     "chosen": false
+    },
+    {
+     "name": "Light on the floor",
+     "img": "door-02.webp",
+     "verdict": "The first one that felt like a place. But the eye goes to the floor.",
+     "chosen": false
+    },
+    {
+     "name": "Doors running off the edge",
+     "img": "door-03.webp",
+     "verdict": "Good tension, and you can’t read the next room.",
+     "chosen": false
+    },
+    {
+     "name": "A corridor seen straight on",
+     "img": "door-04.webp",
+     "verdict": "The names are cut by the doors in front. It looks like a game.",
+     "chosen": false
+    },
+    {
+     "name": "Colour alone",
+     "img": "door-05.webp",
+     "verdict": "The warmest of them all. It is a painting of squares, not a place to go.",
+     "chosen": false
+    },
+    {
+     "name": "From light into dark",
+     "img": "door-06.webp",
+     "verdict": "The end of the day looks like a cellar.",
+     "chosen": false
+    },
+    {
+     "name": "One vanishing point, nothing else",
+     "img": "door-07.webp",
+     "verdict": "Better proportions did more than any effect. This became the base.",
+     "chosen": false
+    },
+    {
+     "name": "With a floor",
+     "img": "door-08.webp",
+     "verdict": "The floor is hardly visible and still pulls at the lower edge.",
+     "chosen": false
+    },
+    {
+     "name": "All four walls",
+     "img": "door-09.webp",
+     "verdict": "Diagonals run through the headline.",
+     "chosen": false
+    },
+    {
+     "name": "Light on the floor, again",
+     "img": "door-10.webp",
+     "verdict": "Nice on one screen, restless as soon as the camera moves.",
+     "chosen": false
+    },
+    {
+     "name": "Only the thickness of the wall",
+     "img": "door-11.webp",
+     "verdict": "You believe the opening, and the wall stays empty for the words.",
+     "chosen": true
+    },
+    {
+     "name": "Floor in one dark colour",
+     "img": "door-12.webp",
+     "verdict": "Heavy, and it says nothing the wall doesn’t.",
+     "chosen": false
+    }
+   ],
+   "finding": "Proportion came first and effects last. With the door in the right place and a single vanishing point, a thin edge of wall is enough."
+  },
+  {
+   "id": "place",
+   "title": "Five places for the door",
+   "question": "Does the door have to be where I put it? I rendered the other four at the end, to test a choice I had already made.",
+   "variants": [
+    {
+     "name": "In the middle",
+     "img": "place-centre.webp",
+     "verdict": "Calm, and a little like a church.",
+     "chosen": false
+    },
+    {
+     "name": "One third from the right",
+     "img": "place-third.webp",
+     "verdict": "The words and the distance each have their own side.",
+     "chosen": true
+    },
+    {
+     "name": "At the right edge",
+     "img": "place-edge.webp",
+     "verdict": "The rooms after the next one are gone.",
+     "chosen": false
+    },
+    {
+     "name": "On the left",
+     "img": "place-left.webp",
+     "verdict": "The door crowds the words.",
+     "chosen": false
+    },
+    {
+     "name": "Hanging in the wall",
+     "img": "place-window.webp",
+     "verdict": "Now it is a window.",
+     "chosen": false
+    }
+   ],
+   "finding": "It held. The middle is the only other one that works, and it loses the quiet side for the text."
+  },
+  {
+   "id": "hue",
+   "title": "Five meanings for colour, on the wall of days",
+   "question": "What should colour tell you before you read anything? Also rendered at the end, in the real first frame.",
+   "variants": [
+    {
+     "name": "Every weekday its own",
+     "img": "hue-week.webp",
+     "verdict": "You find Thursday without reading.",
+     "chosen": true
+    },
+    {
+     "name": "One colour",
+     "img": "hue-one.webp",
+     "verdict": "Handsome, and every day is the same day.",
+     "chosen": false
+    },
+    {
+     "name": "None",
+     "img": "hue-grey.webp",
+     "verdict": "Proves that the drawing works without colour.",
+     "chosen": false
+    },
+    {
+     "name": "The hour of the day",
+     "img": "hue-hour.webp",
+     "verdict": "All the doors start in the same blue, so the wall says nothing.",
+     "chosen": false
+    },
+    {
+     "name": "Pale to deep",
+     "img": "hue-turn.webp",
+     "verdict": "Pretty like sweets. The doors lose their weight.",
+     "chosen": false
+    }
+   ],
+   "finding": "The wall of days needs the weekday colours more than the rooms do. Inside a day, two or three steps of one colour are enough."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "One walk instead of two",
+   "before": "film-first-before.webp",
+   "after": "film-first-after.webp",
+   "what": "The first strip is from round one, the second is the finished one at every 33 ms. The word Tuesday no longer overlaps the wall, and the camera doesn’t slow down at the door."
+  },
+  {
+   "title": "Coming back says what kind of moment it is",
+   "before": "film-returns-before.webp",
+   "after": "film-returns-after.webp",
+   "what": "From the top: done, gap, holiday, lab, last class, late, lecture, morning, weekend. In the first round a gap and a lab had the same walk, and Saturday only zoomed. Now the gap steps back and Saturday goes along the outside."
+  },
+  {
+   "title": "The lab, first round and now",
+   "before": "first-round.webp",
+   "after": "door-now.webp",
+   "what": "Deeper colour, clearer steps from room to room, and the text at the bottom no longer runs across the door."
+  },
+  {
+   "title": "The wall got its dates back",
+   "before": "wall-before.webp",
+   "after": "wall.webp",
+   "what": "Slightly smaller doors, and the last week is complete."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Powers of ten, from the semester down to the minute",
+   "why": "The first idea everybody has for this question. I wrote it down to get rid of it.",
+   "promising": false
+  },
+  {
+   "name": "Days receding like Time Machine",
+   "why": "It has been done, and the days behind today are only decoration.",
+   "promising": false
+  },
+  {
+   "name": "A lecture hall from above, every seat a minute",
+   "why": "The best picture of the ones I didn’t build. The room number would have been an afterthought.",
+   "promising": true
+  },
+  {
+   "name": "The room stays still while the world behind it stretches",
+   "why": "The dolly zoom from Vertigo. It makes people dizzy, which is what it was invented for.",
+   "promising": false
+  },
+  {
+   "name": "A sideways shot through a cut-open building",
+   "why": "We know the room numbers but not the building. I didn’t want to invent one.",
+   "promising": true
+  },
+  {
+   "name": "A dark facade with your window lit, like Rear Window",
+   "why": "Only makes sense at night, and the student would be looking in from outside.",
+   "promising": false
+  },
+  {
+   "name": "A whip pan from day to day",
+   "why": "A cut in disguise. What is left of it is the push through the wall to the next day.",
+   "promising": false
+  },
+  {
+   "name": "The picture opening from a slit",
+   "why": "A title sequence. Nice once.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "A list of the day under the current class",
+   "now": "Gone. The day is the row of rooms"
+  },
+  {
+   "was": "Weekday tabs",
+   "now": "The wall of doors you already saw in the opening"
+  },
+  {
+   "was": "Cards with rounded corners",
+   "now": "Walls with square corners, because doors have them"
+  },
+  {
+   "was": "A shadow to show depth",
+   "now": "The thickness of the wall, in four flat colours"
+  },
+  {
+   "was": "Cream paper and a dark green",
+   "now": "Both showed up in the first six drawings. The light wall is now a cool grey and the rooms have stronger colours"
+  },
+  {
+   "was": "A progress ring for the minutes left",
+   "now": "The distance to the door"
+  },
+  {
+   "was": "Text fading in at the end of the opening",
+   "now": "The text is on the wall all the time and you walk up to it. Only the four small texts at the bottom fade"
+  },
+  {
+   "was": "Night mode as the same page in black",
+   "now": "It is dark outside the building. The rooms keep their colours and get a little deeper"
+  }
+ ],
+ "five": [
+  {
+   "decision": "What you see is a room, not a picture of one",
+   "explored": "Twelve drawings",
+   "found": "The edge of the wall is enough"
+  },
+  {
+   "decision": "The opening and the navigation are one movement",
+   "explored": "A first version with a stop, and a strip after every change",
+   "found": "The stop was what made it feel made by a machine"
+  },
+  {
+   "decision": "Where the door stands",
+   "explored": "Five places",
+   "found": "The empty wall on the left is what makes the distance on the right"
+  },
+  {
+   "decision": "Colour tells you the weekday and the hour",
+   "explored": "Five meanings on the wall of days",
+   "found": "The wall needs it more than the rooms"
+  },
+  {
+   "decision": "Each kind of moment has its own walk",
+   "explored": "Nine returns, drawn as strips in three rounds",
+   "found": "The direction matters more than the speed. A step back says free time better than a slow step forward"
+  }
+ ]
+}

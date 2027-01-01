@@ -1,0 +1,1 @@
+anek.woff2: Anek Latin, Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek). SIL Open Font License 1.1, https://scripts.sil.org/OFL. Subset to the characters used. The letter outlines in glyphs.js come from the same font.

@@ -1,0 +1,44 @@
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+:root { --ground: #d6dddf; --ink: #262b2e; --soft: #5d676c; --body: #e4b04a; --on: #2a2013; color-scheme: light; }
+:root[data-sky=dusk] { --ground: #dcd9df; --ink: #2b2831; --soft: #66616f; }
+:root[data-sky=night] { --ground: #1b222c; --ink: #dfe4e8; --soft: #929ca6; --body: #d9a640; --on: #1f180d; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--ground); }
+body { position: fixed; inset: 0; color: var(--ink); font: 500 16px/1.3 Archivo, 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+header { position: absolute; z-index: 1; left: 24px; right: 24px; top: calc(env(safe-area-inset-top) + 22px); display: flex; justify-content: space-between; align-items: flex-start; font-size: 16px; pointer-events: none; }
+h1 { font: inherit; font-weight: 600; }
+#note, #now { pointer-events: auto; margin: -12px; padding: 12px; }
+#note { color: var(--soft); }
+#now { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+#now[hidden], header:has(#now:not([hidden])) #note { display: none; }
+#about { position: absolute; z-index: 1; left: 24px; right: 24px; max-width: 420px; font-size: 16px; line-height: 21px; padding-bottom: 16px; clip-path: inset(0 0 100% 0); pointer-events: none; }
+#body { position: absolute; z-index: 2; inset: 0; background: var(--body); color: var(--on); outline: none; }
+.word { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1; letter-spacing: -.015em; font-weight: 760; pointer-events: none; transform-origin: 0 0; }
+.cap { position: absolute; left: 0; top: 0; width: max-content; max-width: calc(100vw - 64px); font-size: 22px; line-height: 27px; letter-spacing: -.003em; pointer-events: none; transform-origin: 0 0; }
+.cap > * { display: block; font-weight: 500; font-style: normal; }
+.cap b { font-weight: 640; }
+.cap em { opacity: .72; font-size: 18px; }
+#list { position: absolute; z-index: 1; left: 0; right: 0; overflow: hidden; }
+#roll { position: absolute; left: 0; right: 0; top: 0; }
+#roll h2 { position: absolute; left: 24px; font-size: 16px; font-weight: 640; line-height: 30px; }
+#roll p { position: absolute; left: 24px; line-height: 30px; }
+#roll button { position: absolute; left: 24px; right: 24px; height: 30px; line-height: 30px; display: grid; grid-template-columns: 56px 1fr auto; white-space: nowrap; }
+#roll button span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; padding-right: 12px; }
+#roll .all { grid-column: 1 / -1; }
+#roll .past { color: var(--soft); }
+#roll .on { font-weight: 700; }
+#floor { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+#line { position: absolute; left: 0; right: 0; height: 2.5px; background: var(--ink); }
+#tick { position: absolute; left: 0; top: 0; width: 3px; height: 13px; background: var(--ink); }
+.m { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 15px; line-height: 20px; }
+.m b { font-weight: 640; display: block; } .m span { display: block; } .m.past { color: var(--soft); }
+#days { position: absolute; z-index: 1; left: 12px; right: 12px; display: flex; justify-content: space-between; }
+#days button { min-width: 52px; height: 48px; padding: 0 12px; text-align: center; color: var(--soft); }
+#days button.on { color: var(--ink); font-weight: 700; }
+#say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-height: 700px) { .cap { font-size: 19px; line-height: 24px; } .cap em { font-size: 16px; } header { top: calc(env(safe-area-inset-top) + 16px); } #roll h2, #roll p, #roll button { line-height: 27px; } }
+@media (min-width: 900px) { .cap { max-width: 480px; } #days { display: none; } #roll button { left: 0; grid-template-columns: 52px 1fr; } #roll h2, #roll p { left: 0; } header { left: 48px; right: 48px; } #about { left: 48px; max-width: 560px; } }
+h1 span, h1 small { display: block; }
+h1 small { font-size: inherit; font-weight: 400; color: var(--soft); line-height: 1.35; }

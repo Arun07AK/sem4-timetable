@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--head-->
+<script>{ // night or day, before the first paint
+const q = new URLSearchParams(location.search).get('at'), m = /T(\d\d):(\d\d)/.exec(q || ''), n = new Date(Date.now() + 198e5), k = q ? (m ? +m[1] * 60 + +m[2] : 0) : n.getUTCHours() * 60 + n.getUTCMinutes();
+document.documentElement.dataset.sky = k < 330 || k >= 1125 ? 'night' : k >= 990 ? 'dusk' : 'day'; }</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas><canvas id="d" aria-hidden="true"></canvas>
+<header><h1><span id="date"></span><small id="term"></small></h1><button id="note" aria-expanded="false"></button><button id="now" hidden>Back to now</button></header>
+<main id="stage" tabindex="0" role="group" aria-roledescription="timetable"></main>
+<nav id="rows" aria-label="Days"></nav>
+<p id="about" hidden></p>
+<p id="say" aria-live="polite"></p>
+<!--script-->
+</body>
+</html>

@@ -1,0 +1,841 @@
+{
+ "decisions": [
+  {
+   "title": "What one leaf stands for",
+   "level": "macro",
+   "problem": "The block can hold one leaf for each date, or one for each class. It decides what lifting the paper shows you.",
+   "options": [
+    {
+     "name": "One leaf for each class",
+     "note": "About 350 leaves. The top leaf is always the class that is on and the print never has to change, but lifting it shows the next class, which is already printed further down the same screen."
+    },
+    {
+     "name": "One leaf for each date, with a small stack of class slips on it",
+     "note": "Two stacks and two kinds of pull on one screen. Too much to learn for something opened half asleep."
+    }
+   ],
+   "choice": "One leaf for each date, January 4 to May 26.",
+   "why": "Lifting the paper then answers the one thing today's leaf cannot tell you: what is first tomorrow.",
+   "tradeoff": "The print has to change when a class ends, which real paper cannot do. That led to the ink rule.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Which is louder, the date or the room",
+   "level": "macro",
+   "problem": "A tear-off calendar is a huge date. A student walking to class needs a room. Both want the same place.",
+   "options": [
+    {
+     "name": "Date in solid ink",
+     "note": "Looks most like a calendar. You read 12 first, and you already know it is the 12th.",
+     "img": "ask-date-ink.webp"
+    },
+    {
+     "name": "Date in red",
+     "note": "The colour of the real thing. It uses up red, so a holiday no longer stands out.",
+     "img": "num-red.webp"
+    },
+    {
+     "name": "Date pressed in without ink",
+     "note": "What is built.",
+     "img": "lab-r6.webp"
+    }
+   ],
+   "choice": "An ordinary date is pressed into the paper with no ink. The room is 68 px tall on a 390 px phone and is the darkest thing on the leaf.",
+   "why": "The date can be enormous and the room is still read first.",
+   "tradeoff": "The date is faint. In bright sun you may have to read it from the small line at the top.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Should the big date be pressed into the paper, or printed in ink like a real calendar?"
+  },
+  {
+   "title": "Ink is what is left of the day",
+   "level": "macro",
+   "problem": "A printed leaf has to show which classes are over, without ticks, badges or a line for now.",
+   "options": [
+    {
+     "name": "Finished classes in paler ink",
+     "note": "Easier to look back at. Now there are three greys on the leaf and the eye has to sort them.",
+     "img": "ask-finished-pale.webp"
+    },
+    {
+     "name": "Finished classes lose their ink and keep the mark of the press",
+     "note": "What is built.",
+     "img": "lab-r6.webp"
+    }
+   ],
+   "choice": "When a class ends its line loses all its ink. The pressed shape stays, at about 1.3 to 1 against the paper.",
+   "why": "At a glance, whatever is dark is still to come. Nothing has to be explained.",
+   "tradeoff": "What is over is hard to read on purpose. Tap a finished class and it comes back large, in the pale ink.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "When a class is over, should only its dent stay in the paper, or should it stay readable in pale ink?"
+  },
+  {
+   "title": "How the minutes left are shown",
+   "level": "macro",
+   "problem": "How long have I got is the second question after where am I going.",
+   "options": [
+    {
+     "name": "Words only",
+     "note": "Calm, and you have to read to know.",
+     "img": "left-words.webp"
+    },
+    {
+     "name": "Ink leaves from the left",
+     "note": "Reads as a loading bar laid over letters.",
+     "img": "left-wipe.webp"
+    },
+    {
+     "name": "A rule under the room",
+     "note": "Clear, and it is the progress bar every app has.",
+     "img": "left-rule.webp"
+    },
+    {
+     "name": "The date drains through the day",
+     "note": "Shows the day, not the class. Nobody asked how much of Tuesday is left.",
+     "img": "left-date.webp"
+    },
+    {
+     "name": "The minutes as the big thing",
+     "note": "Best if you only want the time. The room became small print.",
+     "img": "left-minutes.webp"
+    }
+   ],
+   "choice": "The ink in the room number runs down from the top as the class goes on, next to the words \"35 min left, till 11:20\". The drained part is 54% ink.",
+   "why": "You see half gone without reading. The words are there for the exact answer.",
+   "tradeoff": "For the last few minutes the number is mostly grey. It is still the largest thing on the leaf, at about 3 to 1.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What the leaf does when the last class is over",
+   "level": "macro",
+   "problem": "At 7:30 in the evening today has nothing left to say, and the useful answer is on the next leaf.",
+   "options": [
+    {
+     "name": "Today stays flat",
+     "note": "Honest and empty. Tomorrow is a pull away.",
+     "img": "ask-done-stays.webp"
+    },
+    {
+     "name": "Today rolls over by itself",
+     "note": "What is built.",
+     "img": "done-r6.webp"
+    }
+   ],
+   "choice": "The finished leaf lifts and rests half rolled, and tomorrow's first room stands right under the roll. It tears off at midnight.",
+   "why": "The evening question is when do I have to be up. It is answered with no tap.",
+   "tradeoff": "For a second you can take tomorrow's room for today's. The line under it starts with \"Tomorrow\" for that reason.",
+   "basis": "usability",
+   "askAK": true,
+   "ask": "In the evening, should today's leaf roll over by itself to show tomorrow, or wait for you to lift it?"
+  },
+  {
+   "title": "What earns ink in the date",
+   "level": "macro",
+   "problem": "If most dates have no ink, the ones that do can mean something.",
+   "options": [],
+   "choice": "Pressed on an ordinary day, red on a holiday or a Sunday, solid during exams, outlined on a Saturday that runs another day's classes.",
+   "why": "In the week view you can find the holiday and the odd Saturday before reading a word.",
+   "tradeoff": "Nobody is told what the outline means. The leaf also says \"Runs Monday's classes\".",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The word on the back",
+   "level": "small",
+   "problem": "When you lift a leaf you see its back. It could be blank.",
+   "options": [
+    {
+     "name": "कल on the front, large",
+     "note": "One of the twelve compositions. The best looking type of the twelve, on the least useful word.",
+     "img": "comp-12-one-script.webp"
+    }
+   ],
+   "choice": "कल is printed once, on the back of every leaf. It means both yesterday and tomorrow, which is what a turning leaf is between.",
+   "why": "It is a small thing you find by using it. It is the only other script on the site.",
+   "tradeoff": "Someone who does not read Hindi gets a nice shape and no meaning.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "How many red lines in the edge of the block",
+   "level": "small",
+   "problem": "Each day left is one sheet in the edge. Marking days off in red is how real blocks do it.",
+   "options": [
+    {
+     "name": "Sundays and holidays red",
+     "note": "A red stripe every seventh sheet. The edge looked like a flag.",
+     "img": "r2-lab.webp"
+    }
+   ],
+   "choice": "Only the 8 holidays are red. Exam days are a grey band. Every sheet is .34 px, so the block is 49 px thick in January and nearly gone in May.",
+   "why": "You can count the holidays still to come, and see the semester get thinner.",
+   "tradeoff": "Sundays can no longer be found by looking at the edge.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The colour behind the paper",
+   "level": "macro",
+   "problem": "The board decides the mood more than anything printed on the leaf.",
+   "options": [
+    {
+     "name": "Mist",
+     "note": "Calm, a little lifeless.",
+     "img": "board-mist.webp"
+    },
+    {
+     "name": "Paper on paper",
+     "note": "Quiet. The block stops being an object.",
+     "img": "board-tonal.webp"
+    },
+    {
+     "name": "Night blue",
+     "note": "Rich at night, heavy at 8 in the morning.",
+     "img": "board-night.webp"
+    },
+    {
+     "name": "Pine",
+     "note": "Handsome, and it turns the whites yellow.",
+     "img": "board-pine.webp"
+    },
+    {
+     "name": "Rose",
+     "note": "Warm. Fights with the red of a holiday.",
+     "img": "board-rose.webp"
+    },
+    {
+     "name": "Sky",
+     "note": "Light and a bit sweet.",
+     "img": "board-sky.webp"
+    }
+   ],
+   "choice": "A blue-grey like a painted wall, #8fa5ad by day, under cool white paper #eef0ef with blue-black ink #172a3c.",
+   "why": "The paper is the lightest thing on the screen and the red of a holiday has nothing to compete with.",
+   "tradeoff": "It is not a colour you would call fun.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "The light in the room follows the day",
+   "level": "small",
+   "problem": "The site is opened from 7 in the morning to after midnight. One brightness is wrong for most of that.",
+   "options": [],
+   "choice": "The light is low in the morning, full by day, a lamp after sunset and nearly off after 11. Sunrise and sunset are worked out for Patiala.",
+   "why": "In bed the paper is dim, and nobody had to choose it.",
+   "tradeoff": "Someone who wants a bright page at midnight cannot have one.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The pressed date needed light, not darker lines",
+   "level": "small",
+   "problem": "The first pressed date was two thin lines. On a phone it was nearly gone.",
+   "options": [
+    {
+     "name": "Thin lit edges only",
+     "note": "The number reads as a scratch.",
+     "img": "lab-r4.webp"
+    }
+   ],
+   "choice": "The floor of the dent now gets a little less light and the wall nearest the lamp throws a shadow into it.",
+   "why": "The 12 can be read at arm's length and still has no ink in it.",
+   "tradeoff": "A little more drawing work on every frame that moves. Nothing when it is still.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Which letters",
+   "level": "macro",
+   "problem": "The room number has to be a pleasure to look at every day and the small lines have to be read while walking.",
+   "options": [],
+   "choice": "Rozha One for the date, the room and the few large words. Anek Latin for the rest. Picked from a sheet of 30 typefaces. Both are Indian designs and together they are 33 KB.",
+   "why": "The fat and thin of Rozha is what makes the ink running out visible. Anek keeps its figures clear at 15 px.",
+   "tradeoff": "Rozha has only one weight and its thin lines get very thin below about 30 px, so the holiday names in the week, at 19 px, are about as small as it can go.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "How you say which section you are in",
+   "level": "macro",
+   "problem": "The first screen should not be a form.",
+   "options": [],
+   "choice": "The cover of the block asks \"Which section are you in?\" and shows 3Q and three digits. Tap 1, then 1 to 5. On a laptop, type them.",
+   "why": "Two taps, no menu, no button to confirm. The digits you tap become the section printed on your cover.",
+   "tradeoff": "You see three digits first, not fifteen sections, so a wrong first tap needs a step back. I did not draw another version of this.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Electives are asked where they happen",
+   "level": "small",
+   "problem": "Nobody remembers course codes on the first visit.",
+   "options": [],
+   "choice": "The timetable opens at once. An elective slot that is not chosen says \"Which?\" in place of the room when its time comes, and \"Yours?\" in the list.",
+   "why": "You are asked when you can look up and see the answer.",
+   "tradeoff": "Until you answer, that slot has no room.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Where the words Semester 6 stand",
+   "level": "small",
+   "problem": "You asked for the semester's name on the main screen, by the section, in every state.",
+   "options": [
+    {
+     "name": "In the tin strip at the top",
+     "note": "The prettiest place. It is 13 px tall and it is covered when the leaf rolls over in the evening.",
+     "img": "name-tin.webp"
+    },
+    {
+     "name": "Opposite the date",
+     "note": "Balanced, and it goes away with the leaf each evening.",
+     "img": "name-head.webp"
+    },
+    {
+     "name": "At the foot of the leaf",
+     "note": "Crowds the one notice that matters there.",
+     "img": "name-leaf-foot.webp"
+    }
+   ],
+   "choice": "Under the block, before the section: \"Semester 6, 3Q11\". On the cover it is printed at the top, with a 6 pressed below it.",
+   "why": "It is there in every state, it is large enough to read, and it never pushes the room down.",
+   "tradeoff": "It makes the way to settings a longer line of text.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What a first visit looks like",
+   "level": "macro",
+   "problem": "The first second should make the block yours and still answer where to go by about half a second.",
+   "options": [
+    {
+     "name": "Five leaves go over, quickly",
+     "note": "Busy, and over before you understood what it was.",
+     "img": "open-first-r1.webp"
+    },
+    {
+     "name": "The cover goes over, a light follows",
+     "note": "The right idea and far too fast. The cover was gone in 450 ms.",
+     "img": "open-first-r2.webp"
+    }
+   ],
+   "choice": "Your section stands on the cover. The cover lifts slowly and goes over the top once. The room is readable at about 460 ms, the light crosses the page and the date comes up out of blank paper. All still by 1.9 s.",
+   "why": "One movement does everything, and what it uncovers is the thing you came for.",
+   "tradeoff": "Anyone in a hurry on the very first visit waits half a second. It only happens once.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What a return visit looks like",
+   "level": "macro",
+   "problem": "This happens ten times a day.",
+   "options": [],
+   "choice": "Same day: today's leaf is already there and its lower edge drops the last bit. If days have passed, those leaves go over in one quick run, one for each day you were away, and stop at today.",
+   "why": "The room is readable in the first frame. The run only happens when it has something to tell you.",
+   "tradeoff": "If you were away for weeks the first leaves go by too fast to read.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "A week is six leaves",
+   "level": "macro",
+   "problem": "The whole week has to be visible on a phone without becoming a spreadsheet.",
+   "options": [],
+   "choice": "Six small leaves, two across on a phone, three across on a laptop or a phone on its side. The week you can share as a picture is the same six leaves.",
+   "why": "Nothing new to learn. Red still means holiday and an outline still means a swapped Saturday.",
+   "tradeoff": "You cannot compare the same hour on two days as you can in a grid. On a 320 px phone the lines are about 10 px tall.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The laptop gets the week beside the block",
+   "level": "macro",
+   "problem": "A phone column in the middle of a laptop wastes the laptop.",
+   "options": [
+    {
+     "name": "Only the block, the rest empty",
+     "note": "How the first visit looked until the last round.",
+     "img": "desk-first-before.webp"
+    }
+   ],
+   "choice": "The block stands on the left and its week lies on the right, always the week of the leaf on top. Before you choose a section those six leaves have dates and nothing else.",
+   "why": "Today and the week are seen together, and choosing your section visibly fills the week.",
+   "tradeoff": "On a 13 inch laptop the block is smaller than it could be.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Settings are on the board behind",
+   "level": "small",
+   "problem": "Section, electives, calendar and the sample notice need a place that is not the main screen.",
+   "options": [],
+   "choice": "The block slides up and the words are on the board it was covering. On a laptop they take the place of the week.",
+   "why": "You can always see where the timetable went and how to get it back.",
+   "tradeoff": "Three words under the block are the only sign that any of it exists.",
+   "basis": "taste",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "comp",
+   "title": "Twelve ways to compose one leaf",
+   "question": "Where do the date, the current room and the rest of the day sit, and what marks the present on printed paper?",
+   "variants": [
+    {
+     "name": "Ribbon",
+     "img": "comp-01-ribbon.webp",
+     "verdict": "A bookbinder's ribbon ends at now. Elegant, but the date shouts louder than the room.",
+     "chosen": false
+    },
+    {
+     "name": "Band",
+     "img": "comp-02-band.webp",
+     "verdict": "A paper band slides down the printed day. Very clear. It is also a card on a list with a story attached.",
+     "chosen": false
+    },
+    {
+     "name": "Room as the numeral",
+     "img": "comp-03-room-numeral.webp",
+     "verdict": "Fastest to read. It stops being a calendar.",
+     "chosen": false
+    },
+    {
+     "name": "Fringe",
+     "img": "comp-04-fringe.webp",
+     "verdict": "The day as tear-off tabs like a tuition notice. The most surprising one. Sideways room numbers fail at 7:50 in the morning.",
+     "chosen": false
+    },
+    {
+     "name": "Blind numeral",
+     "img": "comp-05-blind-numeral.webp",
+     "verdict": "The date is pressed into the paper without ink, so it can be huge and still silent. The room is the first thing you read.",
+     "chosen": true
+    },
+    {
+     "name": "Sunlight",
+     "img": "comp-06-sunlight.webp",
+     "verdict": "Light falls on the class that is on. Honest to paper, but it reads as a highlighted row and dulls everything else.",
+     "chosen": false
+    },
+    {
+     "name": "Torn from the top",
+     "img": "comp-07-torn-from-the-top.webp",
+     "verdict": "Each finished class is torn away and tomorrow appears behind. Lovely logic, but tomorrow's class sits above today's and gets read first.",
+     "chosen": false
+    },
+    {
+     "name": "Show-through",
+     "img": "comp-08-show-through.webp",
+     "verdict": "Later classes seen through thin paper. Pretty, and the later ones are too faint to plan a day with.",
+     "chosen": false
+    },
+    {
+     "name": "Folded",
+     "img": "comp-09-folded.webp",
+     "verdict": "The current class stands up between two creases. Reads as a card again.",
+     "chosen": false
+    },
+    {
+     "name": "Pencil",
+     "img": "comp-10-pencil.webp",
+     "verdict": "The line through this class is as long as the class so far. True to student life, messy to look at every day.",
+     "chosen": false
+    },
+    {
+     "name": "Thread",
+     "img": "comp-11-thread.webp",
+     "verdict": "A red thread is the present. Clean, and very close to the now-line in every calendar app.",
+     "chosen": false
+    },
+    {
+     "name": "One script, large",
+     "img": "comp-12-one-script.webp",
+     "verdict": "The best looking type of the twelve, spent on the least useful word. The idea moved to the back of the leaf.",
+     "chosen": false
+    }
+   ],
+   "finding": "The date and the room fight when both are inked. Press the date in without ink and the fight is over. That gave the rule for everything else: ink is what is left of the day."
+  },
+  {
+   "id": "numeral",
+   "title": "Five ways to print the date",
+   "question": "How much can the date weigh before it takes over from the room?",
+   "variants": [
+    {
+     "name": "Solid",
+     "img": "num-solid.webp",
+     "verdict": "The most like a calendar, and the room comes second.",
+     "chosen": false
+    },
+    {
+     "name": "Outline",
+     "img": "num-outline.webp",
+     "verdict": "Elegant alone. Thin black lines next to the half-drained room look unfinished.",
+     "chosen": false
+    },
+    {
+     "name": "Red",
+     "img": "num-red.webp",
+     "verdict": "Shouts holiday on an ordinary Tuesday.",
+     "chosen": false
+    },
+    {
+     "name": "Pale grey",
+     "img": "num-pale.webp",
+     "verdict": "Quiet, but it is just a light grey number. It belongs to a screen, not to paper.",
+     "chosen": false
+    },
+    {
+     "name": "Pressed, no ink",
+     "img": "lab-r4.webp",
+     "verdict": "The room is first and the date is still there when you look for it. Too faint in this round.",
+     "chosen": true
+    }
+   ],
+   "finding": "The ones that lost were kept for days that deserve them: red for holidays, solid for exams, outline for a swapped Saturday. And the pressed one had to get deeper."
+  },
+  {
+   "id": "left",
+   "title": "Six ways to show the time left",
+   "question": "Can you see how much of the class is gone without reading?",
+   "variants": [
+    {
+     "name": "Words only",
+     "img": "left-words.webp",
+     "verdict": "Needs reading. The rest of the leaf is so quiet that it nearly works.",
+     "chosen": false
+    },
+    {
+     "name": "Ink leaves from the left",
+     "img": "left-wipe.webp",
+     "verdict": "Looks like a page that is loading.",
+     "chosen": false
+    },
+    {
+     "name": "Rule under the room",
+     "img": "left-rule.webp",
+     "verdict": "Clear and borrowed from every other app.",
+     "chosen": false
+    },
+    {
+     "name": "The date drains",
+     "img": "left-date.webp",
+     "verdict": "The most striking picture of the six. It measures the wrong thing.",
+     "chosen": false
+    },
+    {
+     "name": "Minutes as the numeral",
+     "img": "left-minutes.webp",
+     "verdict": "Good in the last ten minutes, wrong when you are still looking for the room.",
+     "chosen": false
+    },
+    {
+     "name": "Ink runs down the room",
+     "img": "lab-r4.webp",
+     "verdict": "Where and how long in one shape.",
+     "chosen": true
+    }
+   ],
+   "finding": "The room number can carry the time by itself, so nothing was added to the leaf for it."
+  },
+  {
+   "id": "board",
+   "title": "The colour behind the paper",
+   "question": "Which wall makes the paper look like paper?",
+   "variants": [
+    {
+     "name": "Mist",
+     "img": "board-mist.webp",
+     "verdict": "Calm and a little lifeless.",
+     "chosen": false
+    },
+    {
+     "name": "Paper on paper",
+     "img": "board-tonal.webp",
+     "verdict": "Very quiet. The block has no edge any more.",
+     "chosen": false
+    },
+    {
+     "name": "Night",
+     "img": "board-night.webp",
+     "verdict": "The paper glows too much at 8 in the morning.",
+     "chosen": false
+    },
+    {
+     "name": "Pine",
+     "img": "board-pine.webp",
+     "verdict": "Handsome. Makes the paper look yellow.",
+     "chosen": false
+    },
+    {
+     "name": "Rose",
+     "img": "board-rose.webp",
+     "verdict": "Warm, and a red holiday is lost on it.",
+     "chosen": false
+    },
+    {
+     "name": "Sky",
+     "img": "board-sky.webp",
+     "verdict": "Fresh, slightly sweet.",
+     "chosen": false
+    },
+    {
+     "name": "Lake",
+     "img": "board-lake.webp",
+     "verdict": "Cool and steady. The paper is clean white against it.",
+     "chosen": true
+    }
+   ],
+   "finding": "Nine were drawn and these seven were kept as pictures. The blue-grey made the white look whitest without being dark. It is taste as much as anything."
+  },
+  {
+   "id": "name",
+   "title": "Where Semester 6 stands",
+   "question": "Where can the name be seen in every state without pushing the room down?",
+   "variants": [
+    {
+     "name": "In the tin",
+     "img": "name-tin.webp",
+     "verdict": "Looks stamped there by the printer. Covered every evening.",
+     "chosen": false
+    },
+    {
+     "name": "Opposite the date",
+     "img": "name-head.webp",
+     "verdict": "Tidy. Goes over with the leaf.",
+     "chosen": false
+    },
+    {
+     "name": "Foot of the leaf",
+     "img": "name-leaf-foot.webp",
+     "verdict": "Competes with the holiday notice.",
+     "chosen": false
+    },
+    {
+     "name": "Under the block, by the section",
+     "img": "name-foot.webp",
+     "verdict": "Always there and never in the way.",
+     "chosen": true
+    }
+   ],
+   "finding": "Anything printed on the leaf leaves with the leaf. The name had to be off the paper."
+  },
+  {
+   "id": "opening",
+   "title": "Five rounds of the first visit",
+   "question": "What should the first second look like, frame by frame?",
+   "variants": [
+    {
+     "name": "Round 1: five leaves",
+     "img": "open-first-r1.webp",
+     "verdict": "Over by 500 ms. At 200 and 300 ms three leaves with three half words are in the air.",
+     "chosen": false
+    },
+    {
+     "name": "Round 2: one cover, a light",
+     "img": "open-first-r2.webp",
+     "verdict": "One movement instead of five. The cover is gone by 450 ms, too fast to see it is paper.",
+     "chosen": false
+    },
+    {
+     "name": "Round 3: the cover takes its time",
+     "img": "open-first-r3.webp",
+     "verdict": "Now it lifts like something with weight. The cover is nearly black and has no number on it.",
+     "chosen": false
+    },
+    {
+     "name": "Round 4: deeper print",
+     "img": "open-first-r4.webp",
+     "verdict": "The date comes out of the paper better. The cover is still unlit, so the first frame is the dullest one. Still moving at 2.2 s.",
+     "chosen": false
+    },
+    {
+     "name": "Round 5: lit cover",
+     "img": "open-first-r5.webp",
+     "verdict": "The 6 is there from the first frame, the room at about 460 ms, still by 1.86 s.",
+     "chosen": true
+    }
+   ],
+   "finding": "Every round took something out: first the extra leaves, then the speed, then the dark. Rounds 1 to 3 were filmed before the name changed, so they still say Semester VI."
+  },
+  {
+   "id": "return",
+   "title": "The two return visits",
+   "question": "What is worth moving when you have seen it all before?",
+   "variants": [
+    {
+     "name": "Opened again the same day",
+     "img": "open-return.webp",
+     "verdict": "Everything is readable in the first frame. Only the lower edge of the leaf comes down, done by about 300 ms.",
+     "chosen": true
+    },
+    {
+     "name": "Opened after four days",
+     "img": "open-since.webp",
+     "verdict": "Four leaves go over in a third of a second and stop at today.",
+     "chosen": true
+    }
+   ],
+   "finding": "Both are in the site. The length of the movement is the news: a long run means you were away for long."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "The block got a body",
+   "before": "r1-lab.webp",
+   "after": "r2-lab.webp",
+   "what": "The first render was a sheet on a colour, and its last line ran off the edge. The second has a tin strip, a stack of days and a shadow."
+  },
+  {
+   "title": "Fewer red lines, shorter names",
+   "before": "r2-lab.webp",
+   "after": "r3-lab.webp",
+   "what": "Sundays lost their red in the edge, the wall turned blue-grey, and \"Computer Architecture & Org.\" became \"Architecture\"."
+  },
+  {
+   "title": "The date can be read",
+   "before": "lab-r4.webp",
+   "after": "lab-r5.webp",
+   "what": "The dent in the paper now has a darker floor and a shadow. The ink did not change."
+  },
+  {
+   "title": "Evening",
+   "before": "r3-done.webp",
+   "after": "done-r6.webp",
+   "what": "The roll sits clear of the room, the line says till when, and the pressed print can be seen from behind."
+  },
+  {
+   "title": "First visit",
+   "before": "open-first-r1.webp",
+   "after": "open-first-r5.webp",
+   "what": "From five quick leaves to one slow cover."
+  },
+  {
+   "title": "The cover before the semester starts",
+   "before": "open-cover-r4.webp",
+   "after": "open-cover-r5.webp",
+   "what": "The light starts sooner, so the 6 is whole by about 240 ms instead of 360."
+  },
+  {
+   "title": "Evening on a laptop",
+   "before": "desk-done-before.webp",
+   "after": "desk-done-after.webp",
+   "what": "The rolled leaf had drifted left of its block, because it was drawn as if you stood at the middle of the screen. Now you stand in front of the block."
+  },
+  {
+   "title": "First visit on a laptop",
+   "before": "desk-first-before.webp",
+   "after": "desk-first-after.webp",
+   "what": "The empty half now holds the week, dated and blank until you say who you are."
+  },
+  {
+   "title": "Evening with the phone on its side",
+   "before": "side-done-before.webp",
+   "after": "side-done-after.webp",
+   "what": "The roll was covering the top of tomorrow's room."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Fringe",
+   "img": "comp-04-fringe.webp",
+   "why": "The day as tear-off tabs, like a tuition notice on a hostel wall. The most surprising one. Room numbers set sideways are slow to read.",
+   "promising": true
+  },
+  {
+   "name": "Torn from the top",
+   "img": "comp-07-torn-from-the-top.webp",
+   "why": "Each finished class is torn away. Good logic, but tomorrow then sits above today and is read first.",
+   "promising": true
+  },
+  {
+   "name": "Thread",
+   "img": "comp-11-thread.webp",
+   "why": "A red thread marks now. Clean, and it is the now-line of every calendar app.",
+   "promising": false
+  },
+  {
+   "name": "Opening with five leaves",
+   "img": "open-first-r1.webp",
+   "why": "Too much for a first visit. It was kept for when days really have passed.",
+   "promising": true
+  },
+  {
+   "name": "The name in the tin",
+   "img": "name-tin.webp",
+   "why": "The prettiest place for Semester 6, but hidden every evening.",
+   "promising": true
+  },
+  {
+   "name": "A drawn block as the icon",
+   "img": "icon.webp",
+   "why": "The small block could not be made out at 32 px. The icon is one leaf with the 6 half drained. The picture shows the one that was kept.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "A big red date, because calendars have one",
+   "now": "Pressed without ink. Red is for holidays and Sundays."
+  },
+  {
+   "was": "A progress line under the current class",
+   "now": "Drawn, and dropped. The room number's own ink runs out."
+  },
+  {
+   "was": "Red for every Sunday in the edge of the block",
+   "now": "Only the 8 holidays."
+  },
+  {
+   "was": "A dark first frame that lights up",
+   "now": "The cover is lit from the first frame. Before the semester it still starts dark, for about a quarter of a second."
+  },
+  {
+   "was": "A phone column and empty space on a laptop first visit",
+   "now": "The week, blank until you choose."
+  },
+  {
+   "was": "The same bottom bar in the same place as every app",
+   "now": "Kept in part. There are three words under the block, with no icons and no bar. They work because people look there."
+  },
+  {
+   "was": "A list of rows with time, name and room",
+   "now": "Kept. It is the fastest way to read the rest of a day, and the leaf has only one large thing so the list stays quiet."
+  },
+  {
+   "was": "Drawing a real object on a screen at all",
+   "now": "Kept, with limits. The paper behaves like paper. The board and the tin have no texture to admire and nothing else is imitated."
+  }
+ ],
+ "five": [
+  {
+   "decision": "The date has no ink and the room has all of it",
+   "explored": "Twelve whole leaves and five ways to print the date.",
+   "found": "They only fight when both are inked. The losers turned out to be useful for holidays, exams and swapped Saturdays."
+  },
+  {
+   "decision": "Ink is what is left of the day",
+   "explored": "Six ways to show the time left, and finished classes pressed or pale.",
+   "found": "One rule covers the class that is on, the ones that are over and the day that is done. Nothing had to be added to the leaf."
+  },
+  {
+   "decision": "Lifting today shows tomorrow",
+   "explored": "One leaf for each class, against one for each date. This was reasoned out, not drawn.",
+   "found": "With one leaf for each date the gesture answers something today's leaf cannot."
+  },
+  {
+   "decision": "The finished leaf rolls over by itself",
+   "explored": "Rolled on eight screen sizes at 7:30 in the evening, and flat on one.",
+   "found": "It needs a different roll on a phone on its side and a different point of view on a laptop. Both were wrong until I looked."
+  },
+  {
+   "decision": "The first visit is one cover going over",
+   "explored": "Five rounds of film strips.",
+   "found": "Each round was better for having less in it."
+  }
+ ]
+}

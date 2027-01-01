@@ -1,0 +1,25 @@
+{
+ "name": "Chaal",
+ "line": "One figure stands on your class, sits down when you are free and walks to the next room.",
+ "opens": "First visit: the whole screen is the figure, with the room already on it. Then it finds its feet, first one and then the other, and the day is there around it. Still by 1.1 seconds. Coming back: it walks from the class you last saw to the one that is true now, in a single step of about 0.4 seconds.",
+ "signature": "Push it down and it sits, and your day appears over its shoulders. Push again and it lies down, and you can see the whole week. Tap any class and it gets up, walks there and stands on it.",
+ "motion": "It moves like a body. The front foot goes first, the back foot follows once it has landed, and the shoulders arrive last. Nothing is opened or closed. It only changes how it holds itself.",
+ "knows": "It stands while you are in class. The foot is as wide as the class is long, so a lab stands wider than a lecture. It sits in a gap. It lies down when the day is done. In the last ten minutes it has one foot on each class. On a holiday it is upside down, on its hands. At the weekend it is up on one elbow. Late at night it lets out one long breath.",
+ "becomes": "The timetable is behind it the whole time. The lower it gets, the more of it you see. The floor it stands on is the clock. On a computer the floor is your entire day, and it walks along it.",
+ "good": [
+  "You can tell from across a room whether you are in class, free or done",
+  "One push down answers “what else is today”, a second one “what about the week”",
+  "It gets out of the way by itself as you have more time",
+  "It is funny without a face, a line of text or a drawing",
+  "Between 0.5 and 1.6 ms of script a frame with the processor slowed six times"
+ ],
+ "weak": [
+  "While it stands you cannot see the rest of the day until you push it down. The line under the time helps, but it is a real cost",
+  "The yellow is a lot of colour for something you open eight times a day",
+  "A standing figure is quite a plain shape. You only meet the character when it moves",
+  "Some will not think of pushing it down on the first day. Tapping a day below also works",
+  "Coming back settles in about 0.8 seconds, a little over the 0.7 we aimed for. With two rooms on it, 1.1",
+  "I have only felt it through simulated touches. How heavy the push should be needs a real thumb"
+ ],
+ "poster": "poster.webp"
+}

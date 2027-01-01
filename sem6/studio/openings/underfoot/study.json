@@ -1,0 +1,24 @@
+{
+ "name": "Underfoot",
+ "line": "Your timetable is painted on the ground. Time runs away from your feet, the white line is this minute, and the room you are in is the one you are standing on.",
+ "opens": "First visit: you look straight down on the whole week, painted in lanes, with L104 as the brightest thing on the ground and the words about it already below. Then one camera comes down on to your lane and tilts up as it lands. L104 is large after half a second and the picture is there after about one second. Coming back: one turn of the head, and the answer stands in words from the first frame.",
+ "signature": "Drag down and you lift the camera off the ground. Your lane becomes one of five and the day becomes the week, all in the same paint. Let go and you stay up there. Tap any room and you land on it.",
+ "motion": "There is only one camera. It comes down, it turns its head, it steps to the next lane. Nothing on the ground ever moves by itself, and nothing overshoots.",
+ "knows": "The direction of the look is the message. In a lecture you look down at where you are. In a lab you walk over the part that has already gone. In a gap and in the last class your head comes up from the floor. Before the first class it comes down from the horizon to the first room. When the day is done it lifts to the evening sky, and there is nothing painted in front of you any more. On a Saturday you drift off the last lane. Late at night it almost stands still.",
+ "becomes": "It was the timetable all along. The line moves through the room while the class runs, and the letters get shorter until the next room has reached your feet.",
+ "good": [
+  "The day and the week are the same drawing from two heights, so there is no second screen to learn",
+  "The length of the letters is the length of the class. You see a lab before you read it",
+  "An empty evening is an empty ground with a horizon. Free time has never needed fewer words",
+  "The letters are points in space, drawn new in every frame, so they are sharp from ten metres up and from ten centimetres away",
+  "1.0 to 1.7 ms of work a frame with the processor slowed six times, no layout at all, nothing running at rest"
+ ],
+ "weak": [
+  "From above, the morning is at the bottom and the evening at the top. It follows from walking forwards, and it is the reverse of every printed timetable",
+  "In the last minutes of a class its room number is a flat stripe. The words take over and say “8 min left in L104”",
+  "Three classes in a row in LT401 are three times the same paint. You need the small line underneath",
+  "Sports courts and road markings are a strong picture. Somebody who doesn’t like it can’t look past it",
+  "The very end of the first visit takes two seconds to come to a complete rest, although you can’t see much of it after the first"
+ ],
+ "poster": "poster.webp"
+}

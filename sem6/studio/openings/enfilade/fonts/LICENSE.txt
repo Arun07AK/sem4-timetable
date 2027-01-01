@@ -1,0 +1,1 @@
+ysabeau.woff2: Ysabeau, Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau). SIL Open Font License 1.1, https://scripts.sil.org/OFL. Subset to the characters used. The letter outlines in glyphs.js come from the same font.

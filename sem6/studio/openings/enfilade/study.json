@@ -1,0 +1,24 @@
+{
+ "name": "Enfilade",
+ "line": "Your day is a row of rooms with the doors open. You stand in the one you are in, and through its door you can see everything that is left.",
+ "opens": "First visit: the first frame is a wall of doors, one for every day of the month. The camera goes to today’s door without stopping, past the word Tuesday, through the two morning rooms, and slows down inside L104. You can read L104 through the doors at about two thirds of a second, and by one second you are standing in it. Coming back: you start one room behind and walk in. L104 is already ahead of you in the first frame and fills the screen in about a quarter of a second.",
+ "signature": "The camera stays in your hand. Drag up and you walk on through the day, let go and you stop in a room. Tap a door to go there. Push the wall sideways and you are in the next day. Step back far enough and you are in front of all the days again.",
+ "motion": "One number, how deep you are, moves everything. Doors, type and light all follow from it, so nothing can drift apart. The springs never overshoot unless your finger threw them.",
+ "knows": "In a lecture you walk in from the last room. In a lab the walk is longer. In the last class you stand still and the way out comes towards you. In a gap you take a step back from the next door. Before the first class the camera picks today out of the wall. When the day is over you walk out of the last room into the dark. On a Saturday you go along the outside, past Thursday’s door. Late at night almost nothing moves. If the page remembers when you last looked, you walk the rooms you missed.",
+ "becomes": "The last frame of the opening is the timetable. The next door grows as the minutes run out, and when the class ends you go through it.",
+ "good": [
+  "The next class is not a second item in a list. It is the place you can already see",
+  "The first visit, the return, dragging, tapping and the clock moving on are all the same movement",
+  "Free time looks like a lighter room with nobody in it, so a long gap is easy to see from two rooms away",
+  "Six weekday colours that also tell the time: deep in the morning, pale by the last class",
+  "1.0 to 2.1 ms of work a frame with the processor slowed six times, no layout at all, nothing running at rest"
+ ],
+ "weak": [
+  "On a first visit the room can be read at about 0.65 seconds. That is at the limit I was given, not inside it",
+  "Three classes in a row in LT401 look like the same room three times. The names are there but small",
+  "The rest of the day is there to walk through, not to scan. Somebody who wants a list will miss one",
+  "In a gap the big words are the minutes. The next room is on the door, one size down",
+  "On a phone held sideways the doors turn wide and the small lines get very small. It works, but it is not composed"
+ ],
+ "poster": "poster.webp"
+}

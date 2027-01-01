@@ -1,0 +1,737 @@
+{
+ "decisions": [
+  {
+   "title": "What the string is for",
+   "level": "macro",
+   "problem": "One object has to hold the answer and also be the way around the week.",
+   "options": [
+    {
+     "name": "The string writes the room",
+     "note": "It was the first idea and I drew every letter for it. Two problems: thin letters are harder to read across a corridor, and another designer already had unbroken strokes that tighten into letters.",
+     "img": "ten-writes.webp"
+    },
+    {
+     "name": "The string holds the room",
+     "note": "The word stays a proper word. The string is free to say how much time is left.",
+     "img": "ten-chosen.webp"
+    }
+   ],
+   "choice": "The string is a carrier. The room is set in real type and rests on it.",
+   "why": "A student reads the room in big solid letters, and the line under it can change all day without touching the legibility.",
+   "tradeoff": "I lost the moment where a line turns into a word.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What the dip means",
+   "level": "macro",
+   "problem": "A bent line is decoration unless the bend is worth something.",
+   "options": [
+    {
+     "name": "How long the class is",
+     "note": "Then it never changes during the class. Not drawn."
+    },
+    {
+     "name": "How many minutes are left",
+     "note": "It changes every minute, and it runs out.",
+     "img": "ten-chosen.webp"
+    }
+   ],
+   "choice": "6 px plus 0.6 px for every minute left, on an 844 px tall screen. Letter weight goes the same way: 250 + 64 × the square root of the minutes, up to 880.",
+   "why": "The last ten minutes look light. The start of a lab looks heavy. You know before you read.",
+   "tradeoff": "35 minutes into a lab and 35 minutes into a lecture look alike at the top.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A class that has not begun",
+   "level": "macro",
+   "problem": "The next room has to be on screen without looking like the class you are in.",
+   "options": [
+    {
+     "name": "Same letters in grey",
+     "note": "Reads as switched off. Not drawn."
+    },
+    {
+     "name": "Hairline letters, no dip",
+     "note": "Weight 250. It weighs nothing yet.",
+     "img": "day-gap.webp"
+    }
+   ],
+   "choice": "Hairline letters standing on a string that bows up by 6 px in free time.",
+   "why": "Thin means not yet, thick means now. Once seen, it never has to be explained.",
+   "tradeoff": "Hairlines need to be big to be readable, so this only works at the top of the page.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Does the word bend with the string",
+   "level": "macro",
+   "problem": "Letters that lean are slower to read than letters that stand straight.",
+   "options": [
+    {
+     "name": "Straight word on a flat line, a dot for the time",
+     "note": "Calm, and it could be anyone’s progress bar.",
+     "img": "ten-knot.webp"
+    },
+    {
+     "name": "Every letter stands on the string where it is",
+     "note": "The word is carried. Letters spread by up to 7.5% so they don’t touch.",
+     "img": "ten-chosen.webp"
+    }
+   ],
+   "choice": "The letters follow the curve. Each one takes the slope under its own foot.",
+   "why": "It is the whole reason you believe there is a weight.",
+   "tradeoff": "The word is a few degrees from straight at the start of a long class.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Should the room lean with the string, or stand perfectly straight above it?"
+  },
+  {
+   "title": "The same room twice in a row",
+   "level": "small",
+   "problem": "LT402 then LT402: moving one out and another in says you have to go somewhere.",
+   "options": [
+    {
+     "name": "Swap the word like any other class",
+     "note": "Wrong message. You are staying."
+    },
+    {
+     "name": "The word stays and only the lines under it change",
+     "note": "It takes on the new weight where it is."
+    }
+   ],
+   "choice": "Classes that follow each other in one room share one word.",
+   "why": "If the word does not move, neither do you.",
+   "tradeoff": "The change is easy to miss if you only look at the big word. The string still dips.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The last ten minutes",
+   "level": "macro",
+   "problem": "When the next room is different you need to know two things at once.",
+   "options": [
+    {
+     "name": "Both words, both sets of lines",
+     "note": "The two sets ran into each other.",
+     "img": "r1-two.webp"
+    },
+    {
+     "name": "Two words, one set of lines",
+     "note": "The lines name the next room too.",
+     "img": "day-two.webp"
+    }
+   ],
+   "choice": "Both rooms at 47% size on the one string. The next class is heavier, so the dip has already moved over to it.",
+   "why": "You see where you are and where you are going, in order, without tapping.",
+   "tradeoff": "The room is at its smallest just when you are about to leave.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A holiday",
+   "level": "macro",
+   "problem": "There is no room to show, and an empty screen looks broken.",
+   "options": [
+    {
+     "name": "The word Free on a flat string",
+     "note": "That is what an ordinary free hour feels like. Not drawn."
+    },
+    {
+     "name": "The string goes up and off the screen",
+     "note": "Nothing is holding it down, and in Patiala a string going up means one thing.",
+     "img": "day-holiday.webp"
+    }
+   ],
+   "choice": "No word at the top. The string climbs from the left edge out of the top of the screen.",
+   "why": "You see it is a holiday from the shape alone.",
+   "tradeoff": "It leaves the biggest place on the page empty on purpose.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "What arrives first",
+   "level": "macro",
+   "problem": "The opening must not stand between you and the room.",
+   "options": [
+    {
+     "name": "String first, then the word",
+     "note": "You wait for the answer."
+    },
+    {
+     "name": "Word first, then the string",
+     "note": "You read while it happens.",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "Every word is in place on the first frame. The room hangs 46 px above its resting place and drops at 70 ms.",
+   "why": "The answer is there from the first frame, and the movement only adds the time left.",
+   "tradeoff": "For a fifth of a second the word floats with nothing under it.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "How the string is pulled in",
+   "level": "small",
+   "problem": "At a constant speed it looked like a machine drawing lines.",
+   "options": [
+    {
+     "name": "Constant speed",
+     "note": "Felt printed.",
+     "img": "film-first-before.webp"
+    },
+    {
+     "name": "Quick, then easing off",
+     "note": "A hand pulling.",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "0.7 seconds through all six lines, ending slower than it starts (1 − (1 − k)^1.7).",
+   "why": "It feels like someone did it, and the busy part is over early.",
+   "tradeoff": "The last row is the slowest, so Friday completes last.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How the week takes its weight",
+   "level": "small",
+   "problem": "The dips were already in the rows when the string arrived, as if it had been bent in advance.",
+   "options": [
+    {
+     "name": "Rows arrive bent",
+     "note": "A mistake in my code, found late: one line had been switched off by a comment."
+    },
+    {
+     "name": "Rows arrive straight, then sag",
+     "note": "Each one gives under its classes just after the string has passed.",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "Each row sags over 380 ms with a bounce of .45, as the string passes its middle.",
+   "why": "The rows behave like the big string, so you understand they are the same thing.",
+   "tradeoff": "It settles at 1.24 seconds now, where it was 0.72 before.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Coming back",
+   "level": "macro",
+   "problem": "Most visits are returns and last a few seconds.",
+   "options": [
+    {
+     "name": "Play the first opening again",
+     "note": "Too much by the third time."
+    },
+    {
+     "name": "Only show what has changed",
+     "note": "The class you last saw leaves, the current one comes.",
+     "img": "film-days.webp"
+    }
+   ],
+   "choice": "One ride of 440 ms with no bounce, then the string takes the new weight. If the class is the same, it just gets lighter.",
+   "why": "The movement tells you something: what ended, and what you are in now.",
+   "tradeoff": "If you look twice in a minute there is almost nothing to see. That is right, I think.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The other days",
+   "level": "macro",
+   "problem": "Two taps and a list would be the normal answer.",
+   "options": [
+    {
+     "name": "A button for each day, then a list",
+     "note": "Another screen to get back from."
+    },
+    {
+     "name": "Only dragging sideways, class by class",
+     "note": "Good for the next class, slow for Friday.",
+     "img": "hand-ride.webp"
+    },
+    {
+     "name": "Five rows of the same string, true to the clock",
+     "note": "Slide along them like strings.",
+     "img": "hand-row.webp"
+    }
+   ],
+   "choice": "Rows 66 px apart. A finger anywhere on a row pulls it and brings the nearest class to the top.",
+   "why": "Any class in the week is one touch away, and you never leave the page.",
+   "tradeoff": "Names must be short codes on a phone.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Typeface",
+   "level": "macro",
+   "problem": "It has to go from a hairline to very heavy, and squeeze LT402 and L104 to the same width.",
+   "options": [
+    {
+     "name": "Archivo",
+     "note": "The cut in the 4 is lovely, but it is busier when it leans.",
+     "img": "type-archivo.webp"
+    },
+    {
+     "name": "Geologica",
+     "note": "Cannot get narrow, so the height jumps between rooms.",
+     "img": "type-geologica.webp"
+    },
+    {
+     "name": "Hubot Sans",
+     "note": "Crossed zero. It looks like code.",
+     "img": "type-hubot.webp"
+    },
+    {
+     "name": "Mona Sans",
+     "note": "Plain shapes, weights from 200 to 900, widths from 75 to 125.",
+     "img": "type-mona.webp"
+    }
+   ],
+   "choice": "Mona Sans, one file of 59 KB with only the letters we need.",
+   "why": "Every room fills the same width at the same height, so the top of the page never jumps.",
+   "tradeoff": "The file is the heaviest thing on the page.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The zero",
+   "level": "small",
+   "problem": "L104 had a line through its zero in the small times. It came on with equal-width figures.",
+   "options": [
+    {
+     "name": "Equal-width figures",
+     "note": "Brings the crossed zero with it in this typeface.",
+     "img": "r1-lab.webp"
+    },
+    {
+     "name": "Ordinary figures",
+     "note": "Plain zero.",
+     "img": "ten-chosen.webp"
+    }
+   ],
+   "choice": "Ordinary figures everywhere.",
+   "why": "A room number should look like the sign on the door.",
+   "tradeoff": "Times do not line up perfectly. Nothing here is in columns, so it does not show.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Colour",
+   "level": "macro",
+   "problem": "One line has to carry the whole page.",
+   "options": [
+    {
+     "name": "Pink flooding the screen",
+     "note": "Strong for a day. Tiring by Thursday.",
+     "img": "colour-rani.webp"
+    },
+    {
+     "name": "One pink line on fog",
+     "note": "Calm ground, one thing to look at.",
+     "img": "colour-pink.webp"
+    }
+   ],
+   "choice": "Ground #dbe2e6, ink #1e2b35, string #c6175c. At night the ground is #161e28 and the string #ee5e90.",
+   "why": "The only colour on the page is the thing that moves, and the class you are in.",
+   "tradeoff": "Less striking in a small picture than it is in the hand.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Should the pink stay a single line, or take the whole screen?"
+  },
+  {
+   "title": "How far the string gives",
+   "level": "small",
+   "problem": "Pulled hard, the 1 went into the 0 and the lines under it landed on Monday.",
+   "options": [
+    {
+     "name": "Follow the finger for a long way",
+     "note": "Letters collided.",
+     "img": "r4-pull.webp"
+    },
+    {
+     "name": "Give a little, then hardly at all",
+     "note": "A tight string.",
+     "img": "hand-pull.webp"
+    }
+   ],
+   "choice": "It can never move more than 7% of the screen height. The lines below are pushed down with it, and the letters spread as it deepens.",
+   "why": "It feels tight, which is what a string under load is.",
+   "tradeoff": "At the very end of a hard pull the letters still lean on each other.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Keeping it light",
+   "level": "small",
+   "problem": "The first visit dropped frames with the processor slowed six times, although the sums were cheap.",
+   "options": [
+    {
+     "name": "One big drawing sheet, drawn whenever asked",
+     "note": "It was being drawn eleven times a frame."
+    },
+    {
+     "name": "Two sheets, each drawn once a frame",
+     "note": "One for the big string, one for the week."
+    }
+   ],
+   "choice": "Longest task while it moves: from 58 ms to under 50, usually near 20. Script per frame between 1 and 2 ms.",
+   "why": "It stays smooth on an ordinary phone and stops completely when it is done.",
+   "tradeoff": "None I can see.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Where Semester 6 goes",
+   "level": "small",
+   "problem": "It has to be readable without joining the opening.",
+   "options": [
+    {
+     "name": "Beside the date",
+     "note": "The line got long on a 360 px phone. Not drawn."
+    },
+    {
+     "name": "Under the date, with the section, in the soft grey",
+     "note": "“Semester 6, 3Q11”.",
+     "img": "desktop.webp"
+    }
+   ],
+   "choice": "Second line at the top left, 15 px, soft ink. “Sample classes” sits opposite. Tap it and the string drops to make room for the longer sentence.",
+   "why": "It is there when you look for it.",
+   "tradeoff": "One more line at the top.",
+   "basis": "usability",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "day",
+   "title": "One rule, every kind of hour",
+   "question": "Can one string tell all of these apart with nothing added for any of them?",
+   "variants": [
+    {
+     "name": "Before the first class",
+     "img": "day-morning.webp",
+     "verdict": "Pulled straight. The room is there and weighs nothing.",
+     "chosen": true
+    },
+    {
+     "name": "In a lecture",
+     "img": "day-lecture.webp",
+     "verdict": "Heavy and low.",
+     "chosen": true
+    },
+    {
+     "name": "Free",
+     "img": "day-gap.webp",
+     "verdict": "It bows up a little. The quietest of them, maybe too quiet.",
+     "chosen": true
+    },
+    {
+     "name": "Last ten minutes",
+     "img": "day-two.webp",
+     "verdict": "Two rooms, and the weight has already moved to the next.",
+     "chosen": true
+    },
+    {
+     "name": "Done for the day",
+     "img": "day-done.webp",
+     "verdict": "Loose, with tomorrow on it.",
+     "chosen": true
+    },
+    {
+     "name": "Late at night",
+     "img": "day-late.webp",
+     "verdict": "The same, a little looser, and it moves slowly.",
+     "chosen": true
+    },
+    {
+     "name": "Weekend",
+     "img": "day-weekend.webp",
+     "verdict": "Slack.",
+     "chosen": true
+    },
+    {
+     "name": "Holiday",
+     "img": "day-holiday.webp",
+     "verdict": "Gone up.",
+     "chosen": true
+    }
+   ],
+   "finding": "In class, moving rooms and holiday are clear without reading. Done, late and weekend are close to each other, and the words have to tell them apart."
+  },
+  {
+   "id": "string",
+   "title": "Ten things a string could do",
+   "question": "Is a word resting on the string really the best use of it?",
+   "variants": [
+    {
+     "name": "The room rests on it",
+     "img": "ten-chosen.webp",
+     "verdict": "The dip has a meaning and the word is still a word.",
+     "chosen": true
+    },
+    {
+     "name": "It writes the room",
+     "img": "ten-writes.webp",
+     "verdict": "Pretty, thin, and close to someone else’s study.",
+     "chosen": false
+    },
+    {
+     "name": "The room hangs from it",
+     "img": "ten-pegged.webp",
+     "verdict": "Washing. And the weight pulls the wrong way for reading.",
+     "chosen": false
+    },
+    {
+     "name": "Flat, with a knot for the time",
+     "img": "ten-knot.webp",
+     "verdict": "Clear, and a progress bar.",
+     "chosen": false
+    },
+    {
+     "name": "It threads through the letters",
+     "img": "ten-beads.webp",
+     "verdict": "Cuts the word in half.",
+     "chosen": false
+    },
+    {
+     "name": "A ball that gets smaller through the semester",
+     "img": "ten-ball.webp",
+     "verdict": "Says something nobody asked at 10:45.",
+     "chosen": false
+    },
+    {
+     "name": "The room hangs from one thread",
+     "img": "ten-hung.webp",
+     "verdict": "A sign swinging. It takes the place of the week.",
+     "chosen": false
+    },
+    {
+     "name": "The whole day on one line",
+     "img": "ten-day.webp",
+     "verdict": "Everything is there and nothing is the answer.",
+     "chosen": false
+    },
+    {
+     "name": "Pulled from one corner",
+     "img": "ten-leaning.webp",
+     "verdict": "Energetic, and restless every day.",
+     "chosen": false
+    },
+    {
+     "name": "A tray",
+     "img": "ten-box.webp",
+     "verdict": "The line stops being a string.",
+     "chosen": false
+    }
+   ],
+   "finding": "Most of these were drawn near the end, to test a choice I had already made, and the choice held. Writing with the string came first and was dropped on sight. The knot is the only other one I would use."
+  },
+  {
+   "id": "type",
+   "title": "Six typefaces on the string",
+   "question": "Which letters survive leaning, a hairline weight and a heavy one?",
+   "variants": [
+    {
+     "name": "Mona Sans",
+     "img": "type-mona.webp",
+     "verdict": "Plain, wide range, sits flat on the line.",
+     "chosen": true
+    },
+    {
+     "name": "Archivo",
+     "img": "type-archivo.webp",
+     "verdict": "Beautiful 4, busy when tilted. I used it in Chaal.",
+     "chosen": false
+    },
+    {
+     "name": "Geologica",
+     "img": "type-geologica.webp",
+     "verdict": "Cannot get narrow.",
+     "chosen": false
+    },
+    {
+     "name": "Hanken Grotesk",
+     "img": "type-hanken.webp",
+     "verdict": "Good, but it has no widths.",
+     "chosen": false
+    },
+    {
+     "name": "Hubot Sans",
+     "img": "type-hubot.webp",
+     "verdict": "Crossed zero.",
+     "chosen": false
+    },
+    {
+     "name": "Encode Sans",
+     "img": "type-encode.webp",
+     "verdict": "A close second. Its narrow letters look pinched.",
+     "chosen": false
+    }
+   ],
+   "finding": "Width matters as much as weight. It lets every room fill the same space, so the line never has to move."
+  },
+  {
+   "id": "colour",
+   "title": "Six colours",
+   "question": "How much colour can a page take that you open eight times a day?",
+   "variants": [
+    {
+     "name": "Fog and rani pink",
+     "img": "colour-pink.webp",
+     "verdict": "One line of colour, easy to find.",
+     "chosen": true
+    },
+    {
+     "name": "Stone and vermilion",
+     "img": "colour-vermilion.webp",
+     "verdict": "Warm, but it drifts towards paper.",
+     "chosen": false
+    },
+    {
+     "name": "Night blue and mustard",
+     "img": "colour-night.webp",
+     "verdict": "Handsome. Always being night loses the real night.",
+     "chosen": false
+    },
+    {
+     "name": "One green ink",
+     "img": "colour-green.webp",
+     "verdict": "Very calm. The class you are in no longer stands out.",
+     "chosen": false
+    },
+    {
+     "name": "All rani",
+     "img": "colour-rani.webp",
+     "verdict": "The boldest. I would like AK to see it.",
+     "chosen": false
+    },
+    {
+     "name": "Lilac and violet",
+     "img": "colour-violet.webp",
+     "verdict": "Sweet.",
+     "chosen": false
+    }
+   ],
+   "finding": "The pink works because there is so little of it. These were drawn at the end, on the finished page."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "The string stopped moving like a machine",
+   "before": "film-first-before.webp",
+   "after": "film-first-after.webp",
+   "what": "Top: constant speed. Bottom: a quick pull that eases off, and rows that sag after the string has passed them."
+  },
+  {
+   "title": "The weekend",
+   "before": "film-weekend-before.webp",
+   "after": "film-weekend-after.webp",
+   "what": "It threw the word into the air and took 2.5 seconds to calm down. Now it goes slack in under one."
+  },
+  {
+   "title": "Two rooms at once",
+   "before": "r1-two.webp",
+   "after": "day-two.webp",
+   "what": "One set of lines instead of two on top of each other."
+  },
+  {
+   "title": "Holiday",
+   "before": "r1-holiday.webp",
+   "after": "day-holiday.webp",
+   "what": "Stray lines gone, and the string leaves at a steeper angle, like something is pulling it."
+  },
+  {
+   "title": "The week rows",
+   "before": "r1-week.webp",
+   "after": "r5-week.webp",
+   "what": "Rows were drawn in short straight bits and the names sat on the line. Now it is a real curve with air above it."
+  },
+  {
+   "title": "Pulling it",
+   "before": "r4-pull.webp",
+   "after": "hand-pull.webp",
+   "what": "The lines underneath are pushed down instead of being sat on."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "A string that writes the room",
+   "img": "lost-writing.webp",
+   "why": "I drew every letter and number before I saw that another study already had it. The string is better as a carrier.",
+   "promising": true
+  },
+  {
+   "name": "Parchi: a folded chit that opens",
+   "why": "Every designer would have had it, and paper belongs to the tear-off calendar.",
+   "promising": false
+  },
+  {
+   "name": "Tailor’s tape you pull the day out of",
+   "why": "A ruler in costume.",
+   "promising": false
+  },
+  {
+   "name": "Pleats: what isn’t now is folded away",
+   "why": "Too close to the fisheye week and the embroidered cloth.",
+   "promising": true
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Ease everything in from below",
+   "now": "Nothing arrives from below. Words are already there, or they ride along the string"
+  },
+  {
+   "was": "A thin progress bar for the time left",
+   "now": "The dip of the string and the weight of the letters"
+  },
+  {
+   "was": "Grey for what has not started",
+   "now": "Hairline letters. Grey is only for what is over"
+  },
+  {
+   "was": "A list of days as buttons",
+   "now": "Rows of string you can slide along. The day names are still buttons for the keyboard and for screen readers"
+  },
+  {
+   "was": "Equal-width figures for times",
+   "now": "Ordinary figures, because they came with a crossed zero"
+  },
+  {
+   "was": "Bounce on everything",
+   "now": "Only when something lands or a finger lets go"
+  },
+  {
+   "was": "A left margin for everything",
+   "now": "Kept for words. The string runs off both edges"
+  }
+ ],
+ "five": [
+  {
+   "decision": "The string holds the room, it does not write it",
+   "explored": "A full alphabet drawn with one line, then ten uses of a string",
+   "found": "Once the line stopped being the letters it was free to mean time"
+  },
+  {
+   "decision": "The dip is the minutes left",
+   "explored": "It in a lab, a lecture, a gap, the last minutes and a holiday",
+   "found": "The states did not need designing one by one. They fell out of one rule"
+  },
+  {
+   "decision": "The answer is there first",
+   "explored": "Films at 33 ms steps of both orders of arrival",
+   "found": "The movement can be slower when nobody is waiting for it"
+  },
+  {
+   "decision": "Days are strings too",
+   "explored": "Touching, sliding and letting go, with real touch events at phone size",
+   "found": "Sliding along a row replaced a whole second screen"
+  },
+  {
+   "decision": "A holiday lets the string go",
+   "explored": "The word Free, and no word at all",
+   "found": "The empty place at the top is the message"
+  }
+ ]
+}

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 let frame = null, clock = 1000;
-globalThis.requestAnimationFrame = fn => { frame = fn; return 1; };
+let asked = 0;
+globalThis.requestAnimationFrame = fn => { asked++; frame = fn; return 1; };
 globalThis.cancelAnimationFrame = () => { frame = null; };
 const run = (ms, dt = 1000 / 60) => { for (let s = 0; s < ms && frame; s += dt) { const f = frame; frame = null; clock += dt; f(clock); } };
 const { solve, settleTime, value, after, time, project, rubber, onDraw } = await import('../core/motion.js');
@@ -28,3 +29,7 @@ test('a plan made in advance runs in order, and the loop sleeps when it is over'
   const n = draws; run(500); assert.equal(draws, n); off();
 });
 test('flicks and edges', () => { assert.ok(Math.abs(project(0, 1000) - 499) < 1); assert.ok(rubber(100, 800) < 60 && rubber(1e6, 800) < 800 && rubber(-100, 800) < 0); });
+test('timers that start springs never run a second loop beside the first', () => {
+  const springs = Array.from({ length: 8 }, () => value(0)); springs.forEach((v, i) => after(40 + i * 40, () => v.to(100, { duration: 500 }))); value(0).to(900, { duration: 900 }); let frames = 0;
+  for (let i = 0; i < 40 && frame; i++) { frames++; const f = frame; frame = null; asked = 0; clock += 1000 / 60; f(clock); assert.ok(asked <= 1, `frame ${i} asked for ${asked} more`); } assert.equal(frames, 40); run(4000);
+});

@@ -54,7 +54,7 @@ function tick(now) {
   last = now;
   fire(t + Math.min(gap, 48) * pace);
   draw();
-  if (!idleSoon()) raf = requestAnimationFrame(tick);
+  if (!idleSoon()) raf ||= requestAnimationFrame(tick); // Something in fire() or draw() may have asked already.
   else {
     last = 0;
     values.clear();
