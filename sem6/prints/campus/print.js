@@ -13,10 +13,12 @@ import BRUNO from './bruno.js';
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), WIDTHS = [100, 86, 72], CAP = .716;
 const rgb = s => s.startsWith('#') ? [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)).concat(1) : s.match(/[\d.]+/g).map(Number);
 const mix = (a, b, t) => { const p = rgb(a), q = rgb(b), v = p.map((x, i) => x + (q[i] - x) * clamp(t)); return `rgba(${v.slice(0, 3).map(x => x.toFixed(1)).join(',')},${v[3].toFixed(3)})`; };
-// A blend drawn as whole steps of colour, each only a shade from the next: flat lines are what keeps a PNG of this size small.
+// A blend drawn as flat lines of one pixel, which keeps a PNG of this size small. Between two shades the lines take turns in a fixed order of eight,
+// each channel at its own place in it: a large screen would show the border between two flat bands, even if they are only one shade apart.
 // from and to are where the blend starts and ends, in pixels of the file; the steps lie across the page, or stand up when it runs sideways.
+const TURN = [0, 4, 2, 6, 1, 5, 3, 7].map(n => (n + .5) / 8);
 function steps(g, colours, from, to, { side = false, first = from, last = to } = {}) {
-  const W = g.canvas.width, H = g.canvas.height, at = y => { const t = clamp((y + .5 - from) / (to - from)), n = Math.max(1, colours.findIndex(([a]) => a >= t)), [a, p] = colours[n - 1], [b, q] = colours[n]; return rgb(p).slice(0, 3).map((v, i) => Math.round(v + (rgb(q)[i] - v) * (t - a) / (b - a))).join(); };
+  const W = g.canvas.width, H = g.canvas.height, at = y => { const t = clamp((y + .5 - from) / (to - from)), n = Math.max(1, colours.findIndex(([a]) => a >= t)), [a, p] = colours[n - 1], [b, q] = colours[n]; return rgb(p).slice(0, 3).map((v, i) => Math.floor(v + (rgb(q)[i] - v) * (t - a) / (b - a) + TURN[(y + i * 3) % 8])).join(); };
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); for (let a = Math.max(0, Math.floor(first)), b = a, end = Math.min(side ? W : H, Math.ceil(last)), c = at(a); b++ < end;) { const n = b < end ? at(b) : ''; if (n === c) continue; g.fillStyle = `rgb(${c})`; side ? g.fillRect(a, 0, b - a, H) : g.fillRect(0, a, W, b - a); a = b; c = n; } g.restore();
 }
 // A corner that eases into its sides, as a moulded key's does, instead of a quarter circle.
@@ -33,11 +35,11 @@ function plan(size, week) {
   const n = week.days.length, hours = (week.to - week.from) / 50;
   if (size === 'wide') {
     // A row is only as tall as a name and a room need. What is left over is margin around the week and not empty tiles.
-    const M = 56, gap = 6, left = 136, right = 1384, top = 200, row = Math.min(108, 600 / n), bottom = top + row * n - gap, col = (right - left + gap) / hours, z = Math.min(28, col * .242), lead = z * 1.16, first = (row - gap - z * CAP - lead) / 2;
-    return { k: 1440, M, gap, r: 14, inset: 15, end: 7, top, bottom, left, right, tall: 1.4, sizes: { name: z, room: z * .965, lead, lab: 16.5, icon: 24, hour: 15.5, key: 19 }, wide: true, two: true, page: [0, 1440], lit: (x, y) => clamp((x - left) / (right - left)),
+    const M = 56, gap = 6, left = 142, right = 1384, top = 200, row = Math.min(108, 600 / n), bottom = top + row * n - gap, col = (right - left + gap) / hours, z = Math.min(27, col * .235), lead = z * 1.16, first = (row - gap - z * CAP - lead) / 2;
+    return { k: 1440, M, gap, r: 14, inset: 13, end: col > 100 ? 9 : 7, top, bottom, left, right, tall: 1.4, sizes: { name: z, room: z * .965, lead, lab: 16.5, icon: 24, hour: 15.5, key: 19 }, wide: true, two: true, page: [0, 1440], lit: (x, y) => clamp((x - left) / (right - left)),
       cell: (i, a, b) => [left + (a - week.from) / 50 * col, top + i * row, (b - a) / 50 * col - gap, row - gap], key: (i, up) => [M, top + i * row + first - up + z * CAP / 2 - 17, 64, 34], first: up => first - up,
       hour: m => [left + (m - week.from) / 50 * col - gap / 2, top - 15, 'center'], lead: (i, m) => [left + (m - week.from) / 50 * col - gap / 2, top + i * row, row - gap],
-      head: [left + 15, top - 54, 38, 18], foot1: [M, bottom + 50, 16], bruno: [M + 2, top - 15, 92] };
+      head: [left + 13, top - 54, 38, 18], foot1: [M, bottom + 50, 16], bruno: [M, top - 15, 92] };
   }
   const lock = size === 'lock', M = lock ? 16 : 14, left = lock ? 47 : 48, right = lock ? 376 : 378, gap = lock ? 3 : 4, top = lock ? 322 : 104, bottom = lock ? 740 : 800, col = (right - left + gap) / n, row = (bottom - top) / hours, tight = lock && row < 36;
   const sizes = !lock ? { name: 15, room: 14.5, lead: 17.4, lab: 11, icon: 15, hour: 11.5, key: 12.5 } : tight ? { name: 12, room: 11.5, lead: 13, lab: 9, icon: 11, hour: 10.5, key: 11.5 } : { name: 13, room: 12.5, lead: 14.8, lab: 9.5, icon: 12, hour: 10.5, key: 11.5 };
@@ -45,13 +47,14 @@ function plan(size, week) {
   return { k: 390, M, gap, r: lock ? 7 : 9, inset, end: lock ? 4.5 : 5.5, top, bottom, left, right, tall: 1, sizes, page: lock ? [0, 845] : [74, 845], sky: lock, lit: (x, y) => clamp((y - top) / (bottom - top)),
     cell: (i, a, b) => [left + i * col, Y(a) + gap / 2, col - gap, Y(b) - Y(a) - gap], key: i => [left + i * col, top - air - key, col - gap, key], first: up => Math.max(4, free - up), foot: free * .86,
     hour: m => [left - 7, Y(m) + sizes.hour * CAP / 2, 'right'], lead: (i, m) => [left + i * col, Y(m), col - gap],
-    head: lock ? [left + inset, 285, 18, 11] : [left + inset, 51, 24, 12], foot1: lock ? [0, 776, 10.5] : [M, 827, 11], bruno: lock ? [15, top - 7.6, 46] : [14, top - 9.6, 57], mid: lock ? 195 : 0, two: one >= sizes.name * CAP + sizes.lead * .92 + sizes.room * .92 + 7 };
+    head: lock ? [left + inset, 285, 18, 11] : [left + inset, 51, 24, 12], foot1: lock ? [0, 776, 10.5] : [M, 827, 11], bruno: lock ? [16, top - 7.6, 46] : [14, top - 9.6, 57], mid: lock ? 195 : 0, two: one >= sizes.name * CAP + sizes.lead * .92 + sizes.room * .92 + 7 };
 }
 
 function draw(g, week, { W, H, size, type, art }) {
   const P = plan(size, week), k = W / P.k, { gap, sizes: S, inset, tall } = P, days = week.days; g.scale(k, k);
-  // A word as wide as it likes, then with narrower letters, and only after that smaller.
-  const word = (kind, t, x, y, z, w, fill) => { const q = WIDTHS.find(q => type[kind + q].width(t, z) <= w) || 72, f = type[kind + q]; f.text(g, t, x, y, f.fit(t, w, z), { fill, optical: true }); };
+  // A word as wide as it likes, then with narrower letters, and only after that smaller. A subject is different: it is read beside its neighbours, and
+  // there the narrowest letters look like another typeface. So it may get a little smaller first, up to an eighth.
+  const LEAST = { name100: .97, name86: .88 }, word = (kind, t, x, y, z, w, fill) => { const q = WIDTHS.find(q => type[kind + q].width(t, z * (LEAST[kind + q] || 1)) <= w) || 72, f = type[kind + q]; f.text(g, t, x, y, f.fit(t, w, z), { fill, optical: true }); };
   const say = (t, x, y, z, fill, align = 'left') => type.quiet100.text(g, t, x, y, z, { fill, align, optical: true });
   steps(g, P.sky ? T.sky : LIGHT.page, P.page[0] * k, P.page[1] * k, { side: P.wide, first: 0, last: P.wide ? W : H });
 

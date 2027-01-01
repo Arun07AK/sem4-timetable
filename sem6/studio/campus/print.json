@@ -501,6 +501,104 @@
    "tradeoff": "The lower half of a long lecture is empty.",
    "basis": "four AI readers",
    "askAK": false
+  },
+  {
+   "title": "A blend without borders",
+   "level": "micro",
+   "problem": "The blend was laid down in whole steps of colour, one shade apart. On its side that made 135 flat bands, the widest 56 pixels, and a large screen can show the border between two of them.",
+   "options": [
+    {
+     "name": "Whole steps",
+     "note": "the smallest file, with a border at every step. The lower two strips show both with the contrast raised far above what a screen shows",
+     "img": "print-lean-bands.webp"
+    },
+    {
+     "name": "Lines that take turns",
+     "note": "chosen",
+     "img": "print-lean-bands.webp"
+    }
+   ],
+   "choice": "Between two shades, lines of one pixel take turns in a fixed order of eight, each of the three colours at its own place in it. Nothing in it is random, so the same week always gives the same file.",
+   "why": "The widest flat band is now 14 pixels instead of 56, for a tenth of a megabyte on its side and two tenths upright.",
+   "tradeoff": "At normal contrast we could not see a difference between the two on our own screenshots. It is there for large and bright screens, which we have not tried.",
+   "basis": "measured, then seen with raised contrast",
+   "askAK": false
+  },
+  {
+   "title": "CorpFin in the same letters as its neighbours",
+   "level": "micro",
+   "problem": "On its side, in a week of thirteen hours, CorpFin was set in the narrowest letters. Two AI readers, both new to it, said that it looks narrower than the rest.",
+   "options": [
+    {
+     "name": "The narrowest letters, full height",
+     "note": "looks like another typeface",
+     "img": "print-lean-long-before.webp"
+    },
+    {
+     "name": "Normal letters, as small as they must be",
+     "note": "a fifth smaller, and it looks like a less important subject",
+     "img": "print-lean-long-size.webp"
+    },
+    {
+     "name": "A little narrower and a little smaller",
+     "note": "chosen",
+     "img": "print-lean-long-after.webp"
+    }
+   ],
+   "choice": "A subject may get up to an eighth smaller before it gets the narrowest letters. The tiles on their side also start their words two points further left, and the words of a shorter week stay nine points off the right edge.",
+   "why": "A subject is read beside its neighbours. There a small difference in size is quieter than another shape of letter.",
+   "tradeoff": "In the longest week CorpFin is an eighth smaller than the names beside it. That can still be seen.",
+   "basis": "two AI readers, then three versions side by side at real size",
+   "askAK": false
+  },
+  {
+   "title": "No line beside a class",
+   "level": "micro",
+   "problem": "A single free hour between two classes has no line at its sides, because the edges of the tiles say where it starts and ends. Would a line in that narrow space help on Thursday and Friday, far from the times?",
+   "options": [
+    {
+     "name": "A line at every edge that faces free time",
+     "note": "it falls into the soft shadow of the tile and looks like a dirty edge",
+     "img": "print-lean-edge.webp"
+    },
+    {
+     "name": "The edges alone",
+     "note": "chosen",
+     "img": "print-lean-edge-none.webp"
+    }
+   ],
+   "choice": "The edge of a tile is the line.",
+   "why": "The space between two tiles is only three to six points wide, and most of it is shadow. The line added something to look at and nothing to know.",
+   "tradeoff": "For a single free hour late in the week the eye still goes up to the times, or along to the next line.",
+   "basis": "seen on screen, upright and on its side",
+   "askAK": false
+  },
+  {
+   "title": "His hand on the strap",
+   "level": "micro",
+   "problem": "The saved picture had Bruno from an earlier body. His right hand stood in the air in front of the strap, the other one showed as a pale lump behind the bag, and the edge of his face cut his smile.",
+   "options": [
+    {
+     "name": "The earlier body, seen from behind at three quarters",
+     "note": "a raised hand, half a smile",
+     "img": "print-lean-bruno-before.webp"
+    },
+    {
+     "name": "The finished body, same angle",
+     "note": "the hand holds the strap, the smile is still cut",
+     "img": "print-lean-bruno-same.webp"
+    },
+    {
+     "name": "The finished body, sixteen degrees further round",
+     "note": "chosen",
+     "img": "print-lean-bruno-after.webp"
+    }
+   ],
+   "choice": "He is turned a little towards us and holds the strap. His whole smile and both eyes are inside his face, and the bag still says that he is leaving. His bag stands on the margin of the page, and on its side his shoes have 28 points of room before 8:00.",
+   "why": "He is only 46 to 92 points tall, so every part of him has to be clear at once.",
+   "tradeoff": "His left arm is hidden behind the bag.",
+   "basis": "five angles side by side, then all three pictures at real size",
+   "askAK": false
   }
  ],
  "experiments": [
@@ -668,7 +766,7 @@
    "title": "Where the megabytes were",
    "question": "Why is a picture of flat tiles 4 MB?",
    "variants": [],
-   "finding": "The browser scatters fine noise into every soft gradient, and noise cannot be packed small. With each blend laid down in whole steps of colour, the wide picture went from 4.1 to 1.1 MB and the upright one from 2.8 to 1.7 MB. Side by side we saw no difference. The finished scenes brought some of it back: about 2.1 MB upright and 1.3 MB on its side."
+   "finding": "The browser scatters fine noise into every soft gradient, and noise cannot be packed small. With each blend laid down in whole steps of colour, the wide picture went from 4.1 to 1.1 MB and the upright one from 2.8 to 1.7 MB. Side by side we saw no difference. The finished scenes brought some of it back: about 2.1 MB upright and 1.3 MB on its side. Later the whole steps went again: single lines now take turns between two shades, and the pictures stay between 0.8 and 1.3 MB."
   },
   {
    "id": "minutes",
@@ -791,6 +889,13 @@
    "question": "Twelve questions on each of six weeks. Two AI readers had the gallery picture, two the lock screen with a clock drawn on top. None had seen the design, and each looked at a picture once, without enlarging it.",
    "variants": [],
    "finding": "288 answers, 288 right, none marked unsure. All four named the same two weak spots, the hour lines and the grey icon, and both were changed afterwards. The picture on its side was not in this test, and no person has been tested yet."
+  },
+  {
+   "id": "readers6",
+   "title": "The week on its side, read by somebody new",
+   "question": "The same kind of questions on the picture for a laptop. Two AI readers, neither of whom had seen the design.",
+   "variants": [],
+   "finding": "144 answers, 144 right, none marked unsure. Both saw that CorpFin stands in narrower letters, and that Thursday and Friday are far from the times at the top. The first was changed afterwards. For the second we tried one more line and left it out. The gallery picture and the lock screen were not read again after the change of lines and icons, and no person has been tested yet."
   }
  ],
  "before_after": [

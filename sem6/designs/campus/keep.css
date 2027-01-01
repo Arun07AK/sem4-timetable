@@ -1,7 +1,7 @@
 /* Keeping the week as a picture. */
 #gift { padding: 30px var(--m) 34px; display: grid; grid-template-columns: 38% 1fr; gap: 22px; align-items: center; }
 #gift p { margin-top: 8px; color: #55503f; text-wrap: pretty; }
-.print { display: block; position: relative; width: 100%; aspect-ratio: var(--ar, 1290 / 2796); border-radius: 9px; background: #f4f4f1; box-shadow: 0 1px 1px #6b4a2a30, 0 10px 22px -6px #6b4a2a59; overflow: clip; transform: rotate(-3deg); transition: transform .3s var(--spring); } .sketch { position: absolute; inset: 0; } .sketch i, .sketch img { position: absolute; display: block; } .sketch img { animation: none; }
+.print { display: block; position: relative; width: 100%; aspect-ratio: var(--ar, 1290 / 2796); border-radius: 9px; background: #f4f4f1; box-shadow: 0 1px 1px #6b4a2a30, 0 10px 22px -6px #6b4a2a59; overflow: clip; transform: rotate(-3deg); transition: transform .3s var(--spring); } .sketch { position: absolute; inset: 0; } .sketch i { position: absolute; display: block; }
 .print .file { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: words .5s; } @keyframes words { from { opacity: 0; } } .print:active { transform: rotate(-1deg) scale(.98); }
 #gift .do { margin-top: 16px; }
 .note { min-height: 20px; }

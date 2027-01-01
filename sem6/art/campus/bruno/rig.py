@@ -53,18 +53,18 @@ def weights(p):
     if n.startswith('eye'): return {'look'+n[-1]: np.ones(len(V))}
     if n.startswith('arm'): return norm(p.W)
     if n == 'tee':
-        W = shoulder_pull(V, torso(V)); 
+        W = shoulder_pull(V, torso(V), .30)
         for s, k in ((1, 'L'), (-1, 'R')):
-            a, b = p.tags['sleeve'+k]; X = V[a:b]*A([s, 1, 1]); d = unit(limbs.EL - limbs.SH); t = (X - limbs.SH) @ d
-            w = sstep(-.052, .040, t)
+            a, b = p.tags['sleeve'+k]; w = p.sleeve; t = (V[a:b]*A([s, 1, 1]) - limbs.SH) @ unit(limbs.EL - limbs.SH)
             for q in W: W[q][a:b] = 0
-            f = spline([(-.1, 0), (.0682, 0), (.0924, .18), (.1089, .52), (.1240, .84), (.16, 1)], t)[:, 0]      # the cuff goes along with the elbow, as the arm in it does
+            f = .55*sstep(.066, .125, t)      # the cuff goes along with the elbow a little, as the arm in it does
             W['chest'][a:b] = 1 - w; W['upperArm'+k][a:b] = w*(1 - f); W.setdefault('forearm'+k, np.zeros(len(V)))[a:b] = w*f
         return norm(W)
     if n == 'shorts':
         W = {b: np.zeros(len(V)) for b in ('hips', 'thighL', 'thighR')}; z = V[:, 2]
         for s, k in ((1, 'L'), (-1, 'R')):
-            m = V[:, 0]*s >= 0; t = sstep(.285, .205, z)*lerp(.55, 1, sstep(.0, .05, abs(V[:, 0]))); t = np.where(z < .215, np.maximum(t, sstep(.245, .212, z)), t)
+            m = V[:, 0]*s >= 0; mid = lerp(lerp(.35, 1, sstep(.0, .055, abs(V[:, 0]))), 1, sstep(.250, .212, z))
+            t = .54*sstep(.300, .205, z)*mid      # cloth goes only part of the way: the opening stays a round tube that leans, while the leg moves in it
             W['thigh'+k] = np.where(m, t, 0)
         W['hips'] = 1 - W['thighL'] - W['thighR']; return norm(W)
     if n == 'legs':
@@ -76,7 +76,7 @@ def weights(p):
         return norm(W)
     if n.startswith('shoe'):
         k = n[-1]; s = 1 if k == 'L' else -1; P = V*A([s, 1, 1]); d = unit((TOE - BALL)*A([1, 1, 0])); t = (P - BALL) @ d
-        w = sstep(-.018, .022, t); return norm({'foot'+k: 1 - w, 'toe'+k: w})
+        h = sstep(.030, .090, V[:, 2]); w = sstep(-.018 - .034*h, .022 + .022*h, t); return norm({'foot'+k: 1 - w, 'toe'+k: w})      # high up the bend is spread wide, so the front of the shoe rolls and does not fold
     if n in ('pack', 'strapsDown'): return dict(pack=np.ones(len(V)))
     if n == 'straps':
         W = shoulder_pull(V, torso(V), .30); y = V[:, 1]; q = sstep(.040, .078, y)
@@ -109,17 +109,6 @@ def add_shapes(P):
             p = by['shorts']; T = cloth.shorts_to(p, name, {k: (poses.hang(k), G['thigh'+k][0] @ poses.hang(k)) for k in 'LR'}); H = {};
             for k in 'LR': h = A(SK['thigh'+k][1]); u = poses.hang(k); r = G['thigh'+k][0] @ (np.eye(3) + .2*np.outer(u, u)); H['thigh'+k] = (r, h - r @ h)      # thighs are usually stretched a little
             p.S[name] = back(*carried(p, H), T); sides(p, name)
-        if 'legs' in by:
-            # a full round knee: the shin comes up, turns over and runs back into the trouser leg
-            p = by['legs']; M, t = carried(p, G); N = np.einsum('kij,kj->ki', M, p.V) + t; z0, z1, z2, turn = .146, .196, .234, .020; T = N.copy()
-            for k, s in (('L', 1), ('R', -1)):
-                a, b = p.tags['leg'+k]; V = p.V[a:b]; r, o = G['shin'+k]; z = V[:, 2]; c = A(SK['shin'+k][1]); cl = cloth.leg_path(z)*A([s, 1, 1]); J = lambda n_: G[n_][0] @ A(SK[n_][1]) + G[n_][1]
-                to = unit(r.T @ (J('thigh'+k) - J('shin'+k))); up = A([0, 0, 1.]); e = unit(to - up*to[2]); side = np.cross(e, up); full = np.arccos(np.clip(to[2], -1, 1)); how = sstep(25, 70, np.degrees(full))
-                d = V[:, :2] - cl[:, :2]; rr = np.linalg.norm(d, axis=1); d = d/np.maximum(rr, 1e-6)[:, None]; d = np.hstack([d, 0*d[:, :1]])
-                ph = (full*np.clip((z - z0)/(z1 - z0), 0, 1))[:, None]; bk = np.clip((z - z1)/(z2 - z1), 0, 1); R_ = np.sqrt(np.clip(1 - bk**3, 0, 1)); tip = np.cos(ph)*e - np.sin(ph)*up
-                hx = .0565*R_; hv = lerp(.0550, .0490, np.clip(ph[:, 0]/(np.pi/2), 0, 1))*R_; cen = np.stack([np.full(len(z), c[0]), np.full(len(z), c[1] + .004), np.minimum(z, .139)], -1) + turn*((1 - np.cos(ph))*e + np.sin(ph)*up) + (.052*bk)[:, None]*to
-                X = cen + (d@side*hx)[:, None]*side + (d@e*hv)[:, None]*tip; T[a:b] = lerp(N[a:b], X @ r.T + o, (how*sstep(.138, .158, z))[:, None])
-            p.S[name] = back(M, t, T); sides(p, name)
 
 # ------------------------------------------------------------------ materials (sRGB, roughness, extras)
 # name: colour, roughness, specular, sheen, metal, fabric
@@ -173,6 +162,7 @@ def to_object(p, rig, color=None):
     me.polygons.foreach_set('material_index', [names.index(m) for m in p.M]); me.polygons.foreach_set('use_smooth', [True]*len(p.F))
     c = np.ones((len(p.V), 4), np.float32); c[:, :3] = p.C[:, None] if color is None else color*p.C[:, None]; ink = np.ones_like(c); ink[:, :3] = p.C[:, None]
     k = me.attributes.new('Ink', 'FLOAT_COLOR', 'POINT'); k.data.foreach_set('color', ink.ravel()); k = me.attributes.new('Rest', 'FLOAT_VECTOR', 'POINT'); k.data.foreach_set('vector', p.V.astype(np.float32).ravel())
+    if p.K.any(): k = me.attributes.new('_STITCH', 'FLOAT_VECTOR', 'POINT'); k.data.foreach_set('vector', np.c_[p.K, p.K[:, 0]*0].astype(np.float32).ravel())
     ca = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', c.ravel()); me.color_attributes.active_color = ca; me.color_attributes.render_color_index = list(me.color_attributes).index(ca)
     o = bpy.data.objects.new(p.name, me); bpy.context.scene.collection.objects.link(o); o.parent = rig
     for b, w in weights(p).items():

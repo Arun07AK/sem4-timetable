@@ -4,8 +4,8 @@ import numpy as np
 from geo import *
 
 ORG, TOE_OUT = A([.0870, -.004, 0]), np.radians(10)
-HW = [(-.085, .0560), (-.05, .0625), (0, .0675), (.05, .0755), (.095, .0810), (.14, .0790), (.172, .0715)]
-SC, SA = .0435, .1285
+HW = [(-.085, .0580), (-.05, .0648), (0, .0702), (.05, .0786), (.095, .0842), (.14, .0822), (.172, .0745)]
+SC, SA = .0440, .1305
 
 def outline(n, inset=0.):
     """Sole outline seen from above: starts at the toe, runs outward."""
@@ -33,7 +33,7 @@ def upper(n, t):
 # where the panels meet, as measured on the sheet: heights and places in shoe space
 def collar(f): return np.interp(f, [-.060, -.039, -.030, .0027, .0307, .0620, .0960], [.0720, .0690, .0677, .0747, .0840, .0730, .0640])
 def vamp(z): return .0775 + .018*(z - .030)/.056
-def cap(l): return .0620 + .0040*(1 - (l/.07)**2)
+def cap(l): return .0640 - .0250*np.minimum(abs(l)/.075, 1.05)**2.6
 def heel(f, z): return 1 - np.sqrt(((f + .092)/.076)**2 + ((z - .028)/.060)**2)
 
 def threads(k):
@@ -76,12 +76,15 @@ def shoe(D, side):
     # sole wall: tread edge, ribbed lower half, groove, smooth foxing band, lip
     rows = [(.0062, .0, 0, .9), (.0018, .0016, .5, 1), (.0003, .0044, 1, 1), (.0000, .0074, 1, 1), (.0000, .0092, .8, 1), (.0000, .0102, 0, 1), (-.0005, .0150, 0, 1), (.0002, .0196, 0, 1), (.0020, .0212, 0, .66), (.0002, .0228, 0, 1),
             (-.0006, .0272, 0, 1), (.0000, .0318, 0, 1), (.0020, .0343, 0, 1), (.0056, .0349, 0, .80), (.0085, .0335, 0, .55)]
+    if D['seam'] < 1: rows = [(.0062, .0, 0, .9), (.0018, .0016, .5, 1), (.0000, .0062, 1, 1), (.0000, .0098, .2, 1), (.0002, .0196, 0, 1), (.0020, .0212, 0, .62), (.0002, .0228, 0, 1), (-.0003, .0300, 0, 1), (.0020, .0343, 0, 1), (.0056, .0349, 0, .80), (.0085, .0335, 0, .55)]
     j = np.arange(n); nr = D['ribs']; ph = j/n*nr*2*np.pi; notch = np.clip(np.cos(ph)*1.0 - .80, 0, 1)/.20 if n >= nr*4 else (j % max(1, n//nr) == 0)*1.
     R, tn = [], []
+    if D['seam'] < 1: notch = notch*0      # the light meshes get their tread drawn in, like the sewing
     for i, z, rb, q in rows: R.append(up3(outline(n, i) if True else 0, z)); R[-1][:, :2] -= unit(R[-1][:, :2] - A([0, SC]))*(.0016*rb*notch)[:, None]; tn.append(q - .34*rb*notch)
     # underside, one closed skin with the wall: recessed panel, step, rim
     U = [up3(O(i), z) for i, z in ((.0300, .0068), (.0180, .0068), (.0172, .0014), (.0150, .0))]
     p.rings(place(A(U + R), s), 'sole', cap0=True, tint=np.vstack([np.repeat(A([.42, .42, .9, 1])[:, None], n, 1), A(tn)]), tag='wall')
+    if D['seam'] < 1: k = A([0]*len(U) + [r[2] > .1 for r in rows]); p.K[:len(k)*n] = np.stack([np.repeat(k, n)*1., np.tile(np.arange(n) % 2*.5, len(k))], -1)
     NB = 8; f0, f1 = SC - SA + .0195, SC + SA - .0195; step = (f1 - f0)/NB; nl = D['bar_n']
     for k in range(NB):
         a, b = f0 + step*k + .0026, f0 + step*(k+1) - .0026; rows = []; tt = []
@@ -98,15 +101,26 @@ def shoe(D, side):
     if D['seam'] < 1:
         for P, M in threads(D['threads']):
             B = unit(np.cross(M, np.gradient(P, axis=0))); up = D['thread_up']; R = place(np.stack([P + M*up - B*.0009, P + M*up + B*.0009], 1), s); n_ = len(P); m_ = place(P + M, s) - place(P, s)
-            F = [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(n_ - 1)]; flip = np.cross(R[0, 1] - R[0, 0], R[1, 0] - R[0, 0]) @ m_[0] < 0; p.add(R.reshape(-1, 3), F, 'shoe', flip=flip, tint=np.full(2*n_, .62), tag='thread')
+            F = [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(n_ - 1)]; flip = np.cross(R[0, 1] - R[0, 0], R[1, 0] - R[0, 0]) @ m_[0] < 0; p.add(R.reshape(-1, 3), F, 'shoe', flip=flip, tint=np.full(2*n_, .46), tag='thread')
     # tongue: a soft pillow that comes up in front of the sock
-    k = D['tongue_m']; t = 1 - (1 - np.linspace(0, 1, k))**1.6; C = bezier(A([0, .1060, .0740]), A([0, .0820, .0980]), A([0, .0700, .1080]), A([0, .0690, .1385]), t); w = np.sqrt(np.clip(1 - np.clip((t - .66)/.34, 0, 1)**2.4, .01, 1))
-    q = circle(D['tongue_n'], 1, 1, 2.6); TT, BB, UU = frames(C, (0, 1, .5)); R = A([C[i] + q[:, :1]*.0325*lerp(.30, 1, w[i])*BB[i] + q[:, 1:]*(.0074*lerp(.45, 1, w[i]))*(1 - .35*q[:, :1]**2)*UU[i] - q[:, :1]**2*A([0, .0060, 0]) for i in range(k)])
+    k = D['tongue_m']; t = 1 - (1 - np.linspace(0, 1, k))**1.6; C = bezier(A([0, .1060, .0740]), A([0, .0820, .0980]), A([0, .0710, .1100]), A([0, .0700, .1385]), t); w = np.sqrt(np.clip(1 - np.clip((t - .66)/.34, 0, 1)**2.4, .01, 1))
+    q = circle(D['tongue_n'], 1, 1, 2.6); TT, BB, UU = frames(C, (0, 1, .5)); R = A([C[i] + q[:, :1]*.0435*lerp(.34, 1, w[i])*BB[i] + q[:, 1:]*(.0074*lerp(.45, 1, w[i]))*(1 - .35*q[:, :1]**2)*UU[i] - q[:, :1]**2*A([0, .0125, .0010]) for i in range(k)])
     p.rings(place(R, s), 'shoe', cap0=True, cap1=True, tag='tongue')
-    # laces: three bars that dive into the stay, and a small bow knot end on the top one
+    # laces: three bars with a cross between each pair, every end in its own eyelet
     top = upper(180, np.linspace(.35, 1, 60))[0].reshape(-1, 3)
-    for f, z, w, tw in ((.0800, .1150, .0400, .0022), (.0950, .1010, .0425, -.0022), (.1105, .0890, .0420, .0020)):
-        u = np.linspace(-1, 1, D['lace_m']); x, y = u*w, f - .0150*abs(u)**1.8 + tw*u; q = ((top[:, :2] - np.stack([x, y], -1)[:, None])**2).sum(-1); k = np.argsort(q, 1)[:, :6]; g = 1/(np.take_along_axis(q, k, 1) + 1e-7); lie = (top[k, 2]*g).sum(1)/g.sum(1)
-        C = np.stack([x, y, np.maximum(z - .0130*abs(u)**2.2, lie + .0042) - .0075*abs(u)**10], -1)      # the lace lies on the shoe and dives in at both ends
-        p.rings(place(sweep(C, circle(D['lace_n'], .0052, .0044), up=(0, .5, 1)), s), 'shoe', cap0=True, cap1=True, tag='lace')
+    def lie(x, y):
+        q = ((top[:, :2] - np.stack([x, y], -1)[:, None])**2).sum(-1); k = np.argsort(q, 1)[:, :6]; g = 1/(np.take_along_axis(q, k, 1) + 1e-7); return (top[k, 2]*g).sum(1)/g.sum(1)
+    def lace(x, y, z, r, tag, n, dive=.0075):
+        u = np.linspace(-1, 1, len(x)); z = np.maximum(z, lie(x, y) + r*.9) - dive*abs(u)**10; C = np.stack([x, y, z], -1); p.rings(place(sweep(C, circle(n, r*1.12, r*.92), up=(0, .5, 1)), s), 'shoe', cap0=True, cap1=True, tag=tag)
+    ROW = ((.0775, .1215, .0485), (.0955, .1060, .0470), (.1130, .0915, .0430)); ends = [[(g*w, f - .0150) for g in (-1, 1)] for f, z, w in ROW]; u = np.linspace(-1, 1, D['lace_m'])
+    for i in range(2):      # the crosses lie lower, under the bars
+        for g in (1, -1):
+            (f0, z0, w0), (f1, z1, w1) = ROW[i], ROW[i+1]; k = (u + 1)/2; x = lerp(-g*w0*.86, g*w1*.86, k); y = lerp(f0, f1, k) - .0120*abs(u)**2; lace(x, y, lerp(z0, z1, k) - .0035 - .0110*abs(u)**2.2 + g*.0012*(1 - u*u), .0033, 'cross', max(4, D['lace_n'] - 2), .003)
+    for f, z, w in ROW: lace(u*w, f - .0150*abs(u)**1.8, z - .0125*abs(u)**2.2, .0052, 'lace', D['lace_n'])
+    N_ = D['eyelet_n']
+    for f, z, w in ROW:
+        for g in (-1, 1):
+            c = A([g*(w + .0016), f - .0162]); e = .004; h = lambda dx, dy: lie(A([c[0] + dx]), A([c[1] + dy]))[0]; m = A([c[0], c[1], h(0, 0)]); nn = unit(np.cross(A([2*e, 0, h(e, 0) - h(-e, 0)]), A([0, 2*e, h(0, e) - h(0, -e)]))); nn = nn*np.sign(nn[2]); q1 = unit(np.cross(nn, A([0, 1., 0]))); q2 = np.cross(nn, q1); ci = circle(N_)
+            ring = lambda r, up: m + (ci[:, :1]*q1 + ci[:, 1:]*q2)*r + nn*up
+            p.rings(place(A([ring(.0074, .0004), ring(.0066, .0019), ring(.0052, .0021), ring(.0044, .0010)]), s), 'shoe', cap1=True, flip=(np.cross(q1, q2) @ nn) < 0, tint=np.repeat(A([.78, 1, .9, .42])[:, None], N_, 1), tag='eyelet')
     return p

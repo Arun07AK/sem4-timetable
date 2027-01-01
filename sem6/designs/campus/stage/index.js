@@ -9,6 +9,7 @@ import { terrace } from './act/terrace.js';
 import { flight } from './act/flight.js';
 import { sun } from './act/sun.js';
 import { keys } from './act/keys.js';
+import { person } from './act/person.js';
 import { sheet } from './props.js';
 
 export const ACTS = { flight, terrace, sun, keys }, OPENING = 'flight';
@@ -25,7 +26,7 @@ export async function mount(el, o = {}) {
   const remove = () => { if (gone) return; gone = true; eye.disconnect(); document.removeEventListener('visibilitychange', flow); stage?.destroy(); canvas.remove(); if (still) still.style.visibility = ''; };
   const printed = () => { const d = o.days?.(o.batch); return d ? sheet(d.map(x => (x?.blocks || x || []).map(b => [b.start, b.end, b.lab]))) : null; };
   const ready = (async () => {
-    const [m, campus] = await Promise.all([(model ||= load(new URL('bruno.bin' + V, base))), picture(o.campus).catch(() => null)]); if (gone) return;
+    const [m, campus] = await Promise.all([(model ||= load(new URL('bruno.bin' + V, base)).catch(e => { model = null; throw e; })), picture(o.campus).catch(() => null)]); if (gone) return;
     const act = ACTS[name]({ seed: o.seed ?? dayNumber() % 9973, quick: o.visit === 'return', print: printed(), scenery: campus ? [campus] : [], today: o.today, keys: o.keys, onKey: o.onKey, onLight: o.onLight, last: o.last, perch: o.perch });
 const foot = act.foot?.() || 0, [x0, z0, x1] = o.frame || act.camera.box; // he may leave the strip for a moment, so the canvas reaches further up than the strip
     const low = act.low || 0;
@@ -38,4 +39,4 @@ const foot = act.foot?.() || 0, [x0, z0, x1] = o.frame || act.camera.box; // he 
     batch(code = o.batch) { o.batch = code; const p = printed(); if (p) live?.print?.(p); },
   };
 }
-export { createStage, load, sheet };
+export { createStage, load, sheet, person };

@@ -16,14 +16,18 @@ export function createStage(canvas, { act, model, quality = 'auto', rate = 1, st
     cw = canvas.clientWidth || canvas.width; ch = canvas.clientHeight || canvas.height; const L = LEVELS[level], d = Math.min(L.dpr, globalThis.devicePixelRatio || 1);
     const w = Math.round(cw * d), h = Math.round(ch * d); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.size = L.size; gl.taps = L.taps;
     // The camera looks straight ahead and is shifted like a view camera, exactly as in the stills: the plane z = 0 lands on the picture by plain scaling.
-    const { eye: [ex, ey, ez], box } = act.camera, [x0, y0, x1, y1] = (frame || act.frame)(cw, ch, box);
-    view = { m: M.mul(M.persp((x0 - ex) / ez, (x1 - ex) / ez, (y0 - ey) / ez, (y1 - ey) / ez, ez * .5, ez * 2.2), M.look([ex, ey, ez], [1, 0, 0], [0, 1, 0], [0, 0, 1])), eye: act.camera.eye, box: [x0, y0, x1, y1] };
+    look();
+  }
+  // The camera may also be a function of the time; then the picture is framed anew for every drawing.
+  function look() {
+    const { eye: [ex, ey, ez], box } = typeof act.camera === 'function' ? act.camera(t) : act.camera, [x0, y0, x1, y1] = (frame || act.frame)(cw, ch, box);
+    view = { m: M.mul(M.persp((x0 - ex) / ez, (x1 - ex) / ez, (y0 - ey) / ez, (y1 - ey) / ez, ez * .5, ez * 2.2), M.look([ex, ey, ez], [1, 0, 0], [0, 1, 0], [0, 0, 1])), eye: [ex, ey, ez], box: [x0, y0, x1, y1] };
   }
   // Time moves in fixed steps; what is drawn lies between the last two, so motion is smooth at any screen rate.
   function goTo(to) { const n = Math.ceil(to / STEP - 1e-6); while (steps < n) { const at = steps * STEP; while (taps.length && taps[0].t <= at) act.tap?.(at, taps.shift().at, ctx); act.sim.begin(); act.step(at, ctx); steps++; if (act.tails) { place(steps * STEP, 1); act.tails.step(act.sim, bruno.rig); } } t = to; }
   const place = (t, a) => { const r = bruno.rig; r.clear(); bruno.reset(); act.pose(ctx, t, a); if (act.tails) r.tails = () => act.tails.pose(act.sim, r, a); r.solve(); };
   function draw() {
-    if (dead) return; const a = clamp(t / STEP - steps + 1); place(t, a); act.after?.(ctx, t, a);
+    if (dead) return; const a = clamp(t / STEP - steps + 1); place(t, a); if (typeof act.camera === 'function') look(); act.after?.(ctx, t, a);
     const L = act.light(t), s = { view: view.m, eye: view.eye, light: { ...L.key, view: lightView(L.key.dir, L.key.centre, L.key.reach, L.key.deep) }, sky: L.sky, gain: L.gain, balls: [...bruno.balls(), ...(act.balls?.() || [])], solids: [...bruno.solids(), ...(act.solids?.() || [])], catchers: act.catchers?.() || [], plates: act.plates?.() || [], after: act.over, softScale: level > 1 ? .75 : 1 };
     gl.draw(s, cw, ch);
   }

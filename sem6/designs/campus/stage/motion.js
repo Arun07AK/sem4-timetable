@@ -45,4 +45,5 @@ export class Blinks {
   step(t, calm = true) { if (t >= this.next) { this.at = t; const g = this.d(); this.next = t + (g < .12 ? .34 : mix(1.9, 6.4, this.d() ** 1.4)); if (!calm) this.next = Math.max(this.next, t + 1); } }
   now(t) { return blinkAt(t - this.at); }
   soon(t, when = t) { this.at = -9; this.next = when; }
+  turn(t) { if (t - this.at > .5) this.at = t + .05; this.next = Math.max(this.next, t + 1.6); } // the eyes close while the head turns, then stay open to look
 }

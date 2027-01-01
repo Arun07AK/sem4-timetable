@@ -1,0 +1,708 @@
+{
+ "decisions": [
+  {
+   "title": "One Bruno for everything",
+   "level": "macro",
+   "problem": "He walks on the page, sits on the terrace and stands in the saved picture. He has to be the same person in all three.",
+   "options": [
+    {
+     "name": "A drawing for each place",
+     "note": "every pose would be a new drawing, and he could not answer a tap"
+    },
+    {
+     "name": "One body, built twice: light for the page, dense for pictures",
+     "note": "chosen",
+     "img": "bruno-pair-strap.webp"
+    }
+   ],
+   "choice": "One set of scripts builds both. 52,000 triangles and 150 KB zipped for the page with the paper plane in it, 965,000 triangles with real thread for the pictures.",
+   "why": "When a hand or a shoe changes, it changes everywhere.",
+   "tradeoff": "Two versions have to be checked after every change.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Measured, then modelled",
+   "level": "macro",
+   "problem": "AK drew him from the front, the side and behind. A guess by eye drifts.",
+   "options": [
+    {
+     "name": "First version, built from rough measures",
+     "note": "head right, clothes like tubes",
+     "img": "bruno-v0.webp"
+    },
+    {
+     "name": "Second version, each part beside the drawing",
+     "note": "chosen",
+     "img": "bruno-v1.webp"
+    }
+   ],
+   "choice": "The head is almost one egg shape, the edge of the hood is bent like a saddle, each hand is a thumb and three fingers.",
+   "why": "People who know him see him, not a doll that looks like him.",
+   "tradeoff": "Slow. Shirt, shoes and arms needed a third round.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The ears are one knot",
+   "level": "micro",
+   "problem": "In the first version they were two balls stuck on the hood.",
+   "options": [
+    {
+     "name": "Two balls",
+     "note": "read as two separate balls",
+     "img": "bruno-v0.webp"
+    },
+    {
+     "name": "One folded knot",
+     "note": "chosen: a loop in front, a round lobe behind",
+     "img": "bruno-face-rest.webp"
+    }
+   ],
+   "choice": "A single folded shape with one deep crease.",
+   "why": "It is the first thing that tells him apart at 100 px.",
+   "tradeoff": "The crease costs points that are only seen up close.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The trousers know where the leg points",
+   "level": "macro",
+   "problem": "Bending cloth only with the bones tore the shorts open in a crouch and left the leg openings gaping when he sits.",
+   "options": [
+    {
+     "name": "Bones only",
+     "note": "tears in a crouch"
+    },
+    {
+     "name": "Three extra shapes for each leg",
+     "note": "good for sitting and a crouch, a spike at the hem in the walk"
+    },
+    {
+     "name": "Five shapes for each leg",
+     "note": "chosen",
+     "img": "bruno-walk-after.webp"
+    }
+   ],
+   "choice": "A step, a seat, out to the side, across the other leg, knee up high. Each is exactly right in its own direction and they blend between.",
+   "why": "He can walk, crouch, run and sit in the same shorts.",
+   "tradeoff": "Five shapes to keep right for each leg, and a small hook at the hem stays when he crouches.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How far the trouser opening turns with the knee",
+   "level": "micro",
+   "problem": "When the knee comes up, the opening has to tip with it, but not so far that it hangs like a bell.",
+   "options": [
+    {
+     "name": "Follows a little",
+     "note": "calm in front, stiff from the side",
+     "img": "bruno-hem-46.webp"
+    },
+    {
+     "name": "Follows a lot",
+     "note": "hooks beside the shins",
+     "img": "bruno-hem-70.webp"
+    },
+    {
+     "name": "Seat turned far",
+     "note": "the back of the hem hangs down",
+     "img": "bruno-hem-88.webp"
+    },
+    {
+     "name": "Less, and closer to the leg",
+     "note": "chosen",
+     "img": "bruno-hem-66.webp"
+    }
+   ],
+   "choice": "A step turns it .56 of the way, a seat .66, and the seat sits closer round the leg.",
+   "why": "The edge reads as one round line.",
+   "tradeoff": "A trace of a hook beside the shins.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Longer arms instead of stretched ones",
+   "level": "micro",
+   "problem": "On the terrace his arms were pulled half as long again so that the hands reached the wall.",
+   "options": [
+    {
+     "name": "Keep the short arms and stretch them",
+     "note": "thin wrists, and a different boy on the terrace",
+     "img": "bruno-terrace-before.webp"
+    },
+    {
+     "name": "13 percent longer arms for every scene",
+     "note": "chosen",
+     "img": "bruno-terrace-after.webp"
+    }
+   ],
+   "choice": "Shoulder to wrist is .206 of his height. The hand hangs just below the hem of the shirt.",
+   "why": "He keeps his build from the first picture to the last.",
+   "tradeoff": "On the terrace the forearm still gives a little.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A hand that rests",
+   "level": "micro",
+   "problem": "Seen close, the resting hand looked like a paw with a flat thumb.",
+   "options": [
+    {
+     "name": "First",
+     "note": "the thumb ends in a flat edge",
+     "img": "bruno-hand-first.webp"
+    },
+    {
+     "name": "Second",
+     "note": "rounder, still a flat plane below it",
+     "img": "bruno-hand-second.webp"
+    },
+    {
+     "name": "Third",
+     "note": "dented, and the inside showed",
+     "img": "bruno-hand-third.webp"
+    },
+    {
+     "name": "Now",
+     "note": "chosen",
+     "img": "bruno-hand-now.webp"
+    }
+   ],
+   "choice": "A soft fist, the thumb laid over it, two creases.",
+   "why": "He stands close to us for as long as the student chooses. The hands are at the height of the eye.",
+   "tradeoff": "The finger creases are softer on the page than in the pictures.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "He really holds the strap",
+   "level": "micro",
+   "problem": "A fist in front of a strap looks like a fist in front of a strap.",
+   "options": [
+    {
+     "name": "The closed hand, placed on the strap",
+     "note": "floats"
+    },
+    {
+     "name": "An own hand shape, and the strap gives",
+     "note": "chosen",
+     "img": "bruno-pair-strap.webp"
+    }
+   ],
+   "choice": "The fingers close round the strap from below. The strap comes .013 forward and .008 down where he pulls.",
+   "why": "The weight of the bag becomes visible.",
+   "tradeoff": "Only right at one height on the strap.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "One smile from flat to wide",
+   "level": "micro",
+   "problem": "The smile has to grow slowly while he listens. Two separate mouths would jump.",
+   "options": [
+    {
+     "name": "A flat and a happy mouth",
+     "note": "jumps between"
+    },
+    {
+     "name": "One curve",
+     "note": "chosen",
+     "img": "bruno-face-wide-smile.webp"
+    }
+   ],
+   "choice": "From flat, a little unsure, over the mouth at rest to wide with the cheeks up. Every value between is a good mouth.",
+   "why": "His mood can follow the choices one by one.",
+   "tradeoff": "The open mouth of a laugh is not there.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Soft eyelids, but not too low",
+   "level": "micro",
+   "problem": "Only open and closed eyes make a doll.",
+   "options": [
+    {
+     "name": "Lid down by a third",
+     "note": "calm",
+     "img": "bruno-face-calm.webp"
+    },
+    {
+     "name": "Lid down by two thirds",
+     "note": "looks sly",
+     "img": "bruno-face-sly.webp"
+    }
+   ],
+   "choice": "An upper lid that comes down evenly. Up to .4 he may stay there, lower only on the way through a blink.",
+   "why": "A blink starts like a real one, with the lid.",
+   "tradeoff": "Sleepy eyes are left out.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Should he look at the evening sun with soft lids, or keep the round open eyes from your drawing?"
+  },
+  {
+   "title": "Light that follows him",
+   "level": "macro",
+   "problem": "He turns, walks and sits. Light painted onto him would be wrong as soon as he moves.",
+   "options": [
+    {
+     "name": "Paint the light on",
+     "note": "not built: the shadow of the arm would stay on the shirt when the arm is gone"
+    },
+    {
+     "name": "Work it out for every drawing",
+     "note": "chosen",
+     "img": "bruno-cut-all.webp"
+    }
+   ],
+   "choice": "One wide soft light, real shadows that grow softer with distance, creases baked in, 18 round shapes that pass shade and colour on.",
+   "why": "The shadow of a hand moves over the shirt with the hand.",
+   "tradeoff": "It costs more on slow phones. There it is drawn in fewer steps.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What may be left out",
+   "level": "macro",
+   "problem": "The page has to run on a cheap phone. Which part of the picture can go?",
+   "options": [
+    {
+     "name": "Nothing left out",
+     "note": "",
+     "img": "bruno-cut-all.webp"
+    },
+    {
+     "name": "Without creases",
+     "note": "the seams of the shoes vanish",
+     "img": "bruno-cut-creases.webp"
+    },
+    {
+     "name": "Without his own shadow",
+     "note": "hands stick to the shirt",
+     "img": "bruno-cut-shadow.webp"
+    },
+    {
+     "name": "Without the soft edge",
+     "note": "the hood becomes a hole",
+     "img": "bruno-cut-rim.webp"
+    }
+   ],
+   "choice": "Creases, the soft edge of the cloth, the round shapes and his own shadow always stay. Fibres and warm skin change less than one step of 255 on average at this size.",
+   "why": "We know what to drop first if a phone is too slow.",
+   "tradeoff": "None.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Seams are drawn, not built",
+   "level": "micro",
+   "problem": "Real thread is what makes the dense body twenty times heavier than the light one.",
+   "options": [
+    {
+     "name": "Built thread",
+     "note": "only in the dense body for pictures"
+    },
+    {
+     "name": "Thread drawn on the surface",
+     "note": "chosen",
+     "img": "bruno-face-smile.webp"
+    }
+   ],
+   "choice": "The edge of each seam carries its length, and the page draws the stitches. The notches of the soles work the same way.",
+   "why": "Shirt, straps and bag have visible thread at 300 px and the file stays at 150 KB.",
+   "tradeoff": "Very close the stitches are flat.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Shirt in front of the shorts",
+   "level": "micro",
+   "problem": "When he sits, the shorts pricked through the hem of the shirt.",
+   "options": [
+    {
+     "name": "Make the shirt wider",
+     "note": "not tried: he would look heavier"
+    },
+    {
+     "name": "Hold the shirt a hair in front, along the line of sight",
+     "note": "chosen",
+     "img": "bruno-terrace-after.webp"
+    }
+   ],
+   "choice": "While he sits, the lower edge of the shirt is drawn .016 closer to us.",
+   "why": "The hem is always clean and the outline does not change.",
+   "tradeoff": "Only right from the front, which is how he sits.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The skin follows the drawing, not my render",
+   "level": "micro",
+   "problem": "My own render came out greyer than the page.",
+   "options": [
+    {
+     "name": "Match the render",
+     "note": "a little grey in the shade"
+    },
+    {
+     "name": "Keep the warmer page",
+     "note": "chosen",
+     "img": "bruno-pair-stand.webp"
+    }
+   ],
+   "choice": "In the light #fbecdb, in the shade #decfc0. The drawing has #f9ecdc and #edddca.",
+   "why": "He looks alive next to the white page.",
+   "tradeoff": "Page and render differ by 2 to 9 steps of 255 in the face.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "On the page his skin is a little warmer than in the saved picture. Which do you like better, left or right?"
+  },
+  {
+   "title": "The edge between face and hood",
+   "level": "micro",
+   "problem": "A thin light line showed between face and hood when he turned his head.",
+   "options": [
+    {
+     "name": "Leave it",
+     "note": "reads as a cut"
+    },
+    {
+     "name": "Close it and let it go dark",
+     "note": "chosen",
+     "img": "bruno-pair-stand.webp"
+    }
+   ],
+   "choice": "The edge of the face runs on under the hood and darkens there.",
+   "why": "The face sits in the hood instead of on it.",
+   "tradeoff": "None.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A shadow that lands with the foot",
+   "level": "micro",
+   "problem": "A walk without contact looks like sliding.",
+   "options": [
+    {
+     "name": "Only the long soft shadow",
+     "note": "the step has no weight"
+    },
+    {
+     "name": "A second, tight one under each sole",
+     "note": "chosen",
+     "img": "bruno-walk-after.webp"
+    }
+   ],
+   "choice": "It grows darker and narrower while the shoe comes down, and lets go when the heel lifts.",
+   "why": "Each step has weight.",
+   "tradeoff": "Paler than in the render, so that the page stays light.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Evening on dark cloth",
+   "level": "micro",
+   "problem": "In the low sun the hood stayed black while everything round it was gold.",
+   "options": [
+    {
+     "name": "More light on everything",
+     "note": "not tried: his forehead is already nearly white"
+    },
+    {
+     "name": "A thin warm film on all parts that see the light",
+     "note": "chosen",
+     "img": "bruno-terrace-after.webp"
+    }
+   ],
+   "choice": "The left side of the hood went from #312b29 to #443831. The still has #4d4038.",
+   "why": "He sits in the evening, not in front of it.",
+   "tradeoff": "The blacks are less deep.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What the phone gets",
+   "level": "micro",
+   "problem": "The body is the largest single file of the page.",
+   "options": [
+    {
+     "name": "The usual 3D format",
+     "note": "1.3 MB zipped"
+    },
+    {
+     "name": "The first own format",
+     "note": "150 KB for a body with half as many triangles"
+    },
+    {
+     "name": "The second own format",
+     "note": "chosen"
+    }
+   ],
+   "choice": "Each point is stored as its distance to a guess, the right arm and shoe are made from the left ones, and the roundness is worked out on the phone. 150 KB zipped.",
+   "why": "Twice the body for the same wait.",
+   "tradeoff": "Only this page can read the file.",
+   "basis": "usability",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "bruno-cut",
+   "title": "Ten pictures, each with one thing taken away",
+   "question": "Which part of the light makes him look real at 300 px, and what could a slow phone do without?",
+   "variants": [
+    {
+     "name": "Everything",
+     "img": "bruno-cut-all.webp",
+     "verdict": "The version on the page.",
+     "chosen": true
+    },
+    {
+     "name": "Without his own shadow",
+     "img": "bruno-cut-shadow.webp",
+     "verdict": "The hands lie flat on the shirt.",
+     "chosen": false
+    },
+    {
+     "name": "Small hard sun",
+     "img": "bruno-cut-hard.webp",
+     "verdict": "A sharp grey shape on the ground. He looks like a cut out.",
+     "chosen": false
+    },
+    {
+     "name": "Without creases",
+     "img": "bruno-cut-creases.webp",
+     "verdict": "The seams of the shoes and the folds of the knot are gone. The largest change of all.",
+     "chosen": false
+    },
+    {
+     "name": "Without the round shapes",
+     "img": "bruno-cut-round.webp",
+     "verdict": "The long shadow on the ground goes with them, and the shirt under his fists is too bright.",
+     "chosen": false
+    },
+    {
+     "name": "Without passed on colour",
+     "img": "bruno-cut-bounce.webp",
+     "verdict": "The chin loses its trace of lime. Small.",
+     "chosen": false
+    },
+    {
+     "name": "Without fibres",
+     "img": "bruno-cut-fibre.webp",
+     "verdict": "Shirt and hood turn to plastic up close. At arm length hardly seen.",
+     "chosen": false
+    },
+    {
+     "name": "Without sewing",
+     "img": "bruno-cut-sewing.webp",
+     "verdict": "The shirt loses its edge and the soles their notches.",
+     "chosen": false
+    },
+    {
+     "name": "Without warm skin",
+     "img": "bruno-cut-skin.webp",
+     "verdict": "The border between light and shade is a little greyer. Small.",
+     "chosen": false
+    },
+    {
+     "name": "Without the soft edge",
+     "img": "bruno-cut-rim.webp",
+     "verdict": "The hood becomes a black hole.",
+     "chosen": false
+    },
+    {
+     "name": "Without gloss",
+     "img": "bruno-cut-gloss.webp",
+     "verdict": "Eyes and mouth are flat black dots with a white spot.",
+     "chosen": false
+    }
+   ],
+   "finding": "Measured as the average change on him and his shadow: creases 2.5 steps of 255, soft edge 2.3, round shapes 2.3, his own shadow 1.8, gloss 1.0, passed on colour .9, fibres .5, warm skin .5, sewing .1. The sewing is small in number but easy to see."
+  },
+  {
+   "id": "bruno-hem",
+   "title": "Four trouser openings",
+   "question": "How far may the opening turn with the knee before it looks like a bell?",
+   "variants": [
+    {
+     "name": "A step turns it .46",
+     "img": "bruno-hem-46.webp",
+     "verdict": "Hook beside the left shin.",
+     "chosen": false
+    },
+    {
+     "name": "A step turns it .70",
+     "img": "bruno-hem-70.webp",
+     "verdict": "Larger hooks, the back hangs.",
+     "chosen": false
+    },
+    {
+     "name": "A seat turns it .88",
+     "img": "bruno-hem-88.webp",
+     "verdict": "Good in front, a flap behind.",
+     "chosen": false
+    },
+    {
+     "name": "A seat turns it .66, closer to the leg",
+     "img": "bruno-hem-66.webp",
+     "verdict": "The roundest edge.",
+     "chosen": true
+    }
+   ],
+   "finding": "The step went to .56, the seat to .66."
+  },
+  {
+   "id": "bruno-hand",
+   "title": "Four resting hands",
+   "question": "What does a closed hand need so that it is not a paw?",
+   "variants": [
+    {
+     "name": "First",
+     "img": "bruno-hand-first.webp",
+     "verdict": "Flat thumb.",
+     "chosen": false
+    },
+    {
+     "name": "Second",
+     "img": "bruno-hand-second.webp",
+     "verdict": "Better thumb, a flat plane below.",
+     "chosen": false
+    },
+    {
+     "name": "Third",
+     "img": "bruno-hand-third.webp",
+     "verdict": "Dented, and the inside shows through.",
+     "chosen": false
+    },
+    {
+     "name": "Now",
+     "img": "bruno-hand-now.webp",
+     "verdict": "A thumb laid over a soft fist.",
+     "chosen": true
+    }
+   ],
+   "finding": "One clear thumb and two creases are enough. More fingers look like a real hand on a toy."
+  },
+  {
+   "id": "bruno-face",
+   "title": "Six moods",
+   "question": "Which faces can he hold, and which only pass through?",
+   "variants": [
+    {
+     "name": "Flat",
+     "img": "bruno-face-flat.webp",
+     "verdict": "A little unsure. For a moment only.",
+     "chosen": false
+    },
+    {
+     "name": "At rest",
+     "img": "bruno-face-rest.webp",
+     "verdict": "His normal face.",
+     "chosen": true
+    },
+    {
+     "name": "Wide smile",
+     "img": "bruno-face-wide-smile.webp",
+     "verdict": "After a choice.",
+     "chosen": false
+    },
+    {
+     "name": "Surprise",
+     "img": "bruno-face-surprise.webp",
+     "verdict": "Round mouth, larger eyes.",
+     "chosen": false
+    },
+    {
+     "name": "Calm",
+     "img": "bruno-face-calm.webp",
+     "verdict": "Soft lids, can stay.",
+     "chosen": false
+    },
+    {
+     "name": "Lids too low",
+     "img": "bruno-face-sly.webp",
+     "verdict": "Looks sly, so only on the way through a blink.",
+     "chosen": false
+    }
+   ],
+   "finding": "The lids stay above .4 when he is at rest."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "He walks towards us",
+   "before": "bruno-walk-before.webp",
+   "after": "bruno-walk-after.webp",
+   "what": "Rounder hands and arms, a clean trouser edge, thread, a brighter and softer face, a shadow that lands with the foot."
+  },
+  {
+   "title": "He sits in the evening",
+   "before": "bruno-terrace-before.webp",
+   "after": "bruno-terrace-after.webp",
+   "what": "No stretched arms, folds in the shirt, warm dark cloth, a round trouser edge."
+  },
+  {
+   "title": "First and second body",
+   "before": "bruno-v0.webp",
+   "after": "bruno-v1.webp",
+   "what": "From rough shapes to cloth, shoes, bag and a folded knot."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Tight trousers in every pose",
+   "why": "With one tightness for all, the back of the leg broke through the hem when he stands. Now each shape has its own.",
+   "promising": false
+  },
+  {
+   "name": "Built notches in the soles of the light body",
+   "why": "They cost points that the hands and the cloth need more. Now the page draws them.",
+   "img": "bruno-cut-sewing.webp",
+   "promising": false
+  },
+  {
+   "name": "Three shapes for each trouser leg",
+   "why": "Fine for a seat and a crouch. The walk needed a step and a leg that crosses.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Making the page match my own render exactly",
+   "now": "AK's drawing is the measure. The skin on the page stayed warmer than the render."
+  },
+  {
+   "was": "Lifting the hands with a longer arm on one scene only",
+   "now": "One build for every scene. The arms are longer everywhere."
+  }
+ ],
+ "five": [
+  {
+   "decision": "One Bruno for everything",
+   "explored": "The same pose on the page and in the render, four views",
+   "found": "Skin, shirt and hood are within 10 steps of 255. Ground shadow, ankles and neck are not."
+  },
+  {
+   "decision": "The trousers know where the leg points",
+   "explored": "Standing, walking, crouching, running and sitting from three sides",
+   "found": "Most of the ugliness in a walk was in the shorts"
+  },
+  {
+   "decision": "Light that follows him",
+   "explored": "Ten pictures, each with one thing taken away",
+   "found": "Creases and the soft edge of the cloth matter most, fibres and warm skin least"
+  },
+  {
+   "decision": "Soft eyelids, but not too low",
+   "explored": "Six moods in close up",
+   "found": "Two thirds down looks sly"
+  },
+  {
+   "decision": "What the phone gets",
+   "explored": "The body in the usual format and in an own one",
+   "found": "1.3 MB became 150 KB"
+  }
+ ]
+}

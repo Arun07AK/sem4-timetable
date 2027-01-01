@@ -223,7 +223,7 @@
    "ask": "Could you open the page on your own phone and tell us if he moves smoothly?"
   },
   {
-   "title": "Arms keep one length",
+   "title": "One longer arm",
    "level": "macro",
    "problem": "The final body has short arms. To reach the ledge they were pulled to 1.7 times their length, and to 1.3 or 1.4 in flight.",
    "options": [
@@ -234,21 +234,20 @@
     },
     {
      "name": "Move the body",
-     "note": "hips lower, spine settled, hands closer",
+     "note": "hips lower, spine settled, hands closer. The forearms almost disappear under the sleeves",
      "img": "stage-arms-real.webp"
     },
     {
      "name": "One longer arm for the whole scene",
-     "note": "built and looked at, not in the page yet: about a quarter longer, nearly all of it forearm",
+     "note": "chosen: about a quarter longer, nearly all of it forearm",
      "img": "stage-arms-longer.webp"
     }
    ],
-   "choice": "The body moves and the arms stay within 5 percent of the model.",
-   "why": "An arm that changes its length while he moves looks like rubber.",
-   "tradeoff": "The forearms almost disappear under the sleeves. In the two acting drawings we measured, AK's own arms are about a quarter longer than the model's.",
+   "choice": "On the terrace the arms are a quarter longer from the first frame to the last.",
+   "why": "An arm that changes its length while he moves looks like rubber. One that is simply longer looks like him.",
+   "tradeoff": "Seen next to the standing Bruno his arms do not match exactly.",
    "basis": "seen on screen",
-   "askAK": true,
-   "ask": "Should his arms be as long as on your standing sheet, or as long as you draw them when he sits and flies?"
+   "askAK": false
   },
   {
    "title": "He pushes off from his fingertips",
@@ -337,6 +336,178 @@
    "tradeoff": "",
    "basis": "seen on screen",
    "askAK": false
+  },
+  {
+   "title": "He walks in",
+   "level": "macro",
+   "problem": "AK's new direction: Bruno arrives with his backpack, waits, and sets off on Let's go. No flight.",
+   "options": [
+    {
+     "name": "Paper Flight",
+     "note": "the earlier opening, replaced by the new story",
+     "img": "stage-open-flight.webp"
+    },
+    {
+     "name": "One Bruno who can be directed",
+     "note": "chosen"
+    }
+   ],
+   "choice": "One performance that can be told to arrive, wait, notice, get ready and go, and can be interrupted at any moment.",
+   "why": "The opening, the choices and the way into the week are one person and not three clips.",
+   "tradeoff": "The work on the flight stays unused.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Feet that do not slide",
+   "level": "macro",
+   "problem": "A walk is believed or not at the feet.",
+   "options": [],
+   "choice": "Every footfall has a place and a time before he starts. The planted foot is held, the hips pass over it, and the rest of the body follows. Measured over nine scenes and 80 random lives that were interrupted about nine times each: a planted foot moves 0.000 pixels, a leg gets at most 1.7 percent longer.",
+   "why": "He has weight.",
+   "tradeoff": "His legs are short, so the steps are short too: about a fifth of his height.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Shorter steps",
+   "level": "micro",
+   "problem": "With longer steps he came down on his toes, because the leg could not reach.",
+   "options": [
+    {
+     "name": "Steps of .27 of his height",
+     "note": "landed on the toes"
+    },
+    {
+     "name": "Steps of .215",
+     "note": "chosen, the heel comes down first"
+    }
+   ],
+   "choice": "Steps of .215, a little over three a second.",
+   "why": "Heel first is what makes it a walk.",
+   "tradeoff": "He needs about four seconds for the way in from the side.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "His face stays with us",
+   "level": "micro",
+   "problem": "Walking in from the side he showed mostly the side of his hood. One of the explorers pointed it out.",
+   "options": [],
+   "choice": "He looks at the place where he is going to stand, a little towards us, and looks at the student when he stops.",
+   "why": "We meet him before he has arrived.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Waiting is mostly calm",
+   "level": "macro",
+   "problem": "Standing still must look alive, but not nervous.",
+   "options": [],
+   "choice": "Breath, blinks, looks, a change of hip and a small hitch of the pack each have their own clock, thrown anew each time. In 90 seconds about three quarters of the time nothing but breath and blinking happens.",
+   "why": "He is patient. AK asked for no loops and no cartoon.",
+   "tradeoff": "Somebody who looks for two seconds may see only breathing.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Blink with the turn",
+   "level": "micro",
+   "problem": "When an answer surprised him, his eyes were closed at the very moment his mouth opened.",
+   "options": [],
+   "choice": "He blinks while his head turns and then keeps his eyes open to look.",
+   "why": "It is what eyes do, and the surprise can be read.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A coil that can be read",
+   "level": "micro",
+   "problem": "The crouch before he goes was 10 pixels deep and straight down.",
+   "options": [
+    {
+     "name": "Before",
+     "note": "straight down, almost like standing",
+     "img": "stage-ready-before.webp"
+    },
+    {
+     "name": "After",
+     "note": "lower, turned to where he is going, hips drawn back",
+     "img": "stage-ready-after.webp"
+    }
+   ],
+   "choice": "Half as deep again, hips away from the way he will go, body turned a little, eyes on us.",
+   "why": "The finger feels that something is loaded.",
+   "tradeoff": "The cloth of the shorts opens a little at the knees.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A spring, not a seat",
+   "level": "macro",
+   "problem": "In the long leap both legs hung bent under him. He looked as if he sat.",
+   "options": [
+    {
+     "name": "Before",
+     "note": "seated",
+     "img": "stage-leap-before.webp"
+    },
+    {
+     "name": "After",
+     "note": "one leg behind, one reaching ahead",
+     "img": "stage-leap-after.webp"
+    }
+   ],
+   "choice": "The crouch is spent at the moment of the push, he leaves the ground long and on his toes, one leg stays behind and the other reaches for the landing.",
+   "why": "The jump has a direction.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Hands on the straps",
+   "level": "micro",
+   "problem": "There is no finger that closes, so the fist has to be turned until it looks as if it holds.",
+   "options": [
+    {
+     "name": "Twelve ways to place the hand",
+     "note": "six of them in the picture",
+     "img": "stage-hold.webp"
+    }
+   ],
+   "choice": "Knuckles to us, fist from below around the strap.",
+   "why": "From the front and from the side the strap seems to run through the hand.",
+   "tradeoff": "Close up one sees that the strap does not give.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "He rests, he does not pose",
+   "level": "macro",
+   "problem": "Beside AK's drawing he sat like someone having a passport photo taken: hands, knees and shoes mirrored.",
+   "options": [
+    {
+     "name": "Before",
+     "note": "everything mirrored",
+     "img": "stage-rest-before.webp"
+    },
+    {
+     "name": "More lean, more turn",
+     "note": "two stronger versions were rendered, he seemed to fall over"
+    },
+    {
+     "name": "After",
+     "note": "chosen",
+     "img": "stage-rest-after.webp"
+    }
+   ],
+   "choice": "Weight on his right hand, which stands further out and further back. Hips turned 12 degrees to the campus while he looks the other way, body leaning 9 degrees, head tipped 10 more. One leg hangs, the other is at the top of a lazy swing.",
+   "why": "He has had a long day. The leg stands still for an instant at the top of its swing, so the picture can turn into the living scene without a jerk.",
+   "tradeoff": "At the very first moment one foot is in the air, and only after a few seconds do both hang.",
+   "basis": "seen on screen",
+   "askAK": false
   }
  ],
  "experiments": [
@@ -368,6 +539,24 @@
   }
  ],
  "before_after": [
+  {
+   "title": "How he rests",
+   "before": "stage-rest-before.webp",
+   "after": "stage-rest-after.webp",
+   "what": "Nothing on his left is the mirror of his right any more."
+  },
+  {
+   "title": "The leap",
+   "before": "stage-leap-before.webp",
+   "after": "stage-leap-after.webp",
+   "what": "Same moment. One leg behind, one ahead."
+  },
+  {
+   "title": "Ready to go",
+   "before": "stage-ready-before.webp",
+   "after": "stage-ready-after.webp",
+   "what": "Lower, and turned to where he is going."
+  },
   {
    "title": "The balance",
    "before": "stage-balance-before.webp",
@@ -406,6 +595,12 @@
   }
  ],
  "rejected": [
+  {
+   "name": "Paper Flight as the opening",
+   "img": "stage-open-flight.webp",
+   "why": "AK's new story: he walks in and waits.",
+   "promising": true
+  },
   {
    "name": "Today's Key as the opening",
    "img": "stage-open-keys.webp",

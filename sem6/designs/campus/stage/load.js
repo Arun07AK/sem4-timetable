@@ -4,19 +4,34 @@ export async function load(url) {
   return open(b[0] === 0x1f && b[1] === 0x8b ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b.buffer);
 }
 export function open(buf) {
-  const jl = new Uint32Array(buf, 0, 1)[0], head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, jl))), base = 4 + jl;
-  const get = (C, off, count, n = 1) => { const a = new C(buf, base + off, count * n), o = new C(count * n); for (let j = 0; j < n; j++) { let w = 0; for (let i = 0; i < count; i++) o[i * n + j] = w = w + a[j * count + i]; } return o; };
+  const jl = new Uint32Array(buf, 0, 1)[0], head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, jl))), raw = new Uint8Array(buf, 4 + jl);
+  // Each number is stored as the distance to a guess: the point before, the point one ring before, or both together.
+  const get = ([at, s, both], c, n = 1) => { const o = new Int32Array(c * n), N = c * n; for (let j = 0; j < n; j++) for (let i = 0; i < c; i++) {
+    const z = raw[at + j * c + i] | raw[at + N + j * c + i] << 8, k = i * n + j, p = i ? o[k - n] : 0, q = s > 1 && i >= s ? o[k - s * n] : p; o[k] = (((z >>> 1) ^ -(z & 1)) + (both && i > s ? p + q - o[k - s * n - n] : q)) << 16 >> 16; } return o; };
+  const names = head.bones.map(b => b.name), other = names.map((n, i) => { const k = names.indexOf(/L$/.test(n) ? n.replace(/L$/, 'R') : n.replace(/R$/, 'L')); return k < 0 ? i : k; }), done = {};
   for (const m of head.meshes) {
-    const c = m.count, [x, y, z, k] = m.box; let pos = padded(Int16Array, get(Int16Array, m.pos, c, 3), c), nrm = padded(Int8Array, get(Int8Array, m.nrm, c, 3), c);
-    if (m.ao !== undefined) m.ao = get(Uint8Array, m.ao, c); if (m.uv !== undefined) m.uv = get(Uint16Array, m.uv, c, 2);
-    if (m.bone !== undefined) { m.joints = new Uint8Array(c * 4); m.weights = new Uint8Array(c * 4); for (let i = 0; i < c; i++) { m.joints[i * 4] = m.bone; m.weights[i * 4] = 255; } } else if (m.joints !== undefined) { m.joints = get(Uint8Array, m.joints, c, 4); m.weights = get(Uint8Array, m.weights, c, 4); }
-    const I = m.wide ? Uint32Array : Uint16Array, d = new I(buf, base + m.idx, m.tris * 3), idx = new I(d.length); let w = 0; for (let i = 0; i < d.length; i++) idx[i] = w = w + d[i]; m.idx = idx;
-    if (m.morphs) { // faces and hands change shape on the processor, so they keep plain numbers
-      const P = new Float32Array(c * 3), N = new Float32Array(c * 3); for (let i = 0; i < c; i++) for (let j = 0; j < 3; j++) { P[i * 3 + j] = pos[i * 4 + j] / 32767 * k + [x, y, z][j]; N[i * 3 + j] = nrm[i * 4 + j] / 127; }
-      pos = P; nrm = N; m.box = [0, 0, 0, 1]; for (const q of m.morphs) { q.dp = Float32Array.from(get(Int16Array, q.dp, c, 3), v => v / 32767 * q.s); q.dn = Float32Array.from(get(Int8Array, q.dn, c, 3), v => v / 63.5); }
+    const c = m.count, t = m.twin && done[m.twin];
+    if (t) { // the other arm, the other shoe: the same in a mirror
+      m.pos = t.pos.map((v, i) => (i % 3 ? v : -v)); m.idx = t.idx.slice(); for (let i = 0; i < m.idx.length; i += 3) { const a = m.idx[i]; m.idx[i] = m.idx[i + 1]; m.idx[i + 1] = a; }
+      m.ao = t.ao?.slice(); m.uv = t.uv; m.weights = t.weights; m.joints = t.joints.map((j, i) => (t.weights[i] ? other[j] : 0)); if (t.morphs) m.morphs = t.morphs.map((q, k) => ({ name: m.morphs[k].name, dp: q.dp.map((v, i) => (i % 3 ? v : -v)) }));
+    } else {
+      const [x, y, z, k] = m.box, mid = [x, y, z]; m.pos = new Float32Array(get(m.pos, c, 3)); for (let i = 0; i < m.pos.length; i++) m.pos[i] = m.pos[i] / m.most * k + mid[i % 3];
+      if (m.ao) m.ao = new Uint8Array(get(m.ao, c).map(v => v * 2 + (v >> 6))); if (m.uv) m.uv = new Uint16Array(get(m.uv, c, 2).map(v => v * 8));
+      const T = m.bones && get(m.weights, c, m.bones.length), n = m.bones?.length, one = m.bone || 0; m.joints = new Uint8Array(c * 4); m.weights = new Uint8Array(c * 4);
+      for (let i = 0; i < c; i++) { if (!T) { m.joints[i * 4] = one; m.weights[i * 4] = 255; continue; } let u = 0; for (let j = 0; j < n; j++) if (T[i * n + j] && u < 4) { m.joints[i * 4 + u] = m.bones[j]; m.weights[i * 4 + u++] = T[i * n + j]; } }
+      m.idx = new (c > 65535 ? Uint32Array : Uint16Array)(get(m.idx, m.tris, 3)); if (m.morphs) for (const q of m.morphs) { q.dp = new Float32Array(get(q.dp, c, 3)); for (let i = 0; i < q.dp.length; i++) q.dp[i] *= q.s / 1023; }
     }
-    m.pos = pos; m.nrm = nrm;
+    m.box = [0, 0, 0, 1]; m.nrm = round(m.pos, m.idx); done[m.name] = m;
   }
   head.props = head.meshes.filter(m => m.prop); head.meshes = head.meshes.filter(m => !m.prop); return head;
 }
-const padded = (C, a, c) => { const o = new C(c * 4); for (let i = 0; i < c; i++) { o[i * 4] = a[i * 3]; o[i * 4 + 1] = a[i * 3 + 1]; o[i * 4 + 2] = a[i * 3 + 2]; } return o; };
+// Which way every point faces, from the faces around it. Big faces count more.
+// Small functions on purpose: a browser makes a short function fast after a few calls, a long loop only much later.
+export function round(P, I, N = new Float32Array(P.length)) {
+  N.fill(0); for (let i = 0; i < I.length; i += 3) face(P, N, I[i] * 3, I[i + 1] * 3, I[i + 2] * 3); for (let i = 0; i < N.length; i += 3) one(N, i); return N;
+}
+function face(P, N, a, b, c) {
+  const px = P[a], py = P[a + 1], pz = P[a + 2], ux = P[b] - px, uy = P[b + 1] - py, uz = P[b + 2] - pz, vx = P[c] - px, vy = P[c + 1] - py, vz = P[c + 2] - pz, x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
+  N[a] += x; N[a + 1] += y; N[a + 2] += z; N[b] += x; N[b + 1] += y; N[b + 2] += z; N[c] += x; N[c + 1] += y; N[c + 2] += z;
+}
+function one(N, i) { const x = N[i], y = N[i + 1], z = N[i + 2], l = Math.sqrt(x * x + y * y + z * z) || 1; N[i] = x / l; N[i + 1] = y / l; N[i + 2] = z / l; }

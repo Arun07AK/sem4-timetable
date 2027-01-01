@@ -27,9 +27,11 @@ export function model(file) {
       if (rigid) { for (let i = 0; i < c; i++) { const q = [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]], v = [nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]]; for (let r = 0; r < 3; r++) { pos[i * 3 + r] = m[r] * q[0] + m[4 + r] * q[1] + m[8 + r] * q[2] + m[12 + r]; nrm[i * 3 + r] = m[r] * v[0] + m[4 + r] * v[1] + m[8 + r] * v[2]; } } let b = ni; while (b !== undefined && !skin?.joints.includes(b)) b = up[b]; if (skin) { const bi = b === undefined ? 0 : skin.joints.indexOf(b); J = new Float64Array(c * 4); Wt = new Float64Array(c * 4); for (let i = 0; i < c; i++) { J[i * 4] = bi; Wt[i * 4] = 1; } } }
       const col = a.COLOR_0 !== undefined ? acc(a.COLOR_0) : null, cn = col ? col.length / c : 0;
       if (J) for (let i = 0; i < J.length; i++) J[i] = Wt[i] ? to[J[i]] : 0;
-      parts.push({ name: n.name + (me.primitives.length > 1 ? '.' + (mat?.name || k) : ''), node: n.name, mat: mat?.name || 'ivory', base: mat?.pbrMetallicRoughness?.baseColorFactor?.slice(0, 3), rough: mat?.pbrMetallicRoughness?.roughnessFactor, count: c, pos, nrm, J, W: Wt, ao: col && Float64Array.from({ length: c }, (_, i) => col[i * cn]), rgb: col && cn >= 3 ? col : null, cn, uv: a.TEXCOORD_0 !== undefined ? acc(a.TEXCOORD_0) : null, idx: p.indices !== undefined ? acc(p.indices) : Float64Array.from({ length: c }, (_, i) => i), morphs: (p.targets || []).map((t, j) => ({ name: names[j] || 'm' + j, dp: acc(t.POSITION), dn: t.NORMAL !== undefined ? acc(t.NORMAL) : new Float64Array(c * 3) })) }); }); });
+      parts.push({ name: n.name + (me.primitives.length > 1 ? '.' + (mat?.name || k) : ''), node: n.name, mat: mat?.name || 'ivory', base: mat?.pbrMetallicRoughness?.baseColorFactor?.slice(0, 3), rough: mat?.pbrMetallicRoughness?.roughnessFactor, count: c, pos, nrm, J, W: Wt, ao: col && Float64Array.from({ length: c }, (_, i) => col[i * cn]), rgb: col && cn >= 3 ? col : null, cn, uv: a.TEXCOORD_0 !== undefined ? acc(a.TEXCOORD_0) : sewn(a._STITCH !== undefined ? acc(a._STITCH) : null), idx: p.indices !== undefined ? acc(p.indices) : Float64Array.from({ length: c }, (_, i) => i), morphs: (p.targets || []).map((t, j) => ({ name: names[j] || 'm' + j, dp: acc(t.POSITION), dn: t.NORMAL !== undefined ? acc(t.NORMAL) : new Float64Array(c * 3) })) }); }); });
   return { bones: kept, parts, extra };
 }
+// Sewing: where the thread runs (0 to 1) and, in sixteenths, how many stitches there are to the next point.
+const sewn = a => (a?.some(x => x) ? Float64Array.from({ length: a.length / 3 * 2 }, (_, i) => (i % 2 ? a[(i >> 1) * 3 + 1] / 16 : a[(i >> 1) * 3])) : null);
 // Turns the right way out any closed piece that was exported inside out. Pieces are found by points that share a place.
 export function heal(p) {
   const key = i => `${Math.round(p.pos[i * 3] * 2e4)},${Math.round(p.pos[i * 3 + 1] * 2e4)},${Math.round(p.pos[i * 3 + 2] * 2e4)}`, at = new Map(), up = Int32Array.from({ length: p.count }, (_, i) => i), find = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
@@ -39,18 +41,30 @@ export function heal(p) {
   let n = 0; for (let i = 0; i < p.idx.length; i += 3) if (vol[find(p.idx[i])] < 0) { const t = p.idx[i + 1]; p.idx[i + 1] = p.idx[i + 2]; p.idx[i + 2] = t; n++; }
   for (let i = 0; i < p.count; i++) if (vol[find(i)] < 0) for (let j = 0; j < 3; j++) { p.nrm[i * 3 + j] *= -1; for (const m of p.morphs) m.dn[i * 3 + j] *= -1; } return n;
 }
-// Everything into one buffer: [length of the JSON][JSON][numbers]. Deltas and columns first, because they squeeze better.
-export function pack({ bones, parts, extra }, { keep = () => true } = {}) {
-  const chunks = []; let at = 0; const put = a => { const pad = (4 - (at % 4)) % 4; if (pad) { chunks.push(Buffer.alloc(pad)); at += pad; } const b = Buffer.from(a.buffer, a.byteOffset, a.byteLength), o = at; chunks.push(b); at += b.length; return o; };
-  const planes = (a, n) => { const c = a.length / n, o = new a.constructor(a.length); for (let j = 0; j < n; j++) { let was = 0; for (let i = 0; i < c; i++) { o[j * c + i] = a[i * n + j] - was; was = a[i * n + j]; } } return o; };
+// Everything into one buffer: [length of the JSON][JSON][numbers]. Each list of numbers is stored as the distance to a guess (the point before, the point one ring
+// before, or both), high and low bytes apart. His right arm, shoe and eye are the left ones in a mirror. Normals are not stored at all: load.js works them out.
+const zig = v => (v << 1) ^ (v >> 31);
+const entropy = (b) => { const h = new Float64Array(256); for (const x of b) h[x]++; let e = 0; for (const c of h) if (c) e -= c * Math.log2(c / b.length); return e / 8; };
+export function squeeze(a, n) { // a: whole numbers, n in a row. Returns the bytes and how they were guessed.
+  const c = a.length / n, code = (s, both) => { const o = new Uint8Array(a.length * 2); for (let j = 0; j < n; j++) for (let i = 0; i < c; i++) { const at = i * n + j, p = i >= 1 ? a[at - n] : 0, q = i >= s ? a[at - s * n] : p, r = i > s ? a[at - s * n - n] : p, g = s === 1 ? p : both && i > s ? p + q - r : q, z = zig(a[at] - g) & 0xffff; o[j * c + i] = z & 255; o[a.length + j * c + i] = z >> 8; } return o; };
+  let best = null; for (let s = 1; s <= Math.min(c - 1, 220); s++) for (const both of s === 1 ? [0] : [0, 1]) { const o = code(s, both), e = entropy(o.subarray(0, a.length)) + entropy(o.subarray(a.length)); if (!best || e < best.e) best = { o, e, s, both }; }
+  return { bytes: gzipSync(best.o).length < gzipSync(code(1, 0)).length ? best.o : ((best.s = 1), (best.both = 0), code(1, 0)), how: [best.s, best.both] };
+}
+export function pack({ bones, parts, extra }, { keep = () => true, bits = 14 } = {}) {
+  const chunks = []; let at = 0; const put = a => { const b = Buffer.from(a.buffer, a.byteOffset, a.byteLength), o = at; chunks.push(b); at += b.length; return o; };
+  const list = (a, n = 1) => { const { bytes, how } = squeeze(a, n); return [put(bytes), ...how]; }, M = 2 ** (bits - 1) - 1, done = [];
+  const swap = s => s.replace(/L(?=\.|$)/, 'R'), other = bones.map(b => bones.findIndex(x => x.name === (/L$/.test(b.name) ? b.name.replace(/L$/, 'R') : b.name.replace(/R$/, 'L'))));
   const meshes = parts.filter(keep).map(p => {
-    let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < p.pos.length; i++) { lo[i % 3] = Math.min(lo[i % 3], p.pos[i]); hi[i % 3] = Math.max(hi[i % 3], p.pos[i]); } const mid = lo.map((x, i) => (x + hi[i]) / 2), half = Math.max(...hi.map((x, i) => (x - lo[i]) / 2)) * 1.0001 || 1;
-    const P = new Int16Array(p.count * 3).map((_, i) => Math.round((p.pos[i] - mid[i % 3]) / half * 32767)), Nn = new Int8Array(p.count * 3).map((_, i) => Math.round(Math.max(-1, Math.min(1, p.nrm[i])) * 127));
-    const o = { name: p.name, mat: p.mat, ...(p.prop ? { prop: p.prop } : {}), ...(p.base ? { paint: p.base.map(x => +x.toFixed(4)) } : {}), count: p.count, box: [...mid, half].map(x => +x.toFixed(6)), pos: put(planes(P, 3)), nrm: put(planes(Nn, 3)), tris: p.idx.length / 3 };
-    if (p.ao) o.ao = put(planes(new Uint8Array(p.count).map((_, i) => Math.round(Math.min(1, p.ao[i]) * 255)), 1)); if (p.uv) o.uv = put(planes(new Uint16Array(p.count * 2).map((_, i) => Math.round(Math.max(0, Math.min(1, p.uv[i])) * 65535)), 2));
-    if (p.J) { const one = p.J[0], solid = p.J.every((j, i) => i % 4 || j === one) && p.W.every((w, i) => (i % 4 ? w < .002 : w > .998)); if (solid) o.bone = one; else { const Wq = new Uint8Array(p.count * 4); for (let i = 0; i < p.count; i++) { let s = 0; for (let j = 0; j < 4; j++) s += p.W[i * 4 + j]; let left = 255; for (let j = 3; j > 0; j--) { const w = Math.round(p.W[i * 4 + j] / s * 255); Wq[i * 4 + j] = w; left -= w; } Wq[i * 4] = left; } o.joints = put(planes(Uint8Array.from(p.J), 4)); o.weights = put(planes(Wq, 4)); } }
-    const I = p.count > 65535 ? new Uint32Array(p.idx.length) : new Uint16Array(p.idx.length); for (let i = 0; i < I.length; i++) I[i] = p.idx[i] - (i ? p.idx[i - 1] : 0); o.idx = put(I); o.wide = p.count > 65535;
-    if (p.morphs.length) o.morphs = p.morphs.map(m => { const s = Math.max(1e-6, ...m.dp.map(Math.abs)); return { name: m.name, s: +s.toFixed(6), dp: put(planes(new Int16Array(m.dp.length).map((_, i) => Math.round(m.dp[i] / s * 32767)), 3)), dn: put(planes(new Int8Array(m.dn.length).map((_, i) => Math.round(Math.max(-2, Math.min(2, m.dn[i])) * 63.5)), 3)) }; });
+    const o = { name: p.name, mat: p.mat, ...(p.prop ? { prop: p.prop } : {}), ...(p.base ? { paint: p.base.map(x => +x.toFixed(4)) } : {}), count: p.count, tris: p.idx.length / 3 };
+    const twin = done.find(q => q.name !== p.name && swap(q.name) === p.name && q.count === p.count && p.pos.every((x, i) => Math.abs(x * (i % 3 ? 1 : -1) - q.pos[i]) < 2e-4) && p.J?.every((j, i) => !p.W[i] || (other[j] === q.J[i] && Math.abs(p.W[i] - q.W[i]) < .01)));
+    if (twin) { o.twin = twin.name; if (p.morphs.length) o.morphs = p.morphs.map(m => ({ name: m.name })); return o; }
+    done.push(p); let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < p.pos.length; i++) { lo[i % 3] = Math.min(lo[i % 3], p.pos[i]); hi[i % 3] = Math.max(hi[i % 3], p.pos[i]); } const mid = lo.map((x, i) => (x + hi[i]) / 2), half = Math.max(...hi.map((x, i) => (x - lo[i]) / 2)) * 1.0001 || 1;
+    o.box = [...mid, half].map(x => +x.toFixed(6)); o.most = M; o.pos = list(new Int32Array(p.count * 3).map((_, i) => Math.round((p.pos[i] - mid[i % 3]) / half * M)), 3);
+    if (p.ao) o.ao = list(new Int32Array(p.count).map((_, i) => Math.round(Math.min(1, p.ao[i]) * 127))); if (p.uv) o.uv = list(new Int32Array(p.count * 2).map((_, i) => Math.round(Math.max(0, Math.min(1, p.uv[i])) * 8191)), 2);
+    if (p.J) { const one = p.J[0], solid = p.J.every((j, i) => i % 4 || j === one) && p.W.every((w, i) => (i % 4 ? w < .002 : w > .998)); if (solid) o.bone = one; else { const used = [...new Set([...p.J].filter((_, i) => p.W[i] > .002))].sort((a, b) => a - b); // one column of weights for every bone that takes part
+      o.bones = used; const T = new Int32Array(p.count * used.length); for (let i = 0; i < p.count; i++) { let s = 0; for (let j = 0; j < 4; j++) s += p.W[i * 4 + j]; for (let j = 0; j < 4; j++) if (p.W[i * 4 + j] > .002) T[i * used.length + used.indexOf(p.J[i * 4 + j])] += Math.round(p.W[i * 4 + j] / s * 255); } o.weights = list(T, used.length); } }
+    o.idx = list(Int32Array.from(p.idx), 3);
+    if (p.morphs.length) o.morphs = p.morphs.map(m => { const s = Math.max(1e-6, ...m.dp.map(Math.abs)); return { name: m.name, s: +s.toFixed(6), dp: list(new Int32Array(m.dp.length).map((_, i) => Math.round(m.dp[i] / s * 1023)), 3) }; });
     return o;
   });
   const head = Buffer.from(JSON.stringify({ bones: bones.map(b => ({ ...b, pos: b.pos.map(x => +x.toFixed(5)) })), extra, meshes }) + '   '), jl = head.length - (head.length % 4), out = Buffer.concat([Buffer.from(new Uint32Array([jl]).buffer), head.subarray(0, jl), ...chunks]);

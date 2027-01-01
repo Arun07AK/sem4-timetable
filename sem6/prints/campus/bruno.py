@@ -1,18 +1,18 @@
-"""Bruno for the saved picture: on his way, seen from behind at three quarters, one hand on the strap, looking along the week so that his smile
-shows. He appears once in the picture, small, so this is one still and not a scene. Model, poses and light come from art/campus/bruno.
+"""Bruno for the saved picture: on his way, seen from the side and a little from behind, one hand closed round the strap, looking along the week so
+that his whole smile shows. He appears once in the picture, small, so this is one still and not a scene. Model, poses and light come from art/campus/bruno.
 
   python prints/campus/bruno.py <hero.blend> [out.webp] [samples]      run with a Python that has bpy, then writes bruno.js next to the picture"""
 import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '../../art/campus/bruno')); sys.dont_write_bytecode = True
 import bpy, numpy as np, tempfile, render as R, poses as PS
 from poses import Pose, eul, A
 
-YAW, PX, HIGH = 228, 720, 340  # HIGH: his height in the file. The largest picture draws him 246 pixels tall
+YAW, PX, HIGH = 244, 720, 340  # HIGH: his height in the file. The largest picture draws him 246 pixels tall
 
 def on_his_way():
-    """A calm step: left heel just down in front, right toe about to leave, the left arm swinging back against the legs."""
-    p = Pose(); p.t['hips'] = A([.006, 0, -.014]); p.turn('hips', lean=3, turn=-7).turn('spine', lean=2, turn=4).turn('chest', lean=2, turn=9, tilt=-1); p.face('head', eul(-4, 1, -56))
+    """A calm step: left heel just down in front, right toe about to leave, the left arm swinging back behind the bag."""
+    p = Pose(); p.t['hips'] = A([.006, 0, -.014]); p.turn('hips', lean=3, turn=-7).turn('spine', lean=2, turn=4).turn('chest', lean=2, turn=9, tilt=-1); p.face('head', eul(-4, 1, -62))
     p.sole('L', .066, -.097, yaw=5, pitch=0); p.sole('R', -.066, .12, yaw=7, pitch=34)
-    p.aim('L', (.232, .085, .392), (.12, .30, -1), (-1, 0, -.1), elbow=(.3, 1, .1)); p.aim('R', (-.128, -.178, .475), (.35, -.15, 1), (.2, 1, 0), elbow=(-.9, .2, -.7))
+    p.aim('L', (.232, .085, .392), (.12, .30, -1), (-1, 0, -.1), elbow=(.3, 1, .1)); p.hold('R')
     return p
 
 def on_white(samples):

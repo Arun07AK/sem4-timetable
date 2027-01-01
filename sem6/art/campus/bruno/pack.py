@@ -48,7 +48,7 @@ def pack(D):
     rows = [(Y0 + .004, .020, .35), (Y0 + .001, .020, .9), (Y0 + .0015, .0145), (Y0 + .0050, .0076), (Y0 + .0110, .0030), (Y0 + .0190, .0008), (Y0 + .0320, -.0008)]; tn = [1.]*7
     for y, i, t in G: rows.append((y, i)); tn.append(t)
     rows += [(.1700, -.0008), (.1860, .0006), (.1965, .0040), (.2045, .0095), (.2102, .0170)]; tn += [1.]*5
-    if D['seam'] >= 1: q = dash(n, .85, 1.9); rows += [(.2118, .0205), (.2120, .0210), (.2128, .0228), (.2130, .0233)]; tn += [1., q, q, 1.]      # a row of thread inside the piping
+    if D['seam'] > .5: q = dash(n, .85, 1.9); rows += [(.2118, .0205), (.2120, .0210), (.2128, .0228), (.2130, .0233)]; tn += [1., q, q, 1.]      # a row of thread inside the piping
     rows += [(Y1 - .0008, .0290), (Y1 + .0008, .0290, .72), (Y1 + .0016, .0290, .40)]; tn += [1.]*3; zip_ = [i for i, r in enumerate(rows) if r[0] == zc][0]
     if D['seam'] >= 1: tn[zip_] = np.where(np.arange(n) % 4 < 2, 2.4, .5)
     p.rings(slab(_arch, n, rows, (0, .42)), 'pack', cap0=True, cap1=True, tint=A([np.broadcast_to(q, n) for q in tn]), tag='body')
@@ -59,7 +59,7 @@ def pack(D):
         y = np.linspace(Y0 + .010, .200, D['flap_m']); w = spline(HWZ, A([.4300]))[0][0]; p.rings(soft(sweep(np.stack([np.full(len(y), s*(w + .0006)), y, np.full(len(y), .4300)], -1), circle(D['flap_n'], .0026, .0030), up=(0, 0, 1))), 'pack', cap0=True, cap1=True, tag='flap')
     # pocket
     k = D['pocket_n']; rows = [(.1950, .0), (.2200, .0), (.2290, .0014), (.2370, .0050), (.2430, .0108), (.2468, .0180)]; tn = [1.]*6
-    if D['seam'] >= 1: q = dash(k, .68, 1.9); rows += [(.2474, .0200), (.2475, .0205), (.2479, .0221), (.2480, .0226)]; tn += [1., q, q, 1.]
+    if D['seam'] > .5: q = dash(k, .68, 1.9); rows += [(.2474, .0200), (.2475, .0205), (.2479, .0221), (.2480, .0226)]; tn += [1., q, q, 1.]
     rows += [(Y2, .0300), (Y2 + .0012, .0300, .72), (Y2 + .0016, .0300, .40)]; tn += [1.]*3
     p.rings(slab(_pocket, k, rows, (0, .372)), 'pack', cap1=True, tint=A([np.broadcast_to(q, k) for q in tn]), tag='pocket')
     p.rings(cord(soft(np.stack([_pocket(k, .0110)[:, 0], np.full(k, .2430), _pocket(k, .0110)[:, 1]], -1)), .0028, m), 'pack', tag='pipe')
@@ -73,7 +73,7 @@ def pack(D):
     pull(p, D, (-.0950, Y2 - .0052, .4270), (-.25, 1, 0), (0, 0, 1)); return p
 
 # strap in shirt coordinates: angle round the body (0 = his side, minus = front), height, distance off the cloth
-STRAP = [(38, .5560, .008), (10, .5600, .008), (-10, .5560, .0075), (-22, .5440, .0070), (-29, .5220, .0065), (-32, .4950, .0060), (-31, .4650, .0058), (-26, .4345, .0056), (-17, .4095, .0054), (-3, .3880, .0054), (15, .3720, .0056), (35, .3610, .0060)]
+STRAP = [(38, .5545, .008), (10, .5590, .008), (-10, .5555, .0075), (-24, .5440, .0070), (-31, .5220, .0065), (-31.5, .4950, .0060), (-29.5, .4570, .0058), (-22, .4170, .0070), (-9, .3900, .0090), (8, .3730, .0090), (26, .3610, .0070), (45, .3530, .0060)]
 P_TOP, P_LOW = A([.0720, .0880, .5480]), A([.1360, .0880, .3460])
 def on_shirt(a, z, off):
     rx, ry, yc, q = spline(cloth.TEE, z)[0]; f = lambda a, z: (lambda r, t: A([r[0]*np.sign(np.cos(t))*abs(np.cos(t))**(2/r[3]), r[2] + r[1]*np.sign(np.sin(t))*abs(np.sin(t))**(2/r[3]), z]))(spline(cloth.TEE, z)[0], np.radians(a))
@@ -101,9 +101,13 @@ def belt(p, D, S, N, m, side, kb=.455, rest_on=None):
     p.rings(R*m, 'pack', cap0=True, cap1=True, tint=tn, tag='strap' + side); i = int(round(kb*(len(S)-1))); t = T[i]; nn = U[i]
     p.rings(wire(S[i] + nn*.0025, nn, t, .0205, .0175, .0046, D['buckle_n'], D['buckle_m'], .0070, .8)*m, 'buckle', tag='buckle' + side)
     u = np.linspace(-1, 1, 3)[:, None]; p.rings(sweep(S[i] + nn*.0050 + u*.0190*B[i], circle(D['buckle_m'], .0036, .0030), up=nn)*m, 'buckle', cap0=True, cap1=True, tag='buckle' + side)
+HOLD_Z = .458      # where a hand takes hold
 def straps(D):
     p = Part('straps')
     for s, side in ((1, 'L'), (-1, 'R')): belt(p, D, *strap_line(D['strap_m']), A([s, 1, 1]), side, rest_on=cloth.shirt_gap)
+    # a hand that takes hold pulls the strap forward and down a little
+    x, y, z = p.V.T; g = np.exp(-((z - HOLD_Z)/.046)**2)*sstep(.030, -.050, y); up = sstep(.47, .545, z)*sstep(.040, -.040, y)*.25
+    for s, side in ((1, 'L'), (-1, 'R')): p.S['tug' + side] = p.V + ((np.maximum(g, up)*(x*s > 0))[:, None]*A([0, -.0130, -.0080]))
     return p
 def straps_down(D):
     """The same straps at rest behind the bag when it stands on the ground (bag in its worn place, move both together)."""

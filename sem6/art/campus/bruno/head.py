@@ -56,10 +56,11 @@ def face(D):
     k1 = .952; q = np.linspace(0, 1, m + 1)[1:]**.88; R = [at(k1*i) for i in q]
     # the dome turns back softly into the opening
     T = unit(at(k1) - at(k1 - .01)); E = np.stack([RIM_A*.9935*c, rim_y(ph) + .002, rim_z(s, .9935)], -1); g = np.linalg.norm(E - R[-1], axis=1)[:, None]
-    t = np.linspace(0, 1, D['face_e'])[1:]; R += list(bezier(R[-1], R[-1] + T*g*.45, E - A([0, 1, 0])*g*.45, E, t)); R.append(E + A([0, .022, 0]))
-    k = len(R); tn = np.ones(k); tn[-1] = .55; tn[-2] = .72; p.rings(R[::-1], 'ivory', cap1=True, tint=np.repeat(tn[::-1][:, None], n, 1), tag='dome')
+    t = np.linspace(0, 1, D['face_e'])[1:]; R += list(bezier(R[-1], R[-1] + T*g*.45, E - A([0, 1, 0])*g*.45, E, t)); R.append(E + unit((E - E.mean(0))*A([1, 0, 1]))*.0045 + A([0, .012, 0]))      # its edge ends inside the roll of the hood, so nothing behind it can be seen
+    k = len(R); tn = np.ones(k); tn[-1] = .05; tn[-2] = .16; p.rings(R[::-1], 'ivory', cap1=True, tint=np.repeat(tn[::-1][:, None], n, 1), tag='dome')
     # neck
-    nn = D['neck_n']; z = np.linspace(.515, .605, 6); cc = circle(nn, .0640, .0510); p.rings([np.stack([cc[:, 0], -.024 + cc[:, 1], np.full(nn, q)], -1) for q in z], 'ivory', tag='neck')
+    nn = D['neck_n']; cc = circle(nn)      # a soft foot closes the neckline from inside
+    p.rings([np.stack([cc[:, 0]*rx, yc + cc[:, 1]*ry, np.full(nn, q)], -1) for q, rx, ry, yc in ((.5260, .0300, .0300, -.030), (.5290, .0840, .0740, -.030), (.5330, .0780, .0700, -.030), (.5390, .0690, .0630, -.029), (.5480, .0635, .0570, -.027), (.5640, .0615, .0530, -.025), (.5800, .0615, .0520, -.024), (.6050, .0615, .0510, -.024))], 'ivory', tag='neck')
     return p
 
 def disc(nu):
@@ -87,6 +88,9 @@ def stroke(x, y, half, rise, r, sign):
     s, w, yn = stadium(x, y, L, r); a = s / R
     return (R + sign*w)*np.sin(a), sign*((R + sign*w)*np.cos(a) - (R - rise)), yn
 
+def lid_line(x, y, top):
+    """The upper half of the eye when the lid has come down to `top` (1 = open): a low, soft curve."""
+    e = np.sqrt(np.maximum(1 - x*x, 0)); return y*lerp(top, 1, .18*(1 - e)*(1 - top)) if top < 1 else y
 def eye(D, side):
     p = Part('eye' + side); sx = 1 if side == 'L' else -1; X, Z = sx*EYE['x'], EYE['z']
     x, y, F = disc(D['eye_n']); r2 = np.clip(x*x + y*y, 0, 1); dome = np.sqrt(1 - r2)
@@ -101,7 +105,14 @@ def eye(D, side):
     b = p.add(face_pt(X + ex, Z + ez, h + .0002 + .0012*gd), GF, 'glint')
     S = p.V.copy(); S[a] = shut; S[b] = face_pt(X + GL['dx'] + gx*.001, Z + .004 + gy*.001, -.012)
     p.S['blink' + side] = S
-    return p
+    # a soft upper lid that comes down halfway, and an eye that opens wide
+    def eye_at(top, k, up, gl):
+        yy = np.where(y > 0, lid_line(x, y, top), y); d2 = np.sqrt(np.clip(1 - x*x - y*y, 0, 1)); T = p.V.copy()
+        T[a] = face_pt(X + x*EYE['a']*k, Z + up + yy*EYE['b']*k, -.0016 + .0125*d2**.8)
+        gx2, gz2 = (GL['dx'] + gx*GL['r']*gl[0]), (GL['dz'] + gl[1] + gy*GL['r']*1.05*gl[0]); yo = gz2/EYE['b']
+        hh = -.0016 + .0125*np.sqrt(np.clip(1 - (gx2/EYE['a'])**2 - (yo*np.where(yo > 0, 1/max(top, .35), 1))**2, 0, 1))**.8
+        T[b] = face_pt(X + gx2*k, Z + up + gz2*k, hh + .0004 + .0012*gd); return T
+    p.S['lid' + side] = eye_at(.28, 1.02, -.0015, (.80, -.0115)); p.S['wide'] = eye_at(1., 1.13, .0035, (1.06, 0.)); return p
 
 CHEEK = dict(x=.1240, z=.7125, a=.0236, b=.0245)
 def polar(n, radii):
@@ -125,6 +136,7 @@ def mouth(D):
         return face_pt(dx, z + dz, -.0016 + hi*np.sqrt(np.clip(1 - yn**2*.999, 0, 1) * ends))
     p.add(smile(**{k: MOUTH[k] for k in ('half', 'rise', 'r', 'z')}), F, 'gloss')
     p.S['smile'] = smile(.0515, .0270, .0108, .7300)
+    p.S['unsure'] = smile(.0345, .0036, .0094, .7200)      # the same as a smile of -0.3
     d = np.sqrt(np.clip(1 - x*x - y*y, 0, 1))
     p.S['oh'] = face_pt(x*.0165, .7155 + y*.0205, -.0016 + .0110*d**.7)
     return p

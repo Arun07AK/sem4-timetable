@@ -1,7 +1,7 @@
 /* What all pieces share: the typeface, the colours, the measures, the page with its light, and how the pieces stand on it. */
 @font-face { font-family: G; src: url(fonts/gsf.woff2) format('woff2'); font-weight: 500 900; font-stretch: 60% 100%; font-display: swap; }
 :root {
-  --page: #fdfdfd; --ink: #1b1c1a; --quiet: #5c605a; --early: #f9faf8; --dawn: #f4f2ec; --noon: #f9e8d7; --dusk: #f6dcc2; /* LIGHT.page in week/tokens.js */ --lime: #d8fb2c; --peach: #f3d3b0; --char: #2b2c2b; --hair: #2b2c2b1c;
+  --page: #fdfdfd; --ink: #1b1c1a; --quiet: #5c605a; --early: #f9faf8; --dawn: #f4f2ec; --noon: #f9e8d7; --dusk: #fae5cf; /* LIGHT.page in week/tokens.js */ --lime: #d8fb2c; --peach: #fae1c7; --stone: #efcfae; --char: #2b2c2b; --hair: #2b2c2b1c;
   --lit: linear-gradient(#dffd45, #cdf01f); --paper: linear-gradient(#fff, #fffefbe8); --spring: cubic-bezier(.3, 1.5, .5, 1);
   --m: 16px; --g: 38px; --gap: 4px; --keys: 32px; --top: 12px; --side: 8px; --u: min(25vw, 13.4svh, 140px); --strip: calc(var(--u) * 1.47); --rows: 11;
   --rh: clamp(44px, calc((100svh - var(--strip) - 110px) / var(--rows)), 50px);
@@ -16,7 +16,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 [hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ruler { position: absolute; top: -9999px; left: 0; visibility: hidden; white-space: nowrap; font-size: 100px; line-height: 1; } .ruler span { display: inline-block; }
-#page { padding-top: var(--st); min-height: 100svh; box-shadow: 0 2px 0 #f1d1ae; }
+#page { padding-top: var(--st); min-height: 100svh; box-shadow: 0 2px 0 var(--stone); }
 /* One day of light: morning white at the title, ivory by the last class, and the colour of the terrace wall where the page ends. */
 #page { --end: calc(var(--st) + var(--strip) + 70px + var(--keys) + var(--top) + var(--rows) * var(--rh)); background: linear-gradient(var(--page) 0, var(--page) 24%, var(--early) 33%, var(--dawn) 47%, var(--noon) 70%, var(--dusk) 100%) 0 0 / 100% var(--end) no-repeat, linear-gradient(var(--dusk) var(--end), var(--peach) calc(var(--end) + var(--fade, 260px))); }
 .wait { visibility: hidden; } #gift.wait { display: none; }
@@ -35,11 +35,11 @@ h2[tabindex]:focus-visible { outline: none; }
 #gift h2, .sheet h2 { font-size: 22px; font-weight: 760; line-height: 1.16; letter-spacing: -.01em; text-wrap: balance; }
 .do { min-height: 50px; padding: 0 24px; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; }
 #page { --head: calc(var(--st) + var(--strip) + 52px + var(--keys) + var(--top)); --full: calc(var(--rows) * var(--rh) + 8px); --msg: 212px; position: relative; }
-#page.rest { --end: calc(var(--head) + 70px); --fade: calc(var(--msg) - 70px); background: linear-gradient(var(--page) 0, var(--page) 40%, var(--dawn) 62%, var(--dusk) 100%) 0 0 / 100% var(--end) no-repeat, linear-gradient(var(--dusk) var(--end), var(--peach) calc(var(--end) + var(--fade)), var(--peach) calc(var(--end) + var(--fade) + 40px), #f1d1ae 0); }
+#page.rest { --end: calc(var(--head) + 70px); --fade: calc(var(--msg) - 70px); background: linear-gradient(var(--page) 0, var(--page) 40%, var(--dawn) 62%, var(--dusk) 100%) 0 0 / 100% var(--end) no-repeat, linear-gradient(var(--dusk) var(--end), var(--peach) calc(var(--end) + var(--fade)), var(--peach) calc(var(--end) + var(--fade) + 40px), var(--stone) 0); }
 /* a phone on its side */
 @media (orientation: landscape) and (max-height: 559px) { :root { --u: 84px; --m: max(24px, env(safe-area-inset-left, 0px)); --side: max(16px, env(safe-area-inset-right, 0px)); --g: calc(var(--m) + 30px); --gap: 6px; } }
 /* A dark room: the same paper, less light on it. Labs stay the darkest thing, so the page is dimmed and not turned inside out. */
-@media (prefers-color-scheme: dark) { :root { --page: #e6e5e0; --early: #e3e2dd; --dawn: #dedbd2; --noon: #e6d6c2; --dusk: #e5cbaf; --paper: linear-gradient(#f7f6f2, #f6f4efeb); --sheet: #f3f1ec; } }
+@media (prefers-color-scheme: dark) { :root { --page: #e6e5e0; --early: #e3e2dd; --dawn: #dedbd2; --noon: #e6d6c2; --dusk: #e7d0b6; --peach: #e7cfb6; --stone: #ddbf9f; --paper: linear-gradient(#f7f6f2, #f6f4efeb); --sheet: #f3f1ec; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; } .land .t, .t.new, .numeral.drop { animation: none !important; } }
 @media (min-width: 600px) and (min-height: 700px) { :root { --u: min(21vw, 170px); --m: 28px; --side: 20px; --g: 58px; --gap: 6px; --keys: 38px; --rh: clamp(46px, calc((100svh - var(--strip) - 130px) / var(--rows)), 64px); } }
 @media (min-width: 1000px) and (min-height: 560px) {
@@ -47,5 +47,5 @@ h2[tabindex]:focus-visible { outline: none; }
   #page { --fade: 76px; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); grid-template-rows: var(--strip) auto 1fr auto; padding-top: 0; --end: calc(32px + var(--keys) + var(--top) + var(--rows) * var(--rh)); }
   #top { grid-area: 1 / 1; } #bar { grid-area: 2 / 1; } #gift { grid-area: 3 / 1 / 5 / 2; } #week { grid-area: 1 / 2 / 4 / 3; } #turn { grid-area: 4 / 2; } #terrace { grid-area: 5 / 1 / 6 / 3; }
   /* a quiet week fills the screen: words on the right, him large on the ledge below them, and the picture to keep leans on the same ledge */
-  #page { --head: calc(32px + var(--keys) + var(--top)); --full: calc(100vh - var(--head) - 66px); --msg: calc(var(--strip) + 16px - var(--head)); } #page.rest { background: linear-gradient(var(--page) 0, var(--page) calc(var(--strip) * .62), var(--dawn) calc(var(--strip) * .95), var(--dusk) calc(var(--strip) + 120px), var(--peach) calc(var(--strip) + 220px), var(--peach) calc(100% - 120px), #f1d1ae 0); } .rest #gift, .rest #bar { position: relative; z-index: 1; }
+  #page { --head: calc(32px + var(--keys) + var(--top)); --full: calc(100vh - var(--head) - 66px); --msg: calc(var(--strip) + 16px - var(--head)); } #page.rest { background: linear-gradient(var(--page) 0, var(--page) calc(var(--strip) * .62), var(--dawn) calc(var(--strip) * .95), var(--dusk) calc(var(--strip) + 120px), var(--peach) calc(var(--strip) + 220px), var(--peach) calc(100% - 120px), var(--stone) 0); } .rest #gift, .rest #bar { position: relative; z-index: 1; }
 }

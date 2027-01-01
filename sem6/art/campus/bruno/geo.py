@@ -33,12 +33,14 @@ def rings_faces(nr, n, closed=True, off=0, flip=False):
     q = np.stack([r*n+c, r*n+c2, (r+1)*n+c2, (r+1)*n+c], -1).reshape(-1, 4) + off
     return q[:, ::-1] if flip else q
 
+SEWN = {}      # shade of a row of sewing -> number of stitches in it
 class Part:
     """A mesh under construction: vertices, faces, one material per face, skin weights, morphs."""
-    def __init__(s, name): s.name = name; s.V = np.zeros((0, 3)); s.F = []; s.M = []; s.W = {}; s.S = {}; s.C = np.zeros((0,)); s.tags = {}
+    def __init__(s, name): s.name = name; s.V = np.zeros((0, 3)); s.F = []; s.M = []; s.W = {}; s.S = {}; s.C = np.zeros((0,)); s.K = np.zeros((0, 2)); s.tags = {}
     def add(s, V, F, mat, flip=False, tint=None, tag=None):
         V = A(V, float).reshape(-1, 3); o = len(s.V)
         s.V = np.vstack([s.V, V]); s.C = np.concatenate([s.C, np.ones(len(V)) if tint is None else A(tint, float).reshape(-1)])
+        s.K = np.vstack([s.K, np.zeros((len(V), 2))])
         for f in F:
             f = [int(i) + o for i in f]
             g = [];  [g.append(i) for i in f if i not in g]
@@ -50,12 +52,16 @@ class Part:
         """R: (rings, n, 3)."""
         R = A(R, float); nr, n = R.shape[:2]
         sl = s.add(R, rings_faces(nr, n, closed), mat, flip, tint)
+        if tint is not None:      # rows of sewing, for the light meshes: where the thread runs, and how many stitches from one point to the next
+            for r, q in enumerate(np.broadcast_to(A(tint, float), (nr, n)) if np.ndim(tint) == 2 else ()):
+                k = SEWN.get(round(float(q[0]), 9)) if np.ptp(q) < 1e-9 else None
+                if k: s.K[sl.start + r*n:sl.start + (r+1)*n, 0] = 1; s.C[sl.start + r*n:sl.start + (r+1)*n] = .95; a, b = max(0, r-1), min(nr, r+2); s.K[sl.start + a*n:sl.start + b*n, 1] = np.tile(np.arange(n) % 2*max(1, round(k/n)), b - a)
         if cap0: s.fan(sl.start, n, mat, not flip)
         if cap1: s.fan(sl.start + (nr - 1) * n, n, mat, flip)
         if tag: s.tags[tag] = (sl.start, len(s.V))
         return sl
     def fan(s, start, n, mat, flip):
-        c = s.V[start:start+n].mean(0); s.V = np.vstack([s.V, c[None]]); s.C = np.append(s.C, s.C[start:start+n].mean()); k = len(s.V) - 1
+        c = s.V[start:start+n].mean(0); s.V = np.vstack([s.V, c[None]]); s.C = np.append(s.C, s.C[start:start+n].mean()); s.K = np.vstack([s.K, [[0, 0]]]); k = len(s.V) - 1
         for i in range(n):
             f = (start + i, start + (i + 1) % n, k); s.F.append(f[::-1] if flip else f); s.M.append(mat)
 
@@ -108,4 +114,4 @@ def weld(p, tol=1e-5):
     for f, m in zip(p.F, p.M):
         g = [int(inv[i]) for i in f]; g = [g[i] for i in range(len(g)) if g[i] != g[i-1]]
         if len(set(g)) >= 3: new.append(tuple(g)); M.append(m)
-    p.F, p.M = new, M; p.V = p.V[first]; p.C = p.C[first]; p.S = {k: S[first] for k, S in p.S.items()}; p.tags = {}
+    p.F, p.M = new, M; p.V = p.V[first]; p.C = p.C[first]; p.K = p.K[first]; p.S = {k: S[first] for k, S in p.S.items()}; p.tags = {}

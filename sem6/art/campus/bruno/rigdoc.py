@@ -9,10 +9,9 @@ Everything below holds for every version. Names never change.
 ## Files
 | File | For |
 |---|---|
-| `vN.blend`, `vN.glb` | phone mesh (the "live" level) |
-| `vN-web.glb` | the lighter copy for the web stage, same bones, names, morphs |
-| `vN-hero.blend` | dense mesh with fabric, for Cycles stills |
-| `poses.json` | the seven test poses as numbers, in .glb axes, with the shape values. How to read it is written inside the file |
+| `v3.blend`, `v3.glb` | the live body, packed by `stage/pack.mjs` into `bruno.bin` |
+| `v3-hero.blend` | the dense body with fabric, for stills in Cycles. Pose it with the `poses.py` beside the builder |
+| `poses.json` | the test poses as numbers, in .glb axes, with the shape values. How to read it is written inside the file |
 
 ## Bones
 Rest positions (x, y, z in Blender axes).
@@ -40,15 +39,30 @@ Two ways, pick one.
 | earL, earR | X, Z | | +-14, this is the late wobble |
 | lookL, lookR | see Eyes | | |
 
-### Longer legs and arms when he acts
-AK's acting drawings have longer legs than the standing one. Bones stretch cleanly, either by **moving the child bone along its parent** or by scaling along the bone. Thigh and shin up to 1.5, arms up to 1.5. Past that, or with the shin twisted more than about 30 degrees against the thigh, the ankle starts to look wrung.
+### Lengths
+Arms and thighs are now right at **scale 1** for everything: the hanging hand reaches just below the hem of the shirt, and the palms reach the wall when he sits. Please take out every older stretch. Only the shin still stretches, and only when he sits on the edge: 1.6 (up to 1.7). In the crouch and on the plane up to 1.3.
 `hips`, `spine`, `chest` can also move. A breath is `chest` up by .004.
+A hand that hangs: at rest the palm faces the body. Turn it about 40 degrees round its own length, so that the thumb comes forward and a little in. That is how AK draws it.
 
-### Sitting, as on sheet 05
-He slouches: the chest comes down about .075 (`spine` down .038, `chest` down .037). That is why the palms reach the top of the wall without long arms. The hips sit .064 above the wall (hip joint to wall top) and about .058 behind its edge. The feet hang with the toes about 28 degrees down.
+### Sitting on the edge
+He slouches: the chest comes down .075 (`spine` down .038, `chest` down .037). Hips upright (lean 0 to 2 back), spine 1 and chest 3 degrees forward, thighs level (86 degrees from hanging), shin 1.6. Hip joint .066 above the wall top and .058 behind its edge. The feet hang with the toes about 28 degrees down. With the thighs sloping down over the edge the knees come through the hem.
+
+### A hand on the strap
+With the shape `hold` (on the arm) and `tug` (on the strap) both at 1, seen from the **chest** at rest, .glb axes, his left. Flip x for the right.
+
+| | |
+|---|---|
+| wrist joint | `[.1446, .4337, .1366]` |
+| fingers point | `[-.85, .45, .2]` |
+| palm faces | `[-.25, -.1, -1]` |
+| elbow points | `[.9, -.9, -.3]` |
+| middle of the strap there | `[.1201, .4582, .0906]`, outward `[.533, .179, .827]`, along `[.235, -.972, -.026]` |
+
+In Python: `p.hold('R')` from `poses.py` does all of this, call it last. `hold` may have any value on the way. `tugL`, `tugR`: the strap gives .013 forward and .008 down at the hand. Raise it with the pull, let it go a little late.
+On the way from `hold` or 0 to `open` pass quickly between .25 and .75: there the fingers are short points.
 
 ## Shapes that follow the thighs
-Shorts, legs and shirt have three shapes of their own for each thigh: `sit` (knee straight out in front), `wide` (leg out to the side), `deep` (knee up high and a bit out, as in the crouch). Without them the trouser hem folds and the knee comes through. Each one is exactly right when the thigh points its way, and slides evenly to the others. Work the three values out from where the thigh points, the same way for every pose:
+The shorts have five shapes for each thigh: `step` (about 40 degrees forward), `sit` (knee straight out in front), `wide` (out to the side), `across` (in front of the other leg), `deep` (knee up high and a bit out, as in the crouch). A thigh that swings back needs none: the cloth follows the bone there, and the table below knows that direction and keeps the others quiet. Each shape is exactly right when the thigh points its way, and slides evenly to the others. The live body does all of this by itself (`bruno.js`); for a seat set `bruno.lap = 1`.
 
 ```js
 // d: unit vector from hip joint to knee, seen from the hips bone, in .glb axes (x his left, y up, z front). For the right leg flip the sign of d.x.
@@ -56,23 +70,27 @@ const W = %s;
 const K = %s;
 function legShapes(d) {
   const a = W.map(w => Math.acos(Math.min(1, Math.max(-1, w[0]*d[0] + w[1]*d[1] + w[2]*d[2])))); a.push(1);
-  return K.map(k => Math.min(1, Math.max(0, k.reduce((s, v, i) => s + v*a[i], 0))));   // [sit, wide, deep]
+  return K.map(k => Math.min(1, Math.max(0, k.reduce((s, v, i) => s + v*a[i], 0))));   // [step, sit, wide, across, deep]
 }
 ```
-Set `sitL wideL deepL` (and `...R`) on `shorts` and `legs`, `deepL deepR` on `tee`. The shirt's own `sit` (hem over the lap, two soft folds at the waist) takes one value for both legs: with u = min(1, sit + deep) for each leg, `sit = max(average of the two u, .75 * the larger u)`. In Python the same thing is `poses.leg_shapes`.
+Set them as `stepL sitL wideL acrossL deepL` (and `...R`) on `shorts`, and `deepL deepR` on `tee`. The shirt's own `sit` (hem over the lap, two soft folds at the waist) takes one value for both legs: with u = min(1, .25 * step + sit + deep) for each leg, `sit = max(average of the two u, .75 * the larger u)`. In Python the same thing is `poses.leg_shapes`, same name and same input as before. `legs` has no shapes any more.
 Standing, all of them are 0.
 
 ## Eyes
 `lookL` and `lookR` turn around a point behind the face, so the eye slides along the dome. One degree moves the eye .005. Turn both by the same angle. Keep within **+-9 degrees sideways** and **+-9 up or down**: inside that the eye stays within .002 of the surface. A natural glance is 3 to 6 degrees. Beyond about 12 sideways the outer eye starts to sink or float.
+In the live body the same thing is `face.lookX`, `face.lookY` in radians: at most **.17**. When the head is turned more than 35 degrees away from us, keep it under .10 towards the far side: the eye stays on the face, but its edge shows against the background.
 
 ## Morphs
 | Mesh | Morphs | Note |
 |---|---|---|
-| `eyeL`, `eyeR` | `blinkL`, `blinkR` | glossy oval (0) to the happy upward arch (1); the glint sinks away by about .4. For a plain blink go 0, 1, 0: quick down, softer up |
-| `mouth` | `smile`, `oh` | wider and deeper; small round open mouth |
+| `eyeL`, `eyeR` | `blinkL`, `blinkR` | glossy oval (0) to the happy upward arch (1). In the live body `face.blink` does the whole way: first the lid comes down, then the eye closes into the arch |
+| `eyeL`, `eyeR` | `lidL`, `lidR` | the soft upper lid, 0 open to 1 half closed. Up to about .4 looks calm; from .6 on he looks sly, so only pass through there |
+| `eyeL`, `eyeR` | `wide` | both eyes a little larger, for a small surprise. Together with `oh` |
+| `mouth` | `smile`, `unsure`, `oh` | wider and deeper; flat; small round mouth. In the live body `face.smile` runs evenly from -.3 (flat) over 0 to 1, and `oh` is either a line or round, hardly ever between |
 | `cheeks` | `smile` | cheeks lift a little, drive with the same value as the mouth |
-| `armL`, `armR` | `point`, `open`, `flat` | 0 is the relaxed mitten. Use one at a time, or blend two while changing |
-| `shorts`, `legs` | `sitL`, `sitR`, `wideL`, `wideR`, `deepL`, `deepR` | trouser legs and knees follow each thigh, see above |
+| `armL`, `armR` | `point`, `open`, `flat`, `hold` | 0 is the relaxed mitten. Use one at a time, or blend two while changing |
+| `straps` | `tugL`, `tugR` | the strap gives where the hand pulls |
+| `shorts` | `step`, `sit`, `wide`, `across`, `deep`, each `L` and `R` | see above |
 | `tee` | `sit`, `deepL`, `deepR` | hem over the lap with two folds at the waist; hem riding over one high knee |
 
 ## Meshes and materials
