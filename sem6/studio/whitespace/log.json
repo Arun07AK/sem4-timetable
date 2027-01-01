@@ -1,0 +1,926 @@
+{
+ "decisions": [
+  {
+   "title": "What the first screen is made of",
+   "level": "macro",
+   "problem": "A phone screen has to answer \"what now, where, how long\" in a second, and still be quiet.",
+   "options": [
+    {
+     "name": "Two heights to scale",
+     "note": "The class and the gap after it, both numbered. Two big numbers fight, and neither is the answer.",
+     "img": "solo--ACo.webp"
+    },
+    {
+     "name": "The rest of the day as bands",
+     "note": "Full of useful facts, but you read it instead of seeing it.",
+     "img": "solo--BCo.webp"
+    },
+    {
+     "name": "The day as a page",
+     "note": "Lovely, but the room you need now is one line among seven. It became the Day page instead.",
+     "img": "solo--CCo.webp"
+    }
+   ],
+   "choice": "One number, 35, standing in the line where your class stops. Above the line is ink, below it is white: that is your free time.",
+   "why": "The edge moves up through the number as the class runs out, so the picture and the number say the same thing. Room top left, time out top right, next room at the foot.",
+   "tradeoff": "The rest of the day is one gesture away instead of on the first screen.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "choiceImg": "final-lab.webp"
+  },
+  {
+   "title": "How friends lie over your day",
+   "level": "macro",
+   "problem": "The idea only works if two friends on top of you still leave your own rooms readable, and the white you all share is the first thing you see.",
+   "options": [
+    {
+     "name": "Inks printed straight over each other",
+     "note": "The purest version, and your own class sinks into near-black.",
+     "img": "ten-01-overprint.webp"
+    },
+    {
+     "name": "A shade for \"anyone busy\"",
+     "note": "The calmest of all. But you cannot tell who is busy, which is the whole question.",
+     "img": "ten-05-one-ink.webp"
+    },
+    {
+     "name": "Side by side",
+     "note": "It is a calendar with columns. Shared time does not jump out.",
+     "img": "ten-03-columns.webp"
+    }
+   ],
+   "choice": "Version 12 of 12. Your ink keeps its own clear strip, then each friend has a fixed lane to the right that prints over you. Rooms and times sit on the paper beside the ink, never under it.",
+   "why": "White that runs the full width of the page means everybody is free. You can see that from across a table.",
+   "tradeoff": "Lanes are narrow once three friends are on, so a friend shows when they are busy but not with what.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "choiceImg": "final-day-two.webp"
+  },
+  {
+   "title": "How dark the overlap gets",
+   "level": "macro",
+   "problem": "With true overprinting, three people in class at once became the heaviest thing on the page.",
+   "options": [
+    {
+     "name": "Full multiply",
+     "note": "Honest ink, but two friends together turn your block almost black.",
+     "img": "overlap-a.webp"
+    },
+    {
+     "name": "Your ink opaque on top",
+     "note": "Calm, and it hides the friends exactly where you are all in class.",
+     "img": "overlap-b.webp"
+    },
+    {
+     "name": "Friends lighten your ink",
+     "note": "Reads as faded, as if the class were less real.",
+     "img": "overlap-d.webp"
+    },
+    {
+     "name": "Only hairlines",
+     "note": "Elegant up close. At arm’s length the friends vanish.",
+     "img": "overlap-e.webp"
+    },
+    {
+     "name": "Hatching",
+     "note": "Shimmers on a phone screen, and it is noise.",
+     "img": "overlap-f.webp"
+    }
+   ],
+   "choice": "Friends print over your ink at 40% strength, and at full strength on white.",
+   "why": "Your day stays your colour. Where a friend is busy and you are free, their colour is clear, and that is the case you care about.",
+   "tradeoff": "It is not what real ink would do.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Should friends darken your classes only a little (now), or print fully like real ink?",
+   "choiceImg": "overlap-c.webp"
+  },
+  {
+   "title": "Which ink a new student starts with",
+   "level": "macro",
+   "problem": "One colour fills half the screen all day, so it has to be calm at 8 am and still be recognisable as this site.",
+   "options": [
+    {
+     "name": "Fig",
+     "note": "Warmest. Beautiful, a little evening-like.",
+     "img": "final-ink-fig.webp"
+    },
+    {
+     "name": "Pine",
+     "note": "Very quiet. Friends on top are harder to tell apart.",
+     "img": "final-ink-pine.webp"
+    },
+    {
+     "name": "Dusk",
+     "note": "Clear and fresh, but closest to what every app uses.",
+     "img": "final-ink-dusk.webp"
+    },
+    {
+     "name": "Olive",
+     "note": "Went muddy under every friend colour we tried.",
+     "img": "inks--olive3.webp"
+    }
+   ],
+   "choice": "Petrol, #205165. Fig, Pine and Dusk can be picked under You. Each ink has its own four friend colours.",
+   "why": "It is dark enough for white type at every size (about 8 to 1) and takes peach, lilac and straw over it without turning brown.",
+   "tradeoff": "Blue-green is a safe colour. Fig is the braver one.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Petrol or Fig as the ink everybody starts with?",
+   "choiceImg": "final-day-two.webp"
+  },
+  {
+   "title": "The number’s typeface",
+   "level": "macro",
+   "problem": "The number fills the screen, so its shapes are the identity. Twenty-three typefaces were set side by side first, ten treatments then went on the real screen.",
+   "options": [
+    {
+     "name": "A thin serif",
+     "note": "Instantly \"elegant\", and we have all seen that page.",
+     "img": "num--serif200.webp"
+    },
+    {
+     "name": "Ysabeau",
+     "note": "Graceful when huge, bookish and thin in the 14-pixel labels.",
+     "img": "num--ys200.webp"
+    },
+    {
+     "name": "Commissioner with flared ends",
+     "note": "The ends draw attention to themselves where the edge cuts the number.",
+     "img": "num--co200flarevol.webp"
+    },
+    {
+     "name": "Hanken",
+     "note": "Clean, and could belong to anyone.",
+     "img": "num--hanken200.webp"
+    }
+   ],
+   "choice": "Commissioner, one family, one 19 KB file. Hairline (weight 130) when it fills the screen, a little heavier as it gets smaller, 300 for rooms, 500 for small text.",
+   "why": "The open 3, the straight-backed 5 and the long 1 stay clear when a line cuts through them. One voice from 200 pixels to 14.",
+   "tradeoff": "No contrast of typefaces to lean on. All hierarchy has to come from size and weight.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "choiceImg": "num--co150.webp"
+  },
+  {
+   "title": "Moving between now, day, week and semester",
+   "level": "macro",
+   "problem": "Four views normally means a tab bar, which would sit in the white all day.",
+   "options": [
+    {
+     "name": "Tab bar",
+     "note": "Ruled out by the brief, and it would sit in the white all day. Not drawn."
+    }
+   ],
+   "choice": "It is one sheet of paper and you step back from it. Swipe up: day, week, semester. Swipe down to come closer. The ink itself grows and shrinks. Plain words in the top corner do the same.",
+   "why": "Nothing floats in the white, and you never wonder where you are, because the class you were looking at is still on screen.",
+   "tradeoff": "Swiping up is not discoverable by itself, which is why the words stay.",
+   "basis": "usability",
+   "askAK": false,
+   "choiceImg": "final-semester.webp"
+  },
+  {
+   "title": "The marks in the corner",
+   "level": "micro",
+   "problem": "The corner needed something to press. First it had small drawn icons.",
+   "options": [
+    {
+     "name": "Little drawings of each page",
+     "note": "Pretty, and nobody could say which was which without trying them.",
+     "img": "marks-pages.webp"
+    },
+    {
+     "name": "Solid strokes",
+     "note": "Cleaner, still a code to learn.",
+     "img": "marks-strokes.webp"
+    },
+    {
+     "name": "Outlined sheets",
+     "note": "Five tiny boxes next to a page of boxes.",
+     "img": "marks-sheets.webp"
+    },
+    {
+     "name": "Plus and minus",
+     "note": "Right idea, but \"minus\" does not tell you that the week is there.",
+     "img": "marks-plus.webp"
+    }
+   ],
+   "choice": "Words: Day, Week, Now, Semester. On a day off, the word is the next day with classes, such as Monday.",
+   "why": "You read them once, without learning anything. The page lost its last icons.",
+   "tradeoff": "Less of a signature. Words need more width on the smallest phone.",
+   "basis": "usability",
+   "askAK": true,
+   "ask": "Plain words in the corner, or the small drawn pages?",
+   "choiceImg": "marks-words.webp"
+  },
+  {
+   "title": "Where your own rooms go when friends are on",
+   "level": "macro",
+   "problem": "White type on your block stopped being readable as soon as colours crossed it.",
+   "options": [
+    {
+     "name": "Keep type on the ink",
+     "note": "Goes under the friends’ lanes.",
+     "img": "ten-02-fan.webp"
+    },
+    {
+     "name": "Ink as a threads strip",
+     "note": "Friends become footnotes.",
+     "img": "ten-06-threads.webp"
+    }
+   ],
+   "choice": "The ink steps back from the left and leaves a white margin. Room, subject and start time stand in it, always in the same place, friends or not.",
+   "why": "Turning a friend on never moves or covers a word.",
+   "tradeoff": "The day page has less solid colour than it could.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "choiceImg": "ten-12-inlet-fan.webp"
+  },
+  {
+   "title": "What the gap says",
+   "level": "macro",
+   "problem": "The free time is the subject, so it needed a voice, without becoming a label.",
+   "options": [],
+   "choice": "The length of the gap, set as large as the gap is long: 1h 40 is tall, 50 is smaller. When a friend closes the gap it says \"Meher has class\" instead.",
+   "why": "The big numbers in the week are the breaks. You find the long one before you have read anything.",
+   "tradeoff": "A 50-minute gap stands close to a room number, so its figures had to be set smaller and looser. No other version was drawn.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "choiceImg": "final-day.webp"
+  },
+  {
+   "title": "Turning a friend on",
+   "level": "micro",
+   "problem": "Showing and hiding people has to be quick enough to do while talking.",
+   "options": [],
+   "choice": "Their name stands at the foot of their own lane with a short line of their colour. Tap it, or pull it sideways, and the colour slides in from the right. 620 ms in, 480 out. On a laptop: 1, 2, 3, 4.",
+   "why": "The name is the label, the switch and the place, and you see the white close while you pull.",
+   "tradeoff": "Four friends is the most the width can hold. No other version was drawn.",
+   "basis": "usability",
+   "askAK": false,
+   "choiceImg": "final-day-three.webp"
+  },
+  {
+   "title": "What is already over",
+   "level": "micro",
+   "problem": "By 2 pm half the page is history, and it weighed as much as what is coming.",
+   "options": [],
+   "choice": "Past classes bleach to a pale tint of your ink. The bleaching creeps down through the current class minute by minute.",
+   "why": "The darkest ink is always what is left. There is no \"now\" line, because the edge is the line.",
+   "tradeoff": "On a poor screen in sunlight the pale tint may be hard to see. We have not tried it on one. No other version was drawn.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "choiceImg": "final-day.webp"
+  },
+  {
+   "title": "The next class is always ink",
+   "level": "micro",
+   "problem": "In the first round the foot was white after a class and ink before one, so your eye had to look for the next room.",
+   "options": [
+    {
+     "name": "Colour follows the minute",
+     "note": "Logical, and it moved around.",
+     "img": "now--lab.webp"
+    }
+   ],
+   "choice": "The next class is a band of ink at the foot in every state, with its room in the same place. In a back-to-back day it is a deeper shade.",
+   "why": "Bottom left is where your next room is. Always.",
+   "tradeoff": "The white between the two is a little smaller.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "choiceImg": "final-lab.webp"
+  },
+  {
+   "title": "\"3Q11, Semester 6\" and \"Sample classes\"",
+   "level": "micro",
+   "problem": "Both must be on the first screen in every state, and neither may become a bar or push the number.",
+   "options": [
+    {
+     "name": "Only in the semester view",
+     "note": "That is how it was until you asked. The first screen did not say which semester it was.",
+     "img": "r1-lab.webp"
+    }
+   ],
+   "choice": "One 14-pixel line at the very foot, the way a printer signs a sheet: section and semester on the left, \"Sample classes\" on the right. Both can be tapped.",
+   "why": "You find it when you look for it. It is in the same place on a phone, a laptop and the shared picture.",
+   "tradeoff": "It is easy to miss, on purpose.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "choiceImg": "final-lab.webp"
+  },
+  {
+   "title": "The first visit",
+   "level": "macro",
+   "problem": "A section is a code like 3Q11. A list of fifteen is a form.",
+   "options": [
+    {
+     "name": "A form",
+     "note": "Ruled out by the brief. Not drawn."
+    }
+   ],
+   "choice": "The screen is a full page of ink with a large 3Q on it. Tap the next digit, then the last. The number completes itself and the same ink lifts to show your day.",
+   "why": "Two taps, and the picker turns into the product instead of closing. Electives are asked later, at the class itself: \"Which one is yours?\"",
+   "tradeoff": "Someone who does not know their section gets no help here.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The opening",
+   "level": "macro",
+   "problem": "It had to show the idea, not decorate it, and never keep a student waiting for a room.",
+   "options": [
+    {
+     "name": "First round",
+     "note": "The same blind, but slow off the start: after four tenths of a second the white had not reached the number.",
+     "img": "opening-r1.webp"
+    }
+   ],
+   "choice": "The page is fully inked. The ink lifts like a blind and stops exactly at the end of your class, uncovering the white. Then friends slide in from the side and settle into register. 1.8 s the first time with two friends, 0.9 s after that. The room and the number are there from the first frame.",
+   "why": "You watch the free time appear, which is what the whole site is about.",
+   "tradeoff": "Without friends it is only one movement. We left it that simple.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "choiceImg": "opening-lab.webp"
+  },
+  {
+   "title": "When the minute changes",
+   "level": "micro",
+   "problem": "The number is the whole screen, so a hard swap is a flash in your hand.",
+   "options": [
+    {
+     "name": "First version",
+     "note": "When a class ended, the new room slid across the number and the small lines ghosted over each other."
+    }
+   ],
+   "choice": "The old figures sink a little and thin out while the new ones arrive in place, once a minute. When a class ends, the new room comes in only after the number has gone past.",
+   "why": "You notice that it changed without being interrupted.",
+   "tradeoff": "If you look right at it, you can tell it took a moment.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "What your finger feels",
+   "level": "micro",
+   "problem": "Without buttons and boxes, nothing tells you that a class can be touched.",
+   "options": [],
+   "choice": "The type under your finger gets heavier while you press. On a laptop it gets half as heavy when the mouse is over it.",
+   "why": "The reaction is in the thing you touch, and it costs no extra element.",
+   "tradeoff": "It is subtle. You may only notice the panel opening. No other version was drawn.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "Late at night",
+   "level": "micro",
+   "problem": "White paper at full brightness at 1 am is unpleasant.",
+   "options": [],
+   "choice": "The paper takes a little of your ink between 8:30 and 10 in the evening (13% at most) and gives it back between 6 and 7 in the morning.",
+   "why": "It still reads as white paper, in a darker room.",
+   "tradeoff": "There is no dark mode, because white means free here. No other version was drawn.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "Friends whose electives you do not know",
+   "level": "micro",
+   "problem": "If Riya has not said which elective she takes, we only know that she might be in class.",
+   "options": [],
+   "choice": "An outline without ink, in her lane. Your own undecided elective looks the same and asks \"Which one?\"",
+   "why": "Printing it as busy could hide a free hour. Leaving it out could promise one she does not have. Outline means \"not known yet\" everywhere.",
+   "tradeoff": "One more thing to understand. This came with the brief, and no other version was drawn.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "A laptop is a poster, not a big phone",
+   "level": "macro",
+   "problem": "There is room for the whole week at once.",
+   "options": [
+    {
+     "name": "Always opening on the week",
+     "note": "In a test week or after the semester, half the screen was an empty grey slab."
+    }
+   ],
+   "choice": "Now on the left at full height, the week beside it with rooms, times and gaps. Panels open exactly over the Now column, so the week stays in view while you add or remove people. In a week without classes it opens on the whole semester.",
+   "why": "You can turn friends on with the keyboard and watch five days change together.",
+   "tradeoff": "On short laptop screens the subject names fall back to short forms.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "choiceImg": "final-desktop-two.webp"
+  },
+  {
+   "title": "Telling somebody",
+   "level": "micro",
+   "problem": "Seeing the shared gap is only useful if you can do something with it.",
+   "options": [],
+   "choice": "Touch the white. The panel says how long and who is free, and one button sends a message to them through your phone’s own share sheet.",
+   "why": "The white is the button.",
+   "tradeoff": "On a phone nothing shows that it can be touched until you touch it. No other version was drawn.",
+   "basis": "usability",
+   "askAK": false,
+   "choiceImg": "final-tell.webp"
+  },
+  {
+   "title": "The app icon",
+   "level": "micro",
+   "problem": "It has to be recognisable at 32 pixels next to forty others.",
+   "options": [
+    {
+     "name": "Six ideas at three sizes",
+     "note": "The plain band reads as a flag and the 5 reads as the number five.",
+     "img": "icon-ideas.webp"
+    }
+   ],
+   "choice": "Ink with a white notch cut in from the left, in the real proportions of a Tuesday.",
+   "why": "It is the free hour in the middle of a day, and still a clear shape when tiny.",
+   "tradeoff": "You only get the meaning after you have seen the site.",
+   "basis": "seen on screen",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "ten-day",
+   "title": "Twelve ways to lay two friends over your day",
+   "question": "How do three people share one page so that the time they have in common is the first thing you see, and your own rooms stay readable?",
+   "variants": [
+    {
+     "name": "Straight overprint",
+     "img": "ten-01-overprint.webp",
+     "verdict": "The idea in its purest form. Your own class turns into a dark slab.",
+     "chosen": false
+    },
+    {
+     "name": "Fan",
+     "img": "ten-02-fan.webp",
+     "verdict": "Who is who is clear, but rooms end up under the colours.",
+     "chosen": false
+    },
+    {
+     "name": "Columns",
+     "img": "ten-03-columns.webp",
+     "verdict": "Honest and dull. This is a calendar.",
+     "chosen": false
+    },
+    {
+     "name": "Out of register",
+     "img": "ten-04-misregister.webp",
+     "verdict": "Charming like a bad print. The slivers are too thin to trust.",
+     "chosen": false
+    },
+    {
+     "name": "One ink",
+     "img": "ten-05-one-ink.webp",
+     "verdict": "The calmest of all. Who is busy is lost.",
+     "chosen": false
+    },
+    {
+     "name": "Threads",
+     "img": "ten-06-threads.webp",
+     "verdict": "Friends as coloured threads at the edge. Delicate, and shared time does not stand out.",
+     "chosen": false
+    },
+    {
+     "name": "Curtains",
+     "img": "ten-07-curtains.webp",
+     "verdict": "Colours drawn in from the right by how busy people are. You have to work it out.",
+     "chosen": false
+    },
+    {
+     "name": "Steps",
+     "img": "ten-08-steps.webp",
+     "verdict": "Blocks step aside for each other. A puzzle.",
+     "chosen": false
+    },
+    {
+     "name": "Only words",
+     "img": "ten-09-words.webp",
+     "verdict": "No colour at all. Elegant, and you have to read it.",
+     "chosen": false
+    },
+    {
+     "name": "Outlines",
+     "img": "ten-10-outline.webp",
+     "verdict": "Lines over lines. The busiest version with the least ink.",
+     "chosen": false
+    },
+    {
+     "name": "Window",
+     "img": "ten-11-window.webp",
+     "verdict": "Everything inked except the shared time. Strong, and it makes the day feel full.",
+     "chosen": false
+    },
+    {
+     "name": "Inlet and lanes",
+     "img": "ten-12-inlet-fan.webp",
+     "verdict": "Rooms on paper, your ink with its own strip, each friend in a lane. The white runs right across.",
+     "chosen": true
+    }
+   ],
+   "finding": "The rooms had to leave the ink. Once they stood on the paper, friends could do what they liked with the colour."
+  },
+  {
+   "id": "overlap",
+   "title": "Six ways two inks can meet",
+   "question": "How dark may the overlap be before your own day disappears?",
+   "variants": [
+    {
+     "name": "Full multiply",
+     "img": "overlap-a.webp",
+     "verdict": "Nearly black where three people are in class.",
+     "chosen": false
+    },
+    {
+     "name": "Yours on top",
+     "img": "overlap-b.webp",
+     "verdict": "Hides the friends where you share a class hour.",
+     "chosen": false
+    },
+    {
+     "name": "Multiply at 40%",
+     "img": "overlap-c.webp",
+     "verdict": "Still your colour, still shows who.",
+     "chosen": true
+    },
+    {
+     "name": "Lighter tint",
+     "img": "overlap-d.webp",
+     "verdict": "Looks faded.",
+     "chosen": false
+    },
+    {
+     "name": "Hairlines",
+     "img": "overlap-e.webp",
+     "verdict": "Gone at arm’s length.",
+     "chosen": false
+    },
+    {
+     "name": "Hatching",
+     "img": "overlap-f.webp",
+     "verdict": "Shimmers.",
+     "chosen": false
+    }
+   ],
+   "finding": "The overlap matters less than we thought. What matters is the friend’s colour on white, where you are free and they are not."
+  },
+  {
+   "id": "numerals",
+   "title": "Ten treatments of the number",
+   "question": "Which figures stay beautiful when a line cuts them in half?",
+   "variants": [
+    {
+     "name": "Commissioner, hairline",
+     "img": "num--co150.webp",
+     "verdict": "Open 3, straight 5. The cut looks deliberate.",
+     "chosen": true
+    },
+    {
+     "name": "Commissioner, flared",
+     "img": "num--co200flare.webp",
+     "verdict": "Small flares that only show at this size.",
+     "chosen": false
+    },
+    {
+     "name": "Commissioner, flared more",
+     "img": "num--co200flarevol.webp",
+     "verdict": "Now you look at the ends, not the number.",
+     "chosen": false
+    },
+    {
+     "name": "Ysabeau, thin",
+     "img": "num--ys200.webp",
+     "verdict": "Graceful here, weak in small labels.",
+     "chosen": false
+    },
+    {
+     "name": "Ysabeau, light",
+     "img": "num--ys300.webp",
+     "verdict": "Better small, heavier big.",
+     "chosen": false
+    },
+    {
+     "name": "Serif, thin",
+     "img": "num--serif200.webp",
+     "verdict": "The obvious kind of elegant.",
+     "chosen": false
+    },
+    {
+     "name": "Serif, light",
+     "img": "num--serif300.webp",
+     "verdict": "The same, louder.",
+     "chosen": false
+    },
+    {
+     "name": "Hanken",
+     "img": "num--hanken200.webp",
+     "verdict": "Neutral. Nobody would remember it.",
+     "chosen": false
+    },
+    {
+     "name": "Mona",
+     "img": "num--mona200.webp",
+     "verdict": "Wide and confident, a little like a product page.",
+     "chosen": false
+    },
+    {
+     "name": "Anek",
+     "img": "num--anek200.webp",
+     "verdict": "Squarer curves that sit low. A little technical.",
+     "chosen": false
+    }
+   ],
+   "finding": "All ten were close at this size. Later the number grew to the full width of the page, and that changed the screen more than the choice of face."
+  },
+  {
+   "id": "inks",
+   "title": "Six ink sets, with two and three friends",
+   "question": "Which deep ink survives three colours printed over it?",
+   "variants": [
+    {
+     "name": "Petrol",
+     "img": "inks--petrol3.webp",
+     "verdict": "Peach, lilac and straw all stay clean over it.",
+     "chosen": true
+    },
+    {
+     "name": "Fig",
+     "img": "inks--fig3.webp",
+     "verdict": "Warm and rich. Offered as a choice.",
+     "chosen": false
+    },
+    {
+     "name": "Pine",
+     "img": "inks--pine3.webp",
+     "verdict": "Quiet. Offered as a choice.",
+     "chosen": false
+    },
+    {
+     "name": "Dusk",
+     "img": "inks--dusk3.webp",
+     "verdict": "Clear blue. Offered as a choice.",
+     "chosen": false
+    },
+    {
+     "name": "Olive",
+     "img": "inks--olive3.webp",
+     "verdict": "Turns to mud with the second friend.",
+     "chosen": false
+    },
+    {
+     "name": "One hue only",
+     "img": "inks--mono3.webp",
+     "verdict": "Very calm, and nobody can tell the friends apart.",
+     "chosen": false
+    }
+   ],
+   "finding": "A deep ink over a middle-toned ink is always mud. Friends had to become pale films, and each deep ink needed its own four."
+  },
+  {
+   "id": "alone",
+   "title": "Four first screens without any friends",
+   "question": "Is it just as good on day one, when you have added nobody?",
+   "variants": [
+    {
+     "name": "Two heights",
+     "img": "solo--ACo.webp",
+     "verdict": "Two big numbers compete.",
+     "chosen": false
+    },
+    {
+     "name": "Bands",
+     "img": "solo--BCo.webp",
+     "verdict": "Good facts, no single answer.",
+     "chosen": false
+    },
+    {
+     "name": "The day as a page",
+     "img": "solo--CCo.webp",
+     "verdict": "Too much for the first second. It became the Day page.",
+     "chosen": false
+    },
+    {
+     "name": "The edge",
+     "img": "solo--DCo.webp",
+     "verdict": "One number, standing in the end of your class.",
+     "chosen": true
+    }
+   ],
+   "finding": "The site needed two pictures, not one: the edge for \"now\", and the page for \"today\"."
+  },
+  {
+   "id": "marks",
+   "title": "Five ways to mark the corner",
+   "question": "What should stand in the corner to take you to the day, week and semester?",
+   "variants": [
+    {
+     "name": "Small pages",
+     "img": "marks-pages.webp",
+     "verdict": "Our first version. Pretty, and a code.",
+     "chosen": false
+    },
+    {
+     "name": "Strokes",
+     "img": "marks-strokes.webp",
+     "verdict": "Simpler, still a code.",
+     "chosen": false
+    },
+    {
+     "name": "Sheets",
+     "img": "marks-sheets.webp",
+     "verdict": "Boxes beside boxes.",
+     "chosen": false
+    },
+    {
+     "name": "Plus and minus",
+     "img": "marks-plus.webp",
+     "verdict": "Does not say what you will get.",
+     "chosen": false
+    },
+    {
+     "name": "Words",
+     "img": "marks-words.webp",
+     "verdict": "Nothing to learn.",
+     "chosen": true
+    }
+   ],
+   "finding": "We were drawing icons because apps have icons. The quietest mark was the word."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "The corner icons became words",
+   "before": "r1-lab.webp",
+   "after": "final-lab.webp",
+   "what": "No icons, the section and semester signed at the foot, and \"till 11:20\" on a line of its own."
+  },
+  {
+   "title": "The overlap got lighter",
+   "before": "r1-day.webp",
+   "after": "final-day-two.webp",
+   "what": "Two friends no longer turn your afternoon black."
+  },
+  {
+   "title": "The week",
+   "before": "r1-week.webp",
+   "after": "final-week.webp",
+   "what": "Each day now says when it starts and ends, and each friend has a small bar of their colour as a key."
+  },
+  {
+   "title": "One class, up close",
+   "before": "r1-panel.webp",
+   "after": "final-class.webp",
+   "what": "\"Close\" no longer runs into the room, and \"UCS421L with SMR\" says whose class it is instead of two loose codes."
+  },
+  {
+   "title": "The laptop",
+   "before": "r2-desktop-two.webp",
+   "after": "final-desktop-two.webp",
+   "what": "Every class shows its start time. The section and semester stand at the foot. Every class and gap now answers to the mouse, which the picture cannot show."
+  },
+  {
+   "title": "The opening, first and last round",
+   "before": "opening-r1.webp",
+   "after": "opening-lab.webp",
+   "what": "The white reaches the number in four tenths of a second instead of five, and with two friends on, their colours settle into the next class at the end."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "One shade for \"someone is busy\"",
+   "img": "ten-05-one-ink.webp",
+   "why": "The most peaceful page of all twelve, but it cannot answer \"is Riya free?\".",
+   "promising": true
+  },
+  {
+   "name": "No colour, only words",
+   "img": "ten-09-words.webp",
+   "why": "You read it instead of seeing it. It could be a beautiful printed version.",
+   "promising": true
+  },
+  {
+   "name": "Everything inked except the time you share",
+   "img": "ten-11-window.webp",
+   "why": "Very strong as a picture. Living with it, every day looked full.",
+   "promising": true
+  },
+  {
+   "name": "Small drawn pages in the corner",
+   "img": "marks-pages.webp",
+   "why": "More of a signature than words, but it has to be learned.",
+   "promising": true
+  },
+  {
+   "name": "Hatching for overlaps",
+   "img": "overlap-f.webp",
+   "why": "Shimmers on phone screens.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Icons in the corner, because apps have icons. We had drawn four.",
+   "now": "All removed from the page. Words took their place. The only drawing left is the app icon."
+  },
+  {
+   "was": "The foot of the screen was white or ink depending on the minute, because that is how the day falls.",
+   "now": "Always ink, so the next room never moves."
+  },
+  {
+   "was": "The semester typed in by hand, with a Roman numeral",
+   "now": "Comes from the term data everywhere, and says \"Semester 6\"."
+  },
+  {
+   "was": "The browser’s own way of writing dates",
+   "now": "Written by hand. Setting it up took 16 thousandths of a second, a whole frame, right when you swipe."
+  },
+  {
+   "was": "The laptop only let you press whole days, because the phone’s week does",
+   "now": "Every class and every gap can be pressed."
+  },
+  {
+   "was": "A panel that slides up from below",
+   "now": "Kept. Your thumb is down there, and you can pull it away again. On a laptop it covers only the Now column."
+  },
+  {
+   "was": "Swiping sideways for the next day",
+   "now": "Kept. Everybody already knows it."
+  },
+  {
+   "was": "White paper, all day and all night",
+   "now": "Kept by day, because white means free. In the evening it dims a little."
+  },
+  {
+   "was": "One family of type for everything",
+   "now": "Kept. A second one was not needed once size and weight did the work, and it saves a download."
+  }
+ ],
+ "five": [
+  {
+   "decision": "How friends lie over your day",
+   "explored": "Twelve versions on the real Tuesday, then six ways for the inks to meet.",
+   "found": "The rooms had to leave the ink. Everything else followed from that."
+  },
+  {
+   "decision": "What the first screen is",
+   "explored": "Four compositions, then nine real moments of the winner.",
+   "found": "One number in one edge says more than the whole day in bands. The runner-up became the second page."
+  },
+  {
+   "decision": "The ink",
+   "explored": "Twelve deep inks as swatches, each with pale and with stronger friends, then six full sets on the page.",
+   "found": "It is not about the deep colour. It is about what the pale ones do on top of it."
+  },
+  {
+   "decision": "The number",
+   "explored": "Twenty-three typefaces in a specimen, ten treatments on the real screen.",
+   "found": "Size and weight did more than the typeface. At full width even a plain 3 is a picture."
+  },
+  {
+   "decision": "How you move through time",
+   "explored": "Five sets of marks, and one sheet of paper you step back from instead of four screens.",
+   "found": "Words beat every icon we drew, and the white stayed empty."
+  }
+ ],
+ "passes": [
+  {
+   "name": "Creative direction",
+   "changed": "Decided that the first screen is the end of your class, not a list. The list became the day page."
+  },
+  {
+   "name": "Hierarchy",
+   "changed": "The next class is always a band of ink at the foot, and its room is always in the same place. The lab, the lecture and the free hour now read the same way."
+  },
+  {
+   "name": "Type and numerals",
+   "changed": "The number grew to the full width of the phone. Figures are lined up by their ink, not by the space the font puts beside them. Shorter gaps got looser, smaller figures."
+  },
+  {
+   "name": "Colour",
+   "changed": "Friends became pale films with their own set for each ink, and print at 40% over your classes. Small type uses a dark shade of the ink."
+  },
+  {
+   "name": "Icons",
+   "changed": "Five sets drawn and compared, then all of them removed."
+  },
+  {
+   "name": "Spacing",
+   "changed": "The foot has one fixed height in every state. Small text that would be cut by the edge steps clear of it. \"Day\" lines up with the top of the room."
+  },
+  {
+   "name": "Motion",
+   "changed": "The opening starts faster and ends with the friends settling in. Figures change places once a minute without a flash. A class change no longer lets the room cross the number."
+  },
+  {
+   "name": "Small things",
+   "changed": "Type gets heavier under your finger. Dates and day names say what you would say: \"No 8 o’clock tomorrow\", \"Tomorrow is off\"."
+  },
+  {
+   "name": "Real phones",
+   "changed": "Checked 19 moments on a 320-pixel phone. Long names shorten to fit their lane. The first step back took a whole frame to write out dates, and now it does not."
+  },
+  {
+   "name": "Everything together",
+   "changed": "Panel, laptop, first visit and shared picture now use the same left edge, the same two weights and the same foot line."
+  }
+ ]
+}

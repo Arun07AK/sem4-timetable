@@ -24,8 +24,11 @@ export const weekdayOf = iso => new Date(iso + 'T00:00:00Z').getUTCDay(); // 0 i
 export const mondayOf = iso => addDays(iso, -((weekdayOf(iso) + 6) % 7));
 const within = (iso, r) => iso >= r.from && iso <= r.to;
 
+const formats = new Map();
 export function formatDate(iso, options = { day: 'numeric', month: 'long' }) {
-  return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }).format(new Date(iso + 'T00:00:00Z'));
+  const key = JSON.stringify(options); // Making a formatter is slow (16 ms on a slow phone), using one is not.
+  if (!formats.has(key)) formats.set(key, new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }));
+  return formats.get(key).format(new Date(iso + 'T00:00:00Z'));
 }
 // 585 -> { h: '9', m: '45', ap: 'am', text: '9:45' }
 export function clock(minute) {

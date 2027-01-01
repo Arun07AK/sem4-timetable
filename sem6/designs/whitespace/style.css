@@ -1,0 +1,96 @@
+@font-face { font-family: Commissioner; src: url(fonts/commissioner.woff2) format('woff2'); font-weight: 100 700; font-display: block; }
+:root { --ink: #205165; --deep: #123f52; --text: #122a34; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--ink); }
+body { font: 500 18px/1.4 Commissioner, system-ui, sans-serif; color: var(--text); -webkit-text-size-adjust: 100%; user-select: none; -webkit-user-select: none; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; }
+button { cursor: pointer; touch-action: manipulation; text-align: left; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[hidden] { display: none !important; }
+
+#stage { position: fixed; inset: 0; height: 100dvh; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); touch-action: none; overflow: hidden; }
+#ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hits button { position: absolute; touch-action: none; }
+/* Two rings so focus shows on white and on ink alike. */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 8px #fff; }
+/* On the page the ring stands outside, because type begins exactly at the edge of its class. */
+#hits :focus-visible { outline-offset: -1px; box-shadow: none; }
+#hits .bg:focus-visible, #hits .band:focus-visible { outline-offset: -5px; box-shadow: inset 0 0 0 3px #fff; }
+#hits .foot:focus-visible { outline-offset: -5px; outline-color: #fff; box-shadow: inset 0 0 0 3px var(--ink); }
+
+#names { position: absolute; left: 0; right: 0; bottom: env(safe-area-inset-bottom); height: 58px; z-index: 2; opacity: 0; pointer-events: none; }
+#names button { position: absolute; top: 2px; height: 50px; padding: 0 0 0 10px; font-size: 16px; white-space: nowrap; overflow: hidden; pointer-events: auto; touch-action: none; }
+#names[inert] button { pointer-events: none; }
+#names .friend { padding-left: 1px; }
+#names .friend[aria-pressed=false] { font-weight: 400; color: color-mix(in srgb, var(--text) 72%, #fff); }
+@media (min-width: 760px) { #names { bottom: 2px; } }
+
+/* Pages of your own ink, rising from the foot like the next class does. */
+#sheet, #pick { position: fixed; inset: 0; height: 100dvh; background: var(--ink); color: #fff; z-index: 5; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y; }
+#sheet { will-change: transform; }
+#sheet::-webkit-scrollbar { display: none; }
+#sheet.part { inset: auto 0 0; height: auto; max-height: 100dvh; }
+#sheet > div { padding: max(calc(env(safe-area-inset-top) + 30px), 30px) 24px calc(env(safe-area-inset-bottom) + 34px); }
+#sheet :focus-visible, #pick :focus-visible { outline-color: #fff; box-shadow: none; outline-offset: 2px; }
+#sheet h2 { font-weight: 300; font-size: 40px; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+#sheet h2:focus { outline: none; }
+#sheet h2.fig { font-weight: 170; font-size: min(27vw, 106px); letter-spacing: -.045em; line-height: .86; margin-left: -.045em; }
+#sheet h3 { font-weight: 300; font-size: 25px; letter-spacing: -.01em; line-height: 1.2; }
+#sheet p { max-width: 32em; text-wrap: pretty; }
+#sheet h2 + p { margin-top: 10px; }
+#sheet .gap { margin-top: 38px; }
+#sheet h2.fig + .under { margin-top: 20px; }
+#sheet .under + .gap { margin-top: 26px; }
+#sheet .soft { opacity: .8; }
+#sheet .close { position: absolute; right: 12px; top: max(calc(env(safe-area-inset-top) + 24px), 24px); min-height: 48px; padding: 0 12px; z-index: 1; }
+#sheet .head { padding-right: 76px; }
+.do { display: block; width: 100%; min-height: 52px; padding: 7px 0; font-size: 21px; font-weight: 400; line-height: 1.25; letter-spacing: -.005em; }
+.do small { display: block; font-size: 16px; font-weight: 500; letter-spacing: 0; opacity: .82; }
+.do:active { opacity: .6; }
+.do[aria-checked=true], .do[aria-pressed=true] { font-weight: 650; }
+.main { display: block; width: calc(100% + 48px); margin: 34px -24px 0; min-height: 76px; padding: 0 24px; background: #fff; color: var(--ink); font-size: 25px; font-weight: 400; letter-spacing: -.01em; }
+.main:active { background: color-mix(in srgb, #fff 88%, var(--ink)); }
+.main:disabled { background: color-mix(in srgb, #fff 9%, var(--ink)); color: color-mix(in srgb, #fff 62%, var(--ink)); cursor: default; }
+#sheet .bottom { margin-bottom: calc(-34px - env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); min-height: calc(84px + env(safe-area-inset-bottom)); }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.row .do { width: auto; }
+.row .quiet { min-height: 48px; padding: 0 0 0 16px; font-size: 16px; opacity: .82; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); margin: 14px -24px 0; }
+.swatches button { height: 92px; padding: 0 0 12px 24px; display: flex; align-items: end; color: #fff; font-size: 16px; position: relative; }
+.swatches button + button { padding-left: 14px; }
+.swatches button[aria-checked=true] { font-weight: 650; }
+.swatches :focus-visible { outline-offset: -4px !important; }
+.name { display: block; width: 100%; font-size: 40px; font-weight: 300; letter-spacing: -.02em; outline: none !important; padding: 2px 0; caret-color: #fff; user-select: text; -webkit-user-select: text; }
+.name::placeholder { color: #fff; opacity: .55; }
+.digits { display: grid; grid-template-columns: 112px repeat(5, 1fr); margin: 0 -24px; }
+.digits b { font-weight: 300; font-size: 40px; letter-spacing: -.02em; padding-left: 24px; line-height: 64px; }
+.digits button { min-height: 64px; font-size: 30px; font-weight: 300; text-align: center; }
+.digits button[aria-checked=true] { background: #fff; color: var(--ink); }
+
+#toast { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; background: var(--deep); color: #fff; padding: 16px 24px calc(env(safe-area-inset-bottom) + 18px); transform: translateY(101%); transition: transform .36s cubic-bezier(.2, .8, .2, 1); visibility: hidden; }
+#toast.on { transform: none; visibility: visible; }
+
+/* The first visit: the page is all ink, and there is one thing to answer. */
+#pick { touch-action: manipulation; overflow: hidden; }
+#pick.leaving { background: none; pointer-events: none; }
+#pick h1 { position: absolute; left: 24px; top: max(calc(env(safe-area-inset-top) + 7dvh), 46px); font-weight: 300; font-size: clamp(30px, 10.2vw, 46px); line-height: 1.08; letter-spacing: -.02em; max-width: 8em; }
+#pick .big { position: absolute; left: 0; right: 0; font-weight: 150; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+#pick .big span { position: absolute; display: block; transform-origin: 0 0; }
+#pick .big .hole { opacity: .38; }
+#pick button { position: absolute; text-align: center; font-weight: 200; letter-spacing: -.03em; transform-origin: 50% 50%; }
+#pick button.back { font-size: 18px; font-weight: 500; letter-spacing: 0; text-align: left; min-width: 90px; min-height: 48px; }
+#pick p { position: absolute; left: 24px; right: 24px; bottom: calc(env(safe-area-inset-bottom) + 24px); opacity: .82; font-size: 16px; }
+
+@media (min-width: 760px) {
+  #sheet, #sheet.part { left: 0; right: auto; width: 340px; }
+  #sheet > div { padding-left: 32px; padding-right: 32px; }
+  #sheet .main, .swatches, .digits { margin-left: -32px; margin-right: -32px; width: auto; }
+  #sheet .main { width: calc(100% + 64px); padding: 0 32px; }
+  .swatches button:first-child { padding-left: 32px; }
+  #sheet h2.fig { font-size: 106px; }
+}
+/* On a desktop a sheet covers exactly the column that holds now, so the week beside it stays whole. */
+@media (min-width: 1000px) { #sheet, #sheet.part { width: clamp(280px, 29.2vw, 520px); } #sheet h2.fig { font-size: min(7.4vw, 124px); } }
+@media (max-width: 350px) { #sheet > div { padding-left: 18px; padding-right: 18px; } .main { margin-left: -18px; margin-right: -18px; width: calc(100% + 36px); padding: 0 18px; } .swatches, .digits { margin-left: -18px; margin-right: -18px; } .digits { grid-template-columns: 96px repeat(5, 1fr); } .digits b { padding-left: 18px; font-size: 34px; } .swatches button { padding-left: 18px; } .swatches button + button { padding-left: 8px; } #sheet h2, .name { font-size: 34px; } }
+@media (max-height: 460px) { #sheet h2.fig { font-size: 90px; } #pick h1 { max-width: none; font-size: 34px; } }
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }

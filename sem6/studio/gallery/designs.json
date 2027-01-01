@@ -1,14 +1,95 @@
-{ "order": ["loupe", "sill", "leaf", "whitespace", "cuecards", "bagh"],
-  "designs": {
-    "loupe": { "name": "Loupe", "line": "The whole week on one page. What is near is large.",
-      "philosophy": "A timetable makes you choose between seeing today and seeing the week. Loupe refuses. The week never leaves the screen; the present moment is simply much bigger than the rest of it. There are no boxes and no icons, only the names of the rooms, stretched to exactly the time they take.",
-      "special": "The large room number is also the clock. As a class runs out it is pressed flat, and the next room grows into the space.",
-      "try": ["Put your thumb on any small word and slide across the week", "Press the same word twice to open it", "Play the day and watch the room being pressed", "Flick left for next week", "Change section: your week is inside the number you press"],
-      "good": ["Answers 'where now' and 'what about Thursday' without a tap", "Every state has its own poster: HOLI, MST, OVER", "Nothing to learn twice"],
-      "weak": ["Other days show only subject codes until you touch them", "Some people will find it loud", "It can't show two people's weeks"] },
-    "sill": { "name": "Sill", "line": "The sun writes your room on the wall.", "philosophy": "", "special": "", "try": [], "good": [], "weak": [] },
-    "leaf": { "name": "Leaf", "line": "A wall calendar with one leaf for every day.", "philosophy": "", "special": "", "try": [], "good": [], "weak": [] },
-    "whitespace": { "name": "Whitespace", "line": "Classes in ink, free time in white.", "philosophy": "", "special": "", "try": [], "good": [], "weak": [] },
-    "cuecards": { "name": "Bruno", "line": "Bruno holds up what you need to know.", "philosophy": "", "special": "", "try": [], "good": [], "weak": [] },
-    "bagh": { "name": "Bagh", "line": "The semester, stitched one class at a time.", "philosophy": "", "special": "", "try": [], "good": [], "weak": [] }
-  } }
+{
+ "order": [
+  "loupe",
+  "sill",
+  "leaf",
+  "whitespace",
+  "cuecards",
+  "bagh"
+ ],
+ "designs": {
+  "loupe": {
+   "name": "Loupe",
+   "line": "The whole week on one page. What is near is large.",
+   "philosophy": "A timetable makes you choose between seeing today and seeing the week. Loupe refuses. The week never leaves the screen; the present moment is simply much bigger than the rest of it. There are no boxes and no icons, only the names of the rooms, stretched to exactly the time they take.",
+   "special": "The large room number is also the clock. As a class runs out it is pressed flat, and the next room grows into the space.",
+   "try": [
+    "Put your thumb on any small word and slide across the week",
+    "Press the same word twice to open it",
+    "Play the day and watch the room being pressed",
+    "Flick left for next week",
+    "Change section: your week is inside the number you press"
+   ],
+   "good": [
+    "Answers 'where now' and 'what about Thursday' without a tap",
+    "Every state has its own poster: HOLI, MST, OVER",
+    "Nothing to learn twice"
+   ],
+   "weak": [
+    "Other days show only subject codes until you touch them",
+    "Some people will find it loud",
+    "It can't show two people's weeks"
+   ]
+  },
+  "sill": {
+   "name": "Sill",
+   "line": "The sun writes your room on the wall.",
+   "philosophy": "",
+   "special": "",
+   "try": [],
+   "good": [],
+   "weak": []
+  },
+  "leaf": {
+   "name": "Leaf",
+   "line": "A wall calendar with one leaf for every day.",
+   "philosophy": "",
+   "special": "",
+   "try": [],
+   "good": [],
+   "weak": []
+  },
+  "whitespace": {
+   "name": "Whitespace",
+   "line": "Classes in ink, free time in white.",
+   "philosophy": "Every other timetable draws your classes. This one draws the time around them. You are one ink, and wherever there is no ink you are free. Lay friends over your day, each in their own colour, and the white that is left is when you can all meet.",
+   "special": "White that runs the full width of the page means everyone is free.",
+   "try": [
+    "Pull up, or tap the word in the corner: now, day, week, semester",
+    "In the day, tap a name at the bottom to lay a friend over yours",
+    "Tap a white gap to see who is free, and tell them",
+    "Start over as a new visitor: two taps and you’re in",
+    "Play the day and watch the ink run out through the number"
+   ],
+   "good": [
+    "Says how long you have got from across a room",
+    "The only one that answers 'when are we all free'",
+    "One idea carries the whole site, from a minute to the semester"
+   ],
+   "weak": [
+    "Plain until you add a friend",
+    "Nothing tells you the white can be tapped",
+    "The room is small beside the minutes",
+    "With three or four friends the columns get narrow"
+   ]
+  },
+  "cuecards": {
+   "name": "Bruno",
+   "line": "Bruno holds up what you need to know.",
+   "philosophy": "",
+   "special": "",
+   "try": [],
+   "good": [],
+   "weak": []
+  },
+  "bagh": {
+   "name": "Bagh",
+   "line": "The semester, stitched one class at a time.",
+   "philosophy": "",
+   "special": "",
+   "try": [],
+   "good": [],
+   "weak": []
+  }
+ }
+}
