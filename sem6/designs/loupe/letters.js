@@ -9,6 +9,7 @@ const WIDE = { M: 1.38, W: 1.45, 1: 0.62, I: 0.34, L: 0.84, T: 0.94, F: 0.88, E:
 function pen(g, x, y, w, h, v, b) {
   const R = Math.min(w / 2, h / 2, v * 1.35), r = Math.max(0, R - Math.min(v, b) * 0.92); // outer and inner corner
   const p = {
+    r, // inner corner
     rect: (x0, y0, x1, y1) => g.rect(x + x0, y + y0, x + x1, y + y1),
     stem: (x0, y0 = 0, y1 = h) => p.rect(x0, y0, x0 + v, y1),
     bar: (y0, x0 = 0, x1 = w) => p.rect(x0, y0, x1, y0 + b),
@@ -58,7 +59,7 @@ const GLYPHS = {
   0: (p, w, h) => p.bowl(0, 0, w, h),
   1: (p, w, h, v, b) => { p.stem(w - v); p.flag(0, b * 0.55 + Math.min(h * 0.12, v * 0.5), w - v * 0.9, b * 0.55, b * 1.1); },
   2: (p, w, h, v, b) => { const m = waist(h, b, 0.5); p.loop(0, m + b, 'left', b + (m - b) * 0.6, m + b + 1); p.loop(m, h, 'right', m - 1, h - b, undefined, [1, 1, 0, 0]); p.bar(h - b); },
-  3: (p, w, h, v, b) => { const m = waist(h, b, 0.48); p.loop(0, m + b, 'left', b + (m - b) * 0.56, m + b + 1, Math.max(w * 0.34, v)); p.loop(m, h, 'left', m - 1, h - b - (h - b - m - b) * 0.56, Math.max(w * 0.34, v)); },
+  3: (p, w, h, v, b) => { const m = waist(h, b, 0.48); p.loop(0, m + b, 'left', b + (m - b) * 0.56, m + b + 1, Math.max(w * 0.34, v + p.r + 0.5)); p.loop(m, h, 'left', m - 1, h - b - (h - b - m - b) * 0.56, Math.max(w * 0.34, v + p.r + 0.5)); },
   4: (p, w, h, v, b) => { const y = waist(h, b, 0.72), s = w - v * 1.36; p.stem(s); p.bar(y); p.slash(s + v * 0.3, 0, v * 0.52, y + b * 0.4, 0.9); },
   5: (p, w, h, v, b) => { const m = waist(h, b, 0.42); p.bar(0); p.stem(0, 0, m + b); p.bar(m, 0, Math.min(w - v, w * 0.6)); p.loop(m, h, 'left', m - 1, h - b - (h - b - m - b) * 0.56); },
   6: (p, w, h, v, b) => { const m = waist(h, b, 0.44); p.loop(0, h, 'right', b + (m - b) * 0.58, h * 0.72, v + 2); p.bowl(0, m, w, h, 0, 1, 1, 1); },

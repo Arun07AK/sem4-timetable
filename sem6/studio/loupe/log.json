@@ -166,7 +166,7 @@
    "options": [
     {
      "name": "Tap opens details",
-     "note": "You lose the week each time."
+     "note": "Considered, not built: you lose the week each time."
     }
    ],
    "choice": "Touch anything and it grows under your finger; slide to read along the week. Touch the same one again to open it.",
@@ -226,8 +226,8 @@
    "problem": "An opening you see six times a day must never make you wait.",
    "options": [
     {
-     "name": "Letters growing in from nothing",
-     "note": "The room was unreadable for the first 200 ms."
+     "name": "The same opening every time",
+     "note": "Right once. By the tenth time it is in the way."
     }
    ],
    "choice": "The week is drawn as you left it and then pressed to the present. The room is in place in the first frame.",
