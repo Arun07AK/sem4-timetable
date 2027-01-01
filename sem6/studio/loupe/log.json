@@ -1,0 +1,488 @@
+{
+ "decisions": [
+  {
+   "title": "What the first screen is",
+   "level": "macro",
+   "problem": "A day view hides the week and a week view is too small to read. Most timetables make you switch between them.",
+   "options": [
+    {
+     "name": "One ordinary grid with a zoomed cell on top",
+     "note": "The zoomed cell covers its neighbours, so the week is gone exactly when you look at it.",
+     "img": "r1-lab.webp"
+    }
+   ],
+   "choice": "The whole week always fits one screen. What is near in time is large, the rest is pressed narrow but stays in its place.",
+   "why": "Room and minutes left are read at arm's length; tomorrow is still there without a tap.",
+   "tradeoff": "Columns far from today show only the subject code. The room needs a touch.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Boxes or no boxes",
+   "level": "macro",
+   "problem": "Cells with edges made it look like a spreadsheet.",
+   "options": [
+    {
+     "name": "Filled boxes",
+     "note": "Calm, but the boxes speak louder than the rooms.",
+     "img": "look-1.webp"
+    },
+    {
+     "name": "Hairline grid",
+     "note": "Technical and cold.",
+     "img": "look-10.webp"
+    },
+    {
+     "name": "Letters only",
+     "note": "The word is the box.",
+     "img": "look-8.webp"
+    }
+   ],
+   "choice": "No boxes, no lines. Each class is its own lettering, stretched to exactly the time it takes.",
+   "why": "There is nothing on the screen that isn't information.",
+   "tradeoff": "Neighbouring narrow words can read as one; each pair has 10 px between classes and 3 px between letters to keep them apart.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How many colours",
+   "level": "macro",
+   "problem": "Subject colours help people find a subject, but they make the page loud and mean nothing until you learn them.",
+   "options": [
+    {
+     "name": "A colour for each subject",
+     "note": "Five colours on a phone already looked busy.",
+     "img": "look-5.webp"
+    },
+    {
+     "name": "Accent for now",
+     "note": "Red for the current class felt like an alarm.",
+     "img": "pal-9.webp"
+    },
+    {
+     "name": "One ink",
+     "note": "Strength of ink says how near something is.",
+     "img": "pal-6.webp"
+    }
+   ],
+   "choice": "One paper, one ink. Full ink for now, 74% for the next class, 60% for the rest of the day, 33% for other days, 12% for what is over.",
+   "why": "One rule to learn, and you learn it by looking once.",
+   "tradeoff": "You can't spot a subject by its colour.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Do you want your subjects to have colours, or is one ink enough?"
+  },
+  {
+   "title": "The paper changes with the hour",
+   "level": "detail",
+   "problem": "One ink can feel monotonous over four months.",
+   "options": [
+    {
+     "name": "One fixed pair",
+     "note": "Liked several of the ten and couldn't defend one for all day."
+    }
+   ],
+   "choice": "Cold blue at 7, pale grey at noon, rose in the afternoon, dark violet from about 18:40.",
+   "why": "You see the time of day before you read it, and the evening screen doesn't glare.",
+   "tradeoff": "Screenshots from different hours don't match.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "How a class runs out",
+   "level": "macro",
+   "problem": "A progress bar would be one more thing on the page.",
+   "options": [
+    {
+     "name": "A line moving down the box",
+     "note": "Ran through the words.",
+     "img": "look-2.webp"
+    },
+    {
+     "name": "Two tones in the box",
+     "note": "Clear, but needs the box.",
+     "img": "look-9.webp"
+    }
+   ],
+   "choice": "The top edge of the big room is the present moment. It is pressed down while the class runs, and the next room grows in the space.",
+   "why": "By the end of a class the largest word on the screen is where to go next.",
+   "tradeoff": "Slow: you notice it between two looks, not while watching.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Weight of the letters",
+   "level": "detail",
+   "problem": "Thin strokes looked elegant large and vanished small.",
+   "options": [
+    {
+     "name": "Thin, 12% of the letter's width",
+     "note": "The narrow columns turned to hair.",
+     "img": "r1-lab.webp"
+    }
+   ],
+   "choice": "Strokes are 30% of a letter's width, never more than 30% of its height.",
+   "why": "Codes in a 30 px column stay readable on a phone held low.",
+   "tradeoff": "Less delicate.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How wide a letter may get",
+   "level": "detail",
+   "problem": "On a laptop, short rows stretched letters until CAO looked like a road marking.",
+   "options": [
+    {
+     "name": "Always fill the row",
+     "note": "Unreadable at 430 by 24 px."
+    }
+   ],
+   "choice": "A letter is never wider than 1.04 times its height.",
+   "why": "On a laptop the day's classes now line up as code, room and time.",
+   "tradeoff": "Rows on a laptop no longer fill their width.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Shapes at rest",
+   "level": "detail",
+   "problem": "On a tablet some classes stopped halfway between 'code' and 'code, room and time' and showed ghosts of both.",
+   "options": [
+    {
+     "name": "Shape follows the size exactly",
+     "note": "Beautiful while moving, broken when it stopped in the middle."
+    }
+   ],
+   "choice": "Each class decides from its final size which of three forms it will have, and the letters travel there on a spring.",
+   "why": "Nothing at rest is ever half of something.",
+   "tradeoff": "A little more bookkeeping for each class.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What a tap does",
+   "level": "macro",
+   "problem": "Opening a page for each class is slow when you want to compare days.",
+   "options": [
+    {
+     "name": "Tap opens details",
+     "note": "You lose the week each time."
+    }
+   ],
+   "choice": "Touch anything and it grows under your finger; slide to read along the week. Touch the same one again to open it.",
+   "why": "Three rooms can be read in one movement without lifting the thumb.",
+   "tradeoff": "Nothing on the screen says that you can slide.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Where the finger looks",
+   "level": "detail",
+   "problem": "A finger covers what it points at.",
+   "options": [],
+   "choice": "While sliding, the lens looks 26 px above the finger.",
+   "why": "The word you chose is visible while you choose it.",
+   "tradeoff": "The bottom row needs a slightly lower touch.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Weeks and months",
+   "level": "detail",
+   "problem": "The term has 21 weeks, and arrows are slow.",
+   "options": [
+    {
+     "name": "Ticks, one for each week",
+     "note": "Pretty, but nobody can hit a 12 px tick or know which one is March.",
+     "img": "look-7.webp"
+    }
+   ],
+   "choice": "Months in one line at the bottom; the open month shows its Mondays. Test weeks stand there by name. A quick flick also turns the week.",
+   "why": "Any week of the term is one touch away.",
+   "tradeoff": "On a phone the letters are 17 px high.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The first visit",
+   "level": "macro",
+   "problem": "Fifteen sections to choose from without a form.",
+   "options": [
+    {
+     "name": "Fifteen equal numbers",
+     "note": "The batch and the section were equally loud, 15 numbers of two digits each.",
+     "img": "r1-first.webp"
+    }
+   ],
+   "choice": "Fifteen tall numbers fill the screen, the batch digit pale and the section dark. The one you press opens, and your week is inside it.",
+   "why": "The choice and the arrival are one movement.",
+   "tradeoff": "On the smallest phones the numbers are narrow.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Coming back",
+   "level": "macro",
+   "problem": "An opening you see six times a day must never make you wait.",
+   "options": [
+    {
+     "name": "Letters growing in from nothing",
+     "note": "The room was unreadable for the first 200 ms."
+    }
+   ],
+   "choice": "The week is drawn as you left it and then pressed to the present. The room is in place in the first frame.",
+   "why": "The movement shows how much time went by since you last looked.",
+   "tradeoff": "If you look again after a minute there is almost nothing to see, on purpose.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Drawing on the graphics chip",
+   "level": "detail",
+   "problem": "On a slowed-down phone the opening ran at 4 frames a second with an ordinary canvas.",
+   "options": [
+    {
+     "name": "Ordinary canvas",
+     "note": "36 ms of work for each frame with the processor slowed six times."
+    }
+   ],
+   "choice": "Every stroke is one rectangle with a formula for its edge, all printed in one call. 2.6 ms of work for each frame in the same test.",
+   "why": "The letters can all move at once on a cheap phone.",
+   "tradeoff": "Needs WebGL 2; phones without it get the slower canvas.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "An elective you haven't chosen",
+   "level": "detail",
+   "problem": "The timetable can't know the room.",
+   "options": [],
+   "choice": "A question mark as large as a room would be. Touch it and you choose.",
+   "why": "The gap in the information is shown where the information would be.",
+   "tradeoff": "Two undecided electives make a strange-looking day.",
+   "basis": "usability",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "looks",
+   "title": "Ten ways to draw the same week",
+   "question": "If position and size already say everything, what should a class be made of?",
+   "variants": [
+    {
+     "name": "Grey felt",
+     "img": "look-1.webp",
+     "verdict": "Calm, and a little sad. The boxes do the talking.",
+     "chosen": false
+    },
+    {
+     "name": "Hairlines",
+     "img": "look-2.webp",
+     "verdict": "Elegant at full size, gone at arm's length.",
+     "chosen": false
+    },
+    {
+     "name": "Two reds and a pink",
+     "img": "look-3.webp",
+     "verdict": "The boldest. Nobody wants it at 7 in the morning.",
+     "chosen": false
+    },
+    {
+     "name": "Night",
+     "img": "look-4.webp",
+     "verdict": "Good at night only.",
+     "chosen": false
+    },
+    {
+     "name": "A colour for each subject",
+     "img": "look-5.webp",
+     "verdict": "Friendly and busy. Looks like every calendar.",
+     "chosen": false
+    },
+    {
+     "name": "Sky over the day",
+     "img": "look-6.webp",
+     "verdict": "Pretty, but the colour means nothing.",
+     "chosen": false
+    },
+    {
+     "name": "Pressed paper",
+     "img": "look-7.webp",
+     "verdict": "Quiet to the point of illegible.",
+     "chosen": false
+    },
+    {
+     "name": "Letters only",
+     "img": "look-8.webp",
+     "verdict": "The only one where the week looks like itself.",
+     "chosen": true
+    },
+    {
+     "name": "Navy blocks",
+     "img": "look-9.webp",
+     "verdict": "Clear and corporate.",
+     "chosen": false
+    },
+    {
+     "name": "Blueprint",
+     "img": "look-10.webp",
+     "verdict": "A table again.",
+     "chosen": false
+    }
+   ],
+   "finding": "Taking the boxes away made the room three times as present at the same size. Everything after this is lettering only."
+  },
+  {
+   "id": "palettes",
+   "title": "Ten pairs of paper and ink",
+   "question": "Which single pair could stay for four months?",
+   "variants": [
+    {
+     "name": "Slate",
+     "img": "pal-1.webp",
+     "verdict": "Restful, low contrast in the sun.",
+     "chosen": false
+    },
+    {
+     "name": "Cool paper",
+     "img": "pal-2.webp",
+     "verdict": "Became noon.",
+     "chosen": true
+    },
+    {
+     "name": "Night slate",
+     "img": "pal-3.webp",
+     "verdict": "Good at night only.",
+     "chosen": false
+    },
+    {
+     "name": "Plum on mauve",
+     "img": "pal-4.webp",
+     "verdict": "Warm and odd. Became the afternoon, paler.",
+     "chosen": true
+    },
+    {
+     "name": "Dusk",
+     "img": "pal-5.webp",
+     "verdict": "Lovely and hard to read outdoors.",
+     "chosen": false
+    },
+    {
+     "name": "Morning blue",
+     "img": "pal-6.webp",
+     "verdict": "Became the morning.",
+     "chosen": true
+    },
+    {
+     "name": "Black and white",
+     "img": "pal-7.webp",
+     "verdict": "The clearest, and the least kind.",
+     "chosen": false
+    },
+    {
+     "name": "Sage",
+     "img": "pal-8.webp",
+     "verdict": "Too close to your earlier attempts.",
+     "chosen": false
+    },
+    {
+     "name": "Red for now",
+     "img": "pal-9.webp",
+     "verdict": "An alarm.",
+     "chosen": false
+    },
+    {
+     "name": "Navy night",
+     "img": "pal-10.webp",
+     "verdict": "Became the evening, moved towards violet.",
+     "chosen": true
+    }
+   ],
+   "finding": "No pair was right for the whole day. Three of them were right at some hour, so the page now moves between them."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "In a lab",
+   "before": "r1-lab.webp",
+   "after": "now-lab.webp",
+   "what": "Boxes, lines and grey text went; the next room grew."
+  },
+  {
+   "title": "The last class",
+   "before": "r1-last.webp",
+   "after": "now-last.webp",
+   "what": "The afternoon got its own paper, and what is over steps back."
+  },
+  {
+   "title": "Choosing a section",
+   "before": "r1-first.webp",
+   "after": "now-first.webp",
+   "what": "The batch digit went pale, so you look for one digit instead of two."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Sky over the day",
+   "img": "look-6.webp",
+   "why": "Each hour had its own colour. It looked lovely and answered no question.",
+   "promising": true
+  },
+  {
+   "name": "A colour for each subject",
+   "img": "look-5.webp",
+   "why": "Too busy for a page that is meant to be quiet.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Rounded cards for the classes",
+   "now": "No cards at all"
+  },
+  {
+   "was": "A font from a library for the big room",
+   "now": "An alphabet drawn for this, because no font can be 30 px wide and 300 px high"
+  },
+  {
+   "was": "Fading with transparency",
+   "now": "Mixing ink and paper, so crossing strokes show no seams"
+  },
+  {
+   "was": "A gear icon for settings",
+   "now": "Your section number, which is also the thing you would change"
+  },
+  {
+   "was": "A month calendar to pick a week",
+   "now": "The months as one line of words"
+  }
+ ],
+ "five": [
+  {
+   "decision": "What a class is made of",
+   "explored": "Ten complete looks",
+   "found": "Nothing but its own name"
+  },
+  {
+   "decision": "Colour",
+   "explored": "Ten pairs of paper and ink",
+   "found": "One ink, and a paper that follows the hour"
+  },
+  {
+   "decision": "How time shows",
+   "explored": "A line, two tones, and letters that are pressed",
+   "found": "The room itself can be the clock"
+  },
+  {
+   "decision": "The first three seconds",
+   "explored": "Three rounds of frame-by-frame strips",
+   "found": "The room has to be there first; everything else may take half a second"
+  },
+  {
+   "decision": "What touching does",
+   "explored": "Opening, hovering and sliding",
+   "found": "Growing under the finger makes a second screen unnecessary"
+  }
+ ]
+}

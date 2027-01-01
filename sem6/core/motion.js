@@ -153,11 +153,11 @@ export const rubber = (over, size, c = .55) => Math.sign(over) * (1 - 1 / (Math.
 // Set touch-action in CSS for the axis you take (touch-action: pan-y leaves vertical scrolling to the browser).
 export function drag(el, { start, move, end, slop = 4 }) {
   let id = null, sx, sy, trail, going;
-  const speed = k => { const n = trail.length, a = trail[0], b = trail[n - 1]; return n < 2 || b.t - a.t < 4 || performance.now() - b.t > 90 ? 0 : (b[k] - a[k]) / (b.t - a.t) * 1000; };
-  const info = e => ({ x: e.clientX, y: e.clientY, dx: e.clientX - sx, dy: e.clientY - sy, vx: speed('x'), vy: speed('y'), e, moved: going });
-  const down = e => { if (id !== null || (e.pointerType === 'mouse' && e.button)) return; sx = e.clientX; sy = e.clientY; going = false; trail = [{ x: sx, y: sy, t: performance.now() }]; if (start?.(info(e)) === false) return; id = e.pointerId; };
+  const speed = (k, t) => { const n = trail.length, a = trail[0], b = trail[n - 1]; return n < 2 || b.t - a.t < 4 || t - b.t > 90 ? 0 : (b[k] - a[k]) / (b.t - a.t) * 1000; };
+  const info = e => ({ x: e.clientX, y: e.clientY, dx: e.clientX - sx, dy: e.clientY - sy, vx: speed('x', e.timeStamp), vy: speed('y', e.timeStamp), e, moved: going });
+  const down = e => { if (id !== null || (e.pointerType === 'mouse' && e.button)) return; sx = e.clientX; sy = e.clientY; going = false; trail = [{ x: sx, y: sy, t: e.timeStamp }]; if (start?.(info(e)) === false) return; id = e.pointerId; };
   const go = e => {
-    if (e.pointerId !== id) return; const now = performance.now(); trail.push({ x: e.clientX, y: e.clientY, t: now }); while (trail.length > 2 && now - trail[0].t > 70) trail.shift();
+    if (e.pointerId !== id) return; const now = e.timeStamp; trail.push({ x: e.clientX, y: e.clientY, t: now }); while (trail.length > 2 && now - trail[0].t > 70) trail.shift();
     if (!going) { if (Math.hypot(e.clientX - sx, e.clientY - sy) < slop) return; going = true; try { el.setPointerCapture(id); } catch { /* already gone */ } }
     move?.(info(e));
   };
