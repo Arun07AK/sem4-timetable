@@ -22,7 +22,8 @@ export function span(a, b) {
 }
 
 // The one line under the title: where to go next. a is the answer, b what goes with it.
-export function answer(table, t) {
+// resting: the whole week has no classes and says so itself, so this line looks ahead.
+export function answer(table, t, resting) {
   const n = table.at(t), { phase, current, next, nextIso, today } = n, go = b => `${what(b)}${where(b)} at ${time(b.start)}`;
   if (phase === 'over') return { a: 'The semester is over', b: 'Have a good break' };
   const tail = next && !next.undecided && !next.room ? 'No room yet' : '';
@@ -35,6 +36,7 @@ export function answer(table, t) {
   if (current) return { a: `Last class today, till ${time(current.end)}`, b: next ? soon : 'The last one of the semester', ...(link || {}) };
   if (!next) return { a: today.label || 'No more classes', b: n.exam && n.exam.from > n.iso ? `${n.exam.name} from ${formatDate(n.exam.from)}` : '' };
   // A day that should have had classes says first why it has none.
+  if (resting) return { a: `Next class on ${formatDate(nextIso)}`, b: `${weekday(nextIso)}: ${go(next)}`, ...link };
   if (['holiday', 'exam', 'break'].includes(phase)) return { a: today.label === 'No teaching' ? 'No teaching today' : today.label, b: soon, ...link };
   return { a: go(next), b: phase === 'before' ? `Your first class, ${day}` : phase === 'done' ? `Done for today. Next, ${day.toLowerCase() === 'tomorrow' ? 'tomorrow' : day}` : day, ...link };
 }

@@ -5,23 +5,32 @@ import art from './world.json';
 
 const $ = id => document.getElementById(id), a = art, box = (tag, cls) => Object.assign(document.createElement(tag), { className: cls });
 const WIDE = matchMedia('(min-width: 1000px) and (min-height: 560px)');
+const stood = l => (l?.wide && WIDE.matches ? { ...l, ...l.wide } : l);
 function place(l, cls) {
-  if (l.wide && WIDE.matches) l = { ...l, ...l.wide };
+  l = stood(l);
   const i = new Image(); i.alt = ''; i.decoding = 'async'; i.className = `l ${cls}`; i.dataset.name = l.name || ''; if (l.shadow) i.dataset.shadow = '';
-  ['--x0', '--z0', '--x1', '--z1'].forEach((k, n) => i.style.setProperty(k, l.box[n])); i.onerror = () => i.remove(); i.src = l.big && innerWidth * devicePixelRatio > 1300 ? l.big : l.src; return i;
+  ['--x0', '--z0', '--x1', '--z1'].forEach((k, n) => i.style.setProperty(k, l.box[n])); i.onerror = () => i.remove(); if (l.big) i.dataset.big = l.big; i.src = l.big && (quiet || innerWidth * devicePixelRatio > 1300) ? l.big : l.src; return i;
 }
-// Bruno and his shadow sit in a box of their own, so they can leave together.
-function scene(layers, cls) { const him = box('div', 'him'), out = []; for (const l of layers || []) { const i = place(l, cls); if (l.name === 'bruno') him.append(i); else out.push(i); } return [...out, him]; }
+// Bruno and his shadow sit in a box of their own, so they can leave together. No shadow is seen before the thing that throws it has arrived.
+function scene(layers, cls) {
+  const him = box('div', 'him'), out = []; for (const l of layers || []) { const i = place(l, cls); if (l.name === 'bruno') him.append(i); else out.push(i); }
+  for (const s of out) if ('shadow' in s.dataset) { const own = out.find(i => i !== s && i.dataset.name === s.dataset.name); s.style.visibility = 'hidden'; own?.decode().then(() => { s.style.visibility = ''; }, () => s.remove()); }
+  return [...out, him];
+}
 
-let shown = null, go = null, opening = null;
+let shown = null, quiet = false, go = null, opening = null, landed = null; const down = () => $('opening').classList.add('down');
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
 export const world = {
-  start({ table, first, still }) {
+  // ahead: what the page wants done before the 3D takes the processor
+  start({ table, first, still, ahead }) {
     $('opening').append(...scene(a.morning, 'morning'));
     const live = !still && a.stage !== 0 && 'WebGL2RenderingContext' in window && !navigator.connection?.saveData; if (live && first) $('opening').classList.add('soon');
     const days = () => { const t = table(); return t && ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'].map(d => t.weekday(d)); };
-    let seen = false; const see = new IntersectionObserver(e => { if (seen || !e.some(x => x.isIntersecting)) return; seen = true; see.disconnect(); $('sunset').append(...scene(a.terrace, 'evening')); if (live) idle(() => alive('terrace', $('sunset'))); }, { rootMargin: '160px' }); if (a.terrace) idle(() => see.observe($('terrace')));
-    if (live && a.morning) idle(async () => { const b = await alive('opening', $('opening'), { visit: first ? 'first' : 'return', days, campus: a.morning.find(l => l.name === 'campus'), hold: first && !table() }); opening = b; $('opening').classList.remove('soon'); if (b && go) go(); });
+    let seen = false; const see = new IntersectionObserver(e => { if (seen || !e.some(x => x.isIntersecting)) return; seen = true; see.disconnect(); $('sunset').append(...scene(a.terrace, 'evening')); if (live) idle(async () => { await ahead; alive('terrace', $('sunset')); }); }, { rootMargin: '160px' }); if (a.terrace) idle(() => see.observe($('terrace')));
+    if (live && a.morning) idle(async () => { await ahead; const b = await alive('opening', $('opening'), { visit: first ? 'first' : 'return', days, campus: stood(a.morning.find(l => l.name === 'campus' && !l.shadow)), hold: first && !table() }); opening = b; $('opening').classList.remove('soon'); if (b && go) go(); else if (!first) down(); });
   },
+  // A week without classes gives him the room, so his picture is needed larger.
+  rest(on) { quiet = on; const i = document.querySelector('.evening[data-name=bruno]'); if (on && i && !i.src.endsWith(i.dataset.big)) i.src = i.dataset.big; },
   // The batch code as an object. It takes the place of the typed one when it has arrived, and lands.
   batch(code, still) {
     const l = a.codes?.[code]; if (code === shown) return; shown = code; document.querySelectorAll('.numeral').forEach(x => x.remove()); $('code').classList.remove('solid'); if (!l) return;
@@ -30,7 +39,9 @@ export const world = {
   // His paper plane is folded from this week, so a new choice is printed on it again.
   print() { opening?.batch?.(); },
   // The first time a batch is chosen: he was waiting for it.
-  takeOff() { go = () => { go = null; opening?.batch?.(); opening?.resume(); }; if (opening) go(); },
+  // Resolves when he has landed, or when it is clear that he will not fly.
+  takeOff() { const live = $('opening').classList.contains('soon') || opening; landed = live ? Promise.race([new Promise(ok => { go = () => { go = null; opening?.batch?.(); opening?.resume(); wait(1600).then(() => { down(); ok(); }); }; }), wait(6000)]) : wait(900); if (opening) go?.(); return landed; },
+  get landed() { return landed; },
 };
 
 const idle = fn => { const f = () => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600)); document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true }); };

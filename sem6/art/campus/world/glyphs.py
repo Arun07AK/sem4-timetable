@@ -82,8 +82,8 @@ def drawing(ch, X, Z, k):
     if ch == '8':
         return cut(U(bowl(X, Z, W / 2, .738, W / 2 - .022, .262, 2.3), bowl(X, Z, W / 2, .285, W / 2, .285, 2.3)), bowl(X, Z, W / 2, .734, W / 2 - s - .012, .070, 2.1), bowl(X, Z, W / 2, .288, W / 2 - s, .086, 2.1))
     if ch == 'Q':
-        ring = cut(bowl(X, Z, W / 2, .542, W / 2, .472, 2.2), bowl(X, Z, W / 2 - .006, .556, W / 2 - s * .925, .238, 2.1))
-        a, b = np.array([.500 * W, .420]), np.array([.930 * W, .085]); u = (b - a) / np.linalg.norm(b - a); n = np.array([-u[1], u[0]]); w = .096 * k ** .42; e = .030
+        ring = cut(bowl(X, Z, W / 2, .542, W / 2, .472, 2.2), bowl(X, Z, W / 2 - .006, .556, W / 2 - s * .905, .238, 2.1))
+        a, b = np.array([.515 * W, .462]), np.array([.905 * W, .070]); u = (b - a) / np.linalg.norm(b - a); n = np.array([-u[1], u[0]]); w = .090 * k ** .42; e = .030
         return U(ring, poly(X, Z, [a - u * e + n * w, b + u * e + n * w, b + u * e - n * w, a - u * e - n * w]))
 
 
@@ -122,7 +122,7 @@ def blow(ax, az, D, half=HALF, edge=EDGE, puff=PUFF):
 
 def solid(ch, h=.0105, k=1.0):
     """vertices and quads in em. x from the figure's left edge, standing on z = 0, y centred. ch can be 'smile'."""
-    cache = os.path.join(L.SCRATCH, 'cache', 'g8_%d_%d_%s.npz' % (round(h * 1e4), round(k * 1000), ch))
+    cache = os.path.join(L.SCRATCH, 'cache', '%s_%d_%d_%s.npz' % ('g9' if ch in ('Q', 'smile') else 'g8', round(h * 1e4), round(k * 1000), ch))
     if os.path.exists(cache):
         z = np.load(cache); return z['v'], z['f']
     if ch == 'smile':

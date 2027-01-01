@@ -67,8 +67,13 @@ Picture: `light/chart-morning.png`.
 ## Paint used for the balls
 white #e6e6e6, ivory {L.IVORY}, charcoal {L.INK}, lime {L.LIME2}, orange {L.ORANGE}; all rough (0.6).
 
+## Small cheats in the stills (Bruno never sees them)
+- The building alone gets a white card from the front, like a reflector in a model shoot: strength 0.62 in the morning, 0.40 at sunset.
+- The lime sun gives off a tenth of its own colour, so it stays the brightest thing in the morning.
+- The big plates use wall paint #f5e4d3, a touch darker than on the chart, so the wall ends near {L.PEACH}.
+
 ## Where things stand (x, or x and y)
-- Morning: campus around x = {L.PLACES['morning']['campus'][0]:g}, lime sun centre {v(L.PLACES['morning']['sun'][:2])} radius {L.PLACES['morning']['sun'][2]:g}, Bruno x = {L.PLACES['morning']['bruno'][0]:g}, figures start at x = {L.PLACES['morning']['numerals']['x0']:g}, {L.PLACES['morning']['numerals']['cap']:g} tall.
+- Morning: campus around x = {L.fitted(L.PLACES['morning']['campus'][0], 0)[0]:.2f}, lime sun centre {v(L.fitted(*L.PLACES['morning']['sun'][:2]))} radius {L.PLACES['morning']['sun'][2] * L.MORNING_FIT[0]:.3f}, Bruno x = {L.PLACES['morning']['bruno'][0]:g}, figures start at x = {L.PLACES['morning']['numerals']['x0']:g}, {L.PLACES['morning']['numerals']['cap']:g} tall.
 - Terrace: campus around x = {L.PLACES['terrace']['campus'][0]:g}, orange sun {v(L.PLACES['terrace']['sun'][:2])} radius {L.PLACES['terrace']['sun'][2]:g}, parked plane {v(L.PLACES['terrace']['plane'])}, backpack {v(L.PLACES['terrace']['pack'])}, Bruno x = {L.PLACES['terrace']['bruno'][0]:g}.
 """)
 

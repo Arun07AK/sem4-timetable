@@ -39,6 +39,10 @@ PLACES = dict(
                  birds=[(-0.27, 0.62, 0.115, -8), (-0.085, 0.71, 0.13, 10)],
                  plane=(0.455, 0.15), pack=(0.77, 0.27), bruno=(1.23, 0.0)))
 
+# the finished morning campus is laid down at this size, kept in place at this x on the ground
+MORNING_FIT = (0.92, 0.97, 0.0)
+fitted = lambda x, z, k=MORNING_FIT: (k[1] + (x - k[1]) * k[0], z * k[0])
+
 # paint (sRGB hex)
 INK, IVORY, LIME, LIME2 = '#2b2b2b', '#f3ece2', '#d8fb2c', '#b9dc10'
 PEACH, ORANGE, PAGE = '#f3d3b0', '#d9601f', '#fdfdfd'

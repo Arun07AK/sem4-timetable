@@ -48,18 +48,20 @@ def pack(D):
     p.rings(slab(_arch, n, rows, (0, .42)), 'pack', cap0=True, cap1=True, tint=np.repeat(A(tn)[:, None], n, 1), tag='body')
     for y, i, r in ((Y0 + .0035, .0040, .0030), (.2035, .0035, .0031)):
         p.rings(cord(soft(np.stack([_arch(n, i)[:, 0], np.full(n, y), _arch(n, i)[:, 1]], -1)), r, m), 'pack', tag='pipe')
+    # side seam: below it the gusset is a second layer of canvas
+    for s in (1, -1):
+        y = np.linspace(Y0 + .010, .200, D['flap_m']); w = spline(HWZ, A([.4300]))[0][0]; p.rings(soft(sweep(np.stack([np.full(len(y), s*(w + .0006)), y, np.full(len(y), .4300)], -1), circle(D['flap_n'], .0026, .0030), up=(0, 0, 1))), 'pack', cap0=True, cap1=True, tag='flap')
     # pocket
     k = D['pocket_n']; rows = [(.1950, .0), (.2230, .0), (.2330, .0014), (.2400, .0050), (.2450, .0110), (.2480, .0200), (Y2, .0300), (Y2 + .0012, .0300, .72), (Y2 + .0016, .0300, .40)]
-    R = slab(_pocket, k, rows, (0, .369)); z = R[..., 2]; f = (.0022*bump(z, .3920, .0026) - .0012*bump(z, .3975, .0030))*sstep(.215, .228, R[..., 1]); R[..., 1] -= f
-    p.rings(R, 'pack', cap1=True, tint=1 - .45*bump(z, .3920, .0024)*sstep(.215, .228, R[..., 1]), tag='pocket')
+    p.rings(slab(_pocket, k, rows, (0, .372)), 'pack', cap1=True, tag='pocket')
     p.rings(cord(soft(np.stack([_pocket(k, .0035)[:, 0], np.full(k, .2385), _pocket(k, .0035)[:, 1]], -1)), .0028, m), 'pack', tag='pipe')
     # flap seam across the pocket: a thin lip
-    u = np.linspace(-1, 1, D['flap_m']); x = u*.1030; y = np.interp(abs(x), [0, .074, .092, .1030], [Y2 + .0012, Y2 - .0008, Y2 - .0060, Y2 - .0165]); q = circle(D['flap_n'], .0040, .0022, 2.4)
-    p.rings(soft(sweep(np.stack([x, y, np.full(len(u), .3950)], -1), q, up=(0, 1, 0))), 'pack', cap0=True, cap1=True, tag='flap')
+    u = np.linspace(-1, 1, D['flap_m']); x = u*.1055; y = np.interp(abs(x), [0, .050, .066, .078, .090, .1000, .1055], [Y2 + .0020, Y2 + .0016, Y2 + .0008, Y2 - .0010, Y2 - .0052, Y2 - .0120, Y2 - .0200]); q = circle(D['flap_n'], .0036, .0042, 2.2)
+    p.rings(soft(sweep(np.stack([x, y, np.full(len(u), .3950)], -1), q, up=(0, 1, 0))), 'pack', cap0=True, cap1=True, tint=np.full(len(u)*len(q), .9), tag='flap')
     # handle
     a = np.linspace(-.16, 1.16, D['handle_m'])*np.pi; C = np.stack([.0500*np.cos(a), .1300 + .0230*np.sin(a), .5540 + .0500*np.sin(a)**.9 if False else .5540 + .0500*np.sin(a)], -1)
     p.rings(sweep(C, rrect(D['handle_n'], .0100, .0075, .0066), up=(0, 1, 0)), 'pack', cap0=True, cap1=True, tag='handle')
-    for s in (1, -1): pull(p, D, (s*.1420, zc, .4420), (s, 0, .10), (0, 0, 1))
+    for s in (1, -1): pull(p, D, (s*.1395, zc, .4480), (s, 0, .10), (0, 0, 1))
     pull(p, D, (-.0950, Y2 - .0052, .3980), (-.25, 1, 0), (0, 0, 1)); return p
 
 # strap in shirt coordinates: angle round the body (0 = his side, minus = front), height, distance off the cloth
@@ -76,7 +78,7 @@ def strap_line(m):
     w = max(1, m//26)
     for _ in range(w*w*2): S[1:-1] = .25*S[:-2] + .5*S[1:-1] + .25*S[2:]; N[1:-1] = .25*N[:-2] + .5*N[1:-1] + .25*N[2:]
     return S, unit(N)
-def belt(p, D, S, N, m, side, kb=.40, rest_on=None):
+def belt(p, D, S, N, m, side, kb=.455, rest_on=None):
     """Padded strap down to the buckle, flat webbing after it."""
     k = np.linspace(0, 1, len(S)); q = rrect(D['strap_n'], 1, .36, .30); pad = 1 - sstep(kb - .02, kb + .02, k); w = lerp(.0150, .0192, pad); th = lerp(.0032, .0064, pad); R = []
     T, B, U = (lambda T: (T, unit(np.cross(T, N)), None))(unit(np.gradient(S, axis=0))); U = np.cross(B, T)

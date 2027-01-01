@@ -18,7 +18,7 @@ export const TYPE = {
 };
 
 export const TILE = {
-  gap: .061, step: .107, radius: .16, pad: .044, // between days, between places (wider: it means you walk), corner (eased, not a quarter circle), least room beside a word
+  gap: .061, radius: .16, pad: .044, // the same on all four sides of every class, corner (eased, not a quarter circle), least room beside a word
   name: .266, room: .266, lab: .187, icon: .35,  // type sizes and the icon's box. Name and room are one size; weight tells them apart
   lead: .306,                                    // baseline of the name to baseline of the room: descenders never touch it
   lecture: { face: ['#ffffff', '#faf5ef'], top: 'rgba(255,255,255,1)', edge: 'rgba(136,112,88,.34)', shade: 'rgba(96,73,54,.30)' }, // a tile at midday
@@ -29,13 +29,13 @@ export const TILE = {
 // One light crosses the week. Each pair is morning, evening: blend between them by where a thing stands in the day.
 // A tile's face runs from top to low, rim is the lit upper left edge, edge the lower right one. Shadows fall right and down, and grow longer.
 export const LIGHT = {
-  page: [[0, '#fdfdfd'], [.3, '#f9f8f4'], [.6, '#fbeee0'], [1, '#f3d3b0']],
+  page: [[0, '#fdfdfd'], [.12, '#f9faf8'], [.3, '#f4f2ec'], [.6, '#f9e8d7'], [1, '#f3d3b0']], // a shade below the white of a tile wherever there are tiles
   pale: { top: ['#ffffff', '#fffaf3'], low: ['#f9fbfa', '#fbecda'], rim: ['rgba(255,255,255,1)', 'rgba(255,255,255,.95)'], edge: ['rgba(96,112,118,.34)', 'rgba(176,112,58,.34)'] },
   dark: { top: ['#353736', '#39322d'], low: ['#272928', '#272321'], rim: ['rgba(255,255,255,.26)', 'rgba(255,214,170,.34)'], edge: ['rgba(0,0,0,.6)', 'rgba(20,8,0,.6)'] },
   lime: { top: ['#e0fd4a', '#e2fb52'], low: ['#cdf01f', '#c9e62a'], rim: ['rgba(255,255,255,.8)', 'rgba(255,255,255,.8)'], edge: ['rgba(110,136,0,.45)', 'rgba(120,120,0,.45)'] },
   hair: ['rgba(70,84,80,.19)', 'rgba(140,84,38,.27)'],
   // colour pair, then blur, right and down in points for a 65 point column: morning, and what evening adds
-  soft: { colour: ['rgba(50,70,84,.26)', 'rgba(142,76,24,.34)'], blur: [7, 7], x: [1.6, 2.6], y: [2.8, 3] },
+  soft: { colour: ['rgba(50,70,84,.30)', 'rgba(142,76,24,.27)'], blur: [6, 7], x: [1.4, 1.8], y: [2.2, 2.2] },
   close: { colour: ['rgba(40,56,66,.34)', 'rgba(120,60,16,.36)'], blur: [1.5, .8], x: [.3, .4], y: [.7, .4] },
 };
 

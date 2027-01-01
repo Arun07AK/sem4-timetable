@@ -50,45 +50,35 @@
    "askAK": false
   },
   {
-   "title": "Staying in one hall",
+   "title": "Every class is a tile of its own",
    "level": "macro",
-   "problem": "When do I have to move?",
+   "problem": "Classes in a row in one room shared a tile, so that staying and moving looked different. Is that worth it?",
    "options": [
     {
-     "name": "Separate tiles",
-     "note": "staying and moving look the same",
-     "img": "print-a.webp"
+     "name": "Shared tile, nothing inside",
+     "note": "a start time inside it has to be guessed",
+     "img": "print-gap-tight.webp"
     },
     {
-     "name": "Room once per stay",
-     "note": "a class without its room",
-     "img": "print-c.webp"
+     "name": "Shared tile with a seam",
+     "note": "the classes are still one shape",
+     "img": "print-gap-seam.webp"
     },
     {
-     "name": "Quieter repeat",
-     "note": "reads as less certain",
-     "img": "print-g.webp"
+     "name": "Shared tile, 7 points between two places",
+     "note": "the gap was read as a break",
+     "img": "print-gap-7.webp"
     },
     {
-     "name": "Short line inside",
-     "note": "looks like a smaller gap",
-     "img": "print-move-line.webp"
-    },
-    {
-     "name": "Notch in the side",
-     "note": "a second sign to learn",
-     "img": "print-move-notch.webp"
-    },
-    {
-     "name": "No line, wider gap",
+     "name": "One tile for each class",
      "note": "chosen",
-     "img": "print-move-gap.webp"
+     "img": "print-gap-final.webp"
     }
    ],
-   "choice": "Classes in a row in one room share a tile with nothing drawn between them. The gap between two tiles is 7 points, up from 5.6.",
-   "why": "A gap means a walk or free time. Without an inner line, the gap is the only break in a column, so it is easier to notice.",
-   "tradeoff": "A change of room in back to back lectures still shows only as a gap. Nothing we tried beat it.",
-   "basis": "seen on screen",
+   "choice": "One tile for each class, 4 points apart on all four sides. A class of two hours is one tall tile. Shadows are softer in the evening and the page is a shade darker than the tiles.",
+   "why": "“There should be separation btw subjects.” That is the decision, and the example that came with it does the same.",
+   "tradeoff": "More shapes, and a change of room shows only in its number.",
+   "basis": "decided by AK",
    "askAK": false
   },
   {
@@ -190,7 +180,7 @@
      "img": "print-wide-scene.webp"
     }
    ],
-   "choice": "Days run down and hours run across, so the light goes from left to right. The week has two thirds of the height, with names and rooms at 28.5 points. Below it is one ground line: Bruno leaves in the morning at the left and sits in the evening at the right.",
+   "choice": "Days run down and hours run across, so the light goes from left to right. The week has two thirds of the height, with names and rooms at 28.5 points. Below it is one ground line: Bruno leaves in the morning at the left and sits in the evening at the right. The name of a lab stands below its icon, so that names and rooms are level along the whole day.",
    "why": "Compared at 1440 points wide, the larger words win at once, and the smaller scene leaves more open ground for him to fly over.",
    "tradeoff": "The scene is smaller. On a phone held sideways the small words are about 7 to 8 points, so the phone keeps the upright picture.",
    "basis": "seen on screen",
@@ -287,7 +277,7 @@
      "chosen": true
     }
    ],
-   "finding": "Joining the stays and giving the page one light did more than any change to the tiles."
+   "finding": "Joining the stays and giving the page one light did more than any change to the tiles. Joining was taken back later."
   },
   {
    "id": "icons",
@@ -360,14 +350,46 @@
    "title": "Every week there is",
    "question": "Does each word stand in the right day and hour, for every section and every choice of electives?",
    "variants": [],
-   "finding": "1,275 weeks with 31,690 classes and 31,870 free hours, read back from the printed words: 0 wrong, upright and on its side. The check could not see a class that the data leaves out, so an elective without hours slipped through until we looked for it. It is checked now."
+   "finding": "1,275 weeks with 31,690 classes and 31,870 free hours, read back from the printed words: 0 wrong, upright and on its side. It also looks for a visible gap between any two classes, for a line that should not be there in a class of two hours, for words that are not level with their neighbours and for words too close to the side of a tile. The check could not see a class that the data leaves out, so an elective without hours slipped through until we looked for it. It is checked now."
   },
   {
    "id": "noise",
    "title": "Where the megabytes were",
    "question": "Why is a picture of flat tiles 4 MB?",
    "variants": [],
-   "finding": "The browser scatters fine noise into every soft gradient, and noise cannot be packed small. With each blend laid down in whole steps of colour, the wide picture went from 4.1 to 1.1 MB and the upright one from 2.8 to 1.7 MB. Side by side we saw no difference."
+   "finding": "The browser scatters fine noise into every soft gradient, and noise cannot be packed small. With each blend laid down in whole steps of colour, the wide picture went from 4.1 to 1.1 MB and the upright one from 2.8 to 1.7 MB. Side by side we saw no difference. The finished scenes brought some of it back: about 2.1 MB upright and 1.3 MB on its side."
+  },
+  {
+   "id": "minutes",
+   "title": "A gap that looked like ten minutes",
+   "question": "Two fresh readers answered twelve questions on each of six weeks. Why did they read breaks that are not there?",
+   "variants": [
+    {
+     "name": "As it was, 7 points between two classes",
+     "img": "print-gap-7.webp",
+     "verdict": "A class is about 50 points high for 50 minutes, so the gap draws a break of 7 minutes. One reader wrote down three of them.",
+     "chosen": false
+    },
+    {
+     "name": "Tight, 2.8 points",
+     "img": "print-gap-tight.webp",
+     "verdict": "The gap is now no longer than the one between two days, so it stops looking like time. Where a class starts inside a shared tile is still a guess.",
+     "chosen": false
+    },
+    {
+     "name": "Tight with a seam",
+     "img": "print-gap-seam.webp",
+     "verdict": "A soft fold at each hour, level with the edges of the tiles beside it. It was the choice by eye.",
+     "chosen": false
+    },
+    {
+     "name": "One tile for each class",
+     "img": "print-gap-one-each.webp",
+     "verdict": "The clearest to count: 151 tiles in six weeks instead of 89. Decided by AK, and then drawn with 4 points all round.",
+     "chosen": true
+    }
+   ],
+   "finding": "First round, two readers: the plain grid was 72 of 72 right. Ours had false breaks, two end times ten minutes early, and one reader missed two classes. Second round, six readers, 72 questions for each version, in balanced order: no false break in any version, so the smaller gap fixed that. With the seam one answer counted the time before the first class as free, with the tight one a free stretch was missed, the plain grid had no mistake. Answers marked unsure: seam 8, tight 11, plain 1, nearly all about when a class ends, so the last hour is now as strong as the others. The six readers were AI, so this says nothing about how fast a person reads."
   }
  ],
  "before_after": [
@@ -384,10 +406,10 @@
    "what": "The words no longer touch the edges of the tile."
   },
   {
-   "title": "Staying looks like one thing",
-   "before": "print-move-line.webp",
-   "after": "print-move-gap.webp",
-   "what": "The short line inside a shared tile went, and the gap between tiles grew."
+   "title": "Every subject stands apart",
+   "before": "print-gap-7.webp",
+   "after": "print-gap-final.webp",
+   "what": "One tile for each class, the same margin on all sides, a softer shadow, and the last hour as strong as the others."
   },
   {
    "title": "One ground, one campus",
@@ -404,9 +426,21 @@
  ],
  "rejected": [
   {
+   "name": "One tile for classes in the same room",
+   "img": "print-gap-tight.webp",
+   "why": "“There should be separation btw subjects.” The shared tile also hid where each class starts.",
+   "promising": false
+  },
+  {
+   "name": "A seam inside the shared tile",
+   "img": "print-gap-seam.webp",
+   "why": "The same words. It showed the hours, but two subjects were still one shape.",
+   "promising": false
+  },
+  {
    "name": "A notch where two classes meet",
    "img": "print-move-notch.webp",
-   "why": "It is a second sign to learn for something the shared tile already says.",
+   "why": "A second sign to learn for a change of room that the room number already tells.",
    "promising": false
   },
   {
@@ -446,9 +480,9 @@
    "found": "It ties the top and the foot of the page together, and it gives free time a colour of its own."
   },
   {
-   "decision": "A shared tile means you stay",
-   "explored": "Separate tiles, a line, a notch, a room said once",
-   "found": "Taking the line away made the gaps clearer than any mark did."
+   "decision": "Every class has its own tile",
+   "explored": "Shared tiles with 7 points, 2.8 points, a line, a notch and a seam, then separate tiles at 2.8, 4 and 5 points",
+   "found": "Sharing a tile was our idea and it cost more than it gave: start times had to be guessed. The separation AK asked for is clearer."
   }
  ]
 }

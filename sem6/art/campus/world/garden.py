@@ -179,7 +179,7 @@ def lawn(at, rx, ry, holes=(), n=26000, seed=9, edge=None):
 
 
 # ---------------------------------------------------------------- the sun, cut from thick felt and sewn round its edge
-def felt_sun(at, R, color, thread, thick=.034, seed=2, fuzz=1.0):
+def felt_sun(at, R, color, thread=None, thick=.034, seed=2, fuzz=1.0):
     """a felt cushion you want to stroke. at = (x, y of its back, z)"""
     rng = np.random.default_rng(seed); N = 256; th = np.linspace(0, 2 * math.pi, N, endpoint=False); e = thick * .46
     prof = [(R - e + e * math.sin(a), -thick + e - e * math.cos(a)) for a in np.linspace(0, math.pi / 2, 9)] + [(R, -.25 * thick), (R - .004, 0)]; inner = [(R * f, -thick - .010 * (1 - f ** 2.4)) for f in np.linspace(.0, .97, 26)[1:]]
@@ -196,7 +196,8 @@ def felt_sun(at, R, color, thread, thick=.034, seed=2, fuzz=1.0):
     v1, q1 = hairs(p, d, rng.gamma(2.4, .0011, n) + .0010, .00028)
     n = int(15000 * fuzz * (R / .3) ** 2); a = rng.uniform(0, 2 * math.pi, n); r = np.sqrt(rng.uniform(0, 1, n)) * (R - .012); p = np.stack([at[0] + r * np.cos(a), at[1] - thick - .010 * (1 - (r / R) ** 2.4) + .0006, at[2] + r * np.sin(a)], 1); d = np.stack([rng.normal(size=n), -np.abs(rng.normal(0, .22, n)) - .05, rng.normal(size=n)], 1); d /= np.linalg.norm(d, axis=1)[:, None]
     v2, q2 = hairs(p, d, rng.uniform(.004, .011, n), .00030); o.append(obj('fuzz', np.concatenate([v1, v2]), np.concatenate([q1, q2 + len(v1)]), mat('fuzz' + color, color, .9, spec=.1, sheen=.4)))
-    # running stitch, sunk a little into the felt
+    if not thread: return o
+    # running stitch, sunk a little into the felt. Tried and dropped: at phone size it turns into a dotted ring
     b = K.Boxes(); k = int(round(2 * math.pi * R / .0345)); rs = R - .0235
     for i in range(k):
         a0 = 2 * math.pi * (i + rng.normal(0, .02)) / k; a1 = a0 + 2 * math.pi / k * .60; ys = at[1] - thick - .010 * (1 - (rs / R) ** 2.4); arc = []

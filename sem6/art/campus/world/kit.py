@@ -320,14 +320,14 @@ def crop_save(path, a, box, ppu, pad=3, least=.004):
                 size=[int(r - l), int(b - t)], ppu=ppu, shadow=name.endswith('-shadow'))
 
 
-ANCHORS = dict(morning=lambda P: dict(campus=(P['campus'][0], 0), sun=P['sun'][:2], bruno=(P['bruno'][0], 0)),
+ANCHORS = dict(morning=lambda P: dict(campus=L.fitted(P['campus'][0], 0), sun=L.fitted(*P['sun'][:2]), bruno=(P['bruno'][0], 0)),
                terrace=lambda P: dict(campus=(P['campus'][0], 0), sun=P['sun'][:2], birds=((P['birds'][0][0] + P['birds'][1][0]) / 2, (P['birds'][0][1] + P['birds'][1][1]) / 2), props=(P['pack'][0], 0), bruno=(P['bruno'][0], 0)))
 
 
 def layout_json(path, kind, layers):
     """back to front; box in scene units; anchor = the point that matters (ground under it, or the centre of a sun), also in pixels of the file"""
     import json
-    J = json.load(open(path)) if os.path.exists(path) else dict(unit='1 = Bruno', rule='px = (x - x0) * ppu, py = (z1 - z) * ppu', page=dict(morning='#fdfdfd', terrace=L.PEACH))
+    J = dict(dict(unit='1 = Bruno', rule='px = (x - x0) * ppu, py = (z1 - z) * ppu', page=dict(morning='#fdfdfd', terrace=L.PEACH)), **(json.load(open(path)) if os.path.exists(path) else {}))
     A = ANCHORS[kind](L.PLACES[kind])
     for l in layers:
         p = A.get(l['name'].replace('-shadow', ''))

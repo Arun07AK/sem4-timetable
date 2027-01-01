@@ -17,14 +17,14 @@
    "askAK": false
   },
   {
-   "title": "One room is one piece",
+   "title": "One class is one tile",
    "level": "macro",
-   "problem": "In the example all lecture hours look alike, so a change of room has to be read.",
+   "problem": "Classes in the same room shared a tile. Two subjects in one shape read like one long class.",
    "options": [
     {
-     "name": "One tile per class",
-     "note": "staying and walking look the same",
-     "img": "page-week-tray.webp"
+     "name": "One room, one tile",
+     "note": "moves are clear, subjects run together",
+     "img": "page-before-tiles.webp"
     },
     {
      "name": "Room said once",
@@ -32,10 +32,10 @@
      "img": "page-week-slab.webp"
     }
    ],
-   "choice": "Classes back to back in one room share one tile. A gap of 6 points means walk.",
-   "why": "Moves can be counted without reading a room.",
-   "tradeoff": "A shared tile is taller, so single classes look smaller beside it.",
-   "basis": "seen on screen",
+   "choice": "Every class has its own tile, 4 points from the next on all sides. A class of two hours stays one tall tile.",
+   "why": "AK: “There should be separation btw subjects.”",
+   "tradeoff": "A change of room has to be read again, it no longer shows in the spacing.",
+   "basis": "usability",
    "askAK": false
   },
   {
@@ -118,20 +118,19 @@
    "askAK": false
   },
   {
-   "title": "No line between classes in one room",
+   "title": "Names stand on the same lines on every day",
    "level": "micro",
-   "problem": "Names and rooms stand close together in a shared tile.",
+   "problem": "More tiles make the week busier, and a long lecture stood 8 points lower than the labs beside it.",
    "options": [
     {
-     "name": "A thin line",
-     "note": "calm, but the picture has none",
-     "img": "page-crease.webp"
+     "name": "Each tile in its own middle",
+     "note": "names jump from day to day"
     }
    ],
-   "choice": "No line. Name and room sit 19 points apart, the next class starts 27 to 30 points lower.",
-   "why": "Weight and rhythm separate them.",
-   "tradeoff": "In the longest week on a small phone it is tight. Rows there are at least 44 points.",
-   "basis": "taste",
+   "choice": "A long lecture leaves the line free where a lab has its name. Names and rooms in the same hours are now level on every day.",
+   "why": "The eye can read across a row without climbing.",
+   "tradeoff": "The long lecture has a little more room below than above.",
+   "basis": "seen on screen",
    "askAK": false
   },
   {
@@ -160,12 +159,12 @@
      "img": "page-strip-low.webp"
     }
    ],
-   "choice": "All three stand on one floor, side by side.",
+   "choice": "All three stand on one floor, side by side, 143 points high.",
    "why": "The code is read first, then the face.",
-   "tradeoff": "The campus is half hidden.",
+   "tradeoff": "The plane covers half of the campus.",
    "basis": "taste",
    "askAK": true,
-   "ask": "Is the campus needed in the morning, or may it appear only in the evening, so Bruno can be larger? Pictures: page-strip-beside and page-strip-big."
+   "ask": "Is the campus needed in the morning, or may it appear only in the evening, so Bruno can be larger? Pictures: page-hero-small and page-strip-big."
   },
   {
    "title": "Large screens get their own order",
@@ -209,7 +208,7 @@
      "note": "reads like a form"
     }
    ],
-   "choice": "Two digits for the batch, then one tap for each elective. The code builds up in the title and the real week appears behind the question.",
+   "choice": "Two digits for the batch, then one tap for each elective. The code builds up in the title and the real week appears after the second tap.",
    "why": "Students already know their code as digits.",
    "tradeoff": "The electives need full titles, so the sheet is tall.",
    "basis": "usability",
@@ -290,7 +289,7 @@
      "note": "looks like a fault"
     }
    ],
-   "choice": "Name, dates, and when classes start again. A Saturday that runs Monday's classes is a sixth column.",
+   "choice": "Name and dates in the day itself. A Saturday that runs Monday’s classes is a sixth column.",
    "why": "An empty week explains itself.",
    "tradeoff": "Six columns are narrower.",
    "basis": "seen on screen",
@@ -312,6 +311,115 @@
    "basis": "taste",
    "askAK": true,
    "ask": "At night, is a dimmed page right, or do you want a real dark version?"
+  },
+  {
+   "title": "A week without classes has no hours",
+   "level": "macro",
+   "problem": "Six weeks of the term have no classes, all of them during tests. They showed eleven empty hours and a few words.",
+   "options": [
+    {
+     "name": "Hours stay, words on top",
+     "note": "looks unfinished",
+     "img": "page-before-quiet.webp"
+    }
+   ],
+   "choice": "The hours leave. What the week is, its dates, one button to the next classes, and the terrace comes up with Bruno more than twice as large. The arrows stay where they were.",
+   "why": "An empty week becomes a calm page and the way on is one tap.",
+   "tradeoff": "The page changes its shape when it is turned.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The sun hangs behind his head",
+   "level": "micro",
+   "problem": "The sun touched the last digit and the campus disappeared behind the code.",
+   "options": [
+    {
+     "name": "Sun on the roof",
+     "note": "one more small thing between code and face",
+     "img": "page-hero-roof.webp"
+    },
+    {
+     "name": "Campus as in the picture",
+     "note": "touches the 5 of 3Q35",
+     "img": "page-hero-print.webp"
+    },
+    {
+     "name": "Campus smaller still",
+     "note": "reads as a toy",
+     "img": "page-hero-far.webp"
+    }
+   ],
+   "choice": "Campus at 84 percent and 0.3 units to the right, a sun 84 points wide behind Bruno, as in the saved picture.",
+   "why": "The widest code, 3Q35, stands free, and page and picture have the same morning.",
+   "tradeoff": "Before the first choice the sun hangs there alone.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The week first, then the question",
+   "level": "macro",
+   "problem": "The electives covered the week a student had just asked for.",
+   "options": [
+    {
+     "name": "Ask at once",
+     "note": "hides the flight and the week"
+    }
+   ],
+   "choice": "The question waits until he has landed, about 2 seconds after the last digit, and the page moves so that four hours can be read above it. Whoever touches the page first is not asked. The button then says Choose electives.",
+   "why": "The first reward is the week and not another question.",
+   "tradeoff": "Someone may leave without choosing.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The card is never empty",
+   "level": "micro",
+   "problem": "With the processor slowed four times the picture took 8 seconds or more, and until then there was a blank card.",
+   "options": [
+    {
+     "name": "Blank card, grey button",
+     "note": "looks broken",
+     "img": "page-before-blank.webp"
+    }
+   ],
+   "choice": "The frame shows this week’s own tiles without words until the file is there. The picture is drawn before the 3D starts, and kept for the next visit.",
+   "why": "With the same slowing it is there after 2 seconds on a phone and 2.5 on a large screen.",
+   "tradeoff": "Bruno wakes up a little later, because the picture goes first.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Six days keep their letter size",
+   "level": "micro",
+   "problem": "With a working Saturday the columns are 49 points wide on a 360 phone and names fell to 13.2 points.",
+   "options": [
+    {
+     "name": "Everything smaller",
+     "note": "hard to read in a corridor"
+    }
+   ],
+   "choice": "Names and rooms stay at 15 points with narrower letters. Only CorpFin goes to 13.9. Lab names are 11.5.",
+   "why": "The week with the most change is as easy to read as the others.",
+   "tradeoff": "Words come close to the edge of their tile.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A subject without hours is named",
+   "level": "micro",
+   "problem": "Cognitive Science is offered, but the timetable has no hours for it. It was only said in the subject list.",
+   "options": [
+    {
+     "name": "Leave it out",
+     "note": "looks like a mistake by the student"
+    }
+   ],
+   "choice": "One line under the week, in the same words as the saved picture: CogSci has no hours yet.",
+   "why": "Nobody wonders whether their choice was lost.",
+   "tradeoff": "One more line for a few students.",
+   "basis": "usability",
+   "askAK": false
   }
  ],
  "experiments": [
@@ -446,6 +554,44 @@
     }
    ],
    "finding": "Above the campus is better where there is height, so large screens use it."
+  },
+  {
+   "id": "hero",
+   "title": "Five places for the campus and the sun",
+   "question": "Where do they stand so that the widest code, 3Q35, stays free?",
+   "variants": [
+    {
+     "name": "As it was",
+     "img": "page-hero-now.webp",
+     "verdict": "Tree and sun grow out of the 5.",
+     "chosen": false
+    },
+    {
+     "name": "As in the saved picture",
+     "img": "page-hero-print.webp",
+     "verdict": "Good sun, but the tree still touches the 5.",
+     "chosen": false
+    },
+    {
+     "name": "Smaller and further right",
+     "img": "page-hero-small.webp",
+     "verdict": "The code is free and the sun frames his face.",
+     "chosen": true
+    },
+    {
+     "name": "Sun on the roof",
+     "img": "page-hero-roof.webp",
+     "verdict": "Clear, but the strip becomes busy.",
+     "chosen": false
+    },
+    {
+     "name": "Smaller still",
+     "img": "page-hero-far.webp",
+     "verdict": "A wide hole between code and campus.",
+     "chosen": false
+    }
+   ],
+   "finding": "The sun moved behind Bruno in the page as well, so both pictures share one morning."
   }
  ],
  "before_after": [
@@ -472,9 +618,39 @@
    "before": "page-before-elective-words.webp",
    "after": "page-after-elective-words.webp",
    "what": "Short names left the list of electives."
+  },
+  {
+   "title": "A quiet week",
+   "before": "page-before-quiet.webp",
+   "after": "page-after-quiet.webp",
+   "what": "Empty hours made way for the message and the terrace."
+  },
+  {
+   "title": "While the picture is drawn",
+   "before": "page-before-blank.webp",
+   "after": "page-after-blank.webp",
+   "what": "The week’s own tiles wait in the frame."
+  },
+  {
+   "title": "The morning gets clearer",
+   "before": "page-before-hero.webp",
+   "after": "page-after-hero.webp",
+   "what": "A shadow had been drawn twice and made a black line on the ground. It is gone, and the code stands free."
+  },
+  {
+   "title": "Separation between subjects",
+   "before": "page-before-tiles.webp",
+   "after": "page-after-tiles.webp",
+   "what": "Every class got its own tile, and the lime covers exactly one."
   }
  ],
  "rejected": [
+  {
+   "name": "One room, one tile",
+   "img": "page-before-tiles.webp",
+   "why": "It showed when to walk, but two subjects looked like one. AK asked for separation.",
+   "promising": false
+  },
   {
    "name": "Today opens wider",
    "img": "page-week-open.webp",
@@ -508,23 +684,32 @@
   {
    "was": "A fully dark version",
    "now": "A dimmed page"
+  },
+  {
+   "was": "An empty grid for an empty week",
+   "now": "No grid at all"
   }
  ],
  "five": [
   {
-   "decision": "One room is one piece",
-   "explored": "Seven drawings of the live week",
-   "found": "Gaps then mean walking, and moves are seen without reading."
+   "decision": "One class is one tile",
+   "explored": "Seven drawings of the live week, then shared tiles in use",
+   "found": "Subjects must be apart before anything else. The space is the same on all four sides."
   },
   {
    "decision": "Now is the whole class in lime",
-   "explored": "Six signs for now, each at three times of day",
+   "explored": "Six signs for now",
    "found": "Every moving mark cut a room number in half."
   },
   {
    "decision": "Page and picture share one table of light",
    "explored": "My own tiles beside the picture, at the same size",
    "found": "Small differences in white and shadow were enough to make them strangers."
+  },
+  {
+   "decision": "A week without classes has no hours",
+   "explored": "The same week with and without its grid, from 360 to 1920 points",
+   "found": "With the grid gone, one sentence and one button are enough, and Bruno gets a place to rest."
   }
  ]
 }

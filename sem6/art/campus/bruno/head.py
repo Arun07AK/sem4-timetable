@@ -6,7 +6,8 @@ from geo import *
 HC = A([0, 0, .778])                       # hood centre
 HA, HB, HT, HL = .2445, .229, .222, .2150   # hood half width, half depth, up, down
 FC_Z, FA, FCz, FB, FY, FP = .754, .2145, .2155, .179, -.050, 2.2   # face dome
-RIM_A, RIM_C = .2120, .1910                # visible face outline, front view
+RIM_A, RIM_C, RIM_L = .2120, .1910, .1815   # visible face outline, front view: half width, up, down
+def rim_z(s, k=1.): return FC_Z + np.where(s > 0, RIM_C, RIM_L)*s*k
 
 def face_y(x, z):
     r = np.sqrt((x / FA) ** 2 + ((z - FC_Z) / FCz) ** 2); r = np.clip(r, 0, .9995)
@@ -31,11 +32,11 @@ def rim_y(ph):
     return -.043 - np.where(s > 0, .091*abs(s)**3.2, .077*abs(s)**2.2)
 def rim_w(ph):
     """Thickness of the hood's edge, seen from the front."""
-    s = np.sin(ph); return .0300*np.cos(ph)**2 + np.where(s > 0, .0140, .0080)*s**2
+    s = np.sin(ph); return .0300*np.cos(ph)**2 + np.where(s > 0, .0140, .0072)*s**2
 
 def hood(D):
     p = Part('hood'); n = D['hood_n']; ph = np.arange(n)/n*2*np.pi; ry = rim_y(ph)
-    c, s = np.cos(ph), np.sin(ph); I = np.stack([RIM_A*c, ry, FC_Z + RIM_C*s], -1)
+    c, s = np.cos(ph), np.sin(ph); I = np.stack([RIM_A*c, ry, rim_z(s)], -1)
     out = unit(np.stack([c/RIM_A, c*0, s/RIM_C], -1)); O = I + out*rim_w(ph)[:, None]        # inner and outer edge
     # the same place on the big ellipsoid, and the small correction that carries the edge over to it
     sc = np.sqrt(1 - (ry/HB)**2); dz = O[:, 2] - HC[2]; cc = np.where(dz > 0, HT, HL)
@@ -51,14 +52,14 @@ def hood(D):
 
 def face(D):
     p = Part('face'); n = D['face_n']; m = D['face_m']; ph = np.arange(n)/n*2*np.pi; c, s = np.cos(ph), np.sin(ph)
-    def at(k): x, z = RIM_A*k*c, FC_Z + RIM_C*k*s; return np.stack([x, face_y(x, z), z], -1)
+    def at(k): x, z = RIM_A*k*c, rim_z(s, k); return np.stack([x, face_y(x, z), z], -1)
     k1 = .952; q = np.linspace(0, 1, m + 1)[1:]**.88; R = [at(k1*i) for i in q]
     # the dome turns back softly into the opening
-    T = unit(at(k1) - at(k1 - .01)); E = np.stack([RIM_A*.9935*c, rim_y(ph) + .002, FC_Z + RIM_C*.9935*s], -1); g = np.linalg.norm(E - R[-1], axis=1)[:, None]
+    T = unit(at(k1) - at(k1 - .01)); E = np.stack([RIM_A*.9935*c, rim_y(ph) + .002, rim_z(s, .9935)], -1); g = np.linalg.norm(E - R[-1], axis=1)[:, None]
     t = np.linspace(0, 1, D['face_e'])[1:]; R += list(bezier(R[-1], R[-1] + T*g*.45, E - A([0, 1, 0])*g*.45, E, t)); R.append(E + A([0, .022, 0]))
     p.rings(R[::-1], 'ivory', cap1=True, tag='dome')
     # neck
-    nn = D['neck_n']; z = np.linspace(.535, .605, 5); cc = circle(nn, .0600, .0480); p.rings([np.stack([cc[:, 0], -.024 + cc[:, 1], np.full(nn, q)], -1) for q in z], 'ivory', tag='neck')
+    nn = D['neck_n']; z = np.linspace(.515, .605, 6); cc = circle(nn, .0640, .0510); p.rings([np.stack([cc[:, 0], -.024 + cc[:, 1], np.full(nn, q)], -1) for q in z], 'ivory', tag='neck')
     return p
 
 def disc(nu):
@@ -103,9 +104,13 @@ def eye(D, side):
     return p
 
 CHEEK = dict(x=.1240, z=.7025, a=.0236, b=.0245)
+def polar(n, radii):
+    """Rings of points from the middle out, for anything with a clean round edge. Returns x, y and the faces of rings plus a middle fan."""
+    c = circle(n, 1, 1); P = np.vstack([c*r for r in radii] + [np.zeros((1, 2))]); k = len(radii); F = rings_faces(k, n); m = len(P) - 1
+    return P[:, 0], P[:, 1], [tuple(f) for f in F] + [(m, (i+1) % n, i) for i in range(n)]
 def cheeks(D):
-    p = Part('cheeks'); x, y, F = disc(D['cheek_n']); r = np.sqrt(np.clip(x*x + y*y, 0, 1))
-    h = -.0014 + .0056*(1 - r**5)**.5 + .0006*(1 - r**2); S = []
+    p = Part('cheeks'); m = D['cheek_n']; x, y, F = polar(m*4 - 4, 1 - (1 - np.linspace(.22, 1, max(4, m//2)))**1.7); r = np.sqrt(np.clip(x*x + y*y, 0, 1))
+    h = -.0016 + .0058*(1 - r**6)**.5 + .0006*(1 - r**2); S = []
     for sx in (1, -1):
         p.add(face_pt(sx*CHEEK['x'] + x*CHEEK['a'], CHEEK['z'] + y*CHEEK['b'], h), F, 'lime')
         S.append(face_pt(sx*(CHEEK['x'] + .002) + x*CHEEK['a']*1.05, CHEEK['z'] + .0085 + y*CHEEK['b']*.97, h*1.12))
@@ -125,18 +130,28 @@ def mouth(D):
     return p
 
 BUN = A([-.066, .096, 1.019])
-EAR_AX = unit(A([.93, .36, .10]))
+EAR_AX = unit(A([.93, .36, .07]))
 def ears(D):
-    """Two soft balls pressed together: each is flattened where it meets the other."""
+    """One knot of two soft lobes pressed flat against each other. His right one is folded round a small inner roll, as on sheets 01 and 05."""
     p = Part('ears'); nu, nv = D['ear_n']
     th = np.linspace(1e-3, np.pi - 1e-3, nv); ph = np.arange(nu)/nu*2*np.pi
-    up = unit(A([-.16, .30, 1.])); ax = unit(EAR_AX - up*(EAR_AX@up)); f = np.cross(up, ax)
+    up = unit(A([-.16, .30, 1.])); ax = unit(EAR_AX - up*(EAR_AX@up)); f = np.cross(up, ax); f = f if f[1] > 0 else -f
+    EG = dict(c=(.0200, .0000, -.0400), r=(.0360, .0570, .0410), lean=.34)      # inner roll: middle (toward the other lobe, up, back), half sizes, lean
+    def egg(u, v): u, v = u - EG['c'][0], v - EG['c'][1]; cl, sl = np.cos(EG['lean']), np.sin(EG['lean']); return (cl*u + sl*v)/EG['r'][0], (-sl*u + cl*v)/EG['r'][1]
     for side, s in (('R', -1), ('L', 1)):
-        c = BUN + ax*s*.0385 + (A([0, 0, -.0075]) if s < 0 else A([0, 0, .0060]))
-        R = []
+        c = BUN + ax*s*.0345 + up*(-.0050 if s < 0 else .0045); R = []; C = []
         for t in th:
-            l = np.cos(t); r = np.sin(t)                                       # l runs away from the partner
-            k = l if l > -.45 else -.45 + (l + .45)*.35                        # pressed flat on the inside
-            R.append(c + ax*s*k*.0700 + r*(.0775*np.cos(ph)[:, None]*up + .0765*np.sin(ph)[:, None]*f))
-        p.rings(R, 'ivory', flip=(s > 0), tag='ear' + side)
-    return p
+            l = np.cos(t); inner = l < 0; r = (1 - abs(l)**2.7)**(1/2.7) if inner else np.sin(t); k = l if l > -.42 else -.42 + (l + .42)*.30      # pressed flat on the inside
+            q = c + ax*s*k*.0725 + r*(.0780*np.cos(ph)[:, None]*up + .0765*np.sin(ph)[:, None]*f); tn = np.ones(nu)
+            if s < 0:
+                d = q - c; u, v, w = d@ax, d@up, d@f; e = np.hypot(*egg(u, v)); fr = sstep(.10, -.45, w/.0765); n = unit(d)
+                q = q + n*((.0060*bump(e, 1.42, .30) - .0120*sstep(1.15, .80, e))*fr)[:, None]; tn = 1 - .35*bump(e, 1.0, .10)*fr
+            R.append(q); C.append(tn)
+        p.rings(R, 'ivory', tint=A(C), tag='ear'+side)
+        if s < 0:      # the roll inside the fold
+            m, k = max(8, nu*2//3), max(6, nv*2//3); t2 = np.linspace(1e-3, np.pi - 1e-3, k); a2 = np.arange(m)/m*2*np.pi; cl, sl = np.cos(EG['lean']), np.sin(EG['lean']); E = []
+            for t in t2:
+                e1, e2, e3 = np.sin(t)*np.cos(a2)*EG['r'][0], np.cos(t)*EG['r'][1], np.sin(t)*np.sin(a2)*EG['r'][2]
+                E.append(c + (EG['c'][0] + cl*e1 - sl*e2)[:, None]*ax + (EG['c'][1] + sl*e1 + cl*e2)[:, None]*up + (EG['c'][2] + e3)[:, None]*f)
+            p.rings(E, 'ivory', tag='roll')
+    a, b = p.tags.pop('roll'); p.tags['earR'] = (p.tags['earR'][0], b); return p

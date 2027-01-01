@@ -67,7 +67,7 @@ export function terrace({ seed = 11, x = 1.23 } = {}) {
       }
       bruno.hand.flatL = bruno.hand.flatR = 1;
       const b = B.now(t), u = t - happy, j = ramp(u, .02, .12) * (1 - ramp(u, 1, 1.35)); f.blinkL = Math.max(b, j); f.blinkR = Math.max(b, winkAt(t - wink), j);
-      f.smile = .25 + .75 * Math.max(on(t, wink, .8), on(t, happy, 1.3), .25 * on(t, glance, 1.6)); gaze(S, f, a);
+      f.sit = seat.slope / 90; f.smile = .25 + .75 * Math.max(on(t, wink, .8), on(t, happy, 1.3), .25 * on(t, glance, 1.6)); gaze(S, f, a);
     },
     light: () => light(SUNSET, [x + .12, .3, -.2], 1),
     catchers: () => [{ quad: quads.wall, dark: [.79, .62, .45], deep: [.72, .52, .35], key: .75, sky: .5 }, { quad: quads.top, dark: [.80, .62, .45], deep: [.55, .38, .25], key: .75, sky: .8 }, { quad: quads.face, dark: [.79, .60, .42], deep: [.66, .46, .30], key: .72, sky: .6 }],

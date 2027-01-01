@@ -52,10 +52,10 @@ def jaali(b, to, s0, s1, z0, z1, t, bay, kind='beat'):
                 x0, x1 = s0 + w * i / C, s0 + w * (i + 1) / C
                 if (i + j + bay) % 2: [up(x0 + (x1 - x0) * u, j / R, (j + 1) / R, r=.0065, f=.012) for u in (1 / 3, 2 / 3)]
                 else: [shelf((j + v) / R, r=.0065, f=.012, x0=x0, x1=x1) for v in (1 / 3, 2 / 3)]
-    elif kind == 'beat':                                          # narrow at the ends of a bay, wide in the middle, like a breath; one bay for each weekday
-        seq = [1, 1.45, 1.9, 1.9, 1.45, 1]; x = 0
-        for q in seq[:-1]: x += q; up(s0 + w * x / sum(seq), r=.0095, d=.055, f=.006)
-        for z in (.25, .5, .75): shelf(z, r=.0095, d=.055, f=-.004)
+    elif kind == 'beat':                                          # a fine grid that breathes: narrow at the ends of a bay, wide in the middle; one bay for each weekday
+        seq = [1, 1.25, 1.55, 1.8, 1.8, 1.55, 1.25, 1]; x = 0
+        for q in seq[:-1]: x += q; up(s0 + w * x / sum(seq), r=.0075, d=.055, f=.006)
+        for z in (.2, .4, .6, .8): shelf(z, r=.0075, d=.055, f=-.004)
 
 
 def block(b, to, L, W, H, bays, pier=.42, end=.12, screen='beat', flat=False):

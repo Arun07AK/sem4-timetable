@@ -19,5 +19,6 @@ for s in ('morning', 'terrace'):
 LAYERS['code'] = {}
 if len(a) > 2:
     for k, c in json.load(open(a[2])).items():
+        if len(k) < 4: continue  # single numerals are for the page
         LAYERS['code'][k] = dict(box=save(Image.open(f'{a[1]}/{k}.png').convert('RGBA'), c['box'], k, NEED['code']), left=c['left'], width=c['width'])
 open(out + '/layers.js', 'w').write('// Made by pack.py. Where each layer stands: [left, bottom, right, top] in units of one Bruno.\nexport default ' + json.dumps(LAYERS, separators=(',', ':')) + ';\n'); print(f'{total / 1e6:.2f} MB of pictures')

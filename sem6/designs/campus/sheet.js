@@ -1,10 +1,16 @@
 // One sheet for everything that opens: it comes up from the bottom, follows the finger down and goes away.
 import { layer, drag, rubber } from '../../core/motion.js';
-import { isPreview } from '../../core/app.js';
+import { isPreview, reducedMotion } from '../../core/app.js';
 
 const IN = { duration: 430, bounce: .1 }, OUT = { duration: 320, bounce: 0 };
 let open = null;
 export const isOpen = () => open;
+// Scroll the page so that it can be read down to `bottom` above the open sheet, but never past `most`. When the sheet goes, the page comes back, unless someone has moved it.
+export function above(bottom, most) {
+  const s = open; if (!s || innerWidth >= 1000) return; const over = Math.min(bottom - (innerHeight - s.el.offsetHeight), most); if (over <= 4) return;
+  s.came ??= scrollY; s.went = Math.round(scrollY + over); scrollTo({ top: s.went, behavior: calm() });
+}
+const calm = () => (reducedMotion() ? 'auto' : 'smooth');
 // name: what kind of sheet, content: an element or HTML, modal: the page behind waits, keep: cannot be dismissed
 export function show({ name, html, modal = false, keep = false, long = false, onClose, from }) {
   const again = open && open.name === name ? open : null, held = !again && open?.pushed; if (open && !again) close({ quiet: true, hold: true }); // one step back closes whatever is open
@@ -39,6 +45,7 @@ export function close({ v, quiet, popped, hold } = {}) {
   const gone = () => { s.move.remove(); s.dim?.remove(); s.el.remove(); s.veil?.remove(); }; s.el.style.pointerEvents = 'none'; s.el.inert = true;
   s.move.to({ y: s.el.offsetHeight }, { ...OUT, ...(v ? { velocity: v } : {}) }); s.dim?.to({ opacity: 0 }, OUT); setTimeout(gone, 460);
   if (s.pushed && !popped && !hold) { ours++; history.back(); }
+  if (!quiet && s.came != null && Math.abs(scrollY - s.went) < 4) scrollTo({ top: s.came, behavior: calm() });
   s.onClose?.(); if (!quiet && s.from?.isConnected) s.from.focus({ preventScroll: true });
 }
 let ours = 0;

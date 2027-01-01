@@ -40,7 +40,8 @@ export function flight({ seed = 5, quick = false, print = null, scenery = [], pe
     frame: (w, h, [x0, y0, x1]) => [x0, y0, x1, y0 + h * (x1 - x0) / w],
     start({ gl, rig }) {
       ink = gl;
-      S = F.sim = new Sim(); F.tails = softBits(rig, 1.15); B = new Blinks(seed * 31 + 3); D = dice(seed * 17 + 1); B.soon(0, quick ? 2.6 : 2.9); flip = -9; flips = 0; peek = quick ? REST + .62 : 1.72; next = 7;
+      S = F.sim = new Sim(); F.tails = softBits(rig, 1.15); B = new Blinks(seed * 31 + 3); D = dice(seed * 17 + 1); B.soon(0, quick ? 2.6 : 2.9); flip = -9; flips = 0; peek = 1.72; next = 7;
+      if (quick) { for (let t = -REST; t < 0; t += STEP) F.step(t); peek = REST - .2; B = new Blinks(seed * 31 + 3); D = dice(seed * 17 + 1); B.soon(0, 2.6); } // the first visit, unseen, so that he starts in the very pose of the still
       craft ||= plane(gl); if (print) craft.print = gl.texture(print, 0, 0, { mips: true }); floor ||= gl.quad([[-5, 0, 3], [5, 0, 3], [5, 0, -5], [-5, 0, -5]]);
       views ||= scenery.map(v => view(gl, v, F.camera.eye));
     },

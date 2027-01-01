@@ -22,18 +22,18 @@ function morning(g, week, kit, { ground, left, width, campus, sun, bruno }) {
   const b = into(B.bruno, bruno); for (const n of ['bruno-shadow', 'bruno']) show(g, art, 'morning', n, b);
 }
 // The ledge is a lit top and a front, drawn here so that it runs as far as the page does.
-function terrace(g, { art, P: { w, h } }, { ledge, u, x, from = 0, fade = 0 }) {
+function terrace(g, { art, P: { w, h } }, { ledge, u, x, campus = { u, x }, from = 0, fade = 0 }) {
   const band = (y, to, a, b) => { const f = g.createLinearGradient(0, y, 0, to); f.addColorStop(0, a); f.addColorStop(1, b); return f; }, lip = .0415 * u;
   const paint = (y, to, c) => { g.fillStyle = c; g.fillRect(from, y, w - from, to - y); };
   if (fade) { const side = (a, b) => { const f = g.createLinearGradient(from, 0, from + fade, 0); f.addColorStop(0, a.replace(/[\d.]+\)$/, '0)')); f.addColorStop(1, b); return f; }; paint(ledge - lip, ledge, side('rgba(255,222,186,1)', 'rgba(255,222,186,1)')); paint(ledge, ledge + 2.2, side('rgba(206,150,98,.5)', 'rgba(206,150,98,.5)')); }
   else { paint(ledge - lip, ledge, '#ffe0bc'); paint(ledge, h, band(ledge, h, '#efcba4', '#f4d6b5')); paint(ledge - .3, ledge + .5, 'rgba(190,130,80,.45)'); }
-  for (const n of ['sun', 'campus', 'birds', 'props', 'bruno']) show(g, art, 'terrace', n + '-shadow', { u, x, y: ledge }); for (const n of ['sun', 'campus', 'birds', 'props', 'bruno']) show(g, art, 'terrace', n, { u, x, y: ledge });
+  for (const end of ['-shadow', '']) for (const n of ['sun', 'campus', 'birds', 'props', 'bruno']) show(g, art, 'terrace', n + end, { ...(n === 'bruno' ? { u, x } : campus), y: ledge });
 }
 
 export function upright(g, week, kit) {
   const { type, P: { M, h, hero } } = kit, z = 12.4;
   morning(g, week, kit, { ground: hero - 13, left: M, width: 180, campus: { left: 170, w: 166 }, sun: [309, 47, 42], bruno: { right: 387, top: 3, w: 150, h: 121 } });
-  terrace(g, kit, { ledge: h - 35, u: 92, x: 188 });
+  terrace(g, kit, { ledge: h - 35, u: 92, x: 188, campus: { u: 86, x: 190 } });
   const t = `Thapar / CSE / ${week.term}`, no = without(week), y = no ? 17 : 20; type.line.text(g, t, M, y, z, { fill: INK }); if (week.sample) type.line.text(g, week.sample, M + type.line.width(t, z) + 8, y, z, { fill: QUIET }); if (no) type.line.text(g, no, M, 31, z, { fill: INK });
   type.line.text(g, term(week), M, h - 13, z, { fill: DUSK }); type.line.text(g, 'by arun ak', 200, h - 13, z, { fill: DUSK });
 }

@@ -33,15 +33,15 @@ def upper(n, t):
 def seams(G, a, t):
     """Panels on the upper as height (raised) and ink (stitch lines), both over the (row, column) grid."""
     f = G[..., 1]; z = G[..., 2]; l = abs(G[..., 0]); A_ = np.broadcast_to(a, f.shape); T_ = np.broadcast_to(t[:, None], f.shape); h = np.zeros_like(f); k = np.zeros_like(f)
-    def edge(d, step, w=.0011, groove=.0011):      # d > 0 is the raised side
+    def edge(d, step, w=.0011, groove=.0016, amt=1.):      # d > 0 is the raised side
         nonlocal h, k
-        h += step*sstep(-w, w, d) - groove*bump(d, -.0004, .0012); k += .30*bump(d, -.0003, .0011); k += .16*bump(d, .0042, .0007)*(d > 0)
+        h += step*sstep(-w, w, d) - amt*groove*bump(d, -.0004, .0012); k += amt*(.34*bump(d, -.0004, .0012) + .20*bump(d, .0044, .0008)*(d > 0))
     front = np.cos(A_)
     edge((f - .1010 - .9*(l/.075)**2*.022), .0011)                                            # toe cap
     stay = np.minimum(.0455 - l + .09*np.clip(f - .050, 0, 1), np.minimum(f - .0300 - .10*l, .0995 - f)) ; stay = np.where(front > 0, stay, -1); edge(stay*.9, .0016)   # lace stay
-    edge(np.where(front < .45, T_ - .665 + .10*np.cos(A_*2), -1)*.06, .0013)                  # collar panel
+    fade = sstep(.52, .10, front); edge((T_ - .655 + .10*np.cos(A_*2))*.06, .0013*fade, amt=fade)                  # collar panel
     edge(np.minimum(-.0330 - f - .25*(z - .05), 1), .0012)                                    # heel panel
-    tab = np.minimum(.0150 - l, z - .0960); tab = np.where(f < -.03, tab, -1); edge(tab, .0018)
+    tab = .0175 - ((l/1.)**3 + abs(np.clip(.1120 - z, 0, None))**3)**(1/3); tab = np.where(f < -.03, tab, -1); edge(tab, .0012)
     return h, np.clip(k, 0, .5)
 
 def place(P, s):
@@ -54,7 +54,7 @@ def shoe(D, side):
     rows = [(.0062, .0, 0, .9), (.0020, .0016, .4, 1), (.0004, .0048, 1, 1), (.0000, .0100, 1, 1), (.0002, .0150, 1, 1), (.0004, .0172, .3, 1), (.0018, .0186, 0, .72), (.0000, .0202, 0, 1), (-.0006, .0260, 0, 1), (.0000, .0322, 0, 1), (.0020, .0350, 0, 1), (.0056, .0356, 0, .85), (.0085, .0340, 0, .6)]
     j = np.arange(n); nr = D['ribs']; ph = j/n*nr*2*np.pi; notch = np.clip(np.cos(ph)*1.0 - .55, 0, 1)/.45 if n >= nr*4 else (j % max(1, n//nr) == 0)*1.
     R, tn = [], []
-    for i, z, rb, q in rows: R.append(up3(outline(n, i) if True else 0, z)); R[-1][:, :2] -= unit(R[-1][:, :2] - A([0, SC]))*(.0022*rb*notch)[:, None]; tn.append(q - .38*rb*notch)
+    for i, z, rb, q in rows: R.append(up3(outline(n, i) if True else 0, z)); R[-1][:, :2] -= unit(R[-1][:, :2] - A([0, SC]))*(.0016*rb*notch)[:, None]; tn.append(q - .22*rb*notch)
     # underside, one closed skin with the wall: recessed panel, step, rim
     U = [up3(O(i), z) for i, z in ((.0300, .0068), (.0180, .0068), (.0172, .0014), (.0150, .0))]
     p.rings(place(A(U + R), s), 'sole', cap0=True, tint=np.vstack([np.repeat(A([.42, .42, .9, 1])[:, None], n, 1), A(tn)]), tag='wall')
@@ -72,8 +72,8 @@ def shoe(D, side):
     G = np.concatenate([G, A([T + c*i + A([0, 0, z]) for i, z in col])]); ink = np.vstack([ink*(.55 if D['seam'] else 1), np.repeat(A([0, 0, .05, .25, .5])[:, None], m, 1)])
     p.rings(place(G, s), 'shoe', tint=1 - ink, tag='upper')
     # tongue: a soft pillow that comes up in front of the sock
-    k = D['tongue_m']; t = np.linspace(0, 1, k); C = bezier(A([0, .1020, .0740]), A([0, .0740, .1000]), A([0, .0520, .1080]), A([0, .0520, .1335]), t); w = np.sqrt(np.clip(1 - np.clip((t - .74)/.26, 0, 1)**2.6, .02, 1))
-    q = rrect(D['tongue_n'], 1, .25, .24); TT, BB, UU = frames(C, (0, 1, .5)); R = A([C[i] + q[:, :1]*.0335*lerp(.55, 1, w[i])*BB[i] + q[:, 1:]/.25*(.0068*lerp(.3, 1, w[i]))*UU[i] for i in range(k)])
+    k = D['tongue_m']; t = 1 - (1 - np.linspace(0, 1, k))**1.6; C = bezier(A([0, .1020, .0740]), A([0, .0740, .1000]), A([0, .0500, .1080]), A([0, .0490, .1345]), t); w = np.sqrt(np.clip(1 - np.clip((t - .66)/.34, 0, 1)**2.4, .01, 1))
+    q = circle(D['tongue_n'], 1, 1, 2.6); TT, BB, UU = frames(C, (0, 1, .5)); R = A([C[i] + q[:, :1]*.0325*lerp(.30, 1, w[i])*BB[i] + q[:, 1:]*(.0078*lerp(.25, 1, w[i]))*(1 - .35*q[:, :1]**2)*UU[i] for i in range(k)])
     p.rings(place(R, s), 'shoe', cap0=True, cap1=True, tag='tongue')
     # laces: three bars that dive into the stay, and a small bow knot end on the top one
     for f, z, w, tw in ((.0560, .1130, .0365, .0035), (.0735, .1050, .0385, -.0030), (.0915, .0945, .0390, .0030)):

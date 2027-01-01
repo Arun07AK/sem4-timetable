@@ -1,0 +1,319 @@
+{
+ "decisions": [
+  {
+   "title": "How Bruno moves",
+   "level": "macro",
+   "problem": "He has to act on a phone, answer a tap and never show a loop.",
+   "options": [
+    {
+     "name": "Real 3D, drawn live",
+     "note": "chosen after the first seated test read well at phone size",
+     "img": "stage-terrace-after.webp"
+    },
+    {
+     "name": "A film or a strip of pictures",
+     "note": "not built: it cannot answer a tap in the middle of a swing and it repeats"
+    }
+   ],
+   "choice": "Real 3D in the browser, with a small renderer written for this page. 26 KB of code and 246 KB for his body, zipped.",
+   "why": "Every kick is different and he can answer whenever he is touched.",
+   "tradeoff": "It needs WebGL. Without it, or with reduced motion, a still picture stays.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Which opening leads",
+   "level": "macro",
+   "problem": "Three openings were acted out on the real page with the real week under them.",
+   "options": [
+    {
+     "name": "Paper Flight",
+     "note": "the clearest story, leaves every word free",
+     "img": "stage-open-flight.webp"
+    },
+    {
+     "name": "Pocket Sun",
+     "note": "the prettiest object, a quieter story",
+     "img": "stage-open-sun.webp"
+    },
+    {
+     "name": "Today's Key",
+     "note": "the most useful idea, but he ends up standing on the words",
+     "img": "stage-open-keys.webp"
+    }
+   ],
+   "choice": "Paper Flight.",
+   "why": "He folds the student's own week into a plane, flies it over the campus and lands beside it in under two seconds. Title, next class and week stay readable from the first frame.",
+   "tradeoff": "It is AK's idea, not ours. The week on the wing is small, so it is felt more than read.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Is Paper Flight the one, or do you want the sun for some mornings?"
+  },
+  {
+   "title": "The week is printed on the wing",
+   "level": "macro",
+   "problem": "A paper plane alone could belong to any app.",
+   "options": [
+    {
+     "name": "Plain paper, as in the drawing",
+     "note": "cleaner shape"
+    },
+    {
+     "name": "The student's own five days",
+     "note": "chosen",
+     "img": "stage-week-on-wing.webp"
+    }
+   ],
+   "choice": "The five columns of the chosen batch are printed on the wings: lime for the day names, charcoal for labs, sand for lectures. The plane leans 44 degrees towards us at .8 seconds to show them.",
+   "why": "The plane is the timetable. Another batch flies another pattern.",
+   "tradeoff": "The wing is busier than AK's white one.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Printed week on the wings, or clean paper as in your sheet?"
+  },
+  {
+   "title": "Pocket Sun, not The Last Key",
+   "level": "macro",
+   "problem": "Only one of AK's two other ideas could be tested.",
+   "options": [
+    {
+     "name": "The Last Key",
+     "note": "not drawn"
+    },
+    {
+     "name": "Pocket Sun",
+     "note": "chosen, because real glass is something a live scene can do and a picture cannot"
+    }
+   ],
+   "choice": "Pocket Sun. The lens bends the campus behind it and has twelve ticks like a dial.",
+   "why": "The effect is real: the campus moves inside the glass while it rolls.",
+   "tradeoff": "The Last Key was never tried, so nothing is known about it.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "Deeper poses",
+   "level": "macro",
+   "problem": "Beside AK's sheet the first flight looked timid: a lunge, arms close to the body.",
+   "options": [
+    {
+     "name": "Before",
+     "note": "one hand hides in front of the pack",
+     "img": "stage-balance-before.webp"
+    },
+    {
+     "name": "After",
+     "note": "one arm ahead, one trailing",
+     "img": "stage-balance-after.webp"
+    }
+   ],
+   "choice": "Arms are now aimed in the picture, not from the chest: one always points ahead, one always trails. Crouch lowered, feet wider, hips between the heels.",
+   "why": "The pose was checked as a solid black shape at phone size. It reads as a flyer without a face.",
+   "tradeoff": "The arms stretch up to half their length in the bank.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "He leans back on his hands",
+   "level": "macro",
+   "problem": "On the terrace he sat upright with his arms close.",
+   "options": [
+    {
+     "name": "Before",
+     "note": "upright",
+     "img": "stage-terrace-before.webp"
+    },
+    {
+     "name": "After",
+     "note": "leaning, hands wide, head tipped",
+     "img": "stage-terrace-after.webp"
+    }
+   ],
+   "choice": "Chest 15 degrees back in total, hands a fifth wider, head tipped 15 degrees.",
+   "why": "He looks at rest, like in AK's sheet, and the swing of the legs has a body behind it.",
+   "tradeoff": "The short arms of this model have to stretch to reach the ledge.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Legs are pendulums, not a loop",
+   "level": "macro",
+   "problem": "AK asked for no visible loop.",
+   "options": [
+    {
+     "name": "A drawn cycle",
+     "note": "not built"
+    },
+    {
+     "name": "A simulated swing with kicks",
+     "note": "chosen"
+    }
+   ],
+   "choice": "He kicks a few times, lets the legs coast to rest, and starts again after four to eight seconds. Each kick has its own strength.",
+   "why": "Nothing repeats, so the eye never learns it.",
+   "tradeoff": "Two visits never look the same, so a flaw can hide. A fixed seed makes any moment repeatable for checking.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Something is always alive",
+   "level": "micro",
+   "problem": "Between kicks he could look frozen.",
+   "options": [],
+   "choice": "Breath, a slow shift of weight, an ear flick every three to five seconds, and a glance. In the nine seconds measured, at least 2,500 of his pixels changed in every two seconds.",
+   "why": "A still toy looks like a picture that failed to load.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Matte ivory at sunset",
+   "level": "micro",
+   "problem": "His face was yellow and shiny: 255 247 212 at the brow, against 253 236 218 on AK's sheet.",
+   "options": [
+    {
+     "name": "Before",
+     "note": "yellow",
+     "img": "stage-terrace-before.webp"
+    },
+    {
+     "name": "After",
+     "note": "ivory",
+     "img": "stage-terrace-after.webp"
+    }
+   ],
+   "choice": "Less green in the evening light, shine on his skin cut to about a fifth. Only the eyes and mouth stay glossy. Brow is now 255 237 213.",
+   "why": "He looks like the same toy in both lights.",
+   "tradeoff": "The shaded side of the face is still a little darker than AK's.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Wink on a tap",
+   "level": "micro",
+   "problem": "A tap needs an answer that does not stop the scene.",
+   "options": [],
+   "choice": "Terrace: a wink with a small head tilt; a second tap gives closed happy eyes and both feet kick. Plane: he jumps, the plane rolls once under him, he lands smiling.",
+   "why": "It is over in a second and a half and he goes back to what he was doing.",
+   "tradeoff": "",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "Coming back is shorter",
+   "level": "macro",
+   "problem": "A student opens this several times a day.",
+   "options": [],
+   "choice": "The return visit starts in the exact pose of the still: a small gust lifts the plane, his knees take it, he winks, 1.6 seconds in all. The change from still to live differs by .4 percent, only along edges.",
+   "why": "No wait and no jump. The whole flight is kept for the first time.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "He rests when nobody looks",
+   "level": "micro",
+   "problem": "A moving scene costs battery.",
+   "options": [],
+   "choice": "He stops when scrolled away or when the page is hidden, and the picture gets coarser if frames run long.",
+   "why": "The week must stay quick on a cheap phone.",
+   "tradeoff": "Frame rate on a real phone has not been measured. Only the work was counted: 64,000 triangles a frame on the terrace, 80,000 in flight.",
+   "basis": "usability",
+   "askAK": true,
+   "ask": "Could you open the page on your own phone and tell us if he moves smoothly?"
+  }
+ ],
+ "experiments": [
+  {
+   "id": "openings",
+   "title": "Three ways to begin",
+   "question": "Which first two seconds belong to a timetable, and leave the week usable?",
+   "variants": [
+    {
+     "name": "Paper Flight",
+     "img": "stage-open-flight.webp",
+     "verdict": "Strongest acting. Leaves every word free.",
+     "chosen": true
+    },
+    {
+     "name": "Pocket Sun",
+     "img": "stage-open-sun.webp",
+     "verdict": "Lovely glass. For half a second we see only the sun, and his body hides behind it.",
+     "chosen": false
+    },
+    {
+     "name": "Today's Key",
+     "img": "stage-open-keys.webp",
+     "verdict": "Only a timetable could do it: the real key sinks under him. But on a Tuesday he stands on the time of the next class.",
+     "chosen": false
+    }
+   ],
+   "finding": "A figure that rests on the week itself always hides something. Beside the week he can stay."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "The balance",
+   "before": "stage-balance-before.webp",
+   "after": "stage-balance-after.webp",
+   "what": "Arms clear of the body, stance wider."
+  },
+  {
+   "title": "The crouch",
+   "before": "stage-crouch-before.webp",
+   "after": "stage-crouch-after.webp",
+   "what": "Hips down between the heels, one hand on the paper."
+  },
+  {
+   "title": "The terrace",
+   "before": "stage-terrace-before.webp",
+   "after": "stage-terrace-after.webp",
+   "what": "Leaning back, higher kick, matte ivory."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Today's Key as the opening",
+   "img": "stage-open-keys.webp",
+   "why": "He hides the next class on some days and the picture button on others.",
+   "promising": true
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Using a ready made 3D library",
+   "now": "A small renderer of our own, because the page needs one figure, one light and soft shadows"
+  },
+  {
+   "was": "Arms posed from the chest",
+   "now": "Arms aimed in the picture, because the shape is what we see"
+  }
+ ],
+ "five": [
+  {
+   "decision": "How he moves",
+   "explored": "Live 3D at phone size, beside AK's sheets",
+   "found": "Shadows that move with the legs do most of the work"
+  },
+  {
+   "decision": "Which opening",
+   "explored": "Three acted openings in the real page",
+   "found": "The one that lands beside the week, not on it"
+  },
+  {
+   "decision": "Poses",
+   "explored": "Solid black shapes at phone size",
+   "found": "Both arms must leave the body"
+  },
+  {
+   "decision": "No loop",
+   "explored": "A simulated swing, checked in frames up to 28 seconds",
+   "found": "Rest matters as much as the kick"
+  },
+  {
+   "decision": "Still to live",
+   "explored": "The two pictures laid over each other",
+   "found": "Running the first seconds unseen removes the jump"
+  }
+ ]
+}

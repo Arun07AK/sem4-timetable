@@ -1,4 +1,4 @@
-"""python build.py --level web|live|hero --out file   Builds Bruno and saves .blend and .glb"""
+"""python build.py OUT [--levels live,web,hero]   Builds Bruno: OUT.blend/.glb (phones), OUT-web.glb (lighter), OUT-hero.blend (stills)."""
 import sys, os, argparse, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, numpy as np
 from mathutils.bvhtree import BVHTree
@@ -8,13 +8,13 @@ import head, cloth, limbs, shoe, pack as packmod, rig as R
 
 LEVEL = dict(
  web=dict(hood_n=40, hood_rim=5, hood_m=10, face_n=40, face_e=3, neck_n=14, face_m=7, eye_n=9, glint_n=5, cheek_n=7, mouth_n=(17, 5), ear_n=(18, 12), tee_n=36, tee_m=14, sleeve_n=18, sleeve_m=7,
-          shorts_n=15, shorts_br=5, shorts_m=5, shorts_l=4, leg_n=18, leg_m=12, rib=0, arm_level=1, sole_n=48, ribs=24, bar_n=2, bar_e=2, shoe_n=32, shoe_m=8, seam=0, tongue_m=6, tongue_n=10, lace_m=7, lace_n=5,
+          shorts_n=15, shorts_br=5, shorts_m=5, shorts_l=4, leg_t=4, leg_n=18, leg_m=8, rib=0, arm_level=1, sole_n=48, ribs=24, bar_n=2, bar_e=2, shoe_n=32, shoe_m=8, seam=0, tongue_m=6, tongue_n=10, lace_m=7, lace_n=5,
           pack_n=32, pipe_m=4, flap_m=9, flap_n=5, pocket_n=24, handle_m=10, handle_n=8, pull_n=10, pull_m=4, strap_m=26, strap_n=8, buckle_n=12, buckle_m=5),
- live=dict(hood_n=56, hood_rim=7, hood_m=16, face_n=56, face_e=4, neck_n=20, face_m=10, eye_n=13, glint_n=7, cheek_n=9, mouth_n=(25, 7), ear_n=(28, 18), tee_n=56, tee_m=20, sleeve_n=26, sleeve_m=9,
-          shorts_n=23, shorts_br=7, shorts_m=7, shorts_l=7, leg_n=24, leg_m=16, rib=0, arm_level=2, sole_n=96, ribs=32, bar_n=4, bar_e=3, shoe_n=64, shoe_m=16, seam=0.8, tongue_m=9, tongue_n=16, lace_m=11, lace_n=7,
-          pack_n=56, pipe_m=6, flap_m=17, flap_n=6, pocket_n=40, handle_m=16, handle_n=10, pull_n=16, pull_m=6, strap_m=44, strap_n=12, buckle_n=20, buckle_m=7),
- hero=dict(hood_n=192, hood_rim=16, hood_m=64, face_n=160, face_e=10, neck_n=64, face_m=40, eye_n=41, glint_n=17, cheek_n=33, mouth_n=(81, 21), ear_n=(96, 64), tee_n=240, tee_m=90, sleeve_n=120, sleeve_m=40,
-          shorts_n=91, shorts_br=25, shorts_m=28, shorts_l=26, leg_n=96, leg_m=60, rib=.006, arm_level=4, sole_n=528, ribs=44, bar_n=24, bar_e=6, shoe_n=560, shoe_m=130, seam=1, tongue_m=32, tongue_n=64, lace_m=40, lace_n=16,
+ live=dict(hood_n=50, hood_rim=7, hood_m=14, face_n=50, face_e=4, neck_n=20, face_m=10, eye_n=13, glint_n=7, cheek_n=9, mouth_n=(25, 7), ear_n=(24, 15), tee_n=44, tee_m=18, sleeve_n=26, sleeve_m=9,
+          shorts_n=23, shorts_br=7, shorts_m=7, shorts_l=7, leg_t=5, leg_n=20, leg_m=10, rib=0, arm_level=2, sole_n=72, ribs=36, bar_n=4, bar_e=3, shoe_n=48, shoe_m=13, seam=0.8, tongue_m=8, tongue_n=12, lace_m=9, lace_n=6,
+          pack_n=40, pipe_m=5, flap_m=11, flap_n=5, pocket_n=28, handle_m=13, handle_n=8, pull_n=14, pull_m=5, strap_m=36, strap_n=8, buckle_n=16, buckle_m=6),
+ hero=dict(hood_n=192, hood_rim=16, hood_m=64, face_n=160, face_e=10, neck_n=64, face_m=40, eye_n=41, glint_n=17, cheek_n=33, mouth_n=(81, 21), ear_n=(96, 64), tee_n=480, tee_m=90, sleeve_n=200, sleeve_m=40,
+          shorts_n=151, shorts_br=25, shorts_m=28, shorts_l=26, leg_t=20, leg_n=96, leg_m=44, rib=.006, arm_level=4, sole_n=528, ribs=34, bar_n=24, bar_e=6, shoe_n=560, shoe_m=130, seam=1, tongue_m=32, tongue_n=64, lace_m=40, lace_n=16,
           pack_n=240, pipe_m=14, flap_m=60, flap_n=16, pocket_n=160, handle_m=60, handle_n=32, pull_n=48, pull_m=14, strap_m=180, strap_n=40, buckle_n=64, buckle_m=14))
 
 def parts(D):
@@ -22,7 +22,7 @@ def parts(D):
          cloth.tee(D), cloth.shorts(D), cloth.legs(D), limbs.arm(D, 'L'), limbs.arm(D, 'R'), shoe.shoe(D, 'L'), shoe.shoe(D, 'R'), packmod.pack(D)]
     P += [packmod.straps(D), packmod.straps_down(D)]
     for p in P: outward(p)
-    R.add_sit(P); return P
+    R.add_shapes(P); weld(next(p for p in P if p.name == 'shorts')); return P
 
 def outward(p):
     """Turn every connected piece so its faces look out (signed volume above zero)."""
@@ -67,15 +67,15 @@ def occlusion(P, rays=48, reach=.16, seed=3):
         out[p.name] = C
     return out
 
+def one(level, out, ao=True):
+    bpy.ops.wm.read_factory_settings(use_empty=True); t0 = time.time(); P = parts(LEVEL[level]); rig = R.armature(); ao = occlusion(P) if ao else {}; tot = 0; row = []
+    for p in P: R.to_object(p, rig, ao.get(p.name)); t = sum(len(f)-2 for f in p.F); tot += t; row.append(f'{p.name} {t}')
+    R.dress(level); print(level, 'tris:', ', '.join(row), '| total', tot, '|', round(time.time()-t0, 1), 's')
+    bpy.ops.wm.save_as_mainfile(filepath=out + '.blend', compress=True)
+    if level != 'hero':
+        bpy.ops.export_scene.gltf(filepath=out + '.glb', export_format='GLB', export_animations=False, export_morph_normal=True, export_vertex_color='ACTIVE', export_all_influences=False, export_yup=True)
+        print('glb', os.path.getsize(out + '.glb'))
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--level', default='live'); ap.add_argument('--out', required=True); ap.add_argument('--no-ao', action='store_true'); a = ap.parse_args()
-    bpy.ops.wm.read_factory_settings(use_empty=True); t0 = time.time(); P = parts(LEVEL[a.level]); rig = R.armature(); ao = {} if a.no_ao else occlusion(P); tot = 0
-    for p in P:
-        R.to_object(p, rig, ao.get(p.name)); t = sum(len(f)-2 for f in p.F); tot += t; print(f'{p.name:8} {t:7} tris {len(p.V):7} verts  morphs {list(p.S)}')
-    R.dress(a.level)
-    print('total', tot, 'tris', round(time.time()-t0, 1), 's')
-    bpy.ops.wm.save_as_mainfile(filepath=a.out + '.blend', compress=True)
-    if a.level != 'hero':
-        bpy.ops.export_scene.gltf(filepath=a.out + '.glb', export_format='GLB', export_animations=False, export_morph_normal=True, export_vertex_color='ACTIVE', export_all_influences=False, export_yup=True)
-        print('glb', os.path.getsize(a.out + '.glb'))
+    ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--levels', default='live,web,hero'); a = ap.parse_args()
+    for l in a.levels.split(','): one(l, a.out + {'live': '', 'web': '-web', 'hero': '-hero'}[l], l != 'hero')
 if __name__ == '__main__': main()

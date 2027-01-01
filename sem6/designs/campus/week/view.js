@@ -1,11 +1,11 @@
 // The live week: one pane is Monday to Friday of one real week (and the Saturday, when it runs a weekday's classes).
 //
 // Four rules carry it:
-//   one room is one piece. Classes back to back in the same room share a piece of paper; a gap is a walk.
+//   one class is one tile, also when the next one is in the same room. The space between them is the space between two days.
 //   today has a floor. A faint channel runs from its first class to its last, and the gaps in it say how long they are.
 //   the light is the picture's: a tile's face and shadow come from where it stands in the day (LIGHT in tokens.js).
 //   lime is now. The class you are in, or the free hour you are in, is lit. Nothing else moves with the clock.
-import { SLOT_START, SLOT_MINS, formatDate, duration } from '../../../core/engine.js';
+import { TERM, SLOT_START, SLOT_MINS, formatDate, duration } from '../../../core/engine.js';
 import { TYPE, TILE, LIGHT, STROKE, icon } from './tokens.js';
 import { time, nameOf, roomOf, labOf, long, quiet } from '../words.js';
 
@@ -24,7 +24,7 @@ export const hours = rows => Array.from({ length: rows + 1 }, (_, i) => `<span s
 const parts = c => c[0] === '#' ? [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)).concat(1) : c.match(/[\d.]+/g).map(Number);
 const mix = ([a, b], k) => { const p = parts(a), q = parts(b), v = p.map((x, i) => x + (q[i] - x) * k); return `rgb(${v.slice(0, 3).map(Math.round).join(' ')}/${v[3].toFixed(3)})`; };
 const fall = ({ colour, blur, x, y }, k) => `${[x, y, blur].map(([a, b]) => (a + b * k).toFixed(1) + 'px').join(' ')} ${mix(colour, k)}`;
-const lit = (kind, k) => { const f = LIGHT[kind]; return `--face:linear-gradient(${mix(f.top, k)},${mix(f.low, k)});--lift:${fall(LIGHT.soft, k)},${fall(LIGHT.close, k)},inset .7px .7px 0 ${mix(f.rim, k)},inset -.6px -.6px 0 ${mix(f.edge, k)}`; };
+export const lit = (kind, k) => { const f = LIGHT[kind]; return `--face:linear-gradient(${mix(f.top, k)},${mix(f.low, k)});--lift:${fall(LIGHT.soft, k)},${fall(LIGHT.close, k)},inset .7px .7px 0 ${mix(f.rim, k)},inset -.6px -.6px 0 ${mix(f.edge, k)}`; };
 
 // A thin line leads from each hour to the last class that starts then. It crosses empty page only.
 function lines(days, rows, now) {
@@ -32,43 +32,39 @@ function lines(days, rows, now) {
   let out = ''; for (let r = 0; r < rows; r++) { const last = days.findLastIndex(d => d.blocks.some(b => row(b.start) === r)); for (let c = 0; c < last; c++) { if (col[c].has(r)) continue; let w = 1; while (c + w < last && !col[c + w].has(r)) w++; out += `<i class="hair" style="--c:${c};--w:${w};--r:${r};background:${mix(LIGHT.hair, r / rows)}"></i>`; c += w - 1; } } return out;
 }
 
-// Classes in one room without a break between them.
-function pieces(blocks) {
-  const out = [];
-  for (const b of blocks) { const p = out.at(-1), l = p?.at(-1); if (l && l.end === b.start && l.room && l.room === b.room && l.lab === b.lab && !b.undecided) p.push(b); else out.push([b]); }
-  return out;
-}
+// The space between two tiles, both ways, for a week this wide. A wide column does not need more of it than a phone in landscape.
+export const space = width => TILE.gap * Math.min(width / (5 + 4 * TILE.gap), 110);
 const spoken = (b, on, past) => [`${nameOf(b)}${b.lab ? ' lab' : ''}`, b.undecided ? 'not chosen yet' : long(b), b.undecided ? '' : b.room ? `room ${b.room}` : 'no room yet', `${time(b.start)} to ${time(b.end)}`, on ? 'on now' : past ? 'over' : ''].filter(Boolean).join(', ');
 
-// After tests or a break: the day classes start again.
-function again(table, iso) { const d = table.nextDay(iso); return d ? `Classes again ${formatDate(d.iso, { day: 'numeric', month: 'long' })}` : ''; }
+// A week without a single class has no hours to show. It says what it is, and leads to the next week that has some.
+function rest(table, days, now) {
+  const said = []; for (const d of days) { const w = quiet(d), g = said.find(x => x.a === w.a); if (g) g.days.push(d); else said.push({ ...w, days: [d] }); }
+  const main = said.find(g => g.days.some(d => d.iso === now.iso)) || said.reduce((a, b) => (b.days.length > a.days.length ? b : a)), next = table.nextDay(days.at(-1).iso);
+  const also = said.filter(g => g !== main).map(g => `${g.a}, ${g.days.length > 1 && g.b && g.b !== 'No classes' ? g.b : formatDate(g.days[0].iso, { weekday: 'long' })}`);
+  return `<div class="rest"><p class="what">${esc(main.days[0].kind === 'over' ? `That was ${TERM.name}` : main.a)}</p>${[main.b, ...also].filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('')}${next ? `<button type="button" data-go="${next.iso}">Classes again ${formatDate(next.iso, { day: 'numeric', month: 'long' })}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>` : ''}</div>`;
+}
 export function pane(table, monday, t, rows = rowsOf(table)) {
   const now = table.at(t), week = table.week(monday), days = week.filter((d, i) => i < 5 || d.blocks.length), n = days.length, live = days.some(d => d.iso === now.iso);
   const keys = days.map(d => `<h2 class="key${d.iso === now.iso ? ' today' : ''}"${d.iso === now.iso ? ' aria-current="date"' : ''}><span aria-hidden="true">${d.name.slice(0, 3)}<small>${+d.iso.slice(8)}</small></span><span class="sr">${formatDate(d.iso, { weekday: 'long', day: 'numeric', month: 'long' })}${d.iso === now.iso ? ', today' : ''}${d.swapped ? `. ${d.label}` : ''}</span></h2>`);
-  let html = lines(days, rows, now);
-  for (let i = 0; i < n; i++) {
+  const none = !days.some(d => d.blocks.length); let html = none ? rest(table, days, now) + days.map((d, i) => `<section class="day" style="--c:${i}">${keys[i]}<p class="sr">${esc(quiet(d).a)}</p></section>`).join('') : lines(days, rows, now);
+  if (!none) for (let i = 0; i < n; i++) {
     const d = days[i], today = d.iso === now.iso, m = now.minute;
     if (!d.blocks.length) { // days that say the same thing say it once
       let j = i; while (j + 1 < n && !days[j + 1].blocks.length && days[j + 1].kind === d.kind && days[j + 1].label === d.label) j++;
-      const w = quiet(d), wide = j - i + 1, back = wide > 1 && j === n - 1 && ['exam', 'break'].includes(d.kind) && again(table, days[j].iso);
-      html += `<section class="day" style="--c:${i};--w:${wide}">${keys[i]}<div class="off${wide > 1 ? ' wide' : ''}"><p><b>${esc(w.a)}</b>${w.b ? `<span>${esc(w.b)}</span>` : ''}${back ? `<span>${back}</span>` : ''}</p></div></section>`;
+      const w = quiet(d), wide = j - i + 1;
+      html += `<section class="day" style="--c:${i};--w:${wide}">${keys[i]}<div class="off${wide > 1 ? ' wide' : ''}"><p><b>${esc(w.a)}</b>${w.b ? `<span>${esc(w.b)}</span>` : ''}</p></div></section>`;
       for (let k = i + 1; k <= j; k++) html += `<section class="day" style="--c:${k}">${keys[k]}<p class="sr">${esc(w.a)}</p></section>`;
       i = j; continue;
     }
     html += `<section class="day" style="--c:${i}">${keys[i]}${today ? `<div class="well" style="--a:${row(d.start)};--b:${row(d.end)}"></div>` : ''}`;
     if (today) for (const g of d.gaps) { const on = m >= g.start && m < g.end; if (m < g.end) html += `<p class="free${on ? ' on' : ''}" style="--a:${row(g.start)};--b:${row(g.end)}"><span>${on ? `free till<br>${time(g.end)}` : `free<br>${duration(g.mins)}`}</span></p>`; }
-    for (const p of pieces(d.blocks)) {
-      const last = p.at(-1), b0 = p[0];
-      html += `<div class="piece${b0.lab ? ' lab' : ''}${b0.undecided ? ' ask' : ''}${today && last.end <= m ? ' past' : ''}" style="--a:${row(b0.start)};--b:${row(last.end)};${lit(b0.lab && !b0.undecided ? 'dark' : 'pale', Math.min(1, (row(b0.start) + row(last.end)) / 2 / rows))}">`;
-      for (const b of p) {
-        const on = today && m >= b.start && m < b.end, past = today && b.end <= m, tall = b.end - b.start > 60;
-        html += `<button type="button" class="t${on ? ' on' : ''}${past ? ' past' : ''}${tall ? ' tall' : ''}" data-id="${b.id}" data-iso="${d.iso}" data-sub="${b.base || b.elective}" style="--n:${row(b.end) - row(b.start)}" aria-label="${esc(spoken(b, on, past))}">${tall ? draw(icon(b)) : ''}<b>${esc(nameOf(b))}</b><u>${esc(roomOf(b))}</u>${b.lab ? `<em>${esc(labOf(b))}</em>` : ''}</button>`;
-      }
-      html += '</div>';
+    for (const b of d.blocks) {
+      const on = today && m >= b.start && m < b.end, past = today && b.end <= m, tall = b.end - b.start > 60, a = row(b.start), z = row(b.end), is = [['lab', b.lab], ['ask', b.undecided], ['on', on], ['past', past], ['tall', tall]].map(([c, yes]) => (yes ? ' ' + c : '')).join('');
+      html += `<button type="button" class="t${is}" data-id="${b.id}" data-iso="${d.iso}" data-sub="${b.base || b.elective}" style="--a:${a};--b:${z};${lit(b.lab && !b.undecided ? 'dark' : 'pale', Math.min(1, (a + z) / 2 / rows))}" aria-label="${esc(spoken(b, on, past))}">${tall ? draw(icon(b)) : ''}<b>${esc(nameOf(b))}</b><u>${esc(roomOf(b))}</u>${b.lab ? `<em>${esc(labOf(b))}</em>` : ''}</button>`;
     }
     html += '</section>';
   }
-  const el = document.createElement('div'); el.className = `pane${live ? ' live' : ''}`; el.style.setProperty('--cols', n); el.innerHTML = html; el.monday = monday; el.cols = n; return el;
+  const el = document.createElement('div'); el.className = `pane${live ? ' live' : ''}${none ? ' none' : ''}${n > 5 ? ' six' : ''}`; el.rest = none; el.style.setProperty('--cols', n); el.innerHTML = html; el.monday = monday; el.cols = n; return el;
 }
 
 // ---------- words that fit ----------
@@ -85,7 +81,7 @@ export function fit(el, width, gap, rh) {
   const cw = (width - gap * (el.cols - 1)) / el.cols, words = [...el.querySelectorAll('.t b, .t u, .t em')], W = e => e.tagName === 'B' ? TYPE.name.wght : e.tagName === 'EM' ? TYPE.small.wght : e.closest('.lab') ? TYPE.lit.wght : TYPE.room.wght, room = cw * (1 - TILE.pad * 2);
   widths(new Set(words.map(e => `${W(e)}|${e.textContent}`)));
   for (const e of words) {
-    const em = known.get(`${W(e)}|${e.textContent}`), size = e.tagName === 'EM' ? Math.max(11, Math.min(cw * TILE.lab, rh * .25)) : Math.min(cw * TILE.name, rh * .36);
+    const em = known.get(`${W(e)}|${e.textContent}`), size = e.tagName === 'EM' ? Math.max(11.5, Math.min(cw * TILE.lab, rh * .25)) : Math.min(Math.max(15, cw * TILE.name), rh * .36); // six narrow days: narrower letters, not smaller ones
     const k = em.findIndex(x => x * size <= room), at = k < 0 ? WIDTHS.length - 1 : k, s = k < 0 ? room / em[at] : size;
     e.style.fontStretch = WIDTHS[at] + '%'; e.style.fontSize = s.toFixed(2) + 'px';
   }

@@ -39,48 +39,53 @@ def paper():
     return [mat('paper', L.IVORY, .82, bump=[('noise', 300, .10, .0012)], spec=.25), mat('paperlime', L.LIME2, .80, bump=[('noise', 300, .10, .0012)], spec=.25)]
 
 
-def bounce(objs):
-    """a white card to the right, out of shot, for the building alone: it opens up the long front"""
-    l = bpy.data.lights.new('card', 'SUN'); o = bpy.data.objects.new('card', l); bpy.context.scene.collection.objects.link(o)
+def card(objs, dir, strength, color=(1, .985, .96)):
+    """a white card out of shot that lights only these objects, like a reflector in a model shoot. It casts no shadow."""
     from mathutils import Vector
-    l.energy, l.color, l.angle = .62, (1, .985, .96), math.radians(70); o.rotation_euler = Vector((-.62, .72, -.18)).to_track_quat('-Z', 'Y').to_euler()
-    c = bpy.data.collections.new('carded'); [c.objects.link(x) for x in objs[:1]]; o.light_linking.receiver_collection = c
+    l = bpy.data.lights.new('card', 'SUN'); o = bpy.data.objects.new('card', l); bpy.context.scene.collection.objects.link(o)
+    l.energy, l.color, l.angle, l.use_shadow = strength, color, math.radians(70), True; o.rotation_euler = Vector(dir).to_track_quat('-Z', 'Y').to_euler()
+    c = bpy.data.collections.new('carded'); [c.objects.link(x) for x in objs]; o.light_linking.receiver_collection = c
+
+
+def glow(o, k):
+    """a little light of its own, so the sun stays the brightest colour in the picture"""
+    p = next(n for n in o.data.materials[0].node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); p.inputs['Emission Color'].default_value = p.inputs['Base Color'].default_value; p.inputs['Emission Strength'].default_value = k
 
 
 def morning(quick=False):
     K.sun(L.DAY); P = L.PLACES['morning']; x, hb = P['campus'][0], P['hb']
     fl = obj('floor', [(-14, -7, 0), (14, -7, 0), (14, 12, 0), (-14, 12, 0)], [(0, 1, 2, 3)], mat('page', '#ffffff', 1))
     bark = mat('bark', '#8d7560', .9, bump=[('noise', 120, .5, .004)], var=(30, .25))
-    c = [building.campus(concrete('#fffaf2', '#857b6e', '#b5ada2'), x - .16, hb, .46, .06, screen=SCREEN, second=3.20, tail=3.95)]
+    c = [building.campus(concrete('#fffaf2', '#857b6e', '#b5ada2'), x - .16, hb, .46, .06, screen=SCREEN, second=3.20, tail=3.70)]
     c += G.paper_tree('mbig', G.BIG, (x - .340, -.045, .008), .60, bark, per=20 if quick else 46) + G.paper_tree('msmall', G.SMALL, (x + .345, .02, .008), .33, bark, seed=8, per=16 if quick else 34)
-    c += G.paper_bush('mb1', (x - .44, -.03, .008), .21) + G.paper_bush('mb2', (x + .17, -.10, .008), .15, seed=11) + G.paper_bush('mb3', (x + .515, -.03, .008), .20, seed=12)
-    c += G.lawn((x + .055, .15, 0), .645, .33, n=6000 if quick else 30000)
-    stuck = plane.build(paper(), length=.082, span=.062, keel=.015, th=.0012, lift=.005, curl=.0015, name='stuck')
-    K.aim(stuck, (x - .340 + .178, -.095, .555), (.86, -.30, .30), (-.25, -.60, .75)); c.append(stuck)
+    c += G.paper_bush('mb1', (x - .44, -.03, .008), .21) + G.paper_bush('mb2', (x + .17, -.10, .008), .15, seed=11) + G.paper_bush('mb3', (x + .49, -.05, .008), .17, seed=12) + G.paper_bush('mb4', (x + .735, -.02, .008), .17, seed=14)
+    c += G.paper_tree('mthird', G.SMALL, (x + .690, .03, .008), .265, bark, seed=21, per=14 if quick else 30)
+    turf = G.lawn((x + .125, .15, 0), .715, .33, n=7000 if quick else 33000); c += turf
+    for o in turf: o.visible_diffuse = False            # its green would dirty the white walls
     sx, sz, r = P['sun']; k = 1 + .5 / L.D
-    bounce(c)
-    return [fl], dict(sun=G.felt_sun((sx * k, .52, L.H + (sz - L.H) * k), r * k, '#eaff3c', '#c3e312', fuzz=.3 if quick else 1), campus=c)
+    sun = G.felt_sun((sx * k, .52, L.H + (sz - L.H) * k), r * k, '#e9ff2a', None, fuzz=.3 if quick else 1)
+    card(c[:1], (.05, 1, -.16), .62, (1, .965, .91)); glow(sun[0], .10)
+    return [fl], dict(sun=sun, campus=c, **him('opening', paper))
 
 
 def terrace_wall():
     """troweled plaster wall and the ledge, its edge rubbed by years of sitting"""
     w = K.Boxes(); w.box((-9, L.WALL, -2), (9, 1.2, 6), idn, 0); a = w.build('wall', [mat('wall', '#f5e4d3', .95, bump=[('noise', 2.2, .10, .05), ('noise', 190, .30, .0024)], var=(3, .02))])
-    w = K.Boxes(); w.box((-9, 0, -4), (9, 1.2, 0), idn, .016); b = w.build('ledge', [mat('ledge', L.WALL_PAINT, .95, bump=[('noise', 52, .22, .008), ('noise', 210, .45, .0035)], var=(4, .03))])
+    w = K.Boxes(); w.box((-9, 0, -4), (9, 1.2, 0), idn, .016); b = w.build('ledge', [mat('ledge', L.WALL_PAINT, .95, bump=[('noise', 52, .18, .008), ('noise', 210, .30, .0035)], var=(4, .03))])
     return [a, b]
 
 
 def terrace(quick=False):
     K.sun(L.SUNSET); P = L.PLACES['terrace']; x, hb = P['campus'][0], P['hb']; rec = terrace_wall()
-    cream = '#f8ebda'; cast = mat('cast', cream, .88, bump=[('noise', 300, .25, .0016)])
+    cream = '#fbf0e3'; cast = mat('cast', '#fff1de', .88, bump=[('noise', 300, .25, .0016)])
     c = [building.campus(concrete(cream, '#a88a6e', cream, 'T'), x - .28, hb, .33, .20, screen=SCREEN)]
     c += G.plaster_tree('tbig', G.BIG, (-1.50, .24, 0), .80, cast) + G.plaster_tree('tsmall', G.SMALL, (.045, .24, 0), .50, cast, seed=8)
     c += G.plaster_bush('tb1', (-1.53, .20, 0), .47, cast) + G.plaster_bush('tb2', (-.22, .13, 0), .34, cast, seed=6) + G.plaster_bush('tb3', (.125, .17, 0), .12, cast, seed=7)
-    stuck = plane.build(paper(), length=.078, span=.060, keel=.014, th=.0012, lift=.005, curl=.0015, name='stuck')
-    K.aim(stuck, (-1.50 + .225, .115, .715), (.80, -.35, .42), (-.35, -.55, .75)); c.append(stuck)
-    sx, sz, r = P['sun']; k = 1 + .53 / L.D; s = G.felt_sun((sx * k, .549, L.H + (sz - L.H) * k), r * k, L.ORANGE, '#b9480f', fuzz=.3 if quick else 1)
+    sx, sz, r = P['sun']; k = 1 + .53 / L.D; s = G.felt_sun((sx * k, .549, L.H + (sz - L.H) * k), r * k, '#e7732a', None, fuzz=.3 if quick else 1)
     bd = [G.bird((bx * 1.055, .52, L.H + (bz - L.H) * 1.055), sp, t, f, cast) for (bx, bz, sp, t), f in zip(P['birds'], (.8, 1.05))]
     pl = plane.build(paper(), length=.30, span=.21, keel=.050, th=.0024, lift=.016, curl=.004, name='parked'); K.aim(pl, (P['plane'][0], P['plane'][1], .052), (-.86, -.50, -.10), (-.05, -.38, .9))
-    return rec, dict(sun=s, campus=c, birds=bd, props=[pl] + pack((P['pack'][0], P['pack'][1]), 14))
+    card(c[:1], (-.55, .80, -.15), .40, (1, .96, .90))
+    return rec, dict(sun=s, campus=c, birds=bd, props=[pl] + pack((P['pack'][0], P['pack'][1]), 16), **him(os.environ.get('POSE', 'kick')))
 
 
 # ---------------------------------------------------------------- what the sculptor made
@@ -98,6 +103,15 @@ def bring(path, want=None):
     for o in out:
         if o.name not in bpy.context.scene.collection.objects: bpy.context.scene.collection.objects.link(o)
     bpy.context.view_layer.update(); return out
+
+
+def him(pose, paper=None):
+    """Bruno, only when asked for (BRUNO=1, or BRUNO=path to a model)"""
+    b = os.environ.get('BRUNO')
+    if not b: return {}
+    import stills
+    f = b if b.endswith('.blend') else newest('-hero') or newest()
+    return dict(bruno=stills.bruno(pose, f, sit=0 if paper else .9) + ([stills.craft(pose, paper())] if paper else []))
 
 
 def pack(at, turn, size=1.0):
@@ -132,16 +146,24 @@ def shoot(kind, name, objs, rec, groups, box, ppu, spp, tag=''):
     for o in rec: o.is_holdout = True
     K.render(w + 'thing.exr', box, ppu, spp)
     for o in rec: o.is_holdout = False
-    note(kind, name, box, ppu); behind = [o for n in ONTO.get(name, ()) for o in groups.get(n, [])]; K.hide(behind, False); q = ppu if name != 'sun' else ppu / 2
+    if not tag: note(kind, name, box, ppu)
+    behind = [o for n in ONTO.get(name, ()) for o in groups.get(n, [])]; K.hide(behind, False); q = ppu / 2
     K.see(objs, False); K.render(w + 'dark.exr', box, q, spp); K.hide(objs); K.render(w + 'bare.exr', box, q, max(32, spp // 2)); K.see(objs, True)
 
 
+# each layer has its own window and sharpness: only what is there gets computed
+FINAL = dict(morning=dict(sun=((-.32, -.02, .78, .86), 800), campus=((-.62, -.16, 1.62, .74), 520), bruno=((.10, -.30, 2.45, 1.42), 520)),
+             terrace=dict(sun=((-1.36, -.03, .02, .90), 460), campus=((-2.05, -.22, 1.05, .98), 460), birds=((-.48, .46, .22, .88), 460), props=((.15, -.30, 1.60, .62), 460), bruno=((.60, -.60, 2.60, 1.20), 520)))
+
+
 def main(kind, what, ppu=300, spp=32, box=None, tag=''):
-    K.reset(); ppu, spp = float(ppu), int(spp); rec, groups = globals()[kind](quick=ppu < 260); w = '%s/work/%s%s-%s.exr' % (L.SCRATCH, kind, tag, what); os.makedirs(L.SCRATCH + '/work', exist_ok=True)
+    K.reset(); final, ppu, spp = ppu == 'final', 999. if ppu == 'final' else float(ppu), int(spp)
+    if 'bruno' in what: os.environ.setdefault('BRUNO', '1')
+    rec, groups = globals()[kind](quick=ppu < 260); w = '%s/work/%s%s-%s.exr' % (L.SCRATCH, kind, tag, what); os.makedirs(L.SCRATCH + '/work', exist_ok=True)
     box = tuple(float(v) for v in box.split(',')) if box and box != '-' else L.MORNING if kind == 'morning' else (-2.0, -.44, 2.0, 1.0)
     if what == 'plate': K.render(w, box, ppu, spp); return
     if what == 'wall': K.hide([o for g in groups.values() for o in g]); K.render(w, box, ppu, spp); return
-    for n in groups if what == 'all' else what.split('+'): shoot(kind, n, groups[n], rec, groups, box, ppu, spp, tag)
+    for n in groups if what == 'all' else what.split('+'): shoot(kind, n, groups[n], rec, groups, *(FINAL[kind][n] if final else (box, ppu)), spp, tag)
 
 
 if __name__ == '__main__': main(*sys.argv[1:])

@@ -100,3 +100,12 @@ def resample(q, n, closed=True):
     L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))])
     t = np.linspace(0, L[-1], n, endpoint=not closed)
     return np.stack([np.interp(t, L, q[:, k]) for k in range(q.shape[1])], -1)
+
+def weld(p, tol=1e-5):
+    """Join points that sit on top of each other, so the light runs smoothly across a seam. Call it last: the tags go."""
+    _, first, inv = np.unique(np.round(p.V/tol).astype(np.int64), axis=0, return_index=True, return_inverse=True); inv = inv.reshape(-1); new = []
+    M = []
+    for f, m in zip(p.F, p.M):
+        g = [int(inv[i]) for i in f]; g = [g[i] for i in range(len(g)) if g[i] != g[i-1]]
+        if len(set(g)) >= 3: new.append(tuple(g)); M.append(m)
+    p.F, p.M = new, M; p.V = p.V[first]; p.C = p.C[first]; p.S = {k: S[first] for k, S in p.S.items()}; p.tags = {}

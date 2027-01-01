@@ -37,7 +37,7 @@ def shoulder_pull(V, W, amt=.55):
         for b in ('hips', 'spine', 'chest'): W[b] = W[b]*(1 - w)
         W['upperArm'+k] = W.get('upperArm'+k, 0) + w
     return W
-def leg_w(V, side, z0=(.275, .205), kn=(.192, .140), an=(.150, .088)):
+def leg_w(V, side, z0=(.268, .222), kn=(.192, .140), an=(.182, .134)):
     z = V[:, 2]; t = sstep(*z0, z); k = sstep(*kn, z); f = sstep(*an, z)
     return {'hips': 1-t, 'thigh'+side: t*(1-k), 'shin'+side: t*k*(1-f), 'foot'+side: t*k*f}
 
@@ -56,9 +56,10 @@ def weights(p):
         W = shoulder_pull(V, torso(V)); 
         for s, k in ((1, 'L'), (-1, 'R')):
             a, b = p.tags['sleeve'+k]; X = V[a:b]*A([s, 1, 1]); d = unit(limbs.EL - limbs.SH); t = (X - limbs.SH) @ d
-            w = lerp(.30, 1, sstep(-.020, .045, t))
+            w = sstep(-.052, .040, t)
             for q in W: W[q][a:b] = 0
-            W['chest'][a:b] = 1 - w; W['upperArm'+k][a:b] = w
+            f = .85*spline([(-.1, 0), (.0682, 0), (.0924, .16), (.1089, .48), (.1240, .80), (.16, 1)], t)[:, 0]      # the cuff goes along with the elbow, as the arm in it does
+            W['chest'][a:b] = 1 - w; W['upperArm'+k][a:b] = w*(1 - f); W.setdefault('forearm'+k, np.zeros(len(V)))[a:b] = w*f
         return norm(W)
     if n == 'shorts':
         W = {b: np.zeros(len(V)) for b in ('hips', 'thighL', 'thighR')}; z = V[:, 2]
@@ -82,19 +83,44 @@ def weights(p):
         W = {k: w*(1-q) for k, w in W.items()}; W['pack'] = q; return norm(W)
     raise KeyError(n)
 
-def add_sit(P):
-    """The `sit` morph. The seated shape is designed in place, then taken back through the bones, so it lands exactly when the thighs are up."""
+def sides(p, name):
+    """The same shape for one leg at a time."""
+    S = p.S.pop(name)
+    for s, k in ((1, 'L'), (-1, 'R')): p.S[name+k] = np.where(p.V[:, :1]*s > 0, S, p.V)
+def carried(p, turns):
+    """What the bones do to each point: its matrix and its move."""
+    M = np.zeros((len(p.V), 3, 3)); t = np.zeros((len(p.V), 3))
+    for b, w in weights(p).items():
+        r, o = turns.get(b, (np.eye(3), np.zeros(3))); M += w[:, None, None]*r; t += w[:, None]*o
+    return M, t
+def back(M, t, T): return np.linalg.solve(M, (T - t)[..., None])[..., 0]
+def add_shapes(P):
+    """Shapes that follow the thighs: sit, wide, deep. Each is designed where it will be seen, then taken back through the bones, so it lands exactly when the thigh is there."""
     import poses; by = {p.name: p for p in P}
-    if 'tee' in by: by['tee'].S['sit'] = cloth.tee_sit(by['tee'].V)
-    if 'shorts' in by:
-        p = by['shorts']; q = poses.sit(); W = weights(p); T = cloth.shorts_sit(p); M = np.zeros((len(p.V), 3, 3)); t = np.zeros((len(p.V), 3))
-        for b, w in W.items():
-            r = np.eye(3) if b == 'hips' else q.r[b]; h = A(SK[b][1]); M += w[:, None, None]*r; t += w[:, None]*(h - r @ h)
-        p.S['sit'] = np.linalg.solve(M, (T - t)[..., None])[..., 0]
+    if 'tee' in by: p = by['tee']; p.S['sit'] = cloth.tee_sit(p.V); p.S['deep'] = cloth.tee_deep(p.V); sides(p, 'deep')
+    for name in poses.ANCHOR:
+        q = poses.ANCHOR[name](); hr, hp = q.fk('hips'); hp = hp - hr @ A(SK['hips'][1]); G = {}
+        for b in SK:
+            r, h = q.fk(b); r, h = hr.T @ r, hr.T @ (h - hp); G[b] = (r, h - r @ A(SK[b][1]))      # all seen from the hips
+        if 'shorts' in by:
+            p = by['shorts']; T = cloth.shorts_to(p, name, {k: (poses.hang(k), G['thigh'+k][0] @ poses.hang(k)) for k in 'LR'}); H = {};
+            for k in 'LR': h = A(SK['thigh'+k][1]); u = poses.hang(k); r = G['thigh'+k][0] @ (np.eye(3) + .2*np.outer(u, u)); H['thigh'+k] = (r, h - r @ h)      # thighs are usually stretched a little
+            p.S[name] = back(*carried(p, H), T); sides(p, name)
+        if 'legs' in by:
+            # a full round knee: the shin comes up, turns over and runs back into the trouser leg
+            p = by['legs']; M, t = carried(p, G); N = np.einsum('kij,kj->ki', M, p.V) + t; z0, z1, z2, turn = .146, .196, .234, .020; T = N.copy()
+            for k, s in (('L', 1), ('R', -1)):
+                a, b = p.tags['leg'+k]; V = p.V[a:b]; r, o = G['shin'+k]; z = V[:, 2]; c = A(SK['shin'+k][1]); cl = cloth.leg_path(z)*A([s, 1, 1]); J = lambda n_: G[n_][0] @ A(SK[n_][1]) + G[n_][1]
+                to = unit(r.T @ (J('thigh'+k) - J('shin'+k))); up = A([0, 0, 1.]); e = unit(to - up*to[2]); side = np.cross(e, up); full = np.arccos(np.clip(to[2], -1, 1)); how = sstep(25, 70, np.degrees(full))
+                d = V[:, :2] - cl[:, :2]; rr = np.linalg.norm(d, axis=1); d = d/np.maximum(rr, 1e-6)[:, None]; d = np.hstack([d, 0*d[:, :1]])
+                ph = (full*np.clip((z - z0)/(z1 - z0), 0, 1))[:, None]; bk = np.clip((z - z1)/(z2 - z1), 0, 1); R_ = np.sqrt(np.clip(1 - bk**3, 0, 1)); tip = np.cos(ph)*e - np.sin(ph)*up
+                hx = .0565*R_; hv = lerp(.0550, .0490, np.clip(ph[:, 0]/(np.pi/2), 0, 1))*R_; cen = np.stack([np.full(len(z), c[0]), np.full(len(z), c[1] + .004), np.minimum(z, .139)], -1) + turn*((1 - np.cos(ph))*e + np.sin(ph)*up) + (.052*bk)[:, None]*to
+                X = cen + (d@side*hx)[:, None]*side + (d@e*hv)[:, None]*tip; T[a:b] = lerp(N[a:b], X @ r.T + o, (how*sstep(.138, .158, z))[:, None])
+            p.S[name] = back(M, t, T); sides(p, name)
 
 # ------------------------------------------------------------------ materials (sRGB, roughness, extras)
 # name: colour, roughness, specular, sheen, metal, fabric
-MAT = dict(ivory=('#f1e7da', .58, .30, .10, 0, 'flock'), hood=('#383431', .80, .22, .25, 0, 'fleece'), tee=('#c3d90c', .88, .15, .12, 0, 'jersey'), shorts=('#2a2826', .90, .14, .10, 0, 'twill'),
+MAT = dict(ivory=('#f1e7da', .58, .30, .10, 0, 'flock'), hood=('#322e2b', .82, .20, .16, 0, 'fleece'), tee=('#c3d90c', .88, .15, .12, 0, 'jersey'), shorts=('#2a2826', .90, .14, .10, 0, 'twill'),
            shoe=('#eeeae5', .55, .32, 0, 0, 'leather'), sole=('#eae5df', .62, .30, 0, 0, None), sock=('#ece8e3', .92, .15, .2, 0, 'rib'), lime=('#d2e208', .45, .35, 0, 0, None), gloss=('#0b0a0a', .14, .50, 0, 0, None),
            glint=('#ffffff', .30, .50, 0, 0, None), pack=('#2c2a28', .92, .14, .10, 0, 'canvas'), buckle=('#1b1a1a', .42, .40, 0, 0, None), metal=('#c9c9ca', .28, .50, 0, 1, None))
 def lin(h):
