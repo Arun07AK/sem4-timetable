@@ -23,6 +23,7 @@ export function face(font) {
       globalThis.audit?.(f, g, String(s), x - (o.align === 'right' ? w : o.align === 'center' ? w / 2 : 0), y, size, o); return w;
     },
     // For words you draw with path() (relief, clipping, gradients): tell the checks they are there.
+    // Letters you drew or stretched yourself: give their real box too, { box: [left, top, right, bottom] }, in the coordinates you draw in.
     note(g, s, x, y, size, o = {}) { const w = f.width(s, size, o.track); globalThis.audit?.(f, g, String(s), x - (o.align === 'right' ? w : o.align === 'center' ? w / 2 : 0), y, size, o); },
     // Breaks at spaces into at most max lines no wider than w, as even as possible. Returns null when it does not fit.
     wrap(s, w, size, max = 2, track = 0) {
