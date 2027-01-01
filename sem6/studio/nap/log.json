@@ -1,0 +1,859 @@
+{
+ "decisions": [
+  {
+   "title": "The room is the biggest thing",
+   "level": "macro",
+   "problem": "In the study Nap grew from, the minutes left were larger than the room. Someone walking across campus needs the room first.",
+   "options": [
+    {
+     "name": "Minutes bigger, as in the study",
+     "note": "the eye lands on 35 and has to look for where",
+     "img": "head-study.webp"
+    },
+    {
+     "name": "Room and minutes the same size",
+     "note": "two heads on one line, and neither speaks first",
+     "img": "head-equal.webp"
+    },
+    {
+     "name": "Room bigger, minutes right under it",
+     "note": "right order, but the two crowd each other and the field loses its height",
+     "img": "head-below.webp"
+    }
+   ],
+   "choice": "The room stands across the top, its letters 132 px high on a 390×844 phone. The minutes stand on the ground beside the grass that counts them, 108 px high.",
+   "why": "Where to go is read from the top, how long is read from the field. Each number sits next to the thing it is about.",
+   "tradeoff": "The two numbers are at opposite ends of the screen, so reading both takes one eye movement more than side by side.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Should the room clearly win, or should the room and the minutes be the same size?"
+  },
+  {
+   "title": "Later is further away",
+   "level": "macro",
+   "problem": "The list of equal rows under the field was the one ordinary part of the study.",
+   "options": [
+    {
+     "name": "Rows of equal height",
+     "note": "tidy, and it could be any timetable",
+     "img": "rest-equal.webp"
+    },
+    {
+     "name": "All the rest on one line of time",
+     "note": "the free time is true to size, but the rooms float with no subject beside them, and it starts to look like a chart",
+     "img": "rest-line.webp"
+    }
+   ],
+   "choice": "Now is the front row at the bottom. Each later class is one row further back, smaller and paler, up to tomorrow at the horizon.",
+   "why": "The rest of the day is the same field seen further off, not a list beside it. A class getting closer is literally getting closer.",
+   "tradeoff": "The day reads from the bottom up. That is unusual for a timetable and takes a day to get used to.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Does the day read naturally to you with later classes higher up, or would you rather have time run down the page?"
+  },
+  {
+   "title": "Monday is in front too",
+   "level": "macro",
+   "problem": "If time goes into the distance on the main screen, the week has to agree.",
+   "options": [
+    {
+     "name": "Monday on top",
+     "note": "what a calendar does, but then the week runs the other way from the day",
+     "img": "week-top.webp"
+    },
+    {
+     "name": "Classes packed left",
+     "note": "easy to count, but it throws away when they are",
+     "img": "week-packed.webp"
+    }
+   ],
+   "choice": "Monday at the bottom and nearest, Friday at the top and furthest. Empty days take about half the ground of a full one.",
+   "why": "Walking from the day to the week keeps every class where it was, and nothing turns over on the way.",
+   "tradeoff": "Anyone who expects Monday on top will look twice the first time.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "In the week, should Monday be at the bottom in front, or on top as in a calendar?"
+  },
+  {
+   "title": "One field, never another page",
+   "level": "macro",
+   "problem": "Week, semester, attendance and one course are usually four pages.",
+   "options": [
+    {
+     "name": "How it looks halfway",
+     "note": "the same blades on their way from today to the week",
+     "img": "walk-week.webp"
+    }
+   ],
+   "choice": "Every view is a different set of places for the same blades. The ones that belong to a class walk to where that class stands in the next view.",
+   "why": "Nobody has to be told where the week is. It is further back.",
+   "tradeoff": "For a moment the new labels stand in front of grass that is still moving.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Free hours are low grass",
+   "level": "micro",
+   "problem": "In the first week view each class was a block of grass with nothing between. It looked like a bar chart.",
+   "options": [
+    {
+     "name": "Nothing between classes",
+     "note": "bars on a dark page",
+     "img": "week-now.webp"
+    },
+    {
+     "name": "Low grass everywhere, in front of the labels too",
+     "note": "a field at last, but the grass ran through the day names",
+     "img": "week-meadow.webp"
+    }
+   ],
+   "choice": "Low grass from 8:00 to the edge of the screen, about a quarter of the height of a class, and none where the day names stand.",
+   "why": "A day is one strip of ground with taller and lower places, and the free hours can be seen as well as the classes.",
+   "tradeoff": "A little more on the screen than before.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The first thing you see before the semester",
+   "level": "macro",
+   "problem": "Today is 1 January, so this is the state AK meets first. It must already show the semester.",
+   "options": [
+    {
+     "name": "Every class in its own clump",
+     "note": "350 classes in a table. Honest, and a chart",
+     "img": "far-table.webp"
+    },
+    {
+     "name": "The same in perspective",
+     "note": "still a chart, now leaning",
+     "img": "far-perspective.webp"
+    },
+    {
+     "name": "Full width, one row for each week or two",
+     "note": "a field",
+     "img": "far-sparse.webp"
+    }
+   ],
+   "choice": "Rows over the full width, green in front and ripe gold at the far end, the number of days standing in the front row.",
+   "why": "It says the room, the day and the time of the first class, and shows the whole semester without asking anyone to read it.",
+   "tradeoff": "You can't pick out a single class here. The semester view and the week do that.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The evening says something",
+   "level": "micro",
+   "problem": "After the last class the study wrote 9:40 am as a label.",
+   "options": [
+    {
+     "name": "The number alone with a little grass",
+     "note": "the time stood in front of its own ground",
+     "img": "eve-1.webp"
+    },
+    {
+     "name": "Class standing at the far end",
+     "note": "the night is the low grass, the first class is the tall grass at its end",
+     "img": "eve-3.webp"
+    }
+   ],
+   "choice": "9:40 stands on the ground. Between it and tomorrow's first class is the night as low grass, which lies down as the hours pass.",
+   "why": "How long the evening still is can be seen, and the first class is already standing there.",
+   "tradeoff": "The night's grass is pressed together to fit. It does not have the scale of the class beside it.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Four slow lights instead of one green",
+   "level": "micro",
+   "problem": "It was the same green at 7 in the morning and 11 at night.",
+   "options": [
+    {
+     "name": "Morning",
+     "note": "cooler",
+     "img": "final-morning.webp"
+    },
+    {
+     "name": "Evening",
+     "note": "darker, blades paler",
+     "img": "final-done.webp"
+    },
+    {
+     "name": "Six in the evening",
+     "note": "a little warmer",
+     "img": "final-before.webp"
+    }
+   ],
+   "choice": "Ground #15302c at night, #20433f at 7:10, #274a3a from 11:00 to 15:30, #2b4333 at 18:00, and night again from 20:00. Smooth in between.",
+   "why": "It looks like the hour it is, and nobody will see it change.",
+   "tradeoff": "On two phones side by side at different hours it looks like two slightly different apps.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "Green becomes gold",
+   "level": "micro",
+   "problem": "The semester needed a direction that is not a progress bar.",
+   "options": [
+    {
+     "name": "The semester in January",
+     "note": "gold only at the far end",
+     "img": "final-term.webp"
+    },
+    {
+     "name": "After the last class",
+     "note": "everything gold and lying down",
+     "img": "final-over.webp"
+    }
+   ],
+   "choice": "Blades go from green to gold by the date of the class, never by how much is done.",
+   "why": "In April the field is a different colour from January, and nobody had to add a percentage.",
+   "tradeoff": "Someone who opens it once will not know what the gold means.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "Two taps to your own timetable",
+   "level": "macro",
+   "problem": "The first visit must already be this field, without a form.",
+   "options": [
+    {
+     "name": "First visit",
+     "note": "Semester 6, the question, and three plots",
+     "img": "final-first.webp"
+    }
+   ],
+   "choice": "3Q1, 3Q2, 3Q3 stand in the grass. A tap opens the plot into its five sections, a second tap plants yours. Electives wait for their own slot.",
+   "why": "Two taps and no form. The name of the semester comes from the data.",
+   "tradeoff": "On the first screen nobody is told that electives are asked for later.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "An elective is asked for where it happens",
+   "level": "micro",
+   "problem": "Electives can be unknown for weeks.",
+   "options": [
+    {
+     "name": "Not chosen yet",
+     "note": "the slot itself says so",
+     "img": "final-undecided.webp"
+    },
+    {
+     "name": "Choosing",
+     "note": "every course with its room and teacher",
+     "img": "final-pick.webp"
+    }
+   ],
+   "choice": "The slot says the room depends on your choice, with Choose it under it. The list answers 'Which is yours?' with room, course and teacher, and Not sure yet.",
+   "why": "The question comes when the answer matters, next to the hour it is about.",
+   "tradeoff": "Until then that slot can't show a room.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Lists of names are all the same size",
+   "level": "macro",
+   "problem": "Attendance and choosing an elective are not about time, so distance would be a lie there.",
+   "options": [
+    {
+     "name": "Attendance",
+     "note": "courses from top to bottom, equal",
+     "img": "final-attendance.webp"
+    }
+   ],
+   "choice": "Lists that are not about time run from top to bottom at one size. Only time makes things smaller.",
+   "why": "It gives the distance one meaning, and keeps it.",
+   "tradeoff": "Two reading directions in one product.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Attendance is the course's own field",
+   "level": "micro",
+   "problem": "Attendance pages like percentages and rings.",
+   "options": [
+    {
+     "name": "First version, all hours on one line by date",
+     "note": "the gaps between teaching weeks looked like a bar chart",
+     "img": "old-attendance.webp"
+    },
+    {
+     "name": "One course, first version",
+     "note": "one thin row and a hole in the middle",
+     "img": "old-course.webp"
+    }
+   ],
+   "choice": "Each course is one unbroken row in the list. Opened, it stands in rows by month with the words 'more hours you can miss'. A missed hour leaves a gap.",
+   "why": "The number of hours you can still miss is the useful one, so it is the big one. The percentage is small beside it.",
+   "tradeoff": "You have to tell it what you missed. It does not know.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Words fall and stand up like the blades",
+   "level": "micro",
+   "problem": "Changing big words usually fade.",
+   "options": [
+    {
+     "name": "Halfway",
+     "note": "L104 lying down, 11–15 getting up",
+     "img": "walk-week.webp"
+    }
+   ],
+   "choice": "A word falls to the right in 200 to 260 ms, and the next one gets up with a spring. Only the figures that change fall.",
+   "why": "Letters and grass obey the same rule, so a change of minute and a change of page feel like one thing.",
+   "tradeoff": "For a moment there is no word to read.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The opening is one gust",
+   "level": "macro",
+   "problem": "The first second has to carry the idea and still answer at once.",
+   "options": [
+    {
+     "name": "First strip",
+     "note": "letters sprang up before the grass, and some of them from outside the screen",
+     "img": "open-first.webp"
+    },
+    {
+     "name": "Now",
+     "note": "letters and grass get up with the same wind",
+     "img": "open-now.webp"
+    }
+   ],
+   "choice": "Everything lies flat and gets up once. In the film the room can be read at about 165 ms on a first visit, and in the first picture on a return. All is still at 1844 ms, or 719 ms on a return.",
+   "why": "You read the room while the far rows are still getting up.",
+   "tradeoff": "1.8 seconds of moving grass is long. It never blocks anything: a tap in the first tenth of a second already went straight to the week.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "On a laptop the rest of the day moves to the right",
+   "level": "macro",
+   "problem": "A phone screen made wide left the words in a corner and the number in the way.",
+   "options": [
+    {
+     "name": "First version",
+     "note": "the 35 ran into the row above it",
+     "img": "old-desktop.webp"
+    },
+    {
+     "name": "Now",
+     "note": "words on the left, the day on the right, one ground under both",
+     "img": "new-desktop.webp"
+    }
+   ],
+   "choice": "Words in the left part, later classes from 41 percent of the width, and the front row across everything. Keys: arrows, W, S, A, T, P.",
+   "why": "The front row is as wide as the screen, so a minute has room to be seen.",
+   "tradeoff": "The upper left stays empty. That is on purpose, and some will call it unfinished.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "When space runs out, the breaks go first",
+   "level": "micro",
+   "problem": "A full day with its breaks doesn't fit in rows at 320×568, and neither did one course.",
+   "options": [
+    {
+     "name": "One course on the small phone, before",
+     "note": "two lines ran into each other",
+     "img": "old-tiny.webp"
+    },
+    {
+     "name": "The same now",
+     "note": "fewer words, no line touching another",
+     "img": "new-tiny.webp"
+    }
+   ],
+   "choice": "Breaks lose their own row first, then long names become short ones, and only then does the type get smaller.",
+   "why": "A room is never the thing that gives way.",
+   "tradeoff": "On the smallest phone a crowded day has rows 25 to 39 px high, under the 44 px a finger should have. The week bar and the arrow keys are the way around it.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Rooms with odd names",
+   "level": "micro",
+   "problem": "The sample has codes like LT401. The real timetable may say K201, B-107, CSED Lab 3 or Seminar Hall, or nothing.",
+   "options": [
+    {
+     "name": "The shared picture",
+     "note": "codes share one size, only long names break into two lines",
+     "img": "final-picture.webp"
+    }
+   ],
+   "choice": "Long names shrink alone or break into two lines. A class without a room says 'Room not announced', or 'no room yet' where space is short.",
+   "why": "Nobody goes to the wrong place because a name was cut.",
+   "tradeoff": "A very long name in the shared picture becomes small.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Days off are told in words",
+   "level": "micro",
+   "problem": "A day without grass could be a mistake.",
+   "options": [
+    {
+     "name": "The week of Republic Day",
+     "note": "two days off by name, and a Saturday that runs Monday's classes",
+     "img": "week-republic.webp"
+    },
+    {
+     "name": "That Saturday itself",
+     "note": "the line under the room says it",
+     "img": "final-swap.webp"
+    },
+    {
+     "name": "During the tests",
+     "note": "the days until classes start again",
+     "img": "final-tests.webp"
+    }
+   ],
+   "choice": "Every day off has its name in place of grass, and a working Saturday says whose classes it runs.",
+   "why": "Silence is never the way to say there is no class.",
+   "tradeoff": "In the three test weeks the view is a plain list of the same words.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Sample classes, and a sheet for it",
+   "level": "micro",
+   "problem": "The sample has to be honest without shouting.",
+   "options": [
+    {
+     "name": "First sheet",
+     "note": "a pale card on the field, the only box in the product",
+     "img": "old-note.webp"
+    },
+    {
+     "name": "Now",
+     "note": "the same ground, the same type",
+     "img": "final-note.webp"
+    }
+   ],
+   "choice": "'Sample classes' stands at the top right of every view and in the shared picture. A tap explains it and lists the moments to try. It goes away when the sample does.",
+   "why": "You can't read a sample room on the phone without seeing that it is one.",
+   "tradeoff": "It takes the corner where people look for settings.",
+   "basis": "seen on screen",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "rest",
+   "title": "Ten ways for the rest of the day to stand",
+   "question": "Does the rest of the day have to be a list of equal rows, or can time decide more of it?",
+   "variants": [
+    {
+     "name": "Equal rows",
+     "img": "rest-equal.webp",
+     "verdict": "The study as it was. Clear, and like any timetable.",
+     "chosen": false
+    },
+    {
+     "name": "Each row grows as its time comes",
+     "img": "rest-grow.webp",
+     "verdict": "A good thought, but it needs more height than there is. The last class ran into the week bar.",
+     "chosen": false
+    },
+    {
+     "name": "No grass, only words apart by time",
+     "img": "rest-words.webp",
+     "verdict": "Calm and empty. The field stops under the first class.",
+     "chosen": false
+    },
+    {
+     "name": "Later is further away",
+     "img": "rest-away.webp",
+     "verdict": "The only one where the rest of the day belongs to the field. The labels got smaller too, which had to be undone.",
+     "chosen": true
+    },
+    {
+     "name": "One meadow with clearings",
+     "img": "rest-meadow.webp",
+     "verdict": "Nice as a texture, and the names can't be read in it.",
+     "chosen": false
+    },
+    {
+     "name": "All on one line",
+     "img": "rest-line.webp",
+     "verdict": "Free time is true to size. The subjects have no place, and it reads as a chart.",
+     "chosen": false
+    },
+    {
+     "name": "Furrows on a hill",
+     "img": "rest-hill.webp",
+     "verdict": "The slope says nothing, and the words had to stay level anyway.",
+     "chosen": false
+    },
+    {
+     "name": "The plough turns at the edge",
+     "img": "rest-plough.webp",
+     "verdict": "Charming at the ends, but every second row would have to be read backwards.",
+     "chosen": false
+    },
+    {
+     "name": "Rooms stand in the grass",
+     "img": "rest-rooms.webp",
+     "verdict": "The rooms can be found quickly, and they compete with the big one. Went into the next experiment all the same.",
+     "chosen": false
+    },
+    {
+     "name": "Where it is in the day",
+     "img": "rest-shift.webp",
+     "verdict": "Steps from left to right. A plan for a project, not a field.",
+     "chosen": false
+    }
+   ],
+   "finding": "Time became depth. That one rule later decided the week, the semester and the state before the semester."
+  },
+  {
+   "id": "head",
+   "title": "The room and the minutes",
+   "question": "Which comes first, and can the two be equal?",
+   "variants": [
+    {
+     "name": "Minutes bigger",
+     "img": "head-study.webp",
+     "verdict": "The study. 35 wins, and the room is a caption.",
+     "chosen": false
+    },
+    {
+     "name": "Truly equal",
+     "img": "head-equal.webp",
+     "verdict": "Balanced and undecided.",
+     "chosen": false
+    },
+    {
+     "name": "Room across, minutes right below",
+     "img": "head-below.webp",
+     "verdict": "The order is right. The number hangs in the air.",
+     "chosen": false
+    },
+    {
+     "name": "Room across, minutes in the field",
+     "img": "head-field.webp",
+     "verdict": "Each number beside what it is about.",
+     "chosen": true
+    },
+    {
+     "name": "Room in its own field",
+     "img": "head-grass.webp",
+     "verdict": "Strong picture. The wave runs through the 4.",
+     "chosen": false
+    },
+    {
+     "name": "Room over tall grass",
+     "img": "head-over.webp",
+     "verdict": "The same idea with more drama. The grass reaches the heading and the minutes get loud again.",
+     "chosen": false
+    },
+    {
+     "name": "Room mown into a lawn",
+     "img": "head-mown.webp",
+     "verdict": "The most surprising of all, and the hardest to read.",
+     "chosen": false
+    },
+    {
+     "name": "Minutes at the foot of the wave",
+     "img": "head-foot.webp",
+     "verdict": "The number would walk along with the minutes and be somewhere else each time.",
+     "chosen": false
+    }
+   ],
+   "finding": "The room wins. 'Where' belongs in the sky, 'how long' on the ground."
+  },
+  {
+   "id": "far",
+   "title": "Seven first screens before the semester",
+   "question": "How do 350 classes become a field and not a table?",
+   "variants": [
+    {
+     "name": "Blocks in perspective",
+     "img": "far-blocks.webp",
+     "verdict": "Every class has its place. It is a chart with a vanishing point.",
+     "chosen": false
+    },
+    {
+     "name": "A plain table of weeks",
+     "img": "far-table.webp",
+     "verdict": "The clearest proof of what this must not be.",
+     "chosen": false
+    },
+    {
+     "name": "Blocks with open ground in front",
+     "img": "far-perspective.webp",
+     "verdict": "Better rhythm, still blocks.",
+     "chosen": false
+    },
+    {
+     "name": "Full width, thin",
+     "img": "far-sparse.webp",
+     "verdict": "The first one that is a field.",
+     "chosen": false
+    },
+    {
+     "name": "Full width, dense",
+     "img": "far-full.webp",
+     "verdict": "Rich, and so busy that the number has no peace.",
+     "chosen": false
+    },
+    {
+     "name": "Curved rows",
+     "img": "far-arc.webp",
+     "verdict": "The curve is decoration.",
+     "chosen": false
+    },
+    {
+     "name": "Open front row",
+     "img": "far-open.webp",
+     "verdict": "Ground in front of the first class, so the days can stand in it.",
+     "chosen": true
+    }
+   ],
+   "finding": "Giving up the exact place of each class made it a field. In the built version the number stands in the front row itself."
+  },
+  {
+   "id": "evening",
+   "title": "What the evening says",
+   "question": "9:40 was a label. Can the field say it?",
+   "variants": [
+    {
+     "name": "Night as low grass",
+     "img": "eve-1.webp",
+     "verdict": "The number stands in front of the grass and covers what it means.",
+     "chosen": false
+    },
+    {
+     "name": "Class at the far end, tall",
+     "img": "eve-2.webp",
+     "verdict": "The class is there, but the number touches the night.",
+     "chosen": false
+    },
+    {
+     "name": "Night and class, number smaller",
+     "img": "eve-3.webp",
+     "verdict": "Both can be seen, and the number has its own ground.",
+     "chosen": true
+    },
+    {
+     "name": "The same with dense grass",
+     "img": "eve-4.webp",
+     "verdict": "The class gets so fine that it disappears.",
+     "chosen": false
+    }
+   ],
+   "finding": "The same picture now serves every wait: early morning, free hours, weekends, holidays."
+  },
+  {
+   "id": "way",
+   "title": "Which way time goes",
+   "question": "If later is further away, where does now belong?",
+   "variants": [
+    {
+     "name": "Room at the bottom, in the grass",
+     "img": "time-a.webp",
+     "verdict": "Everything about now in one place, and the top of the screen is empty.",
+     "chosen": false
+    },
+    {
+     "name": "Room and minutes at the bottom",
+     "img": "time-b.webp",
+     "verdict": "Near the thumb, and it crowds the field.",
+     "chosen": false
+    },
+    {
+     "name": "Room on top, now in front",
+     "img": "time-c.webp",
+     "verdict": "The answer where you look first, and the field undisturbed.",
+     "chosen": true
+    },
+    {
+     "name": "Time runs down",
+     "img": "time-d.webp",
+     "verdict": "What everyone knows. The field becomes the lid of a list.",
+     "chosen": false
+    }
+   ],
+   "finding": "Now stays at the bottom in front, and the room stays on top."
+  },
+  {
+   "id": "week",
+   "title": "The week, four ways",
+   "question": "How does a week stand without becoming a bar chart?",
+   "variants": [
+    {
+     "name": "Monday in front",
+     "img": "week-now.webp",
+     "verdict": "Agrees with the day. The gaps make bars out of classes.",
+     "chosen": true
+    },
+    {
+     "name": "Monday on top",
+     "img": "week-top.webp",
+     "verdict": "Familiar, but it turns the day upside down.",
+     "chosen": false
+    },
+    {
+     "name": "Packed to the left",
+     "img": "week-packed.webp",
+     "verdict": "Loses the one thing a week is for, when.",
+     "chosen": false
+    },
+    {
+     "name": "Low grass in the free hours",
+     "img": "week-meadow.webp",
+     "verdict": "No more bars, but grass runs through the day names.",
+     "chosen": false
+    }
+   ],
+   "finding": "The result is the first with the low grass of the fourth, lower and only from 8:00 on."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "From the study to the timetable",
+   "before": "head-study.webp",
+   "after": "final-lab.webp",
+   "what": "The room leads, the minutes stand on the ground, and the rest of the day goes into the distance."
+  },
+  {
+   "title": "The week",
+   "before": "week-now.webp",
+   "after": "final-week.webp",
+   "what": "Free hours became low grass, so a day is one strip of ground and not a set of bars."
+  },
+  {
+   "title": "Attendance",
+   "before": "old-attendance.webp",
+   "after": "final-attendance.webp",
+   "what": "Blocks by date became unbroken rows, so it no longer looks like a bar chart."
+  },
+  {
+   "title": "One course",
+   "before": "old-course.webp",
+   "after": "final-course.webp",
+   "what": "The hole in the middle became the months ahead."
+  },
+  {
+   "title": "The sample sheet",
+   "before": "old-note.webp",
+   "after": "final-note.webp",
+   "what": "The only box in the product is gone."
+  },
+  {
+   "title": "The laptop",
+   "before": "old-desktop.webp",
+   "after": "new-desktop.webp",
+   "what": "The number no longer runs into the day, and the front row goes across the whole screen."
+  },
+  {
+   "title": "One course on the smallest phone",
+   "before": "old-tiny.webp",
+   "after": "new-tiny.webp",
+   "what": "Fewer words, and no line on top of another."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "The room mown into a lawn",
+   "img": "head-mown.webp",
+   "why": "You have to look for the number you came for. It would be a lovely picture to share.",
+   "promising": true
+  },
+  {
+   "name": "One meadow with clearings",
+   "img": "rest-meadow.webp",
+   "why": "Names in grass can't be read on a phone outdoors.",
+   "promising": false
+  },
+  {
+   "name": "The whole semester as a table in perspective",
+   "img": "far-blocks.webp",
+   "why": "True to every class, and plainly a chart.",
+   "promising": false
+  },
+  {
+   "name": "The plough that turns",
+   "img": "rest-plough.webp",
+   "why": "Half the day would have to be read from right to left.",
+   "promising": false
+  },
+  {
+   "name": "Everything at the bottom, near the thumb",
+   "img": "time-b.webp",
+   "why": "The field had no room left. On very large phones the thought is still a good one.",
+   "promising": true
+  }
+ ],
+ "defaults": [
+  {
+   "was": "A list of rows with the same height",
+   "now": "Rows that stand further back the later they are"
+  },
+  {
+   "was": "One colour theme, perhaps with a dark switch",
+   "now": "Four lights through the day, and no switch"
+  },
+  {
+   "was": "Words that fade when they change",
+   "now": "Words that fall and get up. Only small labels still fade, because lying down they would flicker"
+  },
+  {
+   "was": "A percentage for attendance",
+   "now": "The number of hours you can still miss. The percentage is small beside it"
+  },
+  {
+   "was": "A card for the explanation",
+   "now": "The same ground, without a box"
+  },
+  {
+   "was": "Monday on top",
+   "now": "Monday in front"
+  },
+  {
+   "was": "Icons for week, calendar and sharing",
+   "now": "Words. Kept plain on purpose: there is no icon in the product"
+  },
+  {
+   "was": "The same side margin everywhere",
+   "now": "Kept for words, 24 px on a phone. Grass ignores it and runs off both edges"
+  },
+  {
+   "was": "A row of words at the bottom as navigation",
+   "now": "Kept, because gestures need something visible. The week bar grows its own small blades, so it is also the week at a glance"
+  },
+  {
+   "was": "A spring on everything that moves",
+   "now": "Only where something stands up. What falls has no bounce"
+  }
+ ],
+ "five": [
+  {
+   "decision": "How the rest of the day stands",
+   "explored": "Ten versions in the real screen, from equal rows to a single line of time.",
+   "found": "Time can be distance. The list went away, and the other views followed from it."
+  },
+  {
+   "decision": "Room against minutes",
+   "explored": "Eight versions, one with both truly equal.",
+   "found": "They don't have to compete when one is in the sky and the other on the ground."
+  },
+  {
+   "decision": "The first screen before the semester",
+   "explored": "Seven versions of 350 classes.",
+   "found": "The more exactly each class had its place, the more it was a chart."
+  },
+  {
+   "decision": "The opening",
+   "explored": "Five filmed rounds and a last check, first at 50 ms a picture and then at 33.",
+   "found": "Letters that got up on their own looked like an effect. With the grass they look like weather. Later the two longest movements were shortened, because the grass still moved after two seconds."
+  },
+  {
+   "decision": "Walking between views",
+   "explored": "Filmed frame by frame from day to week, semester, attendance and back.",
+   "found": "Grass that is no longer needed has to lie down well before the new grass arrives, otherwise two fields stand in each other. A little of that can still be seen."
+  }
+ ]
+}

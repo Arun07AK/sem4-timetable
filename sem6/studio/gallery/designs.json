@@ -1,156 +1,180 @@
 {
- "order": [
-  "loupe",
-  "sill",
-  "leaf",
-  "whitespace",
-  "cuecards",
-  "bagh"
- ],
- "designs": {
-  "loupe": {
-   "name": "Loupe",
-   "line": "The whole week on one page. What is near is large.",
-   "philosophy": "A timetable makes you choose between seeing today and seeing the week. Loupe refuses. The week never leaves the screen; the present moment is simply much bigger than the rest of it. There are no boxes and no icons, only the names of the rooms, stretched to exactly the time they take.",
-   "special": "The large room number is also the clock. As a class runs out it is pressed flat, and the next room grows into the space.",
-   "try": [
-    "Put your thumb on any small word and slide across the week",
-    "Press the same word twice to open it",
-    "Play the day and watch the room being pressed",
-    "Flick left for next week",
-    "Change section: your week is inside the number you press"
-   ],
-   "good": [
-    "Answers 'where now' and 'what about Thursday' without a tap",
-    "Every state has its own poster: HOLI, MST, OVER",
-    "Nothing to learn twice"
-   ],
-   "weak": [
-    "Other days show only subject codes until you touch them",
-    "Some people will find it loud",
-    "It can't show two people's weeks"
-   ]
-  },
-  "sill": {
-   "name": "Sill",
-   "line": "The sun writes your room on the wall.",
-   "philosophy": "The calmest clock there is has no hands: a patch of sun crossing a wall. Here the sun falls through a stencil of your room number. It stands on the sill when class starts and sinks behind it as the class runs out, so the light that is left is the time that is left. At night the sun hands over to a lamp.",
-   "special": "The room number is sunlight, and it sets when your class ends.",
-   "try": [
-    "Play the day and watch the light sink, then the lamp come on",
-    "Drag up or down on the wall: the light goes with you through the day",
-    "Tap Week, then Semester, and the same light shrinks onto today",
-    "Look at a free hour: the tea goes down with the time",
-    "On a holiday, tap the window"
-   ],
-   "good": [
-    "The most restful of them, morning to midnight",
-    "Gives the room, the minutes and the rest of the day without a tap",
-    "Nothing in it is an icon, a box or a button"
-   ],
-   "weak": [
-    "When a class is nearly over, half the number is in shade",
-    "Around sunrise and sunset the contrast drops a little",
-    "The wall is slow to appear the first time on a weak phone",
-    "The laptop week is small print"
-   ]
-  },
-  "leaf": {
-   "name": "Leaf",
-   "line": "A wall calendar with one leaf for every day.",
-   "philosophy": "The tear-off calendar in every Indian kitchen already solved this: today is on top, tomorrow is underneath, and the block gets thinner. Leaf is that block, one sheet for each day of the semester. The date is pressed into the paper without ink. Ink is kept for what is left of your day.",
-   "special": "You can lift the corner of today and look at tomorrow, then let it fall back.",
-   "try": [
-    "Drag up from the bottom of the leaf, slowly, then let go",
-    "Pull further and tear the day off",
-    "Run your finger along the edge of the block: the semester flicks past",
-    "Look in the evening: the leaf has rolled over by itself",
-    "On a laptop, the whole week lies beside the block"
-   ],
-   "good": [
-    "Anyone’s grandmother could use it",
-    "A finished class is only a dent in the paper, so what matters is what is dark",
-    "The semester has a thickness you can see going down"
-   ],
-   "weak": [
-    "The paper is the heaviest thing here for a weak phone to draw",
-    "Finished classes are faint on purpose, too faint for some eyes",
-    "The list rows are a little small for a thumb",
-    "A calendar on a wall is a familiar picture"
-   ]
-  },
-  "whitespace": {
-   "name": "Whitespace",
-   "line": "Classes in ink, free time in white.",
-   "philosophy": "Every other timetable draws your classes. This one draws the time around them. You are one ink, and wherever there is no ink you are free. Lay friends over your day, each in their own colour, and the white that is left is when you can all meet.",
-   "special": "White that runs the full width of the page means everyone is free.",
-   "try": [
-    "Pull up, or tap the word in the corner: now, day, week, semester",
-    "In the day, tap a name at the bottom to lay a friend over yours",
-    "Tap a white gap to see who is free, and tell them",
-    "Start over as a new visitor: two taps and you’re in",
-    "Play the day and watch the ink run out through the number"
-   ],
-   "good": [
-    "Says how long you have got from across a room",
-    "The only one that answers 'when are we all free'",
-    "One idea carries the whole site, from a minute to the semester"
-   ],
-   "weak": [
-    "Plain until you add a friend",
-    "Nothing tells you the white can be tapped",
-    "The room is small beside the minutes",
-    "With three or four friends the columns get narrow"
-   ]
-  },
-  "cuecards": {
-   "name": "Bruno",
-   "line": "Bruno holds up what you need to know.",
-   "philosophy": "Before there were apps, somebody told you where to go. Bruno is that somebody: one drawn line, a beanie, no enthusiasm at all. He holds up a card with your room on it, and when the class ends he drops it and the next one is behind it. Everything a timetable has to say fits on a card, in his hands, in a sentence.",
-   "special": "It is the only one with somebody in it. You will remember him, and he will have an opinion about your 8:00.",
-   "try": [
-    "Flick the card down and see what is behind it",
-    "Tap the card: he turns it over",
-    "Tap Week, then tap any card",
-    "Open it after midnight",
-    "Tap 3Q11 and he holds up a card as tall as he can reach"
-   ],
-   "good": [
-    "You can read it from across a corridor",
-    "It makes a dull thing funny without getting in the way",
-    "The pile of cards shrinks as the semester goes",
-    "A new student could use it without a word of help"
-   ],
-   "weak": [
-    "A character is a matter of taste, and some days you may not want company",
-    "Nothing tells you that the card turns over",
-    "Week cards are small on a small phone",
-    "He will say the same line twice in a semester"
-   ]
-  },
-  "bagh": {
-   "name": "Bagh",
-   "line": "The semester, stitched one class at a time.",
-   "philosophy": "A bagh is a Punjabi shawl stitched so closely in gold silk that the cloth underneath disappears. It could take years, a little every day, and that is what a semester is. Every class is a lozenge. Each time it meets, it gains a ring of silk, and by May the whole week is gold.",
-   "special": "The class you are sitting in is being stitched while you sit there. The time left and the whole semester are one drawing.",
-   "try": [
-    "Open it during a class and watch the ring close",
-    "Tap Week, then drag along the stitches from January to May",
-    "Turn the cloth over to see names and rooms",
-    "Tap the lozenge, then “I missed it”: a ring comes out",
-    "Look at the end of the semester"
-   ],
-   "good": [
-    "It belongs to Punjab and could not have come from anywhere else",
-    "It gets richer because you turned up",
-    "Missed classes and attendance are part of the picture, not a separate page"
-   ],
-   "weak": [
-    "In January it is mostly bare cloth, and the gold has to be earned",
-    "Only a dark version, so bright sun is harder",
-    "Names and rooms of the week are one tap further away than in the others",
-    "The first load is heavy on a weak phone"
-   ]
+  "order": [
+    "loupe",
+    "nap",
+    "sill",
+    "leaf",
+    "whitespace",
+    "cuecards",
+    "bagh"
+  ],
+  "designs": {
+    "loupe": {
+      "name": "Loupe",
+      "line": "The whole week on one page. What is near is large.",
+      "philosophy": "A timetable makes you choose between seeing today and seeing the week. Loupe refuses. The week never leaves the screen; the present moment is simply much bigger than the rest of it. There are no boxes and no icons, only the names of the rooms, stretched to exactly the time they take.",
+      "special": "The large room number is also the clock. As a class runs out it is pressed flat, and the next room grows into the space.",
+      "try": [
+        "Put your thumb on any small word and slide across the week",
+        "Press the same word twice to open it",
+        "Play the day and watch the room being pressed",
+        "Flick left for next week",
+        "Change section: your week is inside the number you press"
+      ],
+      "good": [
+        "Answers 'where now' and 'what about Thursday' without a tap",
+        "Every state has its own poster: HOLI, MST, OVER",
+        "Nothing to learn twice"
+      ],
+      "weak": [
+        "Other days show only subject codes until you touch them",
+        "Some people will find it loud",
+        "It can't show two people's weeks"
+      ]
+    },
+    "sill": {
+      "name": "Sill",
+      "line": "The sun writes your room on the wall.",
+      "philosophy": "The calmest clock there is has no hands: a patch of sun crossing a wall. Here the sun falls through a stencil of your room number. It stands on the sill when class starts and sinks behind it as the class runs out, so the light that is left is the time that is left. At night the sun hands over to a lamp.",
+      "special": "The room number is sunlight, and it sets when your class ends.",
+      "try": [
+        "Play the day and watch the light sink, then the lamp come on",
+        "Drag up or down on the wall: the light goes with you through the day",
+        "Tap Week, then Semester, and the same light shrinks onto today",
+        "Look at a free hour: the tea goes down with the time",
+        "On a holiday, tap the window"
+      ],
+      "good": [
+        "The most restful of them, morning to midnight",
+        "Gives the room, the minutes and the rest of the day without a tap",
+        "Nothing in it is an icon, a box or a button"
+      ],
+      "weak": [
+        "When a class is nearly over, half the number is in shade",
+        "Around sunrise and sunset the contrast drops a little",
+        "The wall is slow to appear the first time on a weak phone",
+        "The laptop week is small print"
+      ]
+    },
+    "leaf": {
+      "name": "Leaf",
+      "line": "A wall calendar with one leaf for every day.",
+      "philosophy": "The tear-off calendar in every Indian kitchen already solved this: today is on top, tomorrow is underneath, and the block gets thinner. Leaf is that block, one sheet for each day of the semester. The date is pressed into the paper without ink. Ink is kept for what is left of your day.",
+      "special": "You can lift the corner of today and look at tomorrow, then let it fall back.",
+      "try": [
+        "Drag up from the bottom of the leaf, slowly, then let go",
+        "Pull further and tear the day off",
+        "Run your finger along the edge of the block: the semester flicks past",
+        "Look in the evening: the leaf has rolled over by itself",
+        "On a laptop, the whole week lies beside the block"
+      ],
+      "good": [
+        "Anyone’s grandmother could use it",
+        "A finished class is only a dent in the paper, so what matters is what is dark",
+        "The semester has a thickness you can see going down"
+      ],
+      "weak": [
+        "The paper is the heaviest thing here for a weak phone to draw",
+        "Finished classes are faint on purpose, too faint for some eyes",
+        "The list rows are a little small for a thumb",
+        "A calendar on a wall is a familiar picture"
+      ]
+    },
+    "whitespace": {
+      "name": "Whitespace",
+      "line": "Classes in ink, free time in white.",
+      "philosophy": "Every other timetable draws your classes. This one draws the time around them. You are one ink, and wherever there is no ink you are free. Lay friends over your day, each in their own colour, and the white that is left is when you can all meet.",
+      "special": "White that runs the full width of the page means everyone is free.",
+      "try": [
+        "Pull up, or tap the word in the corner: now, day, week, semester",
+        "In the day, tap a name at the bottom to lay a friend over yours",
+        "Tap a white gap to see who is free, and tell them",
+        "Start over as a new visitor: two taps and you’re in",
+        "Play the day and watch the ink run out through the number"
+      ],
+      "good": [
+        "Says how long you have got from across a room",
+        "The only one that answers 'when are we all free'",
+        "One idea carries the whole site, from a minute to the semester"
+      ],
+      "weak": [
+        "Plain until you add a friend",
+        "Nothing tells you the white can be tapped",
+        "The room is small beside the minutes",
+        "With three or four friends the columns get narrow"
+      ]
+    },
+    "cuecards": {
+      "name": "Bruno",
+      "line": "Bruno holds up what you need to know.",
+      "philosophy": "Before there were apps, somebody told you where to go. Bruno is that somebody: one drawn line, a beanie, no enthusiasm at all. He holds up a card with your room on it, and when the class ends he drops it and the next one is behind it. Everything a timetable has to say fits on a card, in his hands, in a sentence.",
+      "special": "It is the only one with somebody in it. You will remember him, and he will have an opinion about your 8:00.",
+      "try": [
+        "Flick the card down and see what is behind it",
+        "Tap the card: he turns it over",
+        "Tap Week, then tap any card",
+        "Open it after midnight",
+        "Tap 3Q11 and he holds up a card as tall as he can reach"
+      ],
+      "good": [
+        "You can read it from across a corridor",
+        "It makes a dull thing funny without getting in the way",
+        "The pile of cards shrinks as the semester goes",
+        "A new student could use it without a word of help"
+      ],
+      "weak": [
+        "A character is a matter of taste, and some days you may not want company",
+        "Nothing tells you that the card turns over",
+        "Week cards are small on a small phone",
+        "He will say the same line twice in a semester"
+      ]
+    },
+    "bagh": {
+      "name": "Bagh",
+      "line": "The semester, stitched one class at a time.",
+      "philosophy": "A bagh is a Punjabi shawl stitched so closely in gold silk that the cloth underneath disappears. It could take years, a little every day, and that is what a semester is. Every class is a lozenge. Each time it meets, it gains a ring of silk, and by May the whole week is gold.",
+      "special": "The class you are sitting in is being stitched while you sit there. The time left and the whole semester are one drawing.",
+      "try": [
+        "Open it during a class and watch the ring close",
+        "Tap Week, then drag along the stitches from January to May",
+        "Turn the cloth over to see names and rooms",
+        "Tap the lozenge, then “I missed it”: a ring comes out",
+        "Look at the end of the semester"
+      ],
+      "good": [
+        "It belongs to Punjab and could not have come from anywhere else",
+        "It gets richer because you turned up",
+        "Missed classes and attendance are part of the picture, not a separate page"
+      ],
+      "weak": [
+        "In January it is mostly bare cloth, and the gold has to be earned",
+        "Only a dark version, so bright sun is harder",
+        "Names and rooms of the week are one tap further away than in the others",
+        "The first load is heavy on a weak phone"
+      ]
+    },
+    "nap": {
+      "name": "Nap",
+      "line": "Your day as a field. Every minute is a blade of grass.",
+      "philosophy": "Most timetables are tables. Nap is a place. What is now stands in front, what is later stands further back, and the semester runs to the horizon, where it turns gold. The words stand in the sky, the time on the ground.",
+      "special": "There is only one field. Today, the week, the semester and your attendance are the same blades seen from different distances, and you watch them walk there.",
+      "try": [
+        "Swipe left for tomorrow",
+        "Tap Week, then Semester, and follow the grass",
+        "Pull the field down to walk into your day",
+        "Play the day and watch the minutes lie down",
+        "Open it at 11 pm, then at noon"
+      ],
+      "good": [
+        "The room is the first thing you see",
+        "You see how long is left before you read it",
+        "Calm, with no boxes and no icons"
+      ],
+      "weak": [
+        "The week shows short course names, not rooms",
+        "The day reads from the bottom up, which takes getting used to",
+        "Rows get thin on the smallest phones with a full day"
+      ]
+    }
   }
- }
 }
