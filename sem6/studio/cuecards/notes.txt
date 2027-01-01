@@ -1,0 +1,14 @@
+running notes, turned into log.json
+- 08:13 font sheet of 18 display faces for the room number (type.png). Londrina and Protest looked most like a marker, then I drew my own.
+- 08:20 ten hands drawing Bruno (ten.html). Winner: one unbroken line (6). Ideas taken from others: peeking over a page (2) for sheets, lilac field from paper (4), caption in Caslon from nib (3), card low from shadow (7).
+- 08:24 r1: rig rebuilt as one line, only the card is white. Head hidden behind card: legs and torso too short. Night as a chalk drawing works.
+- 08:26 r2: eight letterings in the real screen. Hand + Caslon + lime marker that fills as the class passes.
+- r3: real build. Strip with the next room, heap = one layer per class day, week flies to the wall, tall cards, turn over.
+- r4: six ways to show time left, seven jumpers. Two limes.
+- r5: opening, version 1 (pen draws him) thrown out, version 2 (drop) too long, version 3 settles at 1.58 s.
+- r6: SVG rig to canvas, 16.8 ms to about 2 ms of script a frame at 6x.
+- r7: Semester 6 under the section. Sample classes moved left. Heap lowered on small phones and computers, beanie was touching the header.
+- r8: room taken out of the data: title over text. Cause: text measured before the font was in. Fixed for every card.
+- r9: week opened a second time could not be tapped (left inert). Fixed.
+- r10: folded arms cleaned up, closed eyes no longer poke out from under the beanie. Contrast checked for every minute of the day.
+- r11: tried rooms that are not in the sample. K201 lost its room everywhere. Drew I J K O V W X Y Z - / . and a typeset fallback.

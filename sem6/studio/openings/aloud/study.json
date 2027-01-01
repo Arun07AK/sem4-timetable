@@ -1,0 +1,23 @@
+{
+ "name": "Aloud",
+ "line": "Your day as one paragraph, as large as the screen allows, being read aloud. The word you are in is the heaviest, and nothing else marks it.",
+ "opens": "Coming back: the voice picks up where you last looked and reads on to this minute, in half a second. First visit: the paragraph comes up in reading order, as if someone took a breath and began, and the weight settles on now.",
+ "signature": "Put a finger on the page and you are the one reading: the weight follows it letter by letter, back to this morning or on to the last class. Let go and the voice returns to now.",
+ "motion": "One number moves, the place in the day, and every letter takes its weight from how far it is from there. Letters get heavier and lighter in place, so the lines breathe a little wider and narrower. Nothing flies, fades up or swaps.",
+ "knows": "Before the first class the weight gathers on it. In a class it moves through the name, the room and the minutes left as the class goes by. In a free hour the next class is already getting heavier. After the last class it reads the last words and turns to tomorrow. On a weekend the page takes one slow breath.",
+ "becomes": "There is nothing to become: the paragraph is the timetable. Tap a class and it opens in place with its full title, teacher and room. Tap or swipe to another day and its words replace these in one wave, along your finger. On a computer the paragraph is the whole week.",
+ "good": [
+  "You can see where you are in the day before reading a word",
+  "One typeface, one size, one colour. Weight does all the work, in the opening and every minute after it",
+  "Dragging a finger over it feels like reading, so the gesture needs no hint",
+  "It says things in a sentence: Saturday. Nothing until Monday.",
+  "No font file to wait for: three weights of the letters are in the page and mixed per letter, so there is never a swap"
+ ],
+ "weak": [
+  "What is over is a hairline. It is meant to recede, but in bright sun it may be too faint",
+  "A paragraph takes more reading than a table when you look for one particular class",
+  "The canvas covers the whole screen. Here, without a graphics chip and slowed six times, some frames last 33 ms. It has to be tried on a cheap Android phone",
+  "On a computer at the weekend it shows next week without saying that today is Saturday"
+ ],
+ "poster": "poster.webp"
+}

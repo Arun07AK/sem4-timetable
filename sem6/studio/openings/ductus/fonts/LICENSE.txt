@@ -1,0 +1,2 @@
+Ysabeau Office, Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau), SIL Open Font License 1.1, https://openfontlicense.org. Subset to basic Latin.
+The large lettering is not a font. It is drawn in pen.js for this study.

@@ -106,11 +106,27 @@
   "cuecards": {
    "name": "Bruno",
    "line": "Bruno holds up what you need to know.",
-   "philosophy": "",
-   "special": "",
-   "try": [],
-   "good": [],
-   "weak": []
+   "philosophy": "Before there were apps, somebody told you where to go. Bruno is that somebody: one drawn line, a beanie, no enthusiasm at all. He holds up a card with your room on it, and when the class ends he drops it and the next one is behind it. Everything a timetable has to say fits on a card, in his hands, in a sentence.",
+   "special": "It is the only one with somebody in it. You will remember him, and he will have an opinion about your 8:00.",
+   "try": [
+    "Flick the card down and see what is behind it",
+    "Tap the card: he turns it over",
+    "Tap Week, then tap any card",
+    "Open it after midnight",
+    "Tap 3Q11 and he holds up a card as tall as he can reach"
+   ],
+   "good": [
+    "You can read it from across a corridor",
+    "It makes a dull thing funny without getting in the way",
+    "The pile of cards shrinks as the semester goes",
+    "A new student could use it without a word of help"
+   ],
+   "weak": [
+    "A character is a matter of taste, and some days you may not want company",
+    "Nothing tells you that the card turns over",
+    "Week cards are small on a small phone",
+    "He will say the same line twice in a semester"
+   ]
   },
   "bagh": {
    "name": "Bagh",

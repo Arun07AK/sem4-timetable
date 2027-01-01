@@ -1,0 +1,947 @@
+{
+ "decisions": [
+  {
+   "title": "How Bruno is drawn",
+   "level": "macro",
+   "problem": "He is on screen all day for five months, so the drawing has to stay quiet and still be somebody.",
+   "options": [
+    {
+     "name": "Fat brush",
+     "note": "loud; the line fights the room number",
+     "img": "hand-brush.webp"
+    },
+    {
+     "name": "Scratchy pen nib",
+     "note": "lovely up close, grey noise at arm's length",
+     "img": "hand-nib.webp"
+    },
+    {
+     "name": "Cut paper, no lines",
+     "note": "calm, but he lost his deadpan face",
+     "img": "hand-paper.webp"
+    },
+    {
+     "name": "Only his shadow",
+     "note": "clever once, then empty",
+     "img": "hand-shadow.webp"
+    }
+   ],
+   "choice": "One ink line, about 3px on a phone, swelling a little as a pen does. The floor is the same line: it runs in from the left edge, goes up round him and runs on.",
+   "why": "There is one stroke to look at, and the only large white thing on the page is the card with the answer.",
+   "tradeoff": "An unfilled figure leans on the line being good. There is nowhere to hide a bad curve.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Only the card is white",
+   "level": "macro",
+   "problem": "Where the eye should go in the first quarter of a second.",
+   "options": [
+    {
+     "name": "Bruno filled white as well",
+     "note": "he and the card competed",
+     "img": "hand-brush.webp"
+    },
+    {
+     "name": "The card without an outline",
+     "note": "went soft, and stopped feeling like board",
+     "img": "r1-noborder.webp"
+    },
+    {
+     "name": "Black trousers",
+     "note": "a second dark shape pulling the eye to his feet",
+     "img": "r1-trousers.webp"
+    }
+   ],
+   "choice": "Bruno is the colour of the wall. The card is #FDFCF8. At night the card is a lighter blue than the room.",
+   "why": "White always means: this is what you came for.",
+   "tradeoff": "He reads as an outline, not as a solid character.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The lettering of the room number",
+   "level": "macro",
+   "problem": "The room is the product. In a ready-made font it looked like a label printed on a card, not something he wrote.",
+   "options": [
+    {
+     "name": "Libre Caslon",
+     "note": "handsome, but nobody letters a cue card in Caslon",
+     "img": "type-caslon.webp"
+    },
+    {
+     "name": "Bricolage Grotesque",
+     "note": "looked like a product page",
+     "img": "type-bricolage.webp"
+    },
+    {
+     "name": "Londrina",
+     "note": "close to a marker, but everyone has seen it",
+     "img": "type-londrina.webp"
+    },
+    {
+     "name": "Protest Strike",
+     "note": "a poster shouting",
+     "img": "type-protest.webp"
+    },
+    {
+     "name": "The thin pen that draws Bruno",
+     "note": "weak at a distance",
+     "img": "type-finepen.webp"
+    }
+   ],
+   "choice": "My own letters: 41 skeletons drawn stroke by stroke and inked with the same pen as Bruno, 19% as thick as they are tall.",
+   "why": "He wrote it, so it has his hand. It also lets the letters be written on, and drawn in any size without a font file.",
+   "tradeoff": "I have to kern it myself, pair by pair.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How the time left is shown",
+   "level": "macro",
+   "problem": "A lab is 100 minutes. You want to know how far in you are without reading, and the card already has enough on it.",
+   "options": [
+    {
+     "name": "Nothing but his arms getting tired",
+     "note": "calmest, but nobody can tell 20 minutes from 60",
+     "img": "left-tired.webp"
+    },
+    {
+     "name": "Tally marks, one for every five minutes",
+     "note": "twenty marks is noise, and there is no room for them",
+     "img": "left-tally.webp"
+    },
+    {
+     "name": "A line along the bottom edge",
+     "note": "it is a progress bar, whatever you call it",
+     "img": "left-edge.webp"
+    },
+    {
+     "name": "The wall filling up behind him",
+     "note": "a second colour field that nobody would understand",
+     "img": "left-tide.webp"
+    },
+    {
+     "name": "The minutes take the big place",
+     "note": "strong, but the room gets small",
+     "img": "left-minutes.webp"
+    }
+   ],
+   "choice": "A marker stroke through the room number, as long as the class is old. His arms also sink 46 units over the same time, and his eyelids come down.",
+   "why": "It adds nothing new to the card. People already drag a highlighter over the thing that matters.",
+   "tradeoff": "It is a rough reading. The exact one is the 35 underneath.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "During a class, should the big thing be the room you are already sitting in, or the minutes left?"
+  },
+  {
+   "title": "The lime",
+   "level": "macro",
+   "problem": "Lime was the colour of the last site. On a full phone screen it is loud, and AK asked for calm.",
+   "options": [
+    {
+     "name": "The old lime, everywhere on him",
+     "note": "fine as a stroke, glaring as a jumper",
+     "img": "jumper-lime.webp"
+    },
+    {
+     "name": "A paler lime",
+     "note": "tired",
+     "img": "jumper-quiet.webp"
+    },
+    {
+     "name": "Butter",
+     "note": "warm and lovely, but it stops being Bruno",
+     "img": "jumper-butter.webp"
+    },
+    {
+     "name": "Tomato",
+     "note": "shouts over the room number",
+     "img": "jumper-tomato.webp"
+    },
+    {
+     "name": "The colour of the wall",
+     "note": "beautiful drawing, and nothing left that is his",
+     "img": "jumper-wall.webp"
+    },
+    {
+     "name": "White",
+     "note": "fights the card",
+     "img": "jumper-white.webp"
+    }
+   ],
+   "choice": "Two limes. Wool, #CDE15A, for the jumper and cheeks. Ink, #D5F23D, only for the marker. At night the wool drops to #B4C75A.",
+   "why": "Wool and marker ink are not the same material, so they are not the same green. The bright one only ever means time.",
+   "tradeoff": "Lime over blue grey is still a strong taste.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Does he stay in lime, or would you rather see him in butter yellow?"
+  },
+  {
+   "title": "A wall that follows the day",
+   "level": "macro",
+   "problem": "He is there at 7:10 and at 23:30, and one background is wrong for most of it.",
+   "options": [
+    {
+     "name": "Lime all over, as on the last site",
+     "note": "not drawn: ruled out when AK asked for calm"
+    },
+    {
+     "name": "Lilac, from the cut paper version",
+     "note": "kept, for the evening",
+     "img": "hand-paper.webp"
+    }
+   ],
+   "choice": "One flat colour, mixed from 16 stops: pale lilac at 7, blue grey through the day, sand at 15:00, rose at 17:00, mauve by 19:00. At 19:43 it turns to night. No gradient, no sun, no moon.",
+   "why": "The colour tells morning from evening before you read anything.",
+   "tradeoff": "The change to night happens in a single minute, because a slow fade would pass through colours where nothing can be read.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Night is a chalk drawing",
+   "level": "macro",
+   "problem": "The page is open at midnight too. A white card in a dark room hurts.",
+   "options": [
+    {
+     "name": "First try: everything in chalk, same wall blue",
+     "note": "right idea, kept. The head still sat behind the card here",
+     "img": "r1-night.webp"
+    },
+    {
+     "name": "Now",
+     "note": "chosen",
+     "img": "final-late.webp"
+    }
+   ],
+   "choice": "The line turns to chalk, the beanie stays dark with a chalk edge, the card becomes a lighter blue than the room, and the lime loses a third of its strength.",
+   "why": "At night the brightest thing on the page is the lettering, not the card.",
+   "tradeoff": "Two sets of colours to keep right. I checked the five pairs that text uses at all 1,440 minutes of the day; the lowest is 4.6. I have not tried it in a dark room.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "One line for what he says",
+   "level": "macro",
+   "problem": "A character that talks can become the most annoying thing on your phone.",
+   "options": [
+    {
+     "name": "In the sans of the first round",
+     "note": "looked like a tooltip",
+     "img": "r1-noborder.webp"
+    },
+    {
+     "name": "In Caslon italic",
+     "note": "chosen",
+     "img": "r1-line.webp"
+    }
+   ],
+   "choice": "One line under the floor in Caslon italic, in quotation marks, like the caption of a magazine drawing. About 140 lines, most of them picked by what is true right now.",
+   "why": "You can ignore it completely. The answer is never in it.",
+   "tradeoff": "Somebody will read the same line twice in a semester. A speech bubble was never drawn: the brief ruled it out, and I agree.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "What comes after this",
+   "level": "micro",
+   "problem": "Knowing what comes next decides if you pack your bag, but it is a second answer on a page that should have one.",
+   "options": [
+    {
+     "name": "Only an edge showing behind, as in the first build",
+     "note": "you could see that there was a next card, not what it was",
+     "img": "b1-lab.webp"
+    },
+    {
+     "name": "A strip of it, with the words",
+     "note": "chosen",
+     "img": "final-lab.webp"
+    }
+   ],
+   "choice": "The card behind is pushed down by 30 points, so a strip of it shows: “then LT401 at 1:00”. Only in class, or in the last 25 minutes before one.",
+   "why": "It is where the next card really is. Tap the strip, or flick the front card down, and you have it.",
+   "tradeoff": "Small type.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Past classes are a pile on the floor",
+   "level": "micro",
+   "problem": "How much of the day is behind you.",
+   "options": [],
+   "choice": "Every finished class is one thin card on the floor. Before the semester he sits on all of them: one layer for each day of classes, as thick as that day is long.",
+   "why": "The pile is real data. Lift the top one and you are back in the last class.",
+   "tradeoff": "Nobody will know the layers are the real days unless they are told.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "The week",
+   "level": "macro",
+   "problem": "Twenty cards have to fit on a phone, with rooms you can read.",
+   "options": [
+    {
+     "name": "Peeking over the page, from the ten drawings",
+     "note": "became the way he watches the week",
+     "img": "hand-peek.webp"
+    },
+    {
+     "name": "Now",
+     "note": "chosen",
+     "img": "final-week.webp"
+    }
+   ],
+   "choice": "The card flies out of his hands and lands in its own slot, the others follow, and he ducks down to watch from behind the floor line. Cards that are over lose their white.",
+   "why": "It is the same twenty objects, so nothing has to be learned. White means still to come.",
+   "tradeoff": "On the smallest phone the small cards show only the room. Tap one and he holds it up.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What a computer shows",
+   "level": "macro",
+   "problem": "A phone screen stretched to a desk is the usual answer.",
+   "options": [
+    {
+     "name": "First visit with him on the left and an empty wall",
+     "note": "lopsided. Now he stands in the middle until you have picked, then moves over and the cards go up"
+    },
+    {
+     "name": "Now",
+     "note": "chosen",
+     "img": "final-desk.webp"
+    }
+   ],
+   "choice": "He stands left of centre with the card, and the week is always up on the wall. The card he holds is missing from the wall, and its gap stays empty.",
+   "why": "You can see where you are in the week from the hole.",
+   "tradeoff": "The bottom right is empty on exam weeks.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The first visit",
+   "level": "macro",
+   "problem": "Two taps have to be enough, and nobody likes a form.",
+   "options": [
+    {
+     "name": "Now",
+     "note": "two taps, from the brief",
+     "img": "final-first.webp"
+    }
+   ],
+   "choice": "3Q and two blanks on the same card he always holds. Tap a digit, tap a digit, the card drops and your next class is behind it. Electives are asked on the card of that slot, when it comes.",
+   "why": "Your first card teaches you how all the others work.",
+   "tradeoff": "If your section isn’t 3Q something, there is no way in. There are none this semester.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The first second, first time",
+   "level": "macro",
+   "problem": "What happens when you open it for the first time.",
+   "options": [
+    {
+     "name": "A pen draws him",
+     "note": "had holes in it at every step, and looked like a demo",
+     "img": "open-1.webp"
+    },
+    {
+     "name": "He drops, and the beanie takes too long",
+     "note": "settled only after two seconds",
+     "img": "open-2.webp"
+    }
+   ],
+   "choice": "He comes down on the whole semester with a bump, the beanie arrives 640 ms after him, he blinks, and one eyebrow goes up. Everything is still at 1.6 seconds. The question is readable from the first frame.",
+   "why": "You know who he is before you have read anything.",
+   "tradeoff": "It has no meaning beyond him. It is a joke about weight.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The first second, every other time",
+   "level": "macro",
+   "problem": "You open this every day. A show would be unbearable by Wednesday.",
+   "options": [
+    {
+     "name": "The same gestures, slower",
+     "note": "took up to 1.1 seconds, which is too long four times a day"
+    },
+    {
+     "name": "In a lab: he was asleep behind it",
+     "note": "chosen",
+     "img": "notice-lab.webp"
+    },
+    {
+     "name": "Ten past seven: a slow blink",
+     "note": "chosen",
+     "img": "notice-morning.webp"
+    },
+    {
+     "name": "Done for the day: empty hands",
+     "note": "chosen",
+     "img": "notice-done.webp"
+    },
+    {
+     "name": "Before a test: the beanie looks over",
+     "note": "chosen",
+     "img": "notice-tests.webp"
+    },
+    {
+     "name": "After five days away",
+     "note": "chosen",
+     "img": "notice-away.webp"
+    }
+   ],
+   "choice": "He already has the card up. He notices you, once, in one of nine ways that fit the hour. All the ones I filmed are over within 720 ms.",
+   "why": "It says what kind of moment it is, and it never touches the card.",
+   "tradeoff": "Most people will miss most of them.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "He stops moving",
+   "level": "micro",
+   "problem": "A figure that fidgets all day is tiring, and it eats the battery.",
+   "options": [],
+   "choice": "Up to six small things after you last touched the page: a blink, a look to one side, a better hold on the card. Then he is still until the minute changes.",
+   "why": "Calm, and the page really does nothing when nobody is looking.",
+   "tradeoff": "If you leave it open on a desk he looks like a drawing.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The minute is written, not changed",
+   "level": "micro",
+   "problem": "35 becomes 34 while you are looking at it.",
+   "options": [
+    {
+     "name": "Written again every minute, whatever the speed",
+     "note": "when time runs fast for a preview, the number was never finished"
+    }
+   ],
+   "choice": "Only the digit that changed is written again, stroke by stroke, in about 350 ms, and he looks down at it. If minutes come faster than one in three seconds, they are only shown.",
+   "why": "He wrote the card, so he keeps it up to date.",
+   "tradeoff": "Seen by almost nobody.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "Settings are a taller card",
+   "level": "micro",
+   "problem": "Section, electives, calendar and the picture need a place.",
+   "options": [
+    {
+     "name": "Peeking over the page, from the ten drawings",
+     "note": "this is where it came from",
+     "img": "hand-peek.webp"
+    }
+   ],
+   "choice": "He holds up a card as tall as his reach, and all you see is the beanie, two eyes and eight fingers. Pull it down to put it away.",
+   "why": "There is one kind of thing in this product: a card he holds.",
+   "tradeoff": "On a phone on its side the list has to scroll.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Folded arms",
+   "level": "micro",
+   "problem": "When you have time to spare he leans on the card. At full size his jumper had holes in it and the back forearm was drawn with a double line.",
+   "options": [
+    {
+     "name": "As it was",
+     "note": "wall showing through the wool",
+     "img": "lean-before.webp"
+    },
+    {
+     "name": "Closed up, one forearm line less",
+     "note": "chosen",
+     "img": "lean-after.webp"
+    }
+   ],
+   "choice": "One piece of wool, one forearm in front, one line along the top.",
+   "why": "It is the pose between classes. With the holes closed he looks like he has weight.",
+   "tradeoff": "None.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Where “Semester 6” goes",
+   "level": "micro",
+   "problem": "It has to be on the main screen in every state, without pushing the card down.",
+   "options": [
+    {
+     "name": "As it was: “Sample classes” under 3Q11",
+     "note": "that is the place the semester needs",
+     "img": "b1-lab.webp"
+    },
+    {
+     "name": "Now",
+     "note": "chosen",
+     "img": "final-lab.webp"
+    }
+   ],
+   "choice": "Under 3Q11 on the right, in the same size. “Sample classes” moved under the date on the left, in italic.",
+   "why": "Two corners, two lines each. Nothing between them and his head.",
+   "tradeoff": "At 320 points wide the header is 15.5 instead of 17.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Two typefaces, one of them mine",
+   "level": "macro",
+   "problem": "Small type next to hand lettering.",
+   "options": [
+    {
+     "name": "Bricolage Grotesque for the small type",
+     "note": "an app",
+     "img": "type-hand-bricolage.webp"
+    },
+    {
+     "name": "Caslon for the room as well",
+     "note": "a wedding invitation to a lab",
+     "img": "type-caslon.webp"
+    },
+    {
+     "name": "The thin pen for the room",
+     "note": "too thin to find at 7:50",
+     "img": "type-finepen.webp"
+    }
+   ],
+   "choice": "Libre Caslon Text, cut down to the letters needed: 28 KB for roman and italic.",
+   "why": "It is what a magazine would set under a drawing. The room, the start time and the minutes left are in his lettering; everything around them is Caslon.",
+   "tradeoff": "A serif on a cheap screen is a little softer than a sans.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Drawn on canvas",
+   "level": "micro",
+   "problem": "The first build drew him with SVG and needed 17 ms a frame on a slow phone.",
+   "options": [
+    {
+     "name": "SVG, as it was",
+     "note": "16.8 ms of script a frame, too slow to feel like a hand"
+    }
+   ],
+   "choice": "He is drawn on canvas, from shapes that are kept and only inked again when a joint moves. 1.6 to 2.6 ms of script a frame with the processor slowed six times.",
+   "why": "Dragging a card stays under the finger.",
+   "tradeoff": "More code than an animation file.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "When the room isn’t announced",
+   "level": "micro",
+   "problem": "The new timetable may come out with empty rooms. I tested it by taking a room out of the data.",
+   "options": [
+    {
+     "name": "As first built",
+     "note": "a long class name printed over the sentence below it. It had been measured before the font arrived"
+    }
+   ],
+   "choice": "The class name takes the big place, never more than two lines, and under it: “The room isn’t announced yet.”",
+   "why": "The biggest thing on the card is still the most useful thing known.",
+   "tradeoff": "None.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The week as a picture to send",
+   "level": "micro",
+   "problem": "One screen of this page shows one class, so a screenshot is no use as a timetable.",
+   "options": [
+    {
+     "name": "Now",
+     "note": "chosen",
+     "img": "picture.webp"
+    }
+   ],
+   "choice": "1080 by 1920, always in Tuesday morning light: the section in his letters, Semester 6, the week, and him looking up at it.",
+   "why": "One picture you can send or keep.",
+   "tradeoff": "“3Q11” stands near the top, so as a lock screen the clock will cover it. The bottom line says “Sample classes” until the real timetable is in.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Rooms I have never heard of",
+   "level": "micro",
+   "problem": "I had drawn only the letters in the sample rooms. I put in K201 as a test, and the room vanished from the card and from the week, without any error.",
+   "options": [
+    {
+     "name": "Before: K201, two other names, and the week",
+     "note": "the class name took the place of the room",
+     "img": "rooms-before.webp"
+    },
+    {
+     "name": "Now",
+     "note": "chosen",
+     "img": "rooms-after.webp"
+    }
+   ],
+   "choice": "The whole alphabet is drawn, with hyphen, slash and full stop. A name he can’t write, or one that would end up smaller than 7.5 points, is set in Caslon.",
+   "why": "The real rooms are not out yet, and the room is the one thing that must never go missing.",
+   "tradeoff": "A long name like Seminar Hall is much smaller than L104.",
+   "basis": "seen on screen",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "hand",
+   "title": "Ten ways to draw Bruno holding a card",
+   "question": "What kind of drawing can you look at four times a day for five months?",
+   "variants": [
+    {
+     "name": "One line",
+     "img": "hand-line.webp",
+     "verdict": "The floor becomes him. The quietest and the most drawn.",
+     "chosen": true
+    },
+    {
+     "name": "Fat brush",
+     "img": "hand-brush.webp",
+     "verdict": "Strong, and tiring by the third look.",
+     "chosen": false
+    },
+    {
+     "name": "Peeking over a whole page",
+     "img": "hand-peek.webp",
+     "verdict": "Kept for the tall cards: settings, electives.",
+     "chosen": false
+    },
+    {
+     "name": "Pen nib",
+     "img": "hand-nib.webp",
+     "verdict": "Most New Yorker, least readable. Its caption underneath stayed.",
+     "chosen": false
+    },
+    {
+     "name": "Cut paper",
+     "img": "hand-paper.webp",
+     "verdict": "Calm colours. The lilac evening comes from here.",
+     "chosen": false
+    },
+    {
+     "name": "He is the page",
+     "img": "hand-page.webp",
+     "verdict": "Striking, and the card stopped being a card.",
+     "chosen": false
+    },
+    {
+     "name": "Shadow",
+     "img": "hand-shadow.webp",
+     "verdict": "No face, so no reason to come back. The low card stayed.",
+     "chosen": false
+    },
+    {
+     "name": "Leaning",
+     "img": "hand-lean.webp",
+     "verdict": "Became his pose for free time.",
+     "chosen": false
+    },
+    {
+     "name": "Only hands",
+     "img": "hand-hands.webp",
+     "verdict": "Elegant, and could be anybody.",
+     "chosen": false
+    },
+    {
+     "name": "The card is his body",
+     "img": "hand-body.webp",
+     "verdict": "Funny once.",
+     "chosen": false
+    }
+   ],
+   "finding": "One line for everything, with four poses taken from the losers."
+  },
+  {
+   "id": "type",
+   "title": "Eight ways to letter the card",
+   "question": "Does the room number look written by him, and can you read it from across a corridor?",
+   "variants": [
+    {
+     "name": "His hand, Caslon for the rest",
+     "img": "type-hand-caslon.webp",
+     "verdict": "The number is his, the small print is a magazine.",
+     "chosen": true
+    },
+    {
+     "name": "His hand for the minutes too",
+     "img": "type-hand-35.webp",
+     "verdict": "Kept: both numbers that matter are in the same hand.",
+     "chosen": true
+    },
+    {
+     "name": "His hand, Bricolage",
+     "img": "type-hand-bricolage.webp",
+     "verdict": "Turned into an app.",
+     "chosen": false
+    },
+    {
+     "name": "All Caslon",
+     "img": "type-caslon.webp",
+     "verdict": "A wedding invitation to a lab.",
+     "chosen": false
+    },
+    {
+     "name": "Bricolage",
+     "img": "type-bricolage.webp",
+     "verdict": "Any product page.",
+     "chosen": false
+    },
+    {
+     "name": "Londrina",
+     "img": "type-londrina.webp",
+     "verdict": "Right idea, somebody else's hand.",
+     "chosen": false
+    },
+    {
+     "name": "Fine pen",
+     "img": "type-finepen.webp",
+     "verdict": "Too thin to find at 7:50.",
+     "chosen": false
+    },
+    {
+     "name": "Protest Strike",
+     "img": "type-protest.webp",
+     "verdict": "Shouts.",
+     "chosen": false
+    }
+   ],
+   "finding": "The two numbers a student needs are lettered by hand. Nothing else is."
+  },
+  {
+   "id": "left",
+   "title": "Six ways to show the time left",
+   "question": "Can you see how far into the lab you are without reading?",
+   "variants": [
+    {
+     "name": "Marker over the room",
+     "img": "left-marker.webp",
+     "verdict": "Nothing added, and you know at a glance.",
+     "chosen": true
+    },
+    {
+     "name": "Only his arms",
+     "img": "left-tired.webp",
+     "verdict": "Kept as well, but it can’t carry it alone.",
+     "chosen": false
+    },
+    {
+     "name": "Tally marks",
+     "img": "left-tally.webp",
+     "verdict": "Twenty marks to say one thing.",
+     "chosen": false
+    },
+    {
+     "name": "Line along the edge",
+     "img": "left-edge.webp",
+     "verdict": "A progress bar in a costume.",
+     "chosen": false
+    },
+    {
+     "name": "The wall fills up",
+     "img": "left-tide.webp",
+     "verdict": "Pretty. Nobody would know what it means.",
+     "chosen": false
+    },
+    {
+     "name": "Minutes big, room small",
+     "img": "left-minutes.webp",
+     "verdict": "The one that could be right. Your call.",
+     "chosen": false
+    }
+   ],
+   "finding": "The marker stroke became the only thing on the page that is bright."
+  },
+  {
+   "id": "jumper",
+   "title": "Seven jumpers",
+   "question": "How much of the old lime can a calm page take?",
+   "variants": [
+    {
+     "name": "Wool lime",
+     "img": "jumper-wool.webp",
+     "verdict": "The same family, one step quieter than the marker.",
+     "chosen": true
+    },
+    {
+     "name": "The old lime",
+     "img": "jumper-lime.webp",
+     "verdict": "Glares at arm’s length.",
+     "chosen": false
+    },
+    {
+     "name": "Paler",
+     "img": "jumper-quiet.webp",
+     "verdict": "Washed out next to the marker.",
+     "chosen": false
+    },
+    {
+     "name": "Butter",
+     "img": "jumper-butter.webp",
+     "verdict": "The prettiest, and not him. Your call.",
+     "chosen": false
+    },
+    {
+     "name": "Tomato",
+     "img": "jumper-tomato.webp",
+     "verdict": "You look at the jumper first.",
+     "chosen": false
+    },
+    {
+     "name": "Same as the wall",
+     "img": "jumper-wall.webp",
+     "verdict": "Very New Yorker. He disappears.",
+     "chosen": false
+    },
+    {
+     "name": "White",
+     "img": "jumper-white.webp",
+     "verdict": "Now there are two cards.",
+     "chosen": false
+    }
+   ],
+   "finding": "One lime became two: wool for him, ink for time."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "The first build that worked, and now",
+   "before": "b1-lab.webp",
+   "after": "final-lab.webp",
+   "what": "Hands that really hold the card, the next card showing below it, wool instead of neon, and Semester 6 in the corner."
+  },
+  {
+   "title": "The opening",
+   "before": "open-1.webp",
+   "after": "open-3.webp",
+   "what": "A pen drawing him looked like a demo. Now he drops down and the beanie catches up."
+  },
+  {
+   "title": "Free time",
+   "before": "b1-gap.webp",
+   "after": "final-gap.webp",
+   "what": "He leans on the card with both arms instead of looking over it."
+  },
+  {
+   "title": "Folded arms",
+   "before": "lean-before.webp",
+   "after": "lean-after.webp",
+   "what": "The holes in the jumper are closed and the double line on the back arm is gone."
+  },
+  {
+   "title": "The jumper",
+   "before": "jumper-lime.webp",
+   "after": "jumper-wool.webp",
+   "what": "One step down in strength. The marker kept the old one."
+  },
+  {
+   "title": "A room called K201",
+   "before": "rooms-before.webp",
+   "after": "rooms-after.webp",
+   "what": "Rooms with letters I had not drawn used to disappear. Found late, by testing names that are not in the sample."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Cut paper, no lines",
+   "img": "hand-paper.webp",
+   "why": "The calmest of the ten, but without a line his face went blank. Its lilac is now the evening wall.",
+   "promising": true
+  },
+  {
+   "name": "Him in close-up",
+   "img": "hand-page.webp",
+   "why": "Half the screen is his face, and the lower half is the card. Striking, and the card stopped being something he holds.",
+   "promising": true
+  },
+  {
+   "name": "Minutes big, room small",
+   "img": "left-minutes.webp",
+   "why": "Once you are sitting in L104 you know you are in L104, so there is a case for it. I kept the room big so that the big thing on the card always means the same.",
+   "promising": true
+  },
+  {
+   "name": "A pen draws him when you arrive",
+   "img": "open-1.webp",
+   "why": "Every frame had a hole in it. It showed how he is made, and nobody asked.",
+   "promising": false
+  },
+  {
+   "name": "Only hands",
+   "img": "hand-hands.webp",
+   "why": "Elegant, and it could be anybody’s timetable.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "A character filled white, like every sticker",
+   "now": "He has no fill. The only white thing is the card."
+  },
+  {
+   "was": "Black trousers and shoes, because figures have them",
+   "now": "Two legs in the same line as the floor."
+  },
+  {
+   "was": "A typeface for the big number",
+   "now": "Letters and digits drawn by hand, as strokes."
+  },
+  {
+   "was": "A neutral sans for the small print",
+   "now": "Libre Caslon, as under a magazine drawing."
+  },
+  {
+   "was": "A hand-drawn thing draws itself on when it loads",
+   "now": "He drops in, whole."
+  },
+  {
+   "was": "One accent colour for everything",
+   "now": "Two limes: wool for him, ink for time."
+  },
+  {
+   "was": "The browser decides where a question breaks",
+   "now": "“Elective-I.” ends its line, the question starts a new one."
+  },
+  {
+   "was": "Animation that carries on after the gesture",
+   "now": "Six small moves, then nothing until the minute changes."
+  },
+  {
+   "was": "A week as columns of days and rows of hours",
+   "now": "Kept. Anything cleverer makes you learn something. What is new is that the cards are the same objects he holds."
+  },
+  {
+   "was": "Words in the corners for moving around",
+   "now": "Kept. A thumb finds them, and they say where you will land: Tomorrow, Monday, 18 March."
+  }
+ ],
+ "five": [
+  {
+   "decision": "How he is drawn",
+   "explored": "Ten hands in the same screen: brush, nib, cut paper, shadow, only hands.",
+   "found": "The drawing got better with every thing I took away: the fill, the trousers, the small type around it. The floor and he are one stroke."
+  },
+  {
+   "decision": "Who wrote the room number",
+   "explored": "Eight letterings, and eighteen typefaces before that.",
+   "found": "Any typeface makes the card a label. In his hand it becomes something he is showing you."
+  },
+  {
+   "decision": "How time passes",
+   "explored": "Six versions in a lab at 10:45.",
+   "found": "The best one adds nothing. One question is still open: the room or the minutes."
+  },
+  {
+   "decision": "How much lime",
+   "explored": "Seven jumpers, in free time and in class.",
+   "found": "One colour was doing two jobs. Split in two, both got better."
+  },
+  {
+   "decision": "What he does in the first second",
+   "explored": "Three films of the first visit and nine gestures for returning, looked at frame by frame.",
+   "found": "The card must never take part. Everything that moves is him, and only once."
+  }
+ ]
+}

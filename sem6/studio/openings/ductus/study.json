@@ -1,0 +1,23 @@
+{
+ "name": "Ductus",
+ "line": "When becomes where. The time you just read on your phone bends, stroke by stroke, into the room you have to be in.",
+ "opens": "The first thing on the screen is the clock, 10 and a small 45, because that is what you saw a second ago. Its strokes bend into L104. On a first visit the line of the class you are in is there from the first frame, and the rest of the day opens out of it, up and down.",
+ "signature": "Press the word and it bends back into the time the class ends. Let go and it is the room again. Drag down the day and the same strokes write every room you pass.",
+ "motion": "Every sign is one pen stroke. It is bent, never faded: the angles along the stroke turn from one sign into the other, each with its own spring, corners go soft on the way and sharpen on arrival. A new letter is drawn out of an old one like a thread.",
+ "knows": "With time to spare the writing is loose. As the class comes closer the strokes straighten, and in class they stand to attention. In the last class it shows when you are free instead of the room. At night it is dark and shows when tomorrow starts.",
+ "becomes": "The word stays at the top as the answer and the day stands under it as a list. Tap a line and the word becomes its room. Tap or swipe to another day and it becomes the time that day begins. On a computer the whole week stands under one very large word.",
+ "good": [
+  "You can read the answer from across a room",
+  "One idea explains the opening, the tapping, the dragging and the change of day",
+  "The letters are drawn for this site. Nobody else has them",
+  "About 2 ms of work a frame with the processor slowed six times, and nothing running at rest",
+  "The writing relaxes when you have time and straightens when you do not"
+ ],
+ "weak": [
+  "For about a tenth of a second the strokes cross each other. Calm is not the word for those frames",
+  "A room that starts with the same letters, such as LT401 after LT402, changes very little, so some moments are flat",
+  "The list below is well set and ordinary",
+  "The pen has only the signs that rooms and times need, so a room with an unusual letter needs a new drawing"
+ ],
+ "poster": "poster.webp"
+}

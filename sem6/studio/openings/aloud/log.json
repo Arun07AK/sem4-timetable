@@ -1,0 +1,653 @@
+{
+ "decisions": [
+  {
+   "title": "What a day is when there is only type",
+   "level": "macro",
+   "problem": "Without cards, lines or icons, the words have to hold the day together themselves.",
+   "options": [
+    {
+     "name": "A column of rows",
+     "note": "what every timetable is, and it needs alignment to do the work"
+    },
+    {
+     "name": "One huge word and a list",
+     "note": "good enough to become the other study, Ductus"
+    },
+    {
+     "name": "One paragraph",
+     "note": "free time and classes sit in the same sentence, and nothing has to line up",
+     "img": "now-letter.webp"
+    }
+   ],
+   "choice": "The day is one paragraph, set as large as it can be without leaving the screen. Times are small raised figures, like verse numbers.",
+   "why": "You see the size of the day at once: a short day is set larger than a long one.",
+   "tradeoff": "Finding one class by name takes longer than in a table.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How the paragraph says now",
+   "level": "macro",
+   "problem": "This is the whole design. It has to be seen before anything is read.",
+   "options": [
+    {
+     "name": "The whole class bold",
+     "note": "clear, but it cannot say how far through the class you are",
+     "img": "now-phrase.webp"
+    },
+    {
+     "name": "Larger",
+     "note": "the lines stop being lines and it is a fisheye again",
+     "img": "now-size.webp"
+    },
+    {
+     "name": "An orange line",
+     "note": "any page would do this",
+     "img": "now-accent.webp"
+    },
+    {
+     "name": "Weight, letter by letter",
+     "note": "the heavy part moves through the class as the class goes by",
+     "img": "now-letter.webp"
+    }
+   ],
+   "choice": "Every letter gets its own weight from its distance to this minute, from a hairline for what is over, through light for later, to black for now.",
+   "why": "35 minutes before the end the voice is at ‘lab’, and five minutes before the end it is at ‘min’.",
+   "tradeoff": "A word half light and half bold looks like a mistake in a still picture. Moving, it explains itself.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Should the heavy part move through the class letter by letter, or should the whole class be bold?"
+  },
+  {
+   "title": "The typeface",
+   "level": "macro",
+   "problem": "It has to hold from a hairline to black without the widths or the character falling apart.",
+   "options": [
+    {
+     "name": "Hepta Slab",
+     "note": "the hairline vanishes on a phone",
+     "img": "face-hepta.webp"
+    },
+    {
+     "name": "Fraunces",
+     "note": "beautiful, but it performs, and its 1 and 4 tangle",
+     "img": "face-fraunces.webp"
+    },
+    {
+     "name": "Google Sans Flex",
+     "note": "calm and anonymous",
+     "img": "face-googlesansflex.webp"
+    },
+    {
+     "name": "Labrada",
+     "note": "soft slab feet keep the thin letters standing, and black is warm",
+     "img": "face-labrada.webp"
+    }
+   ],
+   "choice": "Labrada, with lining figures.",
+   "why": "Its thin and its black look like one voice speaking softly and loudly. Most faces look like two people.",
+   "tradeoff": "It is a serif, and a slightly bookish one.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The ground",
+   "level": "macro",
+   "problem": "Weight is hard to see on a screen that is too bright or too dark.",
+   "options": [
+    {
+     "name": "Mist",
+     "note": "clean, and it looked like a document",
+     "img": "ground-mist.webp"
+    },
+    {
+     "name": "White and ultramarine",
+     "note": "the hairlines turn pale lilac and disappear",
+     "img": "ground-ultramarine.webp"
+    },
+    {
+     "name": "Aubergine",
+     "note": "the closest rival",
+     "img": "ground-aubergine.webp"
+    },
+    {
+     "name": "Petrol",
+     "note": "the bold letters glow without glare",
+     "img": "ground-petrol.webp"
+    },
+    {
+     "name": "Pale jade",
+     "note": "the light answer, in the finished page",
+     "img": "state-jade.webp"
+    }
+   ],
+   "choice": "#0c3a42 with #f0e9d8 letters, day and night.",
+   "why": "Cream on petrol is the one where the hairlines could be read and the black part still looked soft.",
+   "tradeoff": "It does not change with the hour.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Dark petrol, or the same page on pale jade?"
+  },
+  {
+   "title": "What moves when it opens",
+   "level": "macro",
+   "problem": "The opening must not be a show in front of the timetable.",
+   "options": [
+    {
+     "name": "Lines arriving one after another",
+     "note": "on the list of things not to do, and rightly"
+    },
+    {
+     "name": "The reading voice runs on to now",
+     "note": "the same thing that happens all day, only faster",
+     "img": "film-return.webp"
+    }
+   ],
+   "choice": "On return the head starts where you last looked and reads on to now in 500 ms. Nothing else moves.",
+   "why": "The opening teaches the page: after seeing it once you know what bold means.",
+   "tradeoff": "If you come back after one minute there is almost nothing to see. That is as it should be.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The first visit",
+   "level": "macro",
+   "problem": "In the first film the page was empty for a tenth of a second and then everything faded in at once.",
+   "options": [
+    {
+     "name": "Empty, then a fade",
+     "note": "looked like slow loading",
+     "img": "film-first-before.webp"
+    },
+    {
+     "name": "A wave in reading order",
+     "note": "the first words are there in the first frame",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "Each letter has its own arrival, set by its place in the text, over 700 ms. The weight starts to travel at 120 ms, so the two overlap.",
+   "why": "It starts at the top left, where you start reading, and the answer is black by 600 ms.",
+   "tradeoff": "It is the closest this design comes to an effect.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A different opening for a different hour",
+   "level": "macro",
+   "problem": "Before the first class there is nothing to read past, so the page stood still and looked unopened.",
+   "options": [
+    {
+     "name": "No movement",
+     "note": "honest, and dead",
+     "img": "film-morning-before.webp"
+    },
+    {
+     "name": "The weight gathers",
+     "note": "it becomes morning on the page",
+     "img": "film-morning-after.webp"
+    },
+    {
+     "name": "The end of the day",
+     "note": "tomorrow, a little larger because it is shorter",
+     "img": "state-done.webp"
+    },
+    {
+     "name": "Saturday",
+     "note": "three words and the next thing that matters",
+     "img": "state-weekend.webp"
+    }
+   ],
+   "choice": "Morning and night: the weight collects on the first class. Weekend and holiday: one breath of 1.5 s. End of the day: the last words, then tomorrow.",
+   "why": "You can feel which kind of moment it is without reading.",
+   "tradeoff": "The weekend takes longer to settle than the 700 ms rule. The words are readable from the first frame.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A free hour",
+   "level": "macro",
+   "problem": "In a gap two things matter: how long it is, and where you have to be after it.",
+   "options": [
+    {
+     "name": "Only the gap is bold",
+     "note": "you would miss the next room"
+    },
+    {
+     "name": "The next class is already getting heavier",
+     "note": "55 minutes before it",
+     "img": "state-gap.webp"
+    },
+    {
+     "name": "With six minutes to go",
+     "note": "the weight has moved across",
+     "img": "state-soon.webp"
+    }
+   ],
+   "choice": "The weight is split between the minutes left and the next class, and moves over as the gap runs out.",
+   "why": "You can see it is time to go.",
+   "tradeoff": "Two heavy places again.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Where the finger goes",
+   "level": "macro",
+   "problem": "Looking ahead usually means buttons.",
+   "options": [
+    {
+     "name": "Tap only",
+     "note": "works, but the page never feels alive under the hand"
+    },
+    {
+     "name": "The finger reads",
+     "note": "the weight follows it"
+    }
+   ],
+   "choice": "Dragging down the text moves the reading head. Letting go sends it back to now with the speed it already has. Dragging sideways turns to another day.",
+   "why": "Running a finger under a line is what people do with a page.",
+   "tradeoff": "The finger covers the word it is on, so the weight also spreads to the words around it.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Drawing it without laying out the page",
+   "level": "micro",
+   "problem": "Changing font-weight every frame makes the browser set the text again.",
+   "options": [
+    {
+     "name": "A span for each letter",
+     "note": "4.7 ms of layout a frame at 6x slowdown, 11.7 ms in all, and no kerning"
+    },
+    {
+     "name": "A span for each word",
+     "note": "2.9 ms of layout, 6.9 ms in all, and the weight jumps between words"
+    },
+    {
+     "name": "Canvas text with the variable font",
+     "note": "37.8 ms a frame"
+    },
+    {
+     "name": "Own outlines, mixed per letter",
+     "note": "1.6 ms of script and no layout, then 15 to 20 ms in all, because painting a full-screen canvas is slow without a graphics chip"
+    }
+   ],
+   "choice": "Three weights of Labrada’s outlines, blended for each letter on a canvas. Only lines that changed are drawn again.",
+   "why": "Kerning stays, letters blend smoothly, and the browser never has to lay the page out again. Painting is work a phone’s graphics chip does, script and layout are not.",
+   "tradeoff": "In this test machine, which has no graphics chip, the total is higher than with spans. On a real phone I expect the opposite, but I have not been able to measure it. The text is also not real text, so hidden buttons carry the same words for screen readers and the keyboard.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What happens to the line breaks",
+   "level": "micro",
+   "problem": "Bold letters are wider. If a word jumped to the next line while you read, the page would twitch.",
+   "options": [
+    {
+     "name": "Break at the normal weight",
+     "note": "words jumped when the voice reached them"
+    },
+    {
+     "name": "Reserve room for the heaviest moment of each phrase",
+     "note": "nothing ever moves to another line"
+    }
+   ],
+   "choice": "Breaks are fixed once, for the widest each phrase will ever be.",
+   "why": "The lines breathe and stay where they are.",
+   "tradeoff": "Some lines are shorter than they need to be.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The raised time as the voice passes",
+   "level": "micro",
+   "problem": "At 33 ms a frame the 8:50 snapped from black to hairline in one step.",
+   "options": [
+    {
+     "name": "Follow the head like any letter",
+     "note": "too short to fade, so it snapped"
+    },
+    {
+     "name": "Hold while its class is being read, then decay",
+     "note": "it keeps the class’s place"
+    }
+   ],
+   "choice": "The time stays heavy until the last 30% of its class and then thins out.",
+   "why": "The start time of the class you are in is the second thing you look for.",
+   "tradeoff": "Two heavy spots on the page during a class.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "One day turning into another",
+   "level": "micro",
+   "problem": "Words swapping in a slot is the oldest trick in moving type.",
+   "options": [
+    {
+     "name": "Crossfade",
+     "note": "both days unreadable for a moment"
+    },
+    {
+     "name": "A wave along the finger",
+     "note": "old words go and new ones come on the two sides of it"
+    }
+   ],
+   "choice": "A soft front crosses the page. Words both paragraphs share slide to their new place if at least 40% are shared.",
+   "why": "The day changes where your finger is.",
+   "tradeoff": "Around the front there is a thin strip with nothing in it for a few frames.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The computer",
+   "level": "macro",
+   "problem": "A phone paragraph on a wide screen is either tiny or has lines nobody can follow.",
+   "options": [
+    {
+     "name": "The phone page in the middle",
+     "note": "a phone on a desk"
+    },
+    {
+     "name": "The whole week as one paragraph",
+     "note": "five days in the same voice",
+     "img": "desk.webp"
+    }
+   ],
+   "choice": "From 900 px up the paragraph is the week. Day names are bold, arrow keys turn weeks, hovering reads.",
+   "why": "The week is the thing you sit down at a computer for.",
+   "tradeoff": "It is dense. I like it best there, and somebody else may not.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "Semester 6 and sample classes",
+   "level": "micro",
+   "problem": "Both must be readable without getting into the opening.",
+   "options": [
+    {
+     "name": "Part of the paragraph",
+     "note": "it would be read aloud every time"
+    },
+    {
+     "name": "The last line of the page",
+     "note": "where a book puts it"
+    }
+   ],
+   "choice": "‘Semester 6, 3Q11’ on the left opens the section choice, ‘Sample classes’ on the right explains itself when touched.",
+   "why": "They are there from the first frame and never move.",
+   "tradeoff": "The words are small.",
+   "basis": "usability",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "now",
+   "title": "Ten other ways for type to say now",
+   "question": "Is letter-by-letter weight really the best one, or only the first one that worked? Drawn after the design stood, as a test of it, in the real page.",
+   "variants": [
+    {
+     "name": "Weight, letter by letter",
+     "img": "now-letter.webp",
+     "verdict": "The only one that says how far through the class you are.",
+     "chosen": true
+    },
+    {
+     "name": "Weight, the whole class",
+     "img": "now-phrase.webp",
+     "verdict": "Clearer in a still picture. It stands still for 100 minutes.",
+     "chosen": false
+    },
+    {
+     "name": "Size",
+     "img": "now-size.webp",
+     "verdict": "Loud and good from a distance, and the lines fall apart. It is also our fisheye week.",
+     "chosen": false
+    },
+    {
+     "name": "Width",
+     "img": "now-wide.webp",
+     "verdict": "Barely visible. Stretched letters look like an accident.",
+     "chosen": false
+    },
+    {
+     "name": "Tone",
+     "img": "now-tone.webp",
+     "verdict": "Calm and ordinary. What is later looks disabled.",
+     "chosen": false
+    },
+    {
+     "name": "Empty space",
+     "img": "now-air.webp",
+     "verdict": "The nicest quiet one. The page has to move every time the class changes.",
+     "chosen": false
+    },
+    {
+     "name": "What is over is gone",
+     "img": "now-gone.webp",
+     "verdict": "Large type and no past. You lose where you are in the day.",
+     "chosen": false
+    },
+    {
+     "name": "Slant",
+     "img": "now-slant.webp",
+     "verdict": "Straight for now, leaning for the rest. Nobody would guess it.",
+     "chosen": false
+    },
+    {
+     "name": "Outline and solid",
+     "img": "now-hollow.webp",
+     "verdict": "Unreadable on a phone.",
+     "chosen": false
+    },
+    {
+     "name": "An accent colour",
+     "img": "now-accent.webp",
+     "verdict": "It works, and any page does it.",
+     "chosen": false
+    },
+    {
+     "name": "Letterspacing",
+     "img": "now-spaced.webp",
+     "verdict": "Close together now, drifting apart later. A nice thought that reads like a mistake.",
+     "chosen": false
+    }
+   ],
+   "finding": "Weight stayed. The whole-class version was stronger than I expected, so it is one of the questions for AK."
+  },
+  {
+   "id": "face",
+   "title": "The voice",
+   "question": "Which typeface can go from a whisper to a shout and stay the same person? Twenty were set with the same paragraph. These are six.",
+   "variants": [
+    {
+     "name": "Labrada",
+     "img": "face-labrada.webp",
+     "verdict": "Soft feet, warm black, readable hairline.",
+     "chosen": true
+    },
+    {
+     "name": "Hepta Slab",
+     "img": "face-hepta.webp",
+     "verdict": "The thinnest weight is gone on a phone.",
+     "chosen": false
+    },
+    {
+     "name": "Fraunces",
+     "img": "face-fraunces.webp",
+     "verdict": "Too much costume, and the figures tangle.",
+     "chosen": false
+    },
+    {
+     "name": "Google Sans Flex",
+     "img": "face-googlesansflex.webp",
+     "verdict": "Even and calm, and it could be anyone’s app.",
+     "chosen": false
+    },
+    {
+     "name": "Jost",
+     "img": "face-jost.webp",
+     "verdict": "Lovely light weight. Bold belongs to another poster.",
+     "chosen": false
+    },
+    {
+     "name": "Ysabeau",
+     "img": "face-ysabeau.webp",
+     "verdict": "The most elegant light weight. It went to the other study.",
+     "chosen": false
+    }
+   ],
+   "finding": "A slab serif wins because its feet hold the line when the stems become thin."
+  },
+  {
+   "id": "ground",
+   "title": "The ground",
+   "question": "On which colour can both the hairline and the black letter be read? Twelve were tried in the running design. These are six.",
+   "variants": [
+    {
+     "name": "Petrol",
+     "img": "ground-petrol.webp",
+     "verdict": "The hairlines hold and the bold glows.",
+     "chosen": true
+    },
+    {
+     "name": "Aubergine",
+     "img": "ground-aubergine.webp",
+     "verdict": "Close. A little theatrical in the morning.",
+     "chosen": false
+    },
+    {
+     "name": "Mist",
+     "img": "ground-mist.webp",
+     "verdict": "A document.",
+     "chosen": false
+    },
+    {
+     "name": "White and ultramarine",
+     "img": "ground-ultramarine.webp",
+     "verdict": "Crisp, and the past fades away completely.",
+     "chosen": false
+    },
+    {
+     "name": "Apricot",
+     "img": "ground-apricot.webp",
+     "verdict": "Friendly for a day, tiring for a semester.",
+     "chosen": false
+    },
+    {
+     "name": "Lavender",
+     "img": "ground-lavender.webp",
+     "verdict": "Gentle, and the weight loses its force.",
+     "chosen": false
+    }
+   ],
+   "finding": "Light letters on a dark ground look heavier than they are, which helps the hairlines and the bold alike."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "The first visit",
+   "before": "film-first-before.webp",
+   "after": "film-first-after.webp",
+   "what": "From an empty page and a fade to a page that begins at its first word."
+  },
+  {
+   "title": "After the last class",
+   "before": "film-done-before.webp",
+   "after": "film-done-after.webp",
+   "what": "There was a completely blank frame between today and tomorrow. Now one leaves as the other comes."
+  },
+  {
+   "title": "Before the first class",
+   "before": "film-morning-before.webp",
+   "after": "film-morning-after.webp",
+   "what": "Nothing moved at all. Now the weight collects on the class you have to get to."
+  },
+  {
+   "title": "Saturday",
+   "before": "film-weekend-before.webp",
+   "after": "film-weekend-after.webp",
+   "what": "Half a second of nothing and then a jump became one slow breath that starts at once."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Air: letters stand as far apart as there is time",
+   "img": "air.webp",
+   "why": "Roughed in the browser as the third study. With an hour to go the letters of the room are scattered over the page, and they draw together until it says LT401. It is a lovely poster and a bad answer: with 30 minutes left you cannot read where to go, which is the one thing you opened it for.",
+   "promising": true
+  },
+  {
+   "name": "The counter of the zero as a window",
+   "why": "Going through the 0 of 10:45 into the day is a camera move, and another study owns those.",
+   "promising": false
+  },
+  {
+   "name": "A sentence that rewrites itself by its shared letters",
+   "why": "Letters gliding to new places is a known trick and makes you watch letters instead of reading. Only the sliding of whole shared words survived, for changing days.",
+   "promising": false
+  },
+  {
+   "name": "A justified line where a word is as wide as the class is long",
+   "why": "Stretched type. It is on every list of kinetic type clichés and it looked it in my head already, so I did not draw it.",
+   "promising": false
+  },
+  {
+   "name": "The semester as a page of a book",
+   "why": "Needs zooming in and out, so it is a camera idea too.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Fading the paragraph in",
+   "now": "A wave in reading order. It starts on the first word in the first frame"
+  },
+  {
+   "was": "A lighter colour for what is over",
+   "now": "The same colour and a thinner letter, so there is one means and not two"
+  },
+  {
+   "was": "A colon and ‘am’ in the times",
+   "now": "Raised figures, which keep 8:00 from being mistaken for a word"
+  },
+  {
+   "was": "An accent for the present",
+   "now": "None. Weight says it"
+  },
+  {
+   "was": "A heading with the app’s name",
+   "now": "None. The page begins with the day"
+  },
+  {
+   "was": "Cream on a dark ground is something one sees often",
+   "now": "Kept, because it won the test of twelve. Petrol keeps it away from the usual near-black"
+  }
+ ],
+ "five": [
+  {
+   "decision": "The day is a paragraph",
+   "explored": "a column, one word with a list, a paragraph",
+   "found": "Short days become large type all by themselves, so the page shows how full a day is."
+  },
+  {
+   "decision": "Weight per letter",
+   "explored": "ten other ways to say now, in the real page",
+   "found": "It is the only one that also says how much is left."
+  },
+  {
+   "decision": "Labrada",
+   "explored": "twenty variable faces with the same text",
+   "found": "What matters is whether thin and black sound like the same voice."
+  },
+  {
+   "decision": "The opening is the page’s everyday movement, faster",
+   "explored": "films at 33 ms, three rounds",
+   "found": "Every frame that was there only for the opening turned out to be the weakest one."
+  },
+  {
+   "decision": "Own outlines instead of font settings",
+   "explored": "five ways of drawing it, measured at a sixth of the speed",
+   "found": "Spans lose kerning and lay the page out every frame (4.7 ms). Mixing outlines needs 1.6 ms of script and no layout, and moves the cost to painting, which still has to be checked on a real phone."
+  }
+ ]
+}

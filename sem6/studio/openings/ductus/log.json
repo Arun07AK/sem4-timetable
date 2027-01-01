@@ -1,0 +1,658 @@
+{
+ "decisions": [
+  {
+   "title": "What the big word says",
+   "level": "macro",
+   "problem": "There is room for one thing at this size.",
+   "options": [
+    {
+     "name": "The time and the room together",
+     "note": "two answers compete, and you already know the time",
+     "img": "hand-both.webp"
+    },
+    {
+     "name": "The minutes left",
+     "note": "it changes all the time and does not tell you where to go"
+    },
+    {
+     "name": "The time first, then the room",
+     "note": "the question turns into the answer",
+     "img": "hand-chosen.webp"
+    },
+    {
+     "name": "At night, tomorrow’s first time",
+     "note": "where can wait until morning",
+     "img": "state-done.webp"
+    },
+    {
+     "name": "On a day off, just the time",
+     "note": "nothing to get to",
+     "img": "state-weekend.webp"
+    }
+   ],
+   "choice": "It opens as the time and becomes the room. In the last class, and when a day has not begun, it is the time that matters next.",
+   "why": "You have just looked at a clock. The site answers the question behind that look.",
+   "tradeoff": "The minutes left are small, in the list.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Draw the letters or use a font",
+   "level": "macro",
+   "problem": "Two letters from a font have nothing in common, so one can only fade into the other.",
+   "options": [
+    {
+     "name": "Ysabeau at 168 px",
+     "note": "handsome, and its outlines cannot be bent into each other",
+     "img": "hand-font.webp"
+    },
+    {
+     "name": "One pen stroke for each sign",
+     "note": "any sign can become any other",
+     "img": "hand-chosen.webp"
+    }
+   ],
+   "choice": "Every sign is a single stroke of 72 pieces, written with a flat pen held level: thick down, thin across.",
+   "why": "The stroke can bend and the pen keeps its thickness, so it never looks like rubber.",
+   "tradeoff": "I had to draw every figure and letter, and they are good rather than perfect.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The pen",
+   "level": "macro",
+   "problem": "The same strokes look Roman, friendly or ill depending on the nib.",
+   "options": [
+    {
+     "name": "Held at a slant",
+     "note": "calligraphy for a wedding",
+     "img": "nib-slant.webp"
+    },
+    {
+     "name": "Even line",
+     "note": "a route map",
+     "img": "nib-even.webp"
+    },
+    {
+     "name": "Thin down, thick across",
+     "note": "a circus",
+     "img": "nib-reverse.webp"
+    },
+    {
+     "name": "Level and heavy",
+     "note": "the counters fill up in LT401",
+     "img": "nib-flat.webp"
+    },
+    {
+     "name": "Hairline",
+     "note": "elegant and unreadable at arm’s length",
+     "img": "nib-hair.webp"
+    },
+    {
+     "name": "Level and light",
+     "note": "calm, with enough contrast to see the turns",
+     "img": "nib-light.webp"
+    }
+   ],
+   "choice": "A level nib, 7.1 px by 1.5 px on a phone, with slightly rounded ends.",
+   "why": "The change from thick to thin shows you which way a stroke is going while it bends.",
+   "tradeoff": "The cross strokes are thin on a cheap screen.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How a stroke gets from one sign to another",
+   "level": "macro",
+   "problem": "Moving the points in a straight line makes the sign collapse and come back.",
+   "options": [
+    {
+     "name": "Move the points",
+     "note": "signs shrink to a knot halfway"
+    },
+    {
+     "name": "Turn the angles",
+     "note": "the length stays, so it bends like wire",
+     "img": "bend-sharp.webp"
+    },
+    {
+     "name": "Turn the angles and soften the corners",
+     "note": "and now it looks drawn",
+     "img": "bend-soft.webp"
+    }
+   ],
+   "choice": "Angles are interpolated. In passing the corners are spread over several pieces, and they sharpen on arrival.",
+   "why": "You can follow every stroke with your eye.",
+   "tradeoff": "Long strokes need space while they turn.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Where the extra letters come from",
+   "level": "macro",
+   "problem": "10:45 has four signs and LT402 has five. Two full strokes sliding apart looked like a printing error, and 9:05 was a knot.",
+   "options": [
+    {
+     "name": "Two copies of a sign",
+     "note": "the knot",
+     "img": "pair-twins.webp"
+    },
+    {
+     "name": "The second copy as a hairline",
+     "note": "lighter, and still a knot",
+     "img": "pair-hair.webp"
+    },
+    {
+     "name": "Cut a loop into two letters",
+     "note": "right for the 8 and wrong for the 9",
+     "img": "pair-halves.webp"
+    },
+    {
+     "name": "A thread from only part of the stroke",
+     "note": "the L simply peels off the 1",
+     "img": "pair-final.webp"
+    }
+   ],
+   "choice": "The new letter leaves as a hairline made of the part of the old stroke that has the least way to go, and thickens once it is clear.",
+   "why": "The room can be read after about 200 ms instead of 300.",
+   "tradeoff": "It took five rounds and is the most complicated piece of the design.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Loops that become straight letters",
+   "level": "micro",
+   "problem": "An 8 unrolling into an L swung off the left edge of the screen, every morning between 8 and 9.",
+   "options": [
+    {
+     "name": "Unroll it in one piece",
+     "note": "off the screen",
+     "img": "eight-before.webp"
+    },
+    {
+     "name": "Let it go along its length",
+     "note": "both parts close into the same letter",
+     "img": "eight-after.webp"
+    },
+    {
+     "name": "Use the same rule for every sign",
+     "note": "spoiled the 7 that curls into a 9, so that one stays whole",
+     "img": "night-film.webp"
+    }
+   ],
+   "choice": "Only when a curl has to become straighter. A 7 curling up into a 9 stays one unbroken stroke.",
+   "why": "Nothing leaves the screen any more, and the best bends were not touched.",
+   "tradeoff": "A purist would say the stroke is no longer intact.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The writing relaxes when you have time",
+   "level": "macro",
+   "problem": "The word should tell you something the list does not.",
+   "options": [
+    {
+     "name": "Always straight",
+     "note": "correct and a little cold",
+     "img": "state-gap-stiff.webp"
+    },
+    {
+     "name": "Loose when there is time",
+     "note": "the strokes lean back, here with 55 minutes to go",
+     "img": "state-gap.webp"
+    },
+    {
+     "name": "Six minutes to go",
+     "note": "nearly straight",
+     "img": "state-soon.webp"
+    }
+   ],
+   "choice": "Fully loose with an hour and a half to go, and a little straighter every minute until class. In class it stands straight.",
+   "why": "You feel how much time there is before you read how much.",
+   "tradeoff": "Loose LT401 looks a little less perfect than straight LT401, and somebody will think it is a flaw.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Should the writing relax when there is time, or always stand straight?"
+  },
+  {
+   "title": "Colour",
+   "level": "macro",
+   "problem": "One ground, one ink, and nothing that looks like paper.",
+   "options": [
+    {
+     "name": "Celadon and pine",
+     "note": "AK has turned sage down before",
+     "img": "colour-celadon.webp"
+    },
+    {
+     "name": "White and ultramarine",
+     "note": "sharp and cold",
+     "img": "colour-ultramarine.webp"
+    },
+    {
+     "name": "Vermilion on fog",
+     "note": "the word shouts",
+     "img": "colour-vermilion.webp"
+    },
+    {
+     "name": "Ice and navy",
+     "note": "the calm rival, here in the finished page",
+     "img": "state-ice.webp"
+    },
+    {
+     "name": "Rose and oxblood",
+     "note": "skin and ink",
+     "img": "colour-rose.webp"
+    }
+   ],
+   "choice": "#e6d2ce with #350b14. From seven in the evening to six in the morning it turns over: #24090f with #ecd3cd.",
+   "why": "It is warm without being cream, and the dark version is the same two colours.",
+   "tradeoff": "Pink is a statement for some people.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Rose and oxblood, or ice and navy?"
+  },
+  {
+   "title": "The typeface of the list",
+   "level": "micro",
+   "problem": "It stands next to letters I drew myself.",
+   "options": [
+    {
+     "name": "Jost",
+     "note": "too geometric beside a pen",
+     "img": "list-jost.webp"
+    },
+    {
+     "name": "Newsreader",
+     "note": "a book under a sign",
+     "img": "list-newsreader.webp"
+    },
+    {
+     "name": "Labrada",
+     "note": "its old figures jump up and down next to the word",
+     "img": "list-labrada.webp"
+    },
+    {
+     "name": "Mona Sans",
+     "note": "the longest class breaks onto two lines",
+     "img": "list-mona.webp"
+    },
+    {
+     "name": "Ysabeau",
+     "note": "the same thick and thin, without the feet",
+     "img": "list-ysabeau.webp"
+    }
+   ],
+   "choice": "Ysabeau at 20.5 px, weight 500, and 590 for the class you are in. 14 KB.",
+   "why": "It looks as if the same hand had written small.",
+   "tradeoff": "It is narrow in the capitals, so the rooms need their own column.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What the first visit shows first",
+   "level": "macro",
+   "problem": "In the first film the lower half was empty for 350 ms and then the whole list faded up. That is exactly what we do not want.",
+   "options": [
+    {
+     "name": "The list fades up",
+     "note": "generic",
+     "img": "film-first-before.webp"
+    },
+    {
+     "name": "It opens from your line",
+     "note": "like a book that is let go",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "The line of the class you are in is there from the first frame. The others come out from behind it, darker as they get further.",
+   "why": "The eye has one place to rest while the word above is bending.",
+   "tradeoff": "The day before now and the day after it arrive together, so the order of the day is not told.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How times are written",
+   "level": "micro",
+   "problem": "A colon between two big figures is a dot too many.",
+   "options": [
+    {
+     "name": "10:45",
+     "note": "the colon has no stroke to bend"
+    },
+    {
+     "name": "10 with a raised 45",
+     "note": "how old railway timetables set it"
+    }
+   ],
+   "choice": "Minutes are raised and small, in the word and in the list.",
+   "why": "The hour is what you look for, and the small figures have room to grow into letters.",
+   "tradeoff": "Some people need a second the first time.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "What a finger does",
+   "level": "macro",
+   "problem": "The bending is too good to be used once a day.",
+   "options": [
+    {
+     "name": "Tap a line",
+     "note": "the word becomes its room"
+    },
+    {
+     "name": "Drag down the list",
+     "note": "the strokes follow your finger and stop half bent if you do",
+     "img": "scrub.webp"
+    }
+   ],
+   "choice": "Both. Pressing the word itself shows when the class ends, for as long as you hold it. Anything you do during the opening wins over the opening.",
+   "why": "The word is always the answer to what you touch.",
+   "tradeoff": "Pressing the word has to be discovered.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "A loop that closes cleanly",
+   "level": "micro",
+   "problem": "For two seconds the 8 had a small step where its ends meet.",
+   "options": [
+    {
+     "name": "Let the spring close it",
+     "note": "the step stays until the very end",
+     "img": "loop-before.webp"
+    },
+    {
+     "name": "Spread the gap along the stroke",
+     "note": "it is shut long before it stands still",
+     "img": "loop-after.webp"
+    }
+   ],
+   "choice": "The last gap is shared out over the whole loop during the second half of the movement.",
+   "why": "It is the kind of thing nobody reports and everybody sees.",
+   "tradeoff": "None that I could find.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The computer",
+   "level": "macro",
+   "problem": "A word at phone size looks lost on 1440 px.",
+   "options": [
+    {
+     "name": "The phone page in the middle",
+     "note": "a phone on a desk"
+    },
+    {
+     "name": "One word over the whole week",
+     "note": "the word becomes architecture",
+     "img": "desk.webp"
+    }
+   ],
+   "choice": "The word is 360 px high and its strokes get wider, not thicker. Five days stand under it, or three on a smaller computer, and pointing at a class writes its room. The writing relaxes about a third as much as on a phone.",
+   "why": "It uses the width for the two things you want: where now, and the week.",
+   "tradeoff": "The list is small next to it, and the longest names are shortened to fit five columns.",
+   "basis": "seen on screen",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "hand",
+   "title": "Ten other ways to write a room",
+   "question": "Is the level pen right, or only the first thing that could bend? Drawn from the same strokes in the real page, after the design stood, as a test of it.",
+   "variants": [
+    {
+     "name": "Level pen",
+     "img": "hand-chosen.webp",
+     "verdict": "Reads from far away, and the thin parts show where it turns.",
+     "chosen": true
+    },
+    {
+     "name": "Thread",
+     "img": "hand-thread.webp",
+     "verdict": "The most beautiful line and the worst sign.",
+     "chosen": false
+    },
+    {
+     "name": "Heavy, sharp corners",
+     "img": "hand-slab.webp",
+     "verdict": "Loud, and the corners grow thorns.",
+     "chosen": false
+    },
+    {
+     "name": "Thick across, thin down",
+     "img": "hand-sideways.webp",
+     "verdict": "Has wit. It would be tiring every day.",
+     "chosen": false
+    },
+    {
+     "name": "Outline",
+     "img": "hand-hollow.webp",
+     "verdict": "Technical drawing.",
+     "chosen": false
+    },
+    {
+     "name": "Triple line",
+     "img": "hand-rails.webp",
+     "verdict": "A seventies railway poster. It fights with the list.",
+     "chosen": false
+    },
+    {
+     "name": "Brush",
+     "img": "hand-brush.webp",
+     "verdict": "A café menu.",
+     "chosen": false
+    },
+    {
+     "name": "One line for the whole word",
+     "img": "hand-oneline.webp",
+     "verdict": "Charming, and you read UNO4.",
+     "chosen": false
+    },
+    {
+     "name": "Beads",
+     "img": "hand-beads.webp",
+     "verdict": "A departure board, and AK does not want dots.",
+     "chosen": false
+    },
+    {
+     "name": "The time and the room",
+     "img": "hand-both.webp",
+     "verdict": "Two answers.",
+     "chosen": false
+    },
+    {
+     "name": "The same word in a font",
+     "img": "hand-font.webp",
+     "verdict": "Solid and nobody’s. It also cannot bend.",
+     "chosen": false
+    }
+   ],
+   "finding": "The level pen stayed. The thread was too good to lose: it became the way a new letter leaves an old one."
+  },
+  {
+   "id": "pair",
+   "title": "How a new letter is born",
+   "question": "Four signs have to become five without a knot. Each strip shows 10:45 and 9:05 during the first 400 ms.",
+   "variants": [
+    {
+     "name": "Two full copies",
+     "img": "pair-twins.webp",
+     "verdict": "Black lump at 33 ms. 9:05 is a knot until 200 ms.",
+     "chosen": false
+    },
+    {
+     "name": "One copy as a hairline",
+     "img": "pair-hair.webp",
+     "verdict": "Better weight, same knot.",
+     "chosen": false
+    },
+    {
+     "name": "Only the useful part, as a hairline",
+     "img": "pair-tail.webp",
+     "verdict": "The L peels off the 1. The knot is gone.",
+     "chosen": false
+    },
+    {
+     "name": "Cut loops in two",
+     "img": "pair-halves.webp",
+     "verdict": "Helped the 8, and brought the 9 back into trouble.",
+     "chosen": false
+    },
+    {
+     "name": "Useful part, and loops let go only to become straight",
+     "img": "pair-final.webp",
+     "verdict": "Readable after about 200 ms, in every case I filmed.",
+     "chosen": true
+    }
+   ],
+   "finding": "How much of a stroke moves matters more than how it moves."
+  },
+  {
+   "id": "colour",
+   "title": "The two colours",
+   "question": "Which pair is warm, not paper, and still itself when turned over at night? Ten were tried. These are six.",
+   "variants": [
+    {
+     "name": "Rose and oxblood",
+     "img": "colour-rose.webp",
+     "verdict": "Warm, and nobody’s default.",
+     "chosen": true
+    },
+    {
+     "name": "Ice and navy",
+     "img": "colour-ice.webp",
+     "verdict": "The calmest. A little like a bank.",
+     "chosen": false
+    },
+    {
+     "name": "Celadon and pine",
+     "img": "colour-celadon.webp",
+     "verdict": "Sage again.",
+     "chosen": false
+    },
+    {
+     "name": "White and ultramarine",
+     "img": "colour-ultramarine.webp",
+     "verdict": "Sharp, cold, and the list goes pale.",
+     "chosen": false
+    },
+    {
+     "name": "Lilac and plum",
+     "img": "colour-lilac.webp",
+     "verdict": "Pretty, less serious.",
+     "chosen": false
+    },
+    {
+     "name": "Vermilion on fog",
+     "img": "colour-vermilion.webp",
+     "verdict": "The word is too loud to live with.",
+     "chosen": false
+    }
+   ],
+   "finding": "One ink in three strengths is enough. No accent was needed."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "9:05 becomes LT402",
+   "before": "pair-twins.webp",
+   "after": "pair-final.webp",
+   "what": "The knot is gone and the room can be read a tenth of a second earlier."
+  },
+  {
+   "title": "8:20 becomes LT402",
+   "before": "eight-before.webp",
+   "after": "eight-after.webp",
+   "what": "The 8 no longer swings out over the edge of the screen."
+  },
+  {
+   "title": "The first visit",
+   "before": "film-first-before.webp",
+   "after": "film-first-after.webp",
+   "what": "From a list that fades up to a day that opens out of the line you are on."
+  },
+  {
+   "title": "An 8 closing",
+   "before": "loop-before.webp",
+   "after": "loop-after.webp",
+   "what": "The step in the loop and the tumbling small 0 are gone."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Air: letters stand as far apart as there is time",
+   "img": "air.webp",
+   "why": "The third study, roughed in the browser. Lovely on a wall, and with 30 minutes left you cannot read the room.",
+   "promising": true
+  },
+  {
+   "name": "Swelling figures in the margin",
+   "why": "A fisheye, and the week already has one.",
+   "promising": false
+  },
+  {
+   "name": "An edge made of nothing, where every line changes weight at now",
+   "why": "It grew into the other study, where weight runs through a paragraph.",
+   "promising": true
+  },
+  {
+   "name": "The space between lines opening like a breath",
+   "why": "Too small to be a design. It survives as the way the day opens on a first visit.",
+   "promising": true
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Fading the list up after the headline",
+   "now": "It opens from the line you are on"
+  },
+  {
+   "was": "A seconds or minutes counter",
+   "now": "Nothing ticks. The word changes when the class does"
+  },
+  {
+   "was": "Cream and terracotta were close",
+   "now": "Rose and oxblood, one ink, no accent"
+  },
+  {
+   "was": "A bold grotesque for the big word",
+   "now": "A drawn stroke"
+  },
+  {
+   "was": "Dots between the time and the room",
+   "now": "Columns and space"
+  },
+  {
+   "was": "A list under a big word is a familiar page",
+   "now": "Kept. The list is meant to be ordinary so that the word can be the only event"
+  }
+ ],
+ "five": [
+  {
+   "decision": "Time becomes place",
+   "explored": "time and room together, the minutes left, one after the other",
+   "found": "If the first frame is something you already know, the change is the message."
+  },
+  {
+   "decision": "One stroke for each sign",
+   "explored": "eight nibs and ten ways of writing in the real page",
+   "found": "A flat pen makes the direction of a movement visible."
+  },
+  {
+   "decision": "New letters are threads",
+   "explored": "five ways, filmed in steps of 33 ms",
+   "found": "The less of the old stroke has to move, the calmer it is."
+  },
+  {
+   "decision": "Writing that relaxes",
+   "explored": "straight and loose in the same free hour",
+   "found": "Small enough to be missed and it still changes the mood of the page."
+  },
+  {
+   "decision": "Anything you touch becomes the word",
+   "explored": "tapping, dragging, pressing",
+   "found": "The opening stops being an opening. It is how the page speaks."
+  }
+ ]
+}

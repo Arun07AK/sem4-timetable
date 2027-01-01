@@ -1,0 +1,11 @@
+:root { --ground: #0c3a42; --ink: #f0e9d8; color-scheme: dark; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { height: 100%; background: var(--ground); -webkit-text-size-adjust: 100%; }
+body { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; background: var(--ground); color: var(--ink); font: 16px/1.3 Georgia, serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+#stage { position: absolute; inset: 0; touch-action: none; padding-top: env(safe-area-inset-top); cursor: default; }
+button { font: inherit; border: 0; background: none; color: transparent; cursor: pointer; outline: none; }
+#list { list-style: none; pointer-events: none; } #list > li > * { position: absolute; left: 0; width: 100%; color: transparent; overflow: hidden; font-size: 12px; text-align: left; }
+#days { position: absolute; left: 0; right: 0; bottom: 56px; height: 48px; } #days button { position: absolute; top: 0; height: 48px; font-size: 1px; }
+#foot { position: absolute; left: 0; right: 0; bottom: 8px; height: 48px; } #foot button { position: absolute; top: 0; height: 48px; font-size: 1px; }
+#days button:focus-visible, #foot button:focus-visible { outline: 1px solid var(--ink); outline-offset: -7px; }
