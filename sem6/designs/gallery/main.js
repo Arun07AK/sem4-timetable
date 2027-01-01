@@ -49,6 +49,7 @@ function made(owner, log, name) {
   const shots = e => e.variants.filter(v => v.img).map(v => [v.img, `${v.name}. ${v.verdict}`]);
   return h('section', { className: 'made' }, h('h2', {}, `How ${name} got here`),
     (log.experiments || []).map(e => experiment(owner, e, shots(e))),
+    log.five?.length ? h('div', { className: 'five' }, h('h3', {}, 'The decisions that decide it'), h('ol', {}, log.five.map(f => h('li', {}, h('b', {}, f.decision), h('p', {}, f.explored), h('p', {}, f.found))))) : null,
     log.before_after?.length ? h('div', { className: 'ba' }, log.before_after.map(b => before(owner, b))) : null,
     log.decisions?.length ? h('details', {}, h('summary', {}, `${log.decisions.length} decisions, and what they cost`), log.decisions.map(q => decision(owner, q))) : null,
     log.rejected?.length ? h('details', {}, h('summary', {}, 'Ideas that were dropped'), h('ul', { className: 'strip' }, log.rejected.map(r => h('li', {}, r.img && pic(owner, r.img, r.name), h('b', {}, r.name), h('p', {}, r.why))))) : null,
@@ -94,18 +95,18 @@ function openings(id) {
     [...grid.querySelectorAll('a')].forEach(a => a.classList.toggle('on', a.dataset.p === o.path)); history.replaceState(null, '', `#/openings/${o.path}`);
   };
   const card = o => { const a = h('a', { href: `#/openings/${o.path}`, onclick(e) { e.preventDefault(); show(o); if (small.matches) scrollTo({ top: 0, behavior: 'smooth' }); } }, h('img', { src: o.img, alt: '', loading: 'lazy', style: `background:${o.theme}` }), h('b', {}, o.name)); a.dataset.p = o.path; return h('li', {}, a); };
-  const grid = h('div', { className: 'pickers' }, h('h2', {}, `${O.length} openings made on their own`), h('ul', {}, all.filter(o => !o.full).map(card)), h('h2', {}, 'How the six open'), h('ul', {}, all.filter(o => o.full).map(card)));
+  const grid = h('div', { className: 'pickers' }, O.length ? [h('h2', {}, `${O.length} openings made on their own`), h('ul', {}, all.filter(o => !o.full).map(card))] : null, h('h2', {}, 'How the six open'), h('ul', {}, all.filter(o => o.full).map(card)));
   main.append(h('div', { className: 'openings' }, h('div', { className: 'left' }, stage, controls), h('div', { className: 'right' }, grid, words))); if (cur) show(cur);
   addEventListener('resize', fit); return () => { removeEventListener('resize', fit); cancelAnimationFrame(raf); };
 }
 
 // ---------- the working papers ----------
 function workings() {
-  const logs = D.filter(d => d.log), exps = logs.flatMap(d => (d.log.experiments || []).map(e => ({ d, e }))), open = new Set(), body = h('div', {});
+  const logs = [...D.filter(d => d.log), ...O.filter(o => o.log).map(o => ({ ...o, owner: `openings/${o.id}`, at: `openings/openings/${o.id}` }))], exps = logs.flatMap(d => (d.log.experiments || []).map(e => ({ d, e })));
   main.append(h('div', { className: 'workings' }, h('h1', {}, 'Workings'), h('p', { className: 'lead' }, `${exps.reduce((n, x) => n + x.e.variants.length, 0)} things were drawn and compared on the way to these six. Tap any picture to see it large.`),
-    exps.map(({ d, e }) => h('div', {}, h('p', { className: 'of' }, h('a', { href: `#/${d.id}` }, d.name)), experiment(d.id, e, e.variants.filter(v => v.img).map(v => [v.img, `${v.name}. ${v.verdict}`])))),
-    V?.disagreements?.length ? h('section', {}, h('h2', {}, 'Where the reviewers disagreed'), h('ul', { className: 'fights' }, V.disagreements.map(f => h('li', {}, h('h3', {}, f.about), h('div', {}, f.sides.map(x => h('p', {}, h('b', {}, x.who), ' ', x.says))), h('p', { className: 'found' }, f.settled))))) : null, body));
-  return () => open.clear();
+    exps.map(({ d, e }) => h('div', {}, h('p', { className: 'of' }, h('a', { href: `#/${d.at || d.id}` }, d.name)), experiment(d.owner || d.id, e, e.variants.filter(v => v.img).map(v => [v.img, `${v.name}. ${v.verdict}`])))),
+    V?.disagreements?.length ? h('section', {}, h('h2', {}, 'Where the reviewers disagreed'), h('ul', { className: 'fights' }, V.disagreements.map(f => h('li', {}, h('h3', {}, f.about), h('div', {}, f.sides.map(x => h('p', {}, h('b', {}, x.who), ' ', x.says))), h('p', { className: 'found' }, f.settled))))) : null,
+    h('section', { className: 'made flat' }, h('h2', {}, 'Every decision, in one place'), logs.filter(d => d.log.decisions?.length).map(d => h('details', {}, h('summary', {}, `${d.name}: ${d.log.decisions.length}`), d.log.decisions.map(q => decision(d.owner || d.id, q)))))));
 }
 
 // ---------- what I would choose, and what you choose ----------
