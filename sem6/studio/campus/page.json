@@ -134,6 +134,40 @@
    "askAK": false
   },
   {
+   "title": "The hours stand between the tiles",
+   "level": "macro",
+   "problem": "Each hour stood level with the subject’s name, so a tile ended above the label that should name its end. Readers of the saved picture said about 11:15 where it was 11:20.",
+   "options": [
+    {
+     "name": "Level with the name",
+     "note": "start is clear, end is guessed",
+     "img": "page-before-hours.webp"
+    }
+   ],
+   "choice": "Every label is centred on the gap between two tiles, the first and the last one too. The space under the weekday keys grew from 6 to 12 points so that 8:00 has air.",
+   "why": "Start and end are both read off the edge of a tile.",
+   "tradeoff": "The week is 6 points taller on a phone.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Lines cross open page only",
+   "level": "micro",
+   "problem": "A thin line leads from an hour to the classes that start or end then. It could also run through the gap between two tiles.",
+   "options": [
+    {
+     "name": "Through the gaps too",
+     "note": "every hour has a line, the gaps turn grey",
+     "img": "page-lines-gaps.webp"
+    }
+   ],
+   "choice": "A line stops where a tile begins or ends. There the edge of the tile is the line.",
+   "why": "Readers made no mistakes with either version of the picture, so the space between subjects decides.",
+   "tradeoff": "An hour between tiles on every day has no line, such as 11:20 in 3Q12.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
    "title": "The strip",
    "level": "macro",
    "problem": "Title, campus and Bruno have to share 143 points.",
@@ -330,29 +364,29 @@
    "askAK": false
   },
   {
-   "title": "The sun hangs behind his head",
+   "title": "The sun stands behind the campus",
    "level": "micro",
-   "problem": "The sun touched the last digit and the campus disappeared behind the code.",
+   "problem": "For a while the sun hung behind Bruno’s head. He had a halo, and the campus had lost its morning.",
    "options": [
     {
-     "name": "Sun on the roof",
-     "note": "one more small thing between code and face",
-     "img": "page-hero-roof.webp"
+     "name": "Behind his head",
+     "note": "his face is framed, the building looks left over",
+     "img": "page-sun-head.webp"
     },
     {
-     "name": "Campus as in the picture",
-     "note": "touches the 5 of 3Q35",
-     "img": "page-hero-print.webp"
+     "name": "Between the two",
+     "note": "belongs to neither",
+     "img": "page-sun-between.webp"
     },
     {
-     "name": "Campus smaller still",
-     "note": "reads as a toy",
-     "img": "page-hero-far.webp"
+     "name": "Campus at the earlier size",
+     "note": "right place, a little small",
+     "img": "page-sun-small.webp"
     }
    ],
-   "choice": "Campus at 84 percent and 0.3 units to the right, a sun 84 points wide behind Bruno, as in the saved picture.",
-   "why": "The widest code, 3Q35, stands free, and page and picture have the same morning.",
-   "tradeoff": "Before the first choice the sun hangs there alone.",
+   "choice": "Campus and sun move together as one thing. On a phone they stand 0.19 units further right, so that the widest code, 3Q35, keeps clear air.",
+   "why": "The building reads as a place again, and the code stays easy to read.",
+   "tradeoff": "Bruno’s plane covers the right end of the building on a phone.",
    "basis": "seen on screen",
    "askAK": false
   },
@@ -373,9 +407,9 @@
    "askAK": false
   },
   {
-   "title": "The card is never empty",
+   "title": "Nothing looks broken while it loads",
    "level": "micro",
-   "problem": "With the processor slowed four times the picture took 8 seconds or more, and until then there was a blank card.",
+   "problem": "With the processor slowed four times the picture took 8 seconds or more, and until then there was a blank card. On the terrace a black disc stood where the sun had not arrived yet.",
    "options": [
     {
      "name": "Blank card, grey button",
@@ -383,7 +417,7 @@
      "img": "page-before-blank.webp"
     }
    ],
-   "choice": "The frame shows this week’s own tiles without words until the file is there. The picture is drawn before the 3D starts, and kept for the next visit.",
+   "choice": "The frame shows this week’s own tiles without words until the file is there. The picture is drawn before the 3D starts, and kept for the next visit. In the scenes a shadow waits for the thing that throws it.",
    "why": "With the same slowing it is there after 2 seconds on a phone and 2.5 on a large screen.",
    "tradeoff": "Bruno wakes up a little later, because the picture goes first.",
    "basis": "seen on screen",
@@ -591,7 +625,39 @@
      "chosen": false
     }
    ],
-   "finding": "The sun moved behind Bruno in the page as well, so both pictures share one morning."
+   "finding": "The campus became smaller and moved to the right, so the code stood free. With the finished campus the sun was looked at once more and went back behind the building."
+  },
+  {
+   "id": "sun",
+   "title": "Where the morning sun belongs",
+   "question": "With the finished campus: does the sun belong to Bruno or to the building?",
+   "variants": [
+    {
+     "name": "Behind his head",
+     "img": "page-sun-head.webp",
+     "verdict": "Frames his face, but the campus looks like an extra.",
+     "chosen": false
+    },
+    {
+     "name": "Between the two",
+     "img": "page-sun-between.webp",
+     "verdict": "The largest shape in the strip, and it says nothing.",
+     "chosen": false
+    },
+    {
+     "name": "Behind the campus, small",
+     "img": "page-sun-small.webp",
+     "verdict": "The building is a place again, but small.",
+     "chosen": false
+    },
+    {
+     "name": "Behind the campus, larger",
+     "img": "page-sun-campus.webp",
+     "verdict": "Campus and sun read as one morning, the code stays free.",
+     "chosen": true
+    }
+   ],
+   "finding": "Campus and sun are now placed as one thing."
   }
  ],
  "before_after": [
@@ -642,6 +708,12 @@
    "before": "page-before-tiles.webp",
    "after": "page-after-tiles.webp",
    "what": "Every class got its own tile, and the lime covers exactly one."
+  },
+  {
+   "title": "The hours move to the edges",
+   "before": "page-before-hours.webp",
+   "after": "page-after-hours.webp",
+   "what": "Labels stand on the boundaries, so an end can be read as easily as a start."
   }
  ],
  "rejected": [

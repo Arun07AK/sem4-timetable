@@ -60,7 +60,7 @@ h1 { font: inherit; position: absolute; z-index: 1; left: 0; bottom: 0; }
 .hair { position: absolute; height: 1px; left: calc(var(--c) * (var(--cw) + var(--gap)) + 1px); width: calc(var(--w) * (var(--cw) + var(--gap)) - var(--gap) - 4px); top: calc(var(--keys) + var(--top) + var(--r) * var(--rh) - .5px); }
 .t { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; text-align: center; background: var(--face); box-shadow: var(--lift); transition: transform .22s var(--spring), opacity .25s; }
 .t b, .t u, .t em { display: block; white-space: nowrap; text-decoration: none; font-style: normal; } .t b { font-weight: 720; line-height: max(18px, calc(var(--cw) * .285)); } .t u { font-weight: 550; line-height: max(17px, calc(var(--cw) * .285)); } .lab u { font-weight: 610; } .t em { font-weight: 720; line-height: 14px; margin-top: 2px; }
-@supports (width: 1cqw) { .t b, .t u { line-height: min(calc(var(--cw) * .3), calc(var(--rh) * .41)); } }
+@supports (width: 1cqw) { .t b, .t u { line-height: min(max(17px, calc(var(--cw) * .3)), calc(var(--rh) * .41)); } }
 .t .ic { width: min(calc(var(--cw) * .33), calc(var(--rh) * .44)); height: min(calc(var(--cw) * .33), calc(var(--rh) * .44)); margin-bottom: 3px; }
 .t:active { transform: scale(.95); transition-duration: .05s; } .t:focus-visible { outline-offset: -3px; z-index: 2; }
 /* a long lecture leaves the line free where a lab has its name, so names and rooms stand on the same lines on every day */
@@ -75,7 +75,7 @@ h1 { font: inherit; position: absolute; z-index: 1; left: 0; bottom: 0; }
 /* a week arrives one day after another; a class that has just been chosen arrives by itself */
 @keyframes land { from { opacity: 0; transform: translateY(10px) scale(.97); } } .land .t { animation: land .5s calc(var(--c) * 45ms + var(--a) * 12ms) cubic-bezier(.2, 1.25, .4, 1) backwards; } .t.new { animation: land .5s cubic-bezier(.2, 1.3, .4, 1) backwards; }
 
-.six .key { font-stretch: 84%; } .six .off:not(.wide) p { font-stretch: 76%; } .six .t b, .six .t u { line-height: min(17px, calc(var(--rh) * .41)); }
+@media (max-width: 599px) { .six .key { font-stretch: 84%; } .six .off:not(.wide) p { font-stretch: 76%; } }
 @media (max-width: 375px) { .off:not(.wide) span { font-stretch: 84%; } }
 @media (max-width: 340px) { .six .off:not(.wide) p { font-stretch: 62%; } }
 
@@ -142,7 +142,7 @@ h2[tabindex]:focus-visible { outline: none; }
 
 @media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; } }
 
-@media (min-width: 600px) and (min-height: 700px) { :root { --u: min(21vw, 170px); --m: 28px; --side: 20px; --g: 58px; --gap: 6px; --keys: 38px; --rh: clamp(46px, calc((100svh - var(--strip) - 130px) / var(--rows)), 64px); } #gift { grid-template-columns: 230px 1fr; gap: 40px; padding-top: 50px; } #hours span { font-size: 14.5px; right: 11px; } #info { left: 6px; } #terrace { --u: 24vw; } .free { font-size: 14px; line-height: 18px; } .off p { font-size: 14px; line-height: 18px; } .sheet { left: 50%; right: auto; width: 560px; margin-left: -280px; } }
+@media (min-width: 600px) and (min-height: 700px) { :root { --u: min(21vw, 170px); --m: 28px; --side: 20px; --g: 58px; --gap: 6px; --keys: 38px; --rh: clamp(46px, calc((100svh - var(--strip) - 130px) / var(--rows)), 64px); } #gift { grid-template-columns: 230px 1fr; gap: 40px; padding-top: 50px; } #hours span { font-size: 14.5px; right: 11px; } #info { left: 6px; } #terrace { --u: 24vw; } .t em { line-height: 16px; } .tall { --em: 16px; } .free { font-size: 14px; line-height: 18px; } .off p { font-size: 14px; line-height: 18px; } .sheet { left: 50%; right: auto; width: 560px; margin-left: -280px; } }
 
 /* ---------- a wide screen is its own composition: the world on the left, the week on the right, the terrace under both ---------- */
 @media (min-width: 1000px) and (min-height: 560px) {

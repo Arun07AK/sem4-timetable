@@ -93,19 +93,19 @@
     },
     {
      "name": "On the border, lines on open page only",
-     "note": "honest, but 11:20 has no line here although five classes end then",
+     "note": "chosen",
      "img": "print-time-border-open.webp"
     },
     {
      "name": "On the border, lines through the gaps",
-     "note": "chosen",
+     "note": "read just as well, but it greys the gap between two subjects",
      "img": "print-time-border.webp"
     }
    ],
-   "choice": "Each time is centred on the border between two hours, in the middle of the gap between two tiles, upright and on its side. The line stands there too. The first time has 13 points of air under the day names, and the last one stands on the last edge like all the others.",
-   "why": "Two new readers, both AI, answered 72 questions. Rooms, starts, first classes, labs, counts and order were all right. Nearly every end and free stretch was early: 11:20 was read as about 11:15, 1:00 as about 12:50. One break was seen that is not there. A time on the border names an end and a start at once.",
-   "tradeoff": "A time is no longer on one line with the name of the class. The eye goes from the time to the top edge of the tile. Whether the ends are now read right is for the next readers to say.",
-   "basis": "ten AI readers so far, then seen on screen",
+   "choice": "Each time is centred on the border between two hours, in the middle of the gap between two tiles, upright and on its side. Its line stands at the same height and crosses open page only, so the gap between two subjects stays clean. The first time has 13 points of air under the day names, and the last one stands on the last edge like all the others.",
+   "why": "Before: two new readers, both AI, had nearly every end and free stretch of 72 questions 5 to 10 minutes early, 11:20 as about 11:15, and saw one break that is not there. After: four new readers, AI too, answered 72 questions for each version of the line in balanced order, and everything was right in both: every room, start, end and free stretch.",
+   "tradeoff": "A time is no longer on one line with the name of the class. And an hour where every class ends or starts at a tile has no line, so the edges of the tiles have to do the work.",
+   "basis": "fourteen AI readers in four rounds; the line by taste",
    "askAK": false
   },
   {
@@ -130,7 +130,7 @@
     }
    ],
    "choice": "Open page, crossed by one very faint line at each hour, from the time to the last class that starts or ends then.",
-   "why": "Free time stays one clear shape, and a late class keeps its link to the hour. The line stops at a class that is still going on.",
+   "why": "Free time stays one clear shape, and a late class keeps its link to the hour. Where a class starts, ends or goes on, its tile is the line.",
    "tradeoff": "About one class in five stands two or more empty days away from its time. The line is there for those.",
    "basis": "seen on screen",
    "askAK": false
@@ -165,12 +165,22 @@
     {
      "name": "Six compositions in the same height",
      "note": "compared side by side"
+    },
+    {
+     "name": "Sun behind Bruno",
+     "note": "a strong outline, but it reads as a halo",
+     "img": "print-top-halo.webp"
+    },
+    {
+     "name": "Sun behind the campus",
+     "note": "chosen",
+     "img": "print-top.webp"
     }
    ],
-   "choice": "The section large at the left, the campus behind it, a big lime sun behind Bruno, and his plane crossing in front of the building.",
-   "why": "The overlaps give depth in 126 points of height, and the sun makes his outline the clearest shape at the top.",
-   "tradeoff": "Part of the building is hidden.",
-   "basis": "seen on screen",
+   "choice": "The section large at the left, the campus behind it with the lime sun rising over its roof, and Bruno on his plane crossing in front of the building.",
+   "why": "The overlaps give depth in 126 points of height. The sun belongs to the place, as in the example, and morning and evening now show the same view. Bruno stands clear on white.",
+   "tradeoff": "Part of the building is hidden, and the sun is smaller.",
+   "basis": "the example, then seen on screen",
    "img": "print-top.webp",
    "askAK": false
   },
@@ -198,17 +208,32 @@
    "options": [
     {
      "name": "Both campuses",
-     "note": "the same building twice, side by side",
+     "note": "the first try: two buildings with no air between them",
      "img": "print-wide-before.webp"
     },
     {
      "name": "One campus, tall scene",
      "note": "the scene took a third of the height and the words were 25 points",
      "img": "print-wide-scene.webp"
+    },
+    {
+     "name": "One campus, sun behind Bruno",
+     "note": "the sun reads as a halo",
+     "img": "print-wide-one.webp"
+    },
+    {
+     "name": "One campus, no morning sun",
+     "note": "calm, but the morning is empty",
+     "img": "print-wide-none.webp"
+    },
+    {
+     "name": "Campus at both ends of the day",
+     "note": "chosen",
+     "img": "print-wide-two.webp"
     }
    ],
-   "choice": "Days run down and hours run across, so the light goes from left to right. The week has two thirds of the height, with names and rooms at 28.5 points. Below it is one ground line: Bruno leaves in the morning at the left and sits in the evening at the right. The name of a lab stands below its icon, so that names and rooms are level along the whole day.",
-   "why": "Compared at 1440 points wide, the larger words win at once, and the smaller scene leaves more open ground for him to fly over.",
+   "choice": "Days run down and hours run across, so the light goes from left to right. The week has two thirds of the height, with names and rooms at 28.5 points. Below it is one ground line: the campus in the morning at the left, Bruno flying off, and the campus again in the evening at the right, where he sits. The name of a lab stands below its icon, so that names and rooms are level along the whole day.",
+   "why": "Compared at 1440 points wide, the larger words win at once. The building comes twice because the day has two ends, green in the morning and made of paper at sunset, with open ground and Bruno between them.",
    "tradeoff": "The scene is smaller. On a phone held sideways the small words are about 7 to 8 points, so the phone keeps the upright picture.",
    "basis": "seen on screen",
    "img": "print-wide-week.webp",
@@ -346,17 +371,17 @@
     {
      "name": "Time and line on the border, open page only",
      "img": "print-time-border-open.webp",
-     "verdict": "The calmest of the honest ones. But an hour where many classes end together has no line at all.",
-     "chosen": false
+     "verdict": "A line only where a day is free, as in the example. The gap between two subjects stays clean. 72 of 72 right, 3 answers marked unsure.",
+     "chosen": true
     },
     {
      "name": "Time and line on the border, through the gaps",
      "img": "print-time-border.webp",
-     "verdict": "The line can be followed from the time to the edge of every tile that starts or ends then. Inside a gap it is hardly visible.",
-     "chosen": true
+     "verdict": "The line can be followed to every tile that starts or ends then. It greys exactly the gap that keeps two subjects apart. 72 of 72 right, 2 answers marked unsure.",
+     "chosen": false
     }
    ],
-   "finding": "For the first three: six unseen sections, 42 questions, 14 of 14 right for each version. The reader was the designer, and the questions did not ask enough about when a class ends. New readers found that later. The last two were compared by eye, and no reader has seen them yet."
+   "finding": "For the first three: six unseen sections, 42 questions, 14 of 14 right for each version. The reader was the designer, and the questions did not ask enough about when a class ends. New readers found that later. The last two: four new readers, all AI, 72 questions for each version in balanced order, everything right in both. So the count does not choose between them, and taste does: AK asked for separation between subjects."
   },
   {
    "id": "weight",
@@ -428,7 +453,7 @@
      "chosen": true
     }
    ],
-   "finding": "First round, two readers: the plain grid was 72 of 72 right. Ours had false breaks, two end times ten minutes early, and one reader missed two classes. Second round, six readers, 72 questions for each version, in balanced order: no false break in any version, so the smaller gap fixed that. With the seam one answer counted the time before the first class as free, with the tight one a free stretch was missed, the plain grid had no mistake. Answers marked unsure: seam 8, tight 11, plain 1, nearly all about when a class ends, so the last hour is now as strong as the others. Third round, two readers, 72 questions on the separate tiles: everything right except the ends. Nearly every end time and free stretch was read 5 to 10 minutes early, and one false break came back, so the times moved to the borders. All ten readers were AI, so this says nothing about how fast a person reads."
+   "finding": "First round, two readers: the plain grid was 72 of 72 right. Ours had false breaks, two end times ten minutes early, and one reader missed two classes. Second round, six readers, 72 questions for each version, in balanced order: no false break in any version, so the smaller gap fixed that. With the seam one answer counted the time before the first class as free, with the tight one a free stretch was missed, the plain grid had no mistake. Answers marked unsure: seam 8, tight 11, plain 1, nearly all about when a class ends, so the last hour is now as strong as the others. Third round, two readers, 72 questions on the separate tiles: everything right except the ends. Nearly every end time and free stretch was read 5 to 10 minutes early, and one false break came back, so the times moved to the borders. Fourth round, four readers, 72 questions for each of two versions of the line: every answer right, also every end and free stretch, and no false break. Five answers were marked unsure, all about an end that was right. All fourteen readers were AI, so this says nothing about how fast a person reads."
   }
  ],
  "before_after": [
@@ -453,14 +478,20 @@
   {
    "title": "A time names an end and a start",
    "before": "print-time-level.webp",
-   "after": "print-time-border.webp",
+   "after": "print-time-border-open.webp",
    "what": "Times and lines moved up to the border between two hours. The classes ending at 11:20 now end at 11:20."
   },
   {
-   "title": "One ground, one campus",
+   "title": "One ground",
    "before": "print-wide-before.webp",
    "after": "print-wide-after.webp",
-   "what": "On its side the second building went, and everything stands on one line."
+   "what": "Everything stands on one line, with air around it. The morning building went, and came back later with Bruno flying between the two."
+  },
+  {
+   "title": "The sun goes home",
+   "before": "print-top-halo.webp",
+   "after": "print-top.webp",
+   "what": "The morning sun left Bruno and rises behind the campus, like the evening sun sets there."
   },
   {
    "title": "The week takes the room",
@@ -503,6 +534,18 @@
    "name": "Times level with the names",
    "img": "print-time-level.webp",
    "why": "It looked tidy and we chose it by eye. Readers then gave nearly every end time 5 to 10 minutes too early, because a tile ended above its time.",
+   "promising": false
+  },
+  {
+   "name": "A line through the gap between two subjects",
+   "img": "print-time-border.webp",
+   "why": "Readers did just as well with it, 72 of 72. But it greys the 4 points that keep two subjects apart, and the example has lines only in empty hours.",
+   "promising": false
+  },
+  {
+   "name": "The sun behind Bruno",
+   "img": "print-top-halo.webp",
+   "why": "It gave him a strong outline and a halo that he did not need. The sun belongs to the place.",
    "promising": false
   }
  ],

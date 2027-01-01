@@ -43,9 +43,9 @@ function draw(g, week, { W, H, size, type, art }) {
   steps(g, LIGHT.page, P.page[0] * k, P.page[1] * k, { side: P.wide, first: 0, last: P.wide ? W : H });
   P.scene(g, week, { art, type, P, CAP });
 
-  // Every hour has a hairline to the last class that starts or ends then. It runs through the gaps between
-  // tiles and stops at a class that is still going on, so the edge of every tile can be followed back to its time.
-  const on = (i, m) => !!days[i]?.blocks.some(b => b.start < m && b.end > m);
+  // Every hour has a hairline to the last class that starts or ends then. It crosses open page only:
+  // where a class starts, ends or goes on, the edge of its tile is the line, and the gap between two subjects stays clean.
+  const on = (i, m) => !!days[i]?.blocks.some(b => b.start <= m && b.end >= m);
   for (let m = week.from; m <= week.to; m += 50) { const [x, y, z, align] = P.hour(m); type.time.text(g, time(m), x, y, z, { align, optical: true, fill: C.ink });
     days.forEach((d, i) => { if (on(i, m) || !days.some((e, j) => j > i && e.blocks.some(b => b.start === m || b.end === m))) return; const [x1, y1, x2, y2] = P.lead(i, m), a = i && !on(i - 1, m) ? 0 : 3.5 * depth, b = on(i + 1, m) ? 3.5 * depth : 0, t = .5 * depth; g.fillStyle = mix(...LIGHT.hair, P.light(x1, y1)); x2 ? g.fillRect(x1 + a, y1 - t / 2, x2 - x1 - a - b, t) : g.fillRect(x1 - t / 2, y1 + a, t, y2 - y1 - a - b); }); }
 

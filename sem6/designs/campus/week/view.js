@@ -30,7 +30,7 @@ export const lit = (kind, k) => { const f = LIGHT[kind]; return `--face:linear-g
 // It crosses open page only: where a tile ends or begins at that hour, the edge of the tile is the line.
 function lines(days, rows, now) {
   const all = Array.from({ length: rows + 2 }, (_, i) => i - 1), cells = (a, z) => all.filter(r => r + 1 > row(a) && r < row(z));
-  const busy = days.map(d => new Set(d.blocks.length ? [...d.blocks, ...(d.iso === now.iso ? d.gaps : [])].flatMap(b => cells(b.start, b.end)) : all));
+  const busy = days.map(d => new Set(d.blocks.length ? [...d.blocks, ...(d.iso === now.iso ? d.gaps : [])].flatMap(b => cells(b.start, b.end)) : all.filter(r => r < 2))); // a day without classes has its words in the first hours
   let out = ''; for (let r = 0; r <= rows; r++) { const last = days.findLastIndex(d => d.blocks.some(b => row(b.start) === r || row(b.end) === r)), open = c => c < last && !busy[c].has(r - 1) && !busy[c].has(r);
     for (let c = 0; c < last; c++) { if (!open(c)) continue; let w = 1; while (open(c + w)) w++; out += `<i class="hair" style="--c:${c};--w:${w};--r:${r};background:${mix(LIGHT.hair, r / rows)}"></i>`; c += w - 1; } } return out;
 }

@@ -26,7 +26,7 @@
      "note": "then the ground line is no longer level and Bruno stands askew"
     }
    ],
-   "choice": "The model itself narrows to the right, like a stage set, only about a third of a Bruno deep.",
+   "choice": "The model itself narrows to the right, like a stage set, and is pressed to a third of its depth.",
    "why": "The facade runs away as in AK’s art while the ground stays level for the numerals.",
    "tradeoff": "It only looks right from the front. It can never be turned around.",
    "basis": "seen on screen",
@@ -35,7 +35,7 @@
   {
    "title": "The pattern of the sunscreen",
    "level": "macro",
-   "problem": "The pierced wall is what makes this building this campus. At phone size it is 20 pixels tall.",
+   "problem": "The pierced wall is what makes this building this campus. On a phone its near end is about 17 points tall.",
    "options": [
     {
      "name": "Even grid",
@@ -243,9 +243,25 @@
    "level": "micro",
    "problem": "The light that is right for the peach wall turned Bruno’s ivory yellow.",
    "options": [],
-   "choice": "The wall keeps its light. Bruno, his bag and the plane get a pinker one.",
+   "choice": "Everything keeps the wall’s light. Only Bruno gets a pinker one. The parked plane had it too for one try and turned pink beside the cream building.",
    "why": "His forehead is now 254 237 216. In AK’s drawing it is 252 236 217. Before it was 254 247 216.",
    "tradeoff": "Not how real light works. Nobody has to know.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Cream stays cream in full sun",
+   "level": "micro",
+   "problem": "The sunlit end of the building looked faintly green beside the peach wall.",
+   "options": [
+    {
+     "name": "Take some green out everywhere",
+     "note": "the front wall went lilac"
+    }
+   ],
+   "choice": "Only the brightest tones are eased down, with their hue kept.",
+   "why": "Building, trees, birds and paper plane are one material again. The sunlit wall is now 255 234 201, in AK’s art 253 231 203. Before it was 255 243 209.",
+   "tradeoff": "The brightest spots are a little less bright.",
    "basis": "seen on screen",
    "askAK": false
   },
@@ -363,13 +379,13 @@
    "title": "The terrace",
    "before": "world-terrace-first.webp",
    "after": "world-terrace-final.webp",
-   "what": "Trees with branches, a felt sun, a real backpack, and no black line under the building. The first one had a wooden test figure in it."
+   "what": "Trees with branches, a felt sun, a real backpack, and no black line under the building. The first one still had a rough test figure in it."
   },
   {
    "title": "The morning campus",
    "before": "world-morning-first.webp",
    "after": "world-morning-final.webp",
-   "what": "Real leaves and grass, a finished right end, and no grey plate under it."
+   "what": "Real leaves and grass, a finished right end, and no dark plate under it."
   },
   {
    "title": "The section code",
