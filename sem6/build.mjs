@@ -1,5 +1,6 @@
 // node build.mjs            builds every design into dist/<name>
 // node build.mjs leaf       builds one
+// node build.mjs openings/fold   builds one opening study from studio/openings/fold
 import { build } from 'esbuild';
 import { readdirSync, existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -10,7 +11,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const names = process.argv[2] ? [process.argv[2]] : readdirSync(join(root, 'designs')).filter(n => existsSync(join(root, 'designs', n, 'main.js')));
 
 for (const name of names) {
-  const src = join(root, 'designs', name), out = join(root, 'dist', name);
+  const src = join(root, name.includes('/') ? 'studio' : 'designs', name), out = join(root, 'dist', name);
   rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'assets'), { recursive: true });
   const meta = JSON.parse(readFileSync(join(src, 'design.json'), 'utf8')); // { title, short, description, theme, background }
   const result = await build({
