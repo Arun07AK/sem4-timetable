@@ -302,6 +302,78 @@
    "tradeoff": "About 13 KB more for the sunset.",
    "basis": "seen on screen",
    "askAK": false
+  },
+  {
+   "title": "His arms are longer when he sits",
+   "level": "macro",
+   "problem": "With arms as long as on the standing model, his forearms disappeared under the sleeves and the hands stuck to his hips.",
+   "options": [
+    {
+     "name": "Same length as standing",
+     "note": "stubby, no forearm to see",
+     "img": "world-arms-short.webp"
+    },
+    {
+     "name": "A quarter longer",
+     "note": "chosen",
+     "img": "world-wink.webp"
+    }
+   ],
+   "choice": "The whole arm is 1.255 times as long, most of it in the forearm. The picture uses the very same pose as the living Bruno.",
+   "why": "He leans back on his hands, as in AK’s drawing. A quarter is also what was measured there.",
+   "tradeoff": "Seen next to the standing Bruno, his arms do not match exactly.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Wink or open eyes at the end of the page",
+   "level": "micro",
+   "problem": "AK’s drawing winks. The living Bruno rests with both eyes open, so a winking picture would jump when he wakes up.",
+   "options": [
+    {
+     "name": "Wink",
+     "note": "as in AK’s drawing",
+     "img": "world-wink.webp"
+    },
+    {
+     "name": "Both eyes open",
+     "note": "no jump when the living one takes over",
+     "img": "world-open-eyes.webp"
+    }
+   ],
+   "choice": "Both are made. The wink is the layer, the open eyes lie beside it.",
+   "why": "The saved picture never moves, so a wink is safe there. On the page the open eyes can be used.",
+   "tradeoff": "Two pictures to keep.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "At the sunset, should Bruno greet you with a wink or with both eyes open?"
+  },
+  {
+   "title": "How high he flies",
+   "level": "micro",
+   "problem": "In the morning the paper plane nearly touched the ground and hid half the campus.",
+   "options": [
+    {
+     "name": "At the ground",
+     "note": "looks parked",
+     "img": "world-flight-00.webp"
+    },
+    {
+     "name": "0.10 of his height",
+     "note": "flies, a little low",
+     "img": "world-flight-10.webp"
+    },
+    {
+     "name": "0.15 of his height",
+     "note": "chosen",
+     "img": "world-flight-15.webp"
+    }
+   ],
+   "choice": "0.15 of his height, with the shadow left on the ground.",
+   "why": "You see that he flies, and the campus opens up behind him.",
+   "tradeoff": "Soon after, the flight was taken out of the opening. The number is kept in case it returns. The dark patch under the tail in these tests is the old shadow.",
+   "basis": "seen on screen",
+   "askAK": false
   }
  ],
  "experiments": [
@@ -388,6 +460,32 @@
     }
    ],
    "finding": "Detail on an edge turns into a pattern when it gets small. Detail in the surface just gets softer."
+  },
+  {
+   "id": "height",
+   "title": "Three heights for the plane",
+   "question": "When does he fly?",
+   "variants": [
+    {
+     "name": "0",
+     "img": "world-flight-00.webp",
+     "verdict": "Parked.",
+     "chosen": false
+    },
+    {
+     "name": "0.10",
+     "img": "world-flight-10.webp",
+     "verdict": "In the air, campus still half hidden.",
+     "chosen": false
+    },
+    {
+     "name": "0.15",
+     "img": "world-flight-15.webp",
+     "verdict": "Flying, campus visible.",
+     "chosen": true
+    }
+   ],
+   "finding": "When a thing is lifted, its shadow has to be made again. The old one shows where it used to stand."
   }
  ],
  "before_after": [
@@ -395,7 +493,7 @@
    "title": "The terrace",
    "before": "world-terrace-first.webp",
    "after": "world-terrace-final.webp",
-   "what": "Trees with branches, a felt sun, a real backpack, and no black line under the building. The first one still had a rough test figure in it."
+   "what": "Trees with branches, a felt sun, a real backpack, the finished Bruno, and no black line under the building. The first one still had a rough test figure in it."
   },
   {
    "title": "The morning campus",
@@ -422,6 +520,12 @@
    "img": "world-sun-sewn.webp",
    "why": "A dotted ring on a phone. In the large saved picture they were good.",
    "promising": true
+  },
+  {
+   "name": "One pinker sun for Bruno",
+   "img": "world-face-pink.webp",
+   "why": "Right on the forehead, pink in the rest of the face.",
+   "promising": false
   }
  ],
  "defaults": [

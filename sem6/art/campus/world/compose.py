@@ -95,6 +95,14 @@ def place(c, src, b, box, ppu):
     return c
 
 
+def open_eyes(kind='terrace'):
+    """the same still with both eyes open, for a page where the living Bruno takes his place. Not a layer: layout.json has it as `open`, with the box of `bruno`"""
+    m = json.load(open(L.SCRATCH + '/work/%s.json' % kind))['bruno']; a = K.cut_out(grade(K.load(L.SCRATCH + '/work/%sopen-bruno-thing.exr' % kind), kind, 'bruno')); r = K.crop_save('%s/png/%s/bruno-open.png' % (L.SCRATCH, kind), a, m['box'], m['ppu'])
+    src = L.SCRATCH + '/png/' + r['src']; o = dict(r, src=r['src'].replace('.png', '.webp')); o['size'] = web(src, L.SCRATCH + '/out/' + o['src'], r['ppu'], WEB[kind], False); o['ppu'] = round(o['size'][0] / (o['box'][2] - o['box'][0]), 2); o['bytes'] = os.path.getsize(L.SCRATCH + '/out/' + o['src']); big(o, src)
+    for d, v in (('png', r), ('out', o)): f = L.SCRATCH + '/%s/layout.json' % d; J = json.load(open(f)); J[kind]['open'] = v; json.dump(J, open(f, 'w'), indent=1)
+    print('open eyes %.1f KB' % (o['bytes'] / 1024))
+
+
 def wall(reach=.45):
     """the empty wall and ledge, melting into the flat page colour at every outer edge"""
     box, ppu = (-3.2, -.6, 3.2, 1.5), 240.; a = np.clip(K.enc(K.load(L.SCRATCH + '/work/terrace-wall.exr')[..., :3]), 0, 1); h, w = a.shape[:2]; p = np.array([int(L.PEACH[i:i + 2], 16) / 255 for i in (1, 3, 5)])
@@ -116,4 +124,5 @@ def numerals(want=300):
 
 
 if __name__ == '__main__':
-    for k in sys.argv[1:]: dict(numerals=numerals, wall=wall)[k]() if k in ('numerals', 'wall') else scene(k)
+    extra = dict(numerals=numerals, wall=wall, open=open_eyes)
+    for k in sys.argv[1:]: extra[k]() if k in extra else scene(k)

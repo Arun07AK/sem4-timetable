@@ -16,7 +16,7 @@ for name, px in (('upright', 1680 / 390), ('across', 2880 / 1440)):
     def width(l): b = seen('%s/png/%s' % (L.SCRATCH, l['src'])); return (b[2] - b[0]) / l['ppu']
     u['terrace'] = float(re.search(r'terrace\(.*?u: ([\d.]+)', t).group(1)) * px
     u['code'] = float(re.search(r'width: ([\d.]+)', t).group(1)) / 1.615 * px
-    m = re.search(r'sun: \[(.*?)\]', t).group(1).split(','); u['sun'] = float(m[-1]) * 2 / width(lay['morning']['sun']) * px
+    m = re.search(r'sun: \[(.*?)\]', t); u['sun'] = float(m.group(1).split(',')[-1]) * 2 / width(lay['morning']['sun']) * px if m else 0
     c = re.search(r'campus: {.*?w: ([\d.]+)', t); u['campus'] = float(c.group(1)) / width(lay['morning']['campus']) * px if c else 0
     b = re.search(r'bruno: {.*?w: ([\d.]+), h: ([\d.]+)', t)
     if 'bruno' in lay['morning']: u['bruno'] = float(b.group(1)) / width(lay['morning']['bruno']) * px

@@ -154,7 +154,7 @@ def shoot(kind, name, objs, rec, groups, box, ppu, spp, tag=''):
 
 
 # each layer has its own window and sharpness: only what is there gets computed
-FINAL = dict(morning=dict(sun=((-.32, -.02, .78, .86), 800), campus=((-.62, -.16, 1.62, .74), 520), bruno=((.10, -.30, 2.45, 1.42), 520)),
+FINAL = dict(morning=dict(sun=((-.32, -.02, .78, .86), 800), campus=((-.62, -.16, 1.62, .74), 520), bruno=((.10, -.30, 2.45, 1.60), 520)),
              terrace=dict(sun=((-1.36, -.03, .02, .90), 460), campus=((-2.05, -.22, 1.05, .98), 460), birds=((-.48, .46, .22, .88), 460), props=((.15, -.30, 1.60, .62), 460), bruno=((.60, -.60, 2.60, 1.20), 520)))
 
 
