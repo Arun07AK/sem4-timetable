@@ -75,7 +75,7 @@ export function terrace({ seed = 11, x = 1.23 } = {}) {
       f.smile = .25 + .75 * Math.max(on(t, wink, .8), on(t, happy, 1.3), .25 * on(t, glance, 1.6)); gaze(S, f, a);
     },
     light: () => light(SUNSET, [x + .12, .3, -.2], 1),
-    catchers: () => [{ quad: quads.wall, dark: [.68, .535, .41], deep: [.60, .455, .34], key: .75, sky: .5 }, { quad: quads.top, dark: [.70, .55, .42], deep: [.48, .35, .25], key: .75, sky: .8 }, { quad: quads.face, dark: [.665, .52, .395], deep: [.56, .42, .31], key: .72, sky: .6 }],
+    catchers: () => [{ quad: quads.wall, dark: [.68, .535, .41], deep: [.60, .455, .34], key: .75, sky: .5 }, { quad: quads.top, dark: [.70, .55, .42], deep: [.48, .35, .25], key: .75, sky: .8 }, { quad: quads.face, dark: [.69, .545, .42], deep: [.60, .455, .335], key: .72, sky: .5 }],
   };
   return T;
 }

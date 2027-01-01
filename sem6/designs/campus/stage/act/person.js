@@ -234,7 +234,7 @@ export function person(o = {}) {
 
   // An arm: hanging and swinging, or a hand on the strap, or anything between.
   function arm(rig, k, { ahead, out, side, bent, grip }) {
-    const s = sgn(k), u = rig.rest('upperArm' + k), f = rig.rest('forearm' + k), h = rig.rest('hand' + k), long = V.len(V.sub(f, u)) + V.len(V.sub(h, f)), dir = V.norm([s * out + side, -Math.cos(ahead), Math.sin(ahead)]), T = him.hold, flip = v => [s * v[0], v[1], v[2]], hang = Q.euler(0, -s * rad(40), 0); // a hanging hand turns its thumb forward and a little in
+    const s = sgn(k), u = rig.rest('upperArm' + k), f = rig.rest('forearm' + k), h = rig.rest('hand' + k), long = V.len(V.sub(f, u)) + V.len(V.sub(h, f)), dir = V.norm([s * out + side, -Math.cos(ahead), Math.sin(ahead)]), T = him.hold, flip = v => [s * v[0], v[1], v[2]], hang = Q.euler(0, -s * rad(T.hang), 0); 
     rig.pin('hand' + k, r => {
       const C = r.G[r.at.chest], A = r.P[r.at['upperArm' + k]], free = V.add(A, Q.turn(C, V.mul(dir, long * bent))), loose = [s * .55, -.1, -1]; if (grip < .002) return { p: free, q: q => Q.mul(q, hang), pole: Q.turn(C, loose), give: 1.04 };
       const held = r.place('chest', flip(T.wrist)), turned = palm(k, Q.turn(C, flip(T.fingers)), Q.turn(C, flip(T.palm))), g = smooth(grip), over = Math.sin(Math.PI * g) * .05; // round the front, never through the shirt
@@ -261,7 +261,7 @@ export function person(o = {}) {
   }
 
   const him = {
-    hold: { wrist: [.1446, .4337, .1366], fingers: [-.85, .45, .2], palm: [-.25, -.1, -1], elbow: [.9, -.9, -.3] }, // where the closed hand sits on the strap: seen from the chest at rest, his left
+    hold: { wrist: [.1446, .4337, .1366], fingers: [-.85, .45, .2], palm: [-.25, -.1, -1], elbow: [.9, -.9, -.3], hang: 20 }, // where the closed hand sits on the strap: seen from the chest at rest, his left. hang: how far a hanging hand turns its thumb in, in degrees
     script: (o.script || []).map(x => [...x]), rest: o.rest ?? 0, still: 0, on: o.on || null, ground: o.ground || null, camera: o.camera || { eye: [0, .72, 9], box: [-1.2, -.3, 1.2, 1.5] }, frame: o.frame || ((w, h, [x0, y0, x1]) => [x0, y0, x1, y0 + h * (x1 - x0) / w]),
     get eye() { const c = him.camera; return (typeof c === 'function' ? c.call(him, now) : c).eye; }, get now() { return now; }, get plan() { return plan; }, get feet() { return body; }, hipsAt: t => [cx.at(t), .25 + cy.at(t), cz.at(t)], headAt: t => [cx.at(t), .79 + cy.at(t), cz.at(t)], yawAt: t => turn.at(t),
     start({ gl, rig, bruno }) {
@@ -283,10 +283,10 @@ export function person(o = {}) {
       rig.turn('spine', lean * .3 + rad(10) * dip - long * rad(6) + lz * rad(4) - sink * 1.2, d * .5 - w * rad(2), -back * rad(6) - w * rad(5) * (1 - pace * .3) - lx * rad(5) - sway * .22);
       rig.turn('chest', lean * .3 + rad(7) * rdy - long * rad(7) + lz * rad(5) - br * rad(1.3) - sink * 1.2, d * (1.15 - run * .35) + aim * .5 - w * rad(8) * (1 - pace * .7) + g('chestX'), -w * rad(6) * (1 - pace * .3) - lx * rad(4) - sway * .22).shift('chest', [0, br * .0032 + long * .010, 0]);
       const hx = g('headX'), hy = g('headY'); rig.face('head', Q.euler(-hy + g('nod') + lz * rad(4) - br * rad(.35) - g('brow') * rad(5), hx, g('tilt') - w * rad(2.6) * calm - lx * rad(7) - sway * .18)); rig.shift('head', [0, sink * -.12 + g('brow') * .006 + long * .012, lz * .012]);
-      for (const k of SIDES) { leg(rig, k, t, a); const s = sgn(k), sw = -s * g('swing'), grip = clamp(g('grip' + k)); rig.shift('upperArm' + k, [0, br * .0036 + g('shrug') * .02 + .010 * grip, 0]); const loose = (1 - grip) * (1 - run * .7), hang = loose * (g('armZ') + s * g('armT')); arm(rig, k, { ahead: rad(5) + hang + sw * mix(rad(24), rad(52), run) * (1 + .25 * air) - rdy * rad(10) + run * rad(12), out: .40 - .05 * pace + calm * w * s * .07 + run * .08 + air * .42 + loose * Math.abs(g('armT')) * .25, side: loose * clamp(g('sway') * 1.3, s > 0 ? -.22 : -.5, s > 0 ? .5 : .22), bent: mix(.965 - .05 * Math.max(0, sw) * pace - .04 * Math.max(0, hang), .70 + .14 * air, run), grip }); }
+      for (const k of SIDES) { leg(rig, k, t, a); const s = sgn(k), sw = -s * g('swing'), grip = clamp(g('grip' + k)); rig.shift('upperArm' + k, [0, br * .0036 + g('shrug') * .02 + .010 * grip, 0]); const loose = (1 - grip) * (1 - run * .7), hang = loose * (g('armZ') + s * g('armT')); arm(rig, k, { ahead: rad(5) + hang + sw * mix(rad(24), rad(52), run) * (1 + .25 * air) - rdy * rad(10) + run * rad(12), out: .46 - .07 * pace + calm * w * s * .07 + run * .08 + air * .42 + loose * Math.abs(g('armT')) * .25, side: loose * clamp(g('sway') * 1.3, s > 0 ? -.22 : -.5, s > 0 ? .5 : .22), bent: mix(.965 - .05 * Math.max(0, sw) * pace - .04 * Math.max(0, hang), .70 + .14 * air, run), grip }); }
       const aside = .07 * smooth(ramp(Math.abs(hx), rad(22), rad(38))), lid = .16 * g('lid') + .14 * clamp((g('smile') - .5) * 2); f.blinkL = f.blinkR = B.now(t); f.lidL = f.lidR = clamp(lid - g('brow')); f.wide = clamp(g('brow')) * .8; // waiting, his lids rest a little; an answer opens them
       f.smile = clamp(g('smile') + rdy * .35 + run * .5); f.oh = g('oh'); f.lookX = clamp((g('eyeX') - hx) * .8, hx < 0 ? aside - .17 : -.17, hx > 0 ? .17 - aside : .17); f.lookY = clamp((g('eyeY') - hy) * .8 + rdy * .03, -.13, .13); // turned aside, the far eye stays clear of the rim
-      for (const k of SIDES) { bruno.hand['hold' + k] = Math.max(smooth(ramp(g('grip' + k), .45, .95)), run * .55); (bruno.tug ||= {})['tug' + k] = clamp(g('tug' + k), 0, 1.1); }
+      for (const k of SIDES) { bruno.hand['hold' + k] = smooth(ramp(g('grip' + k), .45, .95)); (bruno.tug ||= {})['tug' + k] = clamp(g('tug' + k), 0, 1.1); }
     },
     light: o.light || (t => light(DAY, [cx.at(t), .45 + cy.at(t), cz.at(t)], 1.0, 4)), solids: o.solids, plates: o.plates, catchers: o.catchers || (() => [{ quad: floor, dark: [.60, .59, .57], deep: [.36, .35, .33], key: .42, sky: .5 }]), after: o.after, over: o.over, tap: o.tap,
   };

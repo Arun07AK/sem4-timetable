@@ -469,18 +469,51 @@
   {
    "title": "Hands on the straps",
    "level": "micro",
-   "problem": "There is no finger that closes, so the fist has to be turned until it looks as if it holds.",
+   "problem": "The first body had no finger that closes, so the fist had to be turned until it looked as if it held.",
    "options": [
     {
-     "name": "Twelve ways to place the hand",
-     "note": "six of them in the picture",
+     "name": "Twelve ways to place a fist",
+     "note": "six of them in the picture, none really holds",
      "img": "stage-hold.webp"
+    },
+    {
+     "name": "A hand that closes, a strap that gives",
+     "note": "chosen, modelled for this",
+     "img": "stage-hold-final.webp"
     }
    ],
-   "choice": "Knuckles to us, fist from below around the strap.",
-   "why": "From the front and from the side the strap seems to run through the hand.",
-   "tradeoff": "Close up one sees that the strap does not give.",
+   "choice": "The new body has a closed hand with the thumb on the strap, and the strap gives a little where he pulls.",
+   "why": "Hooking his thumbs in is what one does before setting off.",
+   "tradeoff": "The elbow comes forward a little more than it would on a person.",
    "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The hanging hand",
+   "level": "micro",
+   "problem": "Turned 40 degrees, as planned, the thumb disappeared behind his shirt and the hand looked like an egg.",
+   "options": [
+    {
+     "name": "Six angles",
+     "note": "40, 0, 40 the other way, 70 the other way, 75 and 20 degrees",
+     "img": "stage-hanging-hand.webp"
+    }
+   ],
+   "choice": "20 degrees, and the arms a little further from the shirt.",
+   "why": "The thumb and its crease can be seen from the front, as in AK's drawing.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "His eyes rest while he waits",
+   "level": "micro",
+   "problem": "Wide open eyes for a whole minute look like staring.",
+   "options": [],
+   "choice": "After a second of standing the upper lids come down by about a sixth. When an answer is given they open again.",
+   "why": "One notices that he noticed.",
+   "tradeoff": "At phone size it is felt more than seen.",
+   "basis": "taste",
    "askAK": false
   },
   {
