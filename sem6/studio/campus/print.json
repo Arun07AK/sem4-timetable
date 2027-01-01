@@ -1,0 +1,415 @@
+{
+ "decisions": [
+  {
+   "title": "The typeface",
+   "level": "macro",
+   "problem": "Name and room must both be read in a tile about 60 points wide, next to plump numerals and a round character.",
+   "options": [
+    {
+     "name": "DM Sans, as in the example",
+     "note": "no width axis, so long names shrink",
+     "img": "print-type.webp"
+    },
+    {
+     "name": "Mona Sans",
+     "note": "fits well but looks stern beside the numerals",
+     "img": "print-type.webp"
+    },
+    {
+     "name": "Nunito Sans",
+     "note": "fits, a little thin for the room",
+     "img": "print-type.webp"
+    }
+   ],
+   "choice": "Google Sans Flex with its roundness axis at 100. Name 720, room 550, room on charcoal 610, widths 92, 76 and 62.",
+   "why": "Long names such as CorpFin get narrower instead of smaller. The page designer tested separately and chose the same one.",
+   "tradeoff": "Some people may know it from Google's apps.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Name and room weigh the same",
+   "level": "macro",
+   "problem": "In the example the room is lighter than the name, though both are looked for equally.",
+   "options": [
+    {
+     "name": "Room leads",
+     "note": "repeats the hall loudly, subject fades",
+     "img": "print-d.webp"
+    },
+    {
+     "name": "Name leads",
+     "note": "the room becomes the harder word",
+     "img": "print-j.webp"
+    }
+   ],
+   "choice": "Same size and colour, only the weight differs. Baselines 20 points apart so that the g of Cog stays clear of the room.",
+   "why": "Either word can be found without hunting for the other.",
+   "tradeoff": "Less hierarchy inside a tile.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Staying in one hall",
+   "level": "macro",
+   "problem": "When do I have to move?",
+   "options": [
+    {
+     "name": "Separate tiles",
+     "note": "staying and moving look the same",
+     "img": "print-a.webp"
+    },
+    {
+     "name": "Room once per stay",
+     "note": "a class without its room",
+     "img": "print-c.webp"
+    },
+    {
+     "name": "Quieter repeat",
+     "note": "reads as less certain",
+     "img": "print-g.webp"
+    },
+    {
+     "name": "Short line inside",
+     "note": "looks like a smaller gap",
+     "img": "print-move-line.webp"
+    },
+    {
+     "name": "Notch in the side",
+     "note": "a second sign to learn",
+     "img": "print-move-notch.webp"
+    },
+    {
+     "name": "No line, wider gap",
+     "note": "chosen",
+     "img": "print-move-gap.webp"
+    }
+   ],
+   "choice": "Classes in a row in one room share a tile with nothing drawn between them. The gap between two tiles is 7 points, up from 5.6.",
+   "why": "A gap means a walk or free time. Without an inner line, the gap is the only break in a column, so it is easier to notice.",
+   "tradeoff": "A change of room in back to back lectures still shows only as a gap. Nothing we tried beat it.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "An empty hour",
+   "level": "micro",
+   "problem": "29 empty hours in the example, each with a dot.",
+   "options": [
+    {
+     "name": "Dot",
+     "note": "marks that say nothing",
+     "img": "print-j.webp"
+    },
+    {
+     "name": "Sunken well",
+     "note": "as loud as a class",
+     "img": "print-e.webp"
+    },
+    {
+     "name": "Hairline",
+     "note": "fine with trays, not needed without them",
+     "img": "print-b.webp"
+    }
+   ],
+   "choice": "Open page, crossed by one very faint line that runs from the time to the last class that starts then.",
+   "why": "Free time stays one clear shape, and a late class keeps its link to the hour. The line stops at every tile.",
+   "tradeoff": "About one class in five stands two or more empty days away from its time. The line is there for those.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Rooms of several words",
+   "level": "micro",
+   "problem": "Seminar Hall shrank to about 10 points on one line.",
+   "options": [
+    {
+     "name": "One line, smaller",
+     "note": "about 10 points"
+    },
+    {
+     "name": "Two lines at 13.6 points",
+     "note": "touched the top and bottom of a 50 minute tile",
+     "img": "print-two-lines-before.webp"
+    }
+   ],
+   "choice": "Two lines: 13.6 points in a 100 minute tile, 11.8 in a 50 minute one, where the name gives up a little height too.",
+   "why": "An unusual room is the one a student most needs to read.",
+   "tradeoff": "In a 50 minute tile these are the smallest words on the page.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "img": "print-two-lines-after.webp"
+  },
+  {
+   "title": "The top of the page",
+   "level": "macro",
+   "problem": "With the hero shortened to give the week more room, the section was no longer the largest thing and Bruno stood beside the campus.",
+   "options": [
+    {
+     "name": "Six compositions in the same height",
+     "note": "compared side by side"
+    }
+   ],
+   "choice": "The section large at the left, the campus behind it, a big lime sun behind Bruno, and his plane crossing in front of the building.",
+   "why": "The overlaps give depth in 126 points of height, and the sun makes his outline the clearest shape at the top.",
+   "tradeoff": "Part of the building is hidden.",
+   "basis": "seen on screen",
+   "img": "print-top.webp",
+   "askAK": false
+  },
+  {
+   "title": "The foot of the page",
+   "level": "macro",
+   "problem": "The sunset scene was faded into the page, and the fade washed out the sun.",
+   "options": [
+    {
+     "name": "Fade the picture in",
+     "note": "the sun lost its top"
+    }
+   ],
+   "choice": "The page itself reaches the colour of the wall, and each object stands on it with its own shadow.",
+   "why": "Nothing is faded, so nothing looks washed out, and there is no edge where the picture starts.",
+   "tradeoff": "Every object has to be rendered apart from its shadow.",
+   "basis": "seen on screen",
+   "img": "print-foot.webp",
+   "askAK": false
+  },
+  {
+   "title": "The picture on its side",
+   "level": "macro",
+   "problem": "A laptop is wide. Turning the phone picture would leave it half empty.",
+   "options": [
+    {
+     "name": "Both campuses",
+     "note": "the same building twice, side by side",
+     "img": "print-wide-before.webp"
+    }
+   ],
+   "choice": "Days run down and hours run across, so the light goes from left to right. One ground line, one campus: Bruno leaves in the morning at the left and sits in the evening at the right.",
+   "why": "The whole picture becomes one day, and the section can be larger.",
+   "tradeoff": "On a phone held sideways its smallest words are about 7 points, so the phone keeps the upright picture.",
+   "basis": "seen on screen",
+   "img": "print-wide-after.webp",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "treatments",
+   "title": "Eleven ways to draw the same week",
+   "question": "How raised, what leads, how staying and free time show, which clock, how top and bottom join.",
+   "variants": [
+    {
+     "name": "Separate tiles, 24 hour",
+     "img": "print-a.webp",
+     "verdict": "The given example with its faults fixed. Clear, but every hour looks alike, so moving and staying take reading.",
+     "chosen": false
+    },
+    {
+     "name": "Joined stays",
+     "img": "print-b.webp",
+     "verdict": "Classes in one hall become one tile. A gap now means a walk or free time.",
+     "chosen": false
+    },
+    {
+     "name": "Room said once",
+     "img": "print-c.webp",
+     "verdict": "Tidy, but the third class in a stay has no room beside it, and name and room are what people look for.",
+     "chosen": false
+    },
+    {
+     "name": "Room leads",
+     "img": "print-d.webp",
+     "verdict": "The same hall is printed large again and again and the subject fades.",
+     "chosen": false
+    },
+    {
+     "name": "Deep keys",
+     "img": "print-e.webp",
+     "verdict": "Most physical. The empty wells are as strong as the classes.",
+     "chosen": false
+    },
+    {
+     "name": "One day of light",
+     "img": "print-f.webp",
+     "verdict": "The page runs from morning white to sunset peach, so top and bottom belong to it. Free time is open page.",
+     "chosen": false
+    },
+    {
+     "name": "Short top and bottom",
+     "img": "print-g.webp",
+     "verdict": "About 5 points more for every row. The quiet repeated room looked like a less certain room.",
+     "chosen": false
+    },
+    {
+     "name": "Time inside the tile",
+     "img": "print-h.webp",
+     "verdict": "Every tile answers alone, but it needs three lines and smaller words.",
+     "chosen": false
+    },
+    {
+     "name": "Almost flat",
+     "img": "print-i.webp",
+     "verdict": "Good rows, little of the warmth asked for. The icon beside the lab name has no space.",
+     "chosen": false
+    },
+    {
+     "name": "Name leads, dots",
+     "img": "print-j.webp",
+     "verdict": "Close to the example. The room is the harder word to read, and the dots say nothing.",
+     "chosen": false
+    },
+    {
+     "name": "F with more height",
+     "img": "print-k.webp",
+     "verdict": "Joined stays, room always strong, a little height taken from top and bottom.",
+     "chosen": true
+    }
+   ],
+   "finding": "Joining the stays and giving the page one light did more than any change to the tiles."
+  },
+  {
+   "id": "icons",
+   "title": "One family of subject icons",
+   "question": "Can each subject be told apart at 14 points?",
+   "variants": [
+    {
+     "name": "First set after three were redrawn",
+     "img": "print-icons.webp",
+     "verdict": "Scales, rupee and the scatter plot are the finest at small size.",
+     "chosen": true
+    }
+   ],
+   "finding": "The graph, the tower and the rupee were redrawn because they clotted or looked thin."
+  },
+  {
+   "id": "hours",
+   "title": "From a time to a class far away",
+   "question": "Does a line help to follow an hour across empty days?",
+   "variants": [
+    {
+     "name": "No line",
+     "img": "print-hour-none.webp",
+     "verdict": "Calmest. The eye has to hold its height across three empty days.",
+     "chosen": false
+    },
+    {
+     "name": "A line on each hour",
+     "img": "print-hour-edge.webp",
+     "verdict": "The lines fall between two times, so they read as stripes and not as a path.",
+     "chosen": false
+    },
+    {
+     "name": "A line from the time to the class",
+     "img": "print-hour-lead.webp",
+     "verdict": "Starts at the time, ends at the class name. It disappears when you do not look for it.",
+     "chosen": true
+    }
+   ],
+   "finding": "Six unseen sections, 42 questions, answers written before the key was opened: 14 of 14 right for each version, so the count does not separate them. The reader was the designer, and speed was not measured. The choice was made by eye."
+  },
+  {
+   "id": "weight",
+   "title": "How heavy is a room?",
+   "question": "Name and room are one size. How far apart should their weights be?",
+   "variants": [
+    {
+     "name": "Room 600, on charcoal 650",
+     "img": "print-weight-600.webp",
+     "verdict": "Both words equally strong, so a tile reads as one block of four words.",
+     "chosen": false
+    },
+    {
+     "name": "Room 550, on charcoal 610",
+     "img": "print-weight-550.webp",
+     "verdict": "The pair is told apart at once and the room is still strong.",
+     "chosen": true
+    },
+    {
+     "name": "Room 500, on charcoal 550",
+     "img": "print-weight-500.webp",
+     "verdict": "The room starts to look like the lesser word.",
+     "chosen": false
+    }
+   ],
+   "finding": "The step between two weights matters more than either weight."
+  },
+  {
+   "id": "strict",
+   "title": "Every week there is",
+   "question": "Does each word stand in the right day and hour, for every section and every choice of electives?",
+   "variants": [],
+   "finding": "1,275 weeks with 31,690 classes and 31,870 free hours, read back from the printed words: 0 wrong, upright and on its side."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "A long room gets air",
+   "before": "print-two-lines-before.webp",
+   "after": "print-two-lines-after.webp",
+   "what": "The name and the two lines are a little smaller in a 50 minute tile, and every tile is centred from its first capital to its last line."
+  },
+  {
+   "title": "A choice still to make is quieter",
+   "before": "print-not-chosen-before.webp",
+   "after": "print-not-chosen-after.webp",
+   "what": "The words no longer touch the edges of the tile."
+  },
+  {
+   "title": "Staying looks like one thing",
+   "before": "print-move-line.webp",
+   "after": "print-move-gap.webp",
+   "what": "The short line inside a shared tile went, and the gap between tiles grew."
+  },
+  {
+   "title": "One ground, one campus",
+   "before": "print-wide-before.webp",
+   "after": "print-wide-after.webp",
+   "what": "On its side the second building went, the section grew, and everything stands on one line."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "A notch where two classes meet",
+   "img": "print-move-notch.webp",
+   "why": "It is a second sign to learn for something the shared tile already says.",
+   "promising": false
+  },
+  {
+   "name": "Room first",
+   "img": "print-d.webp",
+   "why": "The same hall is printed large again and again, and the subject fades.",
+   "promising": true
+  }
+ ],
+ "defaults": [
+  {
+   "was": "A card behind each day",
+   "now": "Open page. Free time is the shape that is left"
+  },
+  {
+   "was": "One grey shadow for every tile",
+   "now": "Cool and short in the morning, warm and longer by evening, always from the upper left"
+  },
+  {
+   "was": "Long names shrink",
+   "now": "Long names get narrower letters first"
+  },
+  {
+   "was": "The same weight in white and in black",
+   "now": "White letters on charcoal are drawn heavier, so that they look the same"
+  }
+ ],
+ "five": [
+  {
+   "decision": "One light from morning to sunset",
+   "explored": "Eleven drawings of the same week",
+   "found": "It ties the top and the foot of the page together, and it gives free time a colour of its own."
+  },
+  {
+   "decision": "A shared tile means you stay",
+   "explored": "Separate tiles, a line, a notch, a room said once",
+   "found": "Taking the line away made the gaps clearer than any mark did."
+  }
+ ]
+}

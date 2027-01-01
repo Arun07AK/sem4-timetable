@@ -1,0 +1,9 @@
+// node stage/tools/build.mjs <bruno.bin>   writes what the page loads into designs/campus/public/stage: the code, the body, and files.json with a name for this version.
+import { build } from 'esbuild'; import { createHash } from 'node:crypto'; import { mkdirSync, readFileSync, writeFileSync, copyFileSync, existsSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { fileURLToPath } from 'node:url'; import { join } from 'node:path';
+const here = fileURLToPath(new URL('../', import.meta.url)), out = join(here, '../public/stage'), body = process.argv[2]; mkdirSync(out, { recursive: true });
+// Spaces, line ends and remarks inside the shaders are not needed by anyone.
+const thin = { name: 'thin', setup(b) { b.onLoad({ filter: /gl\.js$|act\/sun\.js$|shapes\.js$/ }, a => ({ loader: 'js', contents: readFileSync(a.path, 'utf8').replace(/`[^`]*void [^`]*`/g, s => s.replace(/\/\/[^\n]*/g, '').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n(?!#)/g, ' ').replace(/ {2,}/g, ' ')) })); } };
+const r = await build({ entryPoints: [join(here, 'index.js')], bundle: true, minify: true, format: 'esm', target: ['es2022', 'safari16'], write: false, plugins: [thin], logLevel: 'warning' });
+writeFileSync(join(out, 'stage.js'), r.outputFiles[0].contents); if (body) copyFileSync(body, join(out, 'bruno.bin')); if (!existsSync(join(out, 'bruno.bin'))) throw new Error('no body yet: give the packed model');
+const files = ['stage.js', 'bruno.bin'], h = createHash('sha1'); files.forEach(f => h.update(readFileSync(join(out, f)))); writeFileSync(join(out, 'files.json'), JSON.stringify({ v: h.digest('hex').slice(0, 8), files }));
+for (const f of files) { const b = readFileSync(join(out, f)); console.log(f, Math.round(b.length / 1024) + ' KB,', Math.round(gzipSync(b).length / 1024) + ' KB over the wire'); }

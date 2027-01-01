@@ -1,0 +1,142 @@
+"""Head: hood shell with a rolled rim, face dome, ears, eyes, cheeks, mouth.
+All numbers were measured on the turnaround sheet; 1 unit = ground to hood top."""
+import numpy as np
+from geo import *
+
+HC = A([0, 0, .778])                       # hood centre
+HA, HB, HT, HL = .2445, .229, .222, .2195   # hood half width, half depth, up, down
+FC_Z, FA, FCz, FB, FY, FP = .754, .2145, .2155, .179, -.050, 2.2   # face dome
+RIM_A, RIM_C = .2120, .1910                # visible face outline, front view
+
+def face_y(x, z):
+    r = np.sqrt((x / FA) ** 2 + ((z - FC_Z) / FCz) ** 2); r = np.clip(r, 0, .9995)
+    return FY - FB * (1 - r ** FP) ** (1 / FP)
+def face_pt(x, z, h=0.):
+    """Point on the face at front-view position x, z, lifted h along the surface normal."""
+    x, z = np.broadcast_arrays(A(x, float), A(z, float)); e = 1e-4
+    P = np.stack([x, face_y(x, z), z], -1)
+    du = np.stack([x*0 + 2*e, face_y(x+e, z) - face_y(x-e, z), x*0], -1)
+    dv = np.stack([x*0, face_y(x, z+e) - face_y(x, z-e), x*0 + 2*e], -1)
+    n = unit(np.cross(du, dv)); return P + n * np.broadcast_to(h, x.shape)[..., None]
+
+def hood_pt(th, ph):
+    """Hood surface: an ellipsoid above, a little squarer below (that is what the sheet shows)."""
+    x, y, z = np.broadcast_arrays(np.sin(th)*np.cos(ph), -np.cos(th), np.sin(th)*np.sin(ph)); q = 2.3
+    t = np.where(z < 0, ((x*x + y*y)**(q/2) + abs(z)**q)**(-1/q), 1.); c = np.where(z > 0, HT, HL)
+    return np.stack([HA*x*t, HB*y*t, HC[2] + c*z*t], -1)
+
+def rim_y(ph):
+    """Depth of the hood's edge: far back at the temples, forward over the brow and under the chin."""
+    s = np.sin(ph)
+    return -.043 - np.where(s > 0, .091*abs(s)**3.2, .077*abs(s)**2.2)
+def rim_w(ph):
+    """Thickness of the hood's edge, seen from the front."""
+    s = np.sin(ph); return .0300*np.cos(ph)**2 + np.where(s > 0, .0135, .0095)*s**2
+
+def hood(D):
+    p = Part('hood'); n = D['hood_n']; ph = np.arange(n)/n*2*np.pi; ry = rim_y(ph)
+    c, s = np.cos(ph), np.sin(ph); I = np.stack([RIM_A*c, ry, FC_Z + RIM_C*s], -1)
+    out = unit(np.stack([c/RIM_A, c*0, s/RIM_C], -1)); O = I + out*rim_w(ph)[:, None]        # inner and outer edge
+    # the same place on the big ellipsoid, and the small correction that carries the edge over to it
+    sc = np.sqrt(1 - (ry/HB)**2); dz = O[:, 2] - HC[2]; cc = np.where(dz > 0, HT, HL)
+    po = np.arctan2(dz/cc, O[:, 0]/HA); th0 = np.arccos(-ry/HB)
+    def skin(th):
+        k = 1 - sstep(0, 1.05, th - th0); return hood_pt(th, po) + (O - hood_pt(th0, po))*k[:, None]
+    dO = unit(skin(th0 + .02) - skin(th0)); w = rim_w(ph)[:, None]; fwd = A([0, -1., 0]); r = np.minimum(w*.5, .0115)
+    # a soft roll: up from inside the opening, over the front, back onto the outside
+    t = np.linspace(0, 1, D['hood_rim']); E1 = skin(th0 + .055)
+    R = [I + A([0, .030, 0]) - out*.0005, I + A([0, .010, 0]) + out*.0006] + list(bezier(I + out*.0012, I + out*.0018 + fwd*r*1.15, O - dO*r*.95 - out*.0008 + fwd*r*.25, E1, t))
+    s_ = np.arange(1, D['hood_m'] + 1)/D['hood_m']; a0 = th0 + .055
+    R += [skin(a0 + (np.pi - .0005 - a0)*q) for q in s_]; p.rings(R, 'hood'); return p
+
+def face(D):
+    p = Part('face'); n = D['face_n']; m = D['face_m']; ph = np.arange(n)/n*2*np.pi; c, s = np.cos(ph), np.sin(ph)
+    def at(k): x, z = RIM_A*k*c, FC_Z + RIM_C*k*s; return np.stack([x, face_y(x, z), z], -1)
+    k1 = .952; q = np.linspace(0, 1, m + 1)[1:]**.88; R = [at(k1*i) for i in q]
+    # the dome turns back softly into the opening
+    T = unit(at(k1) - at(k1 - .01)); E = np.stack([RIM_A*.9985*c, rim_y(ph) + .002, FC_Z + RIM_C*.9985*s], -1); g = np.linalg.norm(E - R[-1], axis=1)[:, None]
+    t = np.linspace(0, 1, D['face_e'])[1:]; R += list(bezier(R[-1], R[-1] + T*g*.45, E - A([0, 1, 0])*g*.45, E, t)); R.append(E + A([0, .022, 0]))
+    p.rings(R[::-1], 'ivory', cap1=True, tag='dome')
+    # neck
+    nn = D['neck_n']; z = np.linspace(.535, .605, 5); cc = circle(nn, .0600, .0480); p.rings([np.stack([cc[:, 0], -.024 + cc[:, 1], np.full(nn, q)], -1) for q in z], 'ivory', tag='neck')
+    return p
+
+def disc(nu):
+    """A square grid bent into a disc: coordinates in the unit circle, and its quads."""
+    g = np.linspace(-1, 1, nu); u, v = np.meshgrid(g, g, indexing='xy')
+    x = u*np.sqrt(1 - v*v/2); y = v*np.sqrt(1 - u*u/2)
+    return x.ravel(), y.ravel(), rings_faces(nu, nu, closed=False)
+
+EYE = dict(x=.0974, z=.7668, a=.0243, b=.0316)
+GL = dict(dx=-.0042, dz=.0106, r=.0058)
+ARCH = dict(half=.0345, rise=.0250, r=.0080, dz=-.003)
+
+def stadium(x, y, half, r):
+    """Move unit disc points to a capsule of half length `half` (to cap centres) and radius r."""
+    s = x * (half + r); w = np.sqrt(np.maximum(r*r - np.maximum(abs(s) - half, 0)**2, 0))
+    yn = y / np.maximum(np.sqrt(np.maximum(1 - x*x, 0)), 1e-6)
+    return s, np.clip(yn, -1, 1) * w, yn
+def along(s, half, rise, sign):
+    """Arc through (-half,0),(0,rise),(half,0): position and normal at arc parameter s (units of x)."""
+    R = (half*half + rise*rise) / (2*rise); a = s / half * np.arcsin(min(half / R, .9999))
+    return R*np.sin(a), sign*(R*np.cos(a) - (R - rise)) , np.sin(a), sign*np.cos(a)
+def stroke(x, y, half, rise, r, sign):
+    """Disc points to a thick arc with round ends; returns dx, dz, and how round the section is."""
+    R = (half*half + rise*rise) / (2*rise); L = R*np.arcsin(min(half/R, .9999))
+    s, w, yn = stadium(x, y, L, r); a = s / R
+    return (R + sign*w)*np.sin(a), sign*((R + sign*w)*np.cos(a) - (R - rise)), yn
+
+def eye(D, side):
+    p = Part('eye' + side); sx = 1 if side == 'L' else -1; X, Z = sx*EYE['x'], EYE['z']
+    x, y, F = disc(D['eye_n']); r2 = np.clip(x*x + y*y, 0, 1); dome = np.sqrt(1 - r2)
+    open_ = face_pt(X + x*EYE['a'], Z + y*EYE['b'], -.0016 + .0125*dome**.8)
+    dx, dz, yn = stroke(x, y, ARCH['half'], ARCH['rise'], ARCH['r'], 1)
+    ends = np.clip(1 - (np.abs(x))**6, 0, 1)
+    shut = face_pt(X + dx, Z + ARCH['dz'] - ARCH['rise']*.42 + dz, -.0016 + .0088*np.sqrt(np.clip(1 - yn**2*.999, 0, 1) * ends))
+    a = p.add(open_, F, 'gloss')
+    gx, gy, GF = disc(D['glint_n']); gd = np.sqrt(np.clip(1 - gx*gx - gy*gy, 0, 1))
+    ex, ez = GL['dx'] + gx*GL['r'], GL['dz'] + gy*GL['r']*1.05
+    h = -.0016 + .0125*np.sqrt(np.clip(1 - (ex/EYE['a'])**2 - (ez/EYE['b'])**2, 0, 1))**.8
+    b = p.add(face_pt(X + ex, Z + ez, h + .0002 + .0012*gd), GF, 'glint')
+    S = p.V.copy(); S[a] = shut; S[b] = face_pt(X + GL['dx'] + gx*.001, Z + .004 + gy*.001, -.012)
+    p.S['blink' + side] = S
+    return p
+
+CHEEK = dict(x=.1240, z=.7025, a=.0236, b=.0245)
+def cheeks(D):
+    p = Part('cheeks'); x, y, F = disc(D['cheek_n']); r = np.sqrt(np.clip(x*x + y*y, 0, 1))
+    h = -.0014 + .0056*(1 - r**5)**.5 + .0006*(1 - r**2); S = []
+    for sx in (1, -1):
+        p.add(face_pt(sx*CHEEK['x'] + x*CHEEK['a'], CHEEK['z'] + y*CHEEK['b'], h), F, 'lime')
+        S.append(face_pt(sx*(CHEEK['x'] + .002) + x*CHEEK['a']*1.05, CHEEK['z'] + .0085 + y*CHEEK['b']*.97, h*1.12))
+    p.S['smile'] = np.vstack(S); return p
+
+MOUTH = dict(z=.7108, half=.0453, rise=.0169, r=.0097)
+def mouth(D):
+    p = Part('mouth'); nu, nv = D['mouth_n']; u, v = np.meshgrid(np.linspace(-1, 1, nu), np.linspace(-1, 1, nv), indexing='xy')
+    x = (u*np.sqrt(1 - v*v/2)).ravel(); y = (v*np.sqrt(1 - u*u/2)).ravel(); F = rings_faces(nv, nu, closed=False)
+    def smile(half, rise, r, z, hi=.0100):
+        dx, dz, yn = stroke(x, y, half, rise, r, -1); ends = np.clip(1 - np.abs(x)**8, 0, 1)
+        return face_pt(dx, z + dz, -.0016 + hi*np.sqrt(np.clip(1 - yn**2*.999, 0, 1) * ends))
+    p.add(smile(**{k: MOUTH[k] for k in ('half', 'rise', 'r', 'z')}), F, 'gloss')
+    p.S['smile'] = smile(.0560, .0270, .0101, .7180)
+    d = np.sqrt(np.clip(1 - x*x - y*y, 0, 1))
+    p.S['oh'] = face_pt(x*.0165, .7030 - y*.0205, -.0016 + .0100*d**.7)
+    return p
+
+BUN = A([-.066, .096, 1.019])
+EAR_AX = unit(A([.93, .36, .10]))
+def ears(D):
+    """Two soft balls pressed together: each is flattened where it meets the other."""
+    p = Part('ears'); nu, nv = D['ear_n']
+    th = np.linspace(1e-3, np.pi - 1e-3, nv); ph = np.arange(nu)/nu*2*np.pi
+    up = unit(A([-.16, .30, 1.])); ax = unit(EAR_AX - up*(EAR_AX@up)); f = np.cross(up, ax)
+    for side, s in (('R', -1), ('L', 1)):
+        c = BUN + ax*s*.0400 + (A([0, 0, -.0095]) if s < 0 else A([0, 0, .0075]))
+        R = []
+        for t in th:
+            l = np.cos(t); r = np.sin(t)                                       # l runs away from the partner
+            k = l if l > -.45 else -.45 + (l + .45)*.35                        # pressed flat on the inside
+            R.append(c + ax*s*k*.0670 + r*(.0730*np.cos(ph)[:, None]*up + .0715*np.sin(ph)[:, None]*f))
+        p.rings(R, 'ivory', flip=(s > 0), tag='ear' + side)
+    return p

@@ -1,0 +1,1 @@
+gsf.woff2: Google Sans Flex, Copyright 2015 The Google Sans Flex Authors (https://github.com/googlefonts/googlesans-flex). SIL Open Font License 1.1, https://openfontlicense.org. Subset: Latin letters, digits and punctuation; weight 500 to 900, width 60 to 100, rounded corners.

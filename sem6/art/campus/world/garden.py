@@ -1,0 +1,218 @@
+"""Trees, bushes, lawn, the felt sun and the birds.
+
+Both scenes grow the same trees from the same bones. In the morning the crown is thousands of small folded
+paper leaves; at sunset the same crown is cast as plaster florets, because there the campus is a relief."""
+import math, os
+import numpy as np
+import bpy
+import layout as L, kit as K
+from kit import mat, obj, lin, smin, cone
+
+# trunk, limbs (points, radii) and crown pads (centre, radius). Height 1, x sideways, y depth.
+BIG = dict(trunk=[((0, 0, -.01), .046), ((.004, 0, .05), .033), ((.014, 0, .20), .027), ((.002, 0, .40), .024)],
+           limbs=[([(.006, 0, .33), (-.11, .01, .425), (-.255, 0, .50)], (.016, .012, .008), [0]),
+                  ([(.002, 0, .38), (-.085, -.02, .55), (-.215, -.03, .655)], (.018, .013, .008), [1, 2]),
+                  ([(.002, 0, .40), (-.022, .02, .62), (-.075, .01, .80)], (.019, .014, .009), [3, 4]),
+                  ([(.002, 0, .40), (.065, -.02, .60), (.135, 0, .755)], (.018, .013, .008), [5, 6]),
+                  ([(.010, 0, .32), (.115, .02, .46), (.255, 0, .60)], (.017, .012, .008), [7, 8])],
+           pads=[((-.300, .00, .545), .118), ((-.330, .00, .690), .125), ((-.175, -.05, .735), .135), ((-.165, .03, .860), .135), ((.000, -.02, .925), .145),
+                 ((.085, .04, .815), .125), ((.215, -.03, .840), .130), ((.300, .02, .685), .135), ((.195, -.05, .665), .085)])
+SMALL = dict(trunk=[((0, 0, -.01), .050), ((-.004, 0, .06), .034), ((-.018, 0, .22), .028), ((-.004, 0, .42), .024)],
+             limbs=[([(-.008, 0, .36), (-.120, .01, .50), (-.270, 0, .605)], (.018, .013, .009), [0]),
+                    ([(-.004, 0, .40), (-.050, -.02, .60), (-.130, 0, .745)], (.018, .014, .009), [1, 2]),
+                    ([(-.002, 0, .40), (.055, .02, .60), (.120, 0, .740)], (.018, .014, .009), [3]),
+                    ([(-.006, 0, .35), (.125, 0, .49), (.280, 0, .600)], (.018, .013, .009), [4])],
+             pads=[((-.300, 0, .655), .150), ((-.165, -.03, .800), .150), ((.015, .02, .890), .165), ((.170, -.02, .800), .155), ((.315, 0, .650), .150)])
+
+
+def bones(t, seed):
+    """every tapered stick of the tree, twigs into the crown included"""
+    rng = np.random.default_rng(seed); out = []
+    T = t['trunk']; out += [(a[0], b[0], a[1], b[1]) for a, b in zip(T, T[1:])]
+    for pts, rad, pads in t['limbs']:
+        P = np.array(pts, float); q = [((1 - u) ** 2) * P[0] + 2 * u * (1 - u) * P[1] + u * u * P[2] for u in np.linspace(0, 1, 6)]; r = np.interp(np.linspace(0, 1, 6), [0, .5, 1], rad)
+        out += [(q[i], q[i + 1], r[i], r[i + 1]) for i in range(5)]
+        for p in pads:
+            c, R = np.array(t['pads'][p][0]), t['pads'][p][1]
+            for a in np.linspace(-1, 1, 4):
+                e = c + np.array([a * R * .68, rng.uniform(-.25, .25) * R, -.10 * R - abs(a) * .05 * R]); m = (q[4 if a * (c[0] - q[3][0]) < 0 else 5] + e) / 2 + [0, 0, -.18 * R]
+                s = q[3] if abs(a) > .5 else q[5]; out += [(s, m, r[4] * .72, r[5] * .62), (m, e, r[5] * .62, .0036)]
+    return out
+
+
+def wood(name, t, at, h, material, seed=1, res=.0042, flat=1.0):
+    """the sticks melted into one branch"""
+    cache = L.SCRATCH + '/cache/wood2_%s_%d.npz' % (name, round(res * 1e4))
+    if os.path.exists(cache): z = np.load(cache); V, Q = z['v'], z['q']
+    else:
+        B = bones(t, seed); P = np.concatenate([np.array([b[0], b[1]]) for b in B]); lo, hi = P.min(0) - .06, P.max(0) + .06
+        ax, G = K.grid(lo, hi, res); F = np.full(G.shape[:3], 1., np.float32)
+        for a, b, ra, rb in B:                              # only look near each stick
+            a, b = np.array(a), np.array(b); l = np.minimum(a, b) - .055; u = np.maximum(a, b) + .055
+            s = tuple(slice(max(0, int((l[i] - lo[i]) / res)), int((u[i] - lo[i]) / res) + 2) for i in range(3))
+            F[s] = smin(F[s], cone(G[s], a, b, ra, rb), .012)
+        ang = np.arctan2(G[..., 1], G[..., 0]); F -= .006 * np.clip(1 - G[..., 2] / .07, 0, 1) ** 2 * (1 + .9 * np.cos(ang * 5 + .6)) * (G[..., 2] > -.02)   # root flare
+        F = np.maximum(F, -G[..., 2])
+        V, Q = K.nets(F, ax); np.savez(cache, v=V, q=Q)
+    V = V * [h, h * flat, h] + np.array(at); o = obj(name, V, Q, material); m = o.modifiers.new('s', 'SMOOTH'); m.iterations = 3; m.factor = .5; return o
+
+
+def dome(c, R, n, rng, flat=1.0, squash=.52):
+    """n points over the top of a pad, a few tucked under its rim. Returns points and outward directions."""
+    i = np.arange(n) + .5; ph = np.arccos(1 - 1.28 * i / n); th = math.pi * (1 + 5 ** .5) * i + rng.uniform(0, 6)
+    d = np.stack([np.sin(ph) * np.cos(th), np.sin(ph) * np.sin(th), np.cos(ph)], 1); d += rng.normal(0, .07, d.shape); d /= np.linalg.norm(d, axis=1)[:, None]
+    return np.array(c) + d * R * [1, .82 * flat, squash], d
+
+
+# ---------------------------------------------------------------- sunset: plaster florets
+def florets(material, count=5):
+    """a few cauliflower balls, sculpted once"""
+    out = []
+    for s in range(count):
+        cache = L.SCRATCH + '/cache/floret2_%d.npz' % s
+        if os.path.exists(cache): z = np.load(cache); V, Q = z['v'], z['q']
+        else:
+            rng = np.random.default_rng(s + 40); ax, G = K.grid([-1.25] * 3, [1.25] * 3, .038); F = np.linalg.norm(G, axis=-1) - .70; n = 46
+            i = np.arange(n) + .5; ph = np.arccos(1 - 2 * i / n); th = math.pi * (1 + 5 ** .5) * i
+            for p, t in zip(ph, th):
+                d = np.array([math.sin(p) * math.cos(t), math.sin(p) * math.sin(t), math.cos(p)]) + rng.normal(0, .09, 3); d /= np.linalg.norm(d)
+                F = smin(F, np.linalg.norm(G - d * rng.uniform(.74, .84), axis=-1) - rng.uniform(.17, .25), .045)
+            V, Q = K.nets(F.astype(np.float32), ax); np.savez(cache, v=V, q=Q)
+        me = bpy.data.meshes.new('floret%d' % s); K._fast(me, V, Q); me.shade_smooth(); me.materials.append(material); out.append(me)
+    return out
+
+
+def scatter(name, meshes, pts, rad, rng, parent=None, squash=.86):
+    """join many copies into one object"""
+    Vs, Qs, k = [], [], 0; src = []
+    for m in meshes:
+        v = np.empty(len(m.vertices) * 3, np.float32); m.vertices.foreach_get('co', v); q = np.empty(len(m.polygons) * 4, np.int32); m.loops.foreach_get('vertex_index', q); src.append((v.reshape(-1, 3), q.reshape(-1, 4)))
+    for p, r in zip(pts, rad):
+        v, q = src[rng.integers(len(src))]; M = rot(rng); w = (v @ M.T) * r * [1, 1, squash] + p; Vs.append(w); Qs.append(q + k); k += len(v)
+    return obj(name, np.concatenate(Vs), np.concatenate(Qs), meshes[0].materials[0])
+
+
+def rot(rng):
+    q = rng.normal(size=4); q /= np.linalg.norm(q); w, x, y, z = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+
+
+def plaster_tree(name, t, at, h, material, seed=3, flat=.62):
+    rng = np.random.default_rng(seed); o = [wood(name + '-wood', t, at, h, material, flat=flat)]; P, R = [], []
+    for c, r in t['pads']:
+        p, d = dome((0, 0, 0), r, 17, rng, squash=.44); p = (p + c) * [1, flat, 1]; P.append(p * h + np.array(at)); R.append(r * h * rng.uniform(.30, .40, len(p)))
+        p, d = dome((0, 0, 0), r * .55, 5, rng, squash=.5); P.append((p + c) * [h, h * flat, h] + np.array(at)); R.append(r * h * rng.uniform(.36, .44, len(p)))
+    o.append(scatter(name + '-crown', florets(material), np.concatenate(P), np.concatenate(R), rng)); return o
+
+
+def plaster_bush(name, at, w, material, seed=5, flat=.7):
+    rng = np.random.default_rng(seed); n = 15; x = np.linspace(-1, 1, n) + rng.normal(0, .05, n); top = .52 * (1 - x ** 2) + .07; P, R = [], []
+    for i in range(n * 2):
+        a = rng.uniform(-1, 1); z = rng.uniform(.12, 1) * (.50 * (1 - a * a) + .05); P.append([a, rng.uniform(-.5, .5) * (1 - a * a * .6), z]); R.append(rng.uniform(.15, .22))
+    P = np.array(P) * [w / 2, w / 2 * flat * .6, w / 2] + np.array(at); R = np.array(R) * w / 2; P[:, 2] = np.maximum(P[:, 2], at[2] + R * .8)
+    return [scatter(name, florets(material), P, R, rng)]
+
+
+# ---------------------------------------------------------------- morning: folded paper leaves
+def leaf_material(name='leaf'):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, K_ = nt.nodes, nt.links; p = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); out = next(n for n in N if n.type == 'OUTPUT_MATERIAL')
+    a = N.new('ShaderNodeVertexColor'); a.layer_name = 'tint'; t = N.new('ShaderNodeBsdfTranslucent'); x = N.new('ShaderNodeMixShader'); x.inputs[0].default_value = .30
+    K_.new(a.outputs[0], p.inputs['Base Color']); K_.new(a.outputs[0], t.inputs['Color']); p.inputs['Roughness'].default_value = .62; p.inputs['Specular IOR Level'].default_value = .25
+    K_.new(p.outputs[0], x.inputs[1]); K_.new(t.outputs[0], x.inputs[2]); K_.new(x.outputs[0], out.inputs['Surface']); return m
+
+
+GREENS = [lin(c) for c in ('#5f8413', '#7ea317', '#9cbd1c', '#b7d424', '#cfe63a')]
+
+
+def leaves(name, pos, nor, size, shade, rng, material):
+    """pos, nor (n, 3); shade 0 deep to 1 sunny"""
+    base = []; prof = [(0, 0), (.25, .30), (.55, .34), (.82, .18), (1, 0)]
+    for u, w in prof: base += [(-w, u, .10 * w / .34 * 1.1), (0, u, -.02 * math.sin(u * 3.1)), (w, u, .10 * w / .34 * 1.1)]
+    base = np.array(base); base[:, 2] += -.16 * base[:, 1] ** 2; n = len(pos)
+    F = np.array([(3 * i + j, 3 * i + j + 1, 3 * i + j + 4, 3 * i + j + 3) for i in range(4) for j in range(2)])
+    f = nor + rng.normal(0, .55, (n, 3)); f /= np.linalg.norm(f, axis=1)[:, None]; u = np.tile([0, 0, 1.], (n, 1)) + rng.normal(0, .35, (n, 3)) + nor * .5; u -= f * (u * f).sum(1)[:, None]; u /= np.linalg.norm(u, axis=1)[:, None]; s = np.cross(f, u)
+    M = np.stack([s, f, u], -1); V = np.einsum('nij,kj->nki', M, base) * np.broadcast_to(np.asarray(size).reshape(-1, 1, 1), (n, 1, 1)) + pos[:, None]
+    Q = (F[None] + np.arange(n)[:, None, None] * 15).reshape(-1, 4); o = obj(name, V.reshape(-1, 3), Q, material)
+    g = np.clip(shade + rng.normal(0, .13, n), 0, .999) * (len(GREENS) - 1); i = g.astype(int); fr = (g - i)[:, None]; G = np.array(GREENS); col = G[i] * (1 - fr) + G[np.minimum(i + 1, len(G) - 1)] * fr
+    c = o.data.color_attributes.new('tint', 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.repeat(np.concatenate([col, np.ones((n, 1))], 1), 15, 0).astype(np.float32).ravel()); return o
+
+
+def tufts(name, pts, dirs, rad, rng, material, per=46, leaf=.34, lift=0):
+    P, N, S, Z = [], [], [], []
+    for p, d, r, z in zip(pts, dirs, rad, lift if hasattr(lift, '__len__') else np.zeros(len(pts))):
+        v = rng.normal(size=(per, 3)); v[:, 2] = np.abs(v[:, 2]) * .9 - .15; v /= np.linalg.norm(v, axis=1)[:, None]; rr = r * rng.uniform(.45, 1, (per, 1)) ** .6
+        P.append(p + v * rr * [1, 1, .62]); N.append(v + d * .35); S.append(r * leaf * rng.uniform(.75, 1.2, per)); Z.append(np.clip(.30 + .42 * v[:, 2] + .40 * z, 0, 1))
+    return leaves(name, np.concatenate(P), np.concatenate(N), np.concatenate(S), np.concatenate(Z), rng, material)
+
+
+def paper_tree(name, t, at, h, bark, seed=3, per=46):
+    rng = np.random.default_rng(seed); o = [wood(name + '-wood', t, at, h, bark)]; P, D, R, Z = [], [], [], []
+    for c, r in t['pads']:
+        p, d = dome(c, r, 20, rng, squash=.40); P.append(p * h + np.array(at)); D.append(d); R.append(np.full(len(p), r * h * .36)); Z.append(d[:, 2])
+    o.append(tufts(name + '-crown', np.concatenate(P), np.concatenate(D), np.concatenate(R), rng, leaf_material(), per=per, leaf=.42, lift=np.concatenate(Z))); return o
+
+
+def paper_bush(name, at, w, seed=5):
+    rng = np.random.default_rng(seed); P, D, R = [], [], []
+    for i in range(24):
+        a = rng.uniform(-1, 1); z = rng.uniform(.1, 1) * (.52 * (1 - a * a) + .04); y = rng.uniform(-.5, .5) * (1 - a * a * .6); P.append([a, y, z]); d = np.array([a * .7, y, z + .2]); D.append(d / np.linalg.norm(d)); R.append(rng.uniform(.17, .24))
+    P = np.array(P) * [w / 2, w / 2 * .6, w / 2] + np.array(at); R = np.array(R) * w / 2; P[:, 2] = np.maximum(P[:, 2], at[2] + R * .5)
+    return [tufts(name, P, np.array(D), R, rng, leaf_material(), per=60, leaf=.36, lift=(P[:, 2] - at[2]) / (w * .28) - .7)]
+
+
+def lawn(at, rx, ry, holes=(), n=26000, seed=9, edge=None):
+    """a flocked disc with a pale kerb"""
+    rng = np.random.default_rng(seed); N = 160; th = np.linspace(0, 2 * math.pi, N, endpoint=False); rings = [(0, .010), (.90, .012), (.975, .008), (1.0, .002), (1.0, -.004)]; V = [(at[0], at[1], at[2] + .010)]; F = []
+    for r, z in rings[1:]: V += [(at[0] + rx * r * math.cos(a), at[1] + ry * r * math.sin(a), at[2] + z) for a in th]
+    me_v = V; F = [(0, 1 + i, 1 + (i + 1) % N) for i in range(N)]
+    for k in range(len(rings) - 2): F += [(1 + k * N + i, 1 + (k + 1) * N + i, 1 + (k + 1) * N + (i + 1) % N, 1 + k * N + (i + 1) % N) for i in range(N)]
+    o = [obj('lawn', me_v, F, mat('earth', '#8fae1e', .95, bump=[('noise', 120, .5, .004)]))]
+    a = rng.uniform(0, 2 * math.pi, n); r = np.sqrt(rng.uniform(0, 1, n)) * .992; p = np.stack([at[0] + rx * r * np.cos(a), at[1] + ry * r * np.sin(a), np.full(n, at[2] + .007)], 1); keep = np.ones(n, bool)
+    for hx, hy, hw, hd in holes: keep &= (np.abs(p[:, 0] - hx) > hw) | (np.abs(p[:, 1] - hy) > hd)
+    p = p[keep]; n = len(p); hgt = rng.uniform(.008, .017, n) * np.interp(r[keep], [0, .9, 1], [1, 1, .6]); d = rng.normal(0, .42, (n, 2)); w = .0017; s = np.stack([np.cos(a[keep] * 7), np.sin(a[keep] * 7) * .6, np.zeros(n)], 1) * w
+    tip = p + np.stack([d[:, 0] * hgt, d[:, 1] * hgt, hgt], 1); mid = p + np.stack([d[:, 0] * hgt * .35, d[:, 1] * hgt * .35, hgt * .55], 1); V = np.stack([p - s, p + s, mid + s * .8, mid - s * .8, tip, tip], 1).reshape(-1, 3)
+    q = np.arange(n)[:, None] * 6; Q = np.concatenate([q + [0, 1, 2, 3], q + [3, 2, 4, 5]]); g = obj('grass', V, Q, leaf_material()); col = np.array(GREENS)[np.clip(rng.normal(2.5, .8, n), 0, 4).astype(int)]
+    c = g.data.color_attributes.new('tint', 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.repeat(np.concatenate([col, np.ones((n, 1))], 1), 6, 0).astype(np.float32).ravel()); o.append(g)
+    b = K.Boxes(); b.tube([(at[0] + rx * 1.008 * math.cos(t), at[1] + ry * 1.012 * math.sin(t), at[2] + .003) for t in np.linspace(0, 2 * math.pi, 200)], .0062, lambda p: tuple(p), sides=8); o.append(b.build('kerb', [edge or mat('kerb', '#f4f0e8', .8)])); return o
+
+
+# ---------------------------------------------------------------- the sun, cut from thick felt and sewn round its edge
+def felt_sun(at, R, color, thread, thick=.034, seed=2, fuzz=1.0):
+    """a felt cushion you want to stroke. at = (x, y of its back, z)"""
+    rng = np.random.default_rng(seed); N = 256; th = np.linspace(0, 2 * math.pi, N, endpoint=False); e = thick * .46
+    prof = [(R - e + e * math.sin(a), -thick + e - e * math.cos(a)) for a in np.linspace(0, math.pi / 2, 9)] + [(R, -.25 * thick), (R - .004, 0)]; inner = [(R * f, -thick - .010 * (1 - f ** 2.4)) for f in np.linspace(.0, .97, 26)[1:]]
+    rows = [p for p in inner if p[0] < R - e - .003] + prof; wob = lambda a: 1 + .0035 * np.sin(3 * a + 1) + .002 * np.sin(7 * a + 2.2)
+    V = [(at[0], at[1] - thick - .010, at[2])]; F = [(0, 1 + (i + 1) % N, 1 + i) for i in range(N)]
+    for r, y in rows: V += [(at[0] + r * w_ * math.cos(a), at[1] + y, at[2] + r * w_ * math.sin(a)) for a, w_ in zip(th, wob(th))]
+    for k in range(len(rows) - 1): F += [(1 + k * N + i, 1 + k * N + (i + 1) % N, 1 + (k + 1) * N + (i + 1) % N, 1 + (k + 1) * N + i) for i in range(N)]
+    c = lin(color); m = mat('felt' + color, color, .95, bump=[('noise', 46, .35, .010), ('noise', 210, .55, .006), ('noise', 700, .5, .003)], sheen=.55, spec=.12, var=(26, .12)); o = [obj('sun', V, F, m)]
+    # loose fibres: a halo at the rim and a nap over the front
+    def hairs(p, d, ln, w):
+        n = len(p); k = np.cross(d, rng.normal(size=(n, 3))); k /= np.linalg.norm(k, axis=1)[:, None] + 1e-9; q = [p, p + d * ln[:, None] * .5 + k * ln[:, None] * .12, p + d * ln[:, None] * .85 + k * ln[:, None] * .42]; s = np.cross(d, [0, 1., 0]); s /= np.linalg.norm(s, axis=1)[:, None] + 1e-6; s = s * w
+        V = np.stack([q[0] - s, q[0] + s, q[1] + s * .8, q[1] - s * .8, q[2] + s * .3, q[2] - s * .3], 1).reshape(-1, 3); j = np.arange(n)[:, None] * 6; return V, np.concatenate([j + [0, 1, 2, 3], j + [3, 2, 4, 5]])
+    n = int(5200 * fuzz * R / .3); a = rng.uniform(0, 2 * math.pi, n); y = rng.uniform(-thick, -.004, n); p = np.stack([at[0] + (R - .002) * wob(a) * np.cos(a), at[1] + y, at[2] + (R - .002) * wob(a) * np.sin(a)], 1); d = np.stack([np.cos(a), rng.normal(0, .5, n), np.sin(a)], 1) + rng.normal(0, .55, (n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
+    v1, q1 = hairs(p, d, rng.gamma(2.2, .0032, n) + .002, .00042)
+    n = int(15000 * fuzz * (R / .3) ** 2); a = rng.uniform(0, 2 * math.pi, n); r = np.sqrt(rng.uniform(0, 1, n)) * (R - .012); p = np.stack([at[0] + r * np.cos(a), at[1] - thick - .010 * (1 - (r / R) ** 2.4) + .0006, at[2] + r * np.sin(a)], 1); d = np.stack([rng.normal(size=n), -np.abs(rng.normal(0, .22, n)) - .05, rng.normal(size=n)], 1); d /= np.linalg.norm(d, axis=1)[:, None]
+    v2, q2 = hairs(p, d, rng.uniform(.006, .016, n), .00038); o.append(obj('fuzz', np.concatenate([v1, v2]), np.concatenate([q1, q2 + len(v1)]), mat('fuzz' + color, color, .9, spec=.1, sheen=.4)))
+    # running stitch, sunk a little into the felt
+    b = K.Boxes(); k = int(round(2 * math.pi * R / .0345)); rs = R - .0235
+    for i in range(k):
+        a0 = 2 * math.pi * (i + rng.normal(0, .02)) / k; a1 = a0 + 2 * math.pi / k * .60; ys = at[1] - thick - .010 * (1 - (rs / R) ** 2.4); arc = []
+        for u in np.linspace(0, 1, 6): a = a0 + (a1 - a0) * u; rr = rs * float(wob(a)); arc.append((at[0] + rr * math.cos(a), ys + .0030 - .0052 * math.sin(math.pi * u) ** .5, at[2] + rr * math.sin(a)))
+        b.tube(arc, .0021, lambda p: tuple(p), sides=6)
+    o.append(b.build('stitch', [mat('thread' + thread, thread, .8, sheen=.3)])); return o
+
+
+def bird(at, span, tilt, flap, material):
+    """a small clay gull, glued to the wall by its back"""
+    a = math.radians(tilt); c, s = math.cos(a), math.sin(a); S = span / 2
+    def f(P):
+        X = (P[..., 0] * c + P[..., 2] * s) / S; Z = (-P[..., 0] * s + P[..., 2] * c) / S; Y = P[..., 1] / S * 1.7; G = np.stack([X, Y, Z], -1)
+        D = cone(G, (-.10, 0, -.10), (.15, -.06, .015), .050, .105)                                    # body, head to the right
+        D = smin(D, cone(G, (.15, -.06, .015), (.235, -.06, .020), .085, .028), .03); D = smin(D, cone(G, (-.10, 0, -.10), (-.215, .0, -.150), .050, .020), .05)
+        for side, e, t, k in ((-1, (-.42, .0, .30 * flap), (-1.0, .03, .16 * flap), .10), (1, (.36, .03, .36 * flap), (.90, .05, .36 * flap), .11)):
+            D = smin(D, cone(G, (.02 * side, .0, -.01), e, .095, .072), .09); D = smin(D, cone(G, e, t, .072, .016), .05)
+        return D * S
+    o = K.clay('bird', f, (-S * 1.15, -S * .30, -S * .6), (S * 1.15, S * .22, S * .75), S * .020, material, 3); o.location = at; return o

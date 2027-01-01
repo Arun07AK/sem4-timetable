@@ -1,0 +1,76 @@
+"""Writes LIGHT.md and light.json from layout.py, so the numbers in them are always the ones the stills used."""
+import json, math, os
+import layout as L
+
+
+def main():
+    def three(v): return [round(v[0], 4), round(v[2], 4), round(-v[1], 4)]      # Blender (x, y, z) to three.js (x, z, -y)
+    def frame(b): return [round(x, 4) for x in b]
+    meas = {k: json.load(open('%s/light/%s.json' % (L.SCRATCH, k))) for k in ('terrace', 'morning') if os.path.exists('%s/light/%s.json' % (L.SCRATCH, k))}
+    J = dict(unit='1 = Bruno, ground to top of hood', axes='Blender: X right, Y away, Z up. three.js: x, z, -y',
+             camera=dict(position=[0, -L.D, L.H], looks_along=[0, 1, 0], lens_mm=L.LENS, distance_to_plane_y0=L.D, note='never tilted, framed by shift only'),
+             planes=dict(ledge_front_y=L.LEDGE_FRONT, ledge_top_z=L.LEDGE_TOP, wall_y=L.WALL, floor_z=L.FLOOR), frames=dict(morning=frame(L.MORNING), terrace=frame(L.TERRACE), terrace_wide=frame(L.TERRACE_WIDE)))
+    for n, s in (('morning', L.DAY), ('terrace', L.SUNSET)):
+        J[n] = dict(key_travels=[round(c, 4) for c in s['dir']], key_travels_three=three(s['dir']), key_color_linear=s['color'], key_strength=s['strength'], key_angle_degrees=s['angle'],
+                    world_color_linear=s['world'], world_strength=s['world_strength'], three=dict(directional_intensity=s['strength'], ambient_intensity=round(s['world_strength'] * math.pi, 3)), measured=meas.get(n), places={k: v for k, v in L.PLACES[n].items()})
+    json.dump(J, open(L.SCRATCH + '/light.json', 'w'), indent=1)
+    d, m = L.SUNSET, L.DAY; el = lambda s: math.degrees(math.asin(-s['dir'][2])); t = meas.get('terrace', {}); g = meas.get('morning', {})
+    v = lambda c: '(%s)' % ', '.join('%g' % round(x, 4) for x in c)
+    fovh = 2 * math.degrees(math.atan((L.TERRACE[2] - L.TERRACE[0]) / 2 / L.D))
+    ball = lambda q: '\n'.join('| %s | %s | %s | %s |' % (k[5:], q[k]['upper_left'], q[k]['centre'], q[k]['lower_right']) for k in q if k.startswith('ball'))
+    open(L.SCRATCH + '/LIGHT.md', 'w').write(f"""# Light, camera and floor plan for both scenes
+
+Everything here is also in `light.json` beside this file, generated from `sem6/art/campus/world/layout.py`. If the two ever disagree with a picture, tell me and I fix the picture.
+
+Units: **1 = Bruno**, ground to top of hood. Blender axes: X right, Y away from us, Z up. For three.js swap to `(x, z, -y)`.
+
+## Camera (the same one for both scenes)
+- Position **(0, {-L.D:g}, {L.H:g})**, looking straight along +Y. It is **never tilted**: framing is done by shifting the picture, like an architect's view camera. Lens {L.LENS:g} mm on a sensor of `85 * width / 9` mm (36 mm for the 3.8 wide terrace strip).
+- So everything on the plane **y = 0** lands by plain scaling: `px = (x - x0) * ppu`, `py = (z1 - z) * ppu`, where `ppu` is pixels per Bruno.
+- Strips (x0, z0, x1, z1): morning {v(L.MORNING)}, terrace {v(L.TERRACE)}, all the wall there is {v(L.TERRACE_WIDE)}. The first two are 3 to 1. Take any other window you like, the formula holds.
+- three.js, for a window `[x0, z0, x1, z1]`:
+```js
+cam.position.set(0, {L.H:g}, {L.D:g}); cam.rotation.set(0, 0, 0)        // near 0.5, far 40
+const n = cam.near / {L.D:g}
+cam.projectionMatrix.makePerspective(x0*n, x1*n, (z1-{L.H:g})*n, (z0-{L.H:g})*n, cam.near, cam.far)
+cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()     // and never call updateProjectionMatrix
+```
+
+## Colour
+View transform **Standard**, look None, exposure 0, gamma 1: linear light, then plain sRGB. In three.js: `outputColorSpace = SRGBColorSpace`, `toneMapping = NoToneMapping`. Layers are straight alpha, meant to be laid over each other in ordinary sRGB, as a browser does.
+
+## Sunset terrace
+- **Key** travels along {v(d['dir'])}, in three.js {v(three(d['dir']))}. From the upper left, {el(d):.0f} degrees above the horizon. A point 0.1 in front of the wall throws its shadow {0.1 * d['dir'][0] / d['dir'][1]:.3f} right and {-0.1 * d['dir'][2] / d['dir'][1]:.3f} down.
+- Colour (linear) {v(d['color'])}, Blender sun strength **{d['strength']:g}**, angular size **{d['angle']:g} degrees**: the edge of a shadow is as wide as {2 * math.tan(math.radians(d['angle'] / 2)):.3f} times the distance the light travelled. Small shoes near the ledge cast crisp shadows, the head a soft one.
+- **Fill**: even world light, linear {v(d['world'])}, strength **{d['world_strength']:g}**. Peach bounces off the wall on top of that.
+- three.js (r155 or later): `DirectionalLight` intensity = {d['strength']:g}; `AmbientLight` intensity = {d['world_strength'] * math.pi:.2f} with the world colour (a little less from below, more from the wall side, if you want the bounce).
+- **Planes that catch shadows**: ledge front y = {L.LEDGE_FRONT:g}, ledge top z = {L.LEDGE_TOP:g} (from y = 0 to y = {L.WALL:g}, front edge rounded by 0.014), wall y = {L.WALL:g}. Bruno sits with his seat at z = 0 on the edge, x = {L.PLACES['terrace']['bruno'][0]:g}, his legs in front of y = 0.
+- Paint: wall {L.WALL_PAINT}. It **looks** {t.get('wall_lit', '?')} lit, the ledge front {t.get('ledge_front_lit', '?')}, the ledge top {t.get('ledge_top_lit', '?')}. The flat colour behind the strip is {L.PEACH} and the wall reaches it at every outer edge.
+
+| ball, as rendered | upper left | centre | lower right |
+|---|---|---|---|
+{ball(t)}
+
+Picture: `light/chart-terrace.png`.
+
+## Morning
+- **Key** travels along {v(m['dir'])}, in three.js {v(three(m['dir']))}. From the upper left and front, {el(m):.0f} degrees up. Colour {v(m['color'])}, strength **{m['strength']:g}**, angular size **{m['angle']:g} degrees**: a big soft window.
+- **Fill**: white world, strength **{m['world_strength']:g}** (`AmbientLight` {m['world_strength'] * math.pi:.2f}), plus the bounce of a white floor.
+- Floor: **z = 0**, pure white, never visible itself. Only its shadow is kept, as a transparent layer, so the page can be any colour.
+
+| ball, as rendered | upper left | centre | lower right |
+|---|---|---|---|
+{ball(g)}
+
+Picture: `light/chart-morning.png`.
+
+## Paint used for the balls
+white #e6e6e6, ivory {L.IVORY}, charcoal {L.INK}, lime {L.LIME2}, orange {L.ORANGE}; all rough (0.6).
+
+## Where things stand (x, or x and y)
+- Morning: campus around x = {L.PLACES['morning']['campus'][0]:g}, lime sun centre {v(L.PLACES['morning']['sun'][:2])} radius {L.PLACES['morning']['sun'][2]:g}, Bruno x = {L.PLACES['morning']['bruno'][0]:g}, figures start at x = {L.PLACES['morning']['numerals']['x0']:g}, {L.PLACES['morning']['numerals']['cap']:g} tall.
+- Terrace: campus around x = {L.PLACES['terrace']['campus'][0]:g}, orange sun {v(L.PLACES['terrace']['sun'][:2])} radius {L.PLACES['terrace']['sun'][2]:g}, parked plane {v(L.PLACES['terrace']['plane'])}, backpack {v(L.PLACES['terrace']['pack'])}, Bruno x = {L.PLACES['terrace']['bruno'][0]:g}.
+""")
+
+
+if __name__ == '__main__': main()
