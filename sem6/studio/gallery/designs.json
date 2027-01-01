@@ -1,5 +1,6 @@
 {
   "order": [
+    "campus",
     "loupe",
     "nap",
     "sill",
@@ -105,7 +106,7 @@
       ]
     },
     "cuecards": {
-      "name": "Bruno",
+      "name": "Cue cards",
       "line": "Bruno holds up what you need to know.",
       "philosophy": "Before there were apps, somebody told you where to go. Bruno is that somebody: one drawn line, a beanie, no enthusiasm at all. He holds up a card with your room on it, and when the class ends he drops it and the next one is behind it. Everything a timetable has to say fits on a card, in his hands, in a sentence.",
       "special": "It is the only one with somebody in it. You will remember him, and he will have an opinion about your 8:00.",
@@ -174,6 +175,29 @@
         "The week shows short course names, not rooms",
         "The day reads from the bottom up, which takes getting used to",
         "Rows get thin on the smallest phones with a full day"
+      ]
+    },
+    "campus": {
+      "name": "Campus",
+      "line": "Bruno flies in with your week. You keep it as a picture.",
+      "philosophy": "This one follows the drawings AK sent: a pale morning campus at the top, an evening terrace at the bottom, and the whole week standing between them in one light. The week is the page. Every class is a tile of its own, and the subject and the room weigh the same, because a student needs both.",
+      "special": "The page and the picture are the same week in the same light. Bruno is a real 3D figure: he lands on a paper plane that has your own week printed on its wing, and waits on the terrace below, swinging his legs.",
+      "try": [
+        "Reload the page and watch the wing of the plane as he lands",
+        "Tap Save picture and send it to a friend",
+        "Scroll to the end and tap Bruno",
+        "Tap a class to read its full name",
+        "Choose 3Q35, the longest week"
+      ],
+      "good": [
+        "A room and its time are found at a glance, on the page and in the picture",
+        "The saved picture works all semester without signal",
+        "Morning at the top, evening at the bottom: you feel where in the day you are"
+      ],
+      "weak": [
+        "Everything is on show at once, so it is busier than the quiet ones",
+        "The 3D needs a newer phone to move; others see a still picture",
+        "The look is the closest to what AK asked for, so it surprises the least"
       ]
     }
   }

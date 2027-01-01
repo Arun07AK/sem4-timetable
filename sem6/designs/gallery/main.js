@@ -14,12 +14,12 @@ const COUNT = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'E
 function six() {
   const cards = D.map(d => {
     const s = screen({ id: d.id, size: PHONE, poster: img(d.id, 'phone.webp'), tone: d.theme, title: d.name });
-    return { d, s, el: h('li', {}, h('a', { href: `#/${d.id}`, ariaLabel: `${d.name}. ${d.line}` }, s.el, h('h2', {}, d.name), h('p', {}, d.line))) };
+    return { d, s, el: h('li', {}, h('a', { href: `#/${d.id}`, ariaLabel: `${d.name}. ${d.line}` }, s.el, h('div', {}, h('h2', {}, d.name), h('p', {}, d.line)))) };
   });
   const row = h('ul', { className: 'six' }, cards.map(c => c.el)), page = h('div', { className: 'home' }, row, ribbon()); main.append(page);
   const fit = () => {
     const W = innerWidth, H = innerHeight, m = small.matches, n = D.length, one = W > 1100;
-    const room = H - (m ? 296 : 300), w = m ? Math.min(W * 0.78, room * PHONE[0] / PHONE[1]) : one ? Math.min((W - 80 - (n - 1) * 24) / n, room * PHONE[0] / PHONE[1]) : (W - 80 - 48) / 3; row.style.setProperty('--w', `${w}px`); cards.forEach(c => c.s.fit(w));
+    const cols = Math.ceil(n / 2), room = H - 296, w = m ? Math.min(W * 0.78, room * PHONE[0] / PHONE[1]) : one ? Math.min((W - 80 - (cols - 1) * 40) / cols * 0.56, (H - 56 - 126 - 28 - 32) / 2 * PHONE[0] / PHONE[1]) : (W - 80 - 48) / 3; row.style.setProperty('--cols', cols); row.style.setProperty('--w', `${w}px`); cards.forEach(c => c.s.fit(w));
   };
   fit(); let look;
   if (small.matches) { look = new IntersectionObserver(es => es.forEach(e => { const c = cards.find(q => q.el === e.target); if (e.isIntersecting) { if (!c.s.wanted) c.s.load(); } else c.s.rest(); }), { root: row, rootMargin: '0px 30% 0px 30%' }); cards.forEach(c => look.observe(c.el)); } else cards.forEach(c => c.s.load());

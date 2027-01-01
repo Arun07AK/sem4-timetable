@@ -21,7 +21,10 @@ const studio = {
   setup(b) {
     b.onResolve({ filter: /^studio$/ }, () => ({ path: 'studio', namespace: 'studio' }));
     b.onLoad({ filter: /.*/, namespace: 'studio' }, () => {
-      const log = (...p) => (has('studio', ...p, 'log.json') ? json('studio', ...p, 'log.json') : null), about = json('studio', 'gallery', 'designs.json'), qr = url => { const q = qrcode(0, 'M'); q.addData(url); q.make(); return Array.from({ length: q.getModuleCount() }, (_, y) => Array.from({ length: q.getModuleCount() }, (_, x) => +q.isDark(y, x)).join('')); };
+      // Notes are one log.json, or one file per part when several hands made the design: print, page, stage, world.
+      const parts = (...p) => ['print', 'page', 'stage', 'world'].filter(f => has('studio', ...p, `${f}.json`)).map(f => json('studio', ...p, `${f}.json`));
+      const log = (...p) => (has('studio', ...p, 'log.json') ? json('studio', ...p, 'log.json') : parts(...p).reduce((a, b) => { a ??= {}; for (const k in b) a[k] = [...(a[k] || []), ...(Array.isArray(b[k]) ? b[k] : [])]; return a; }, null));
+      const about = json('studio', 'gallery', 'designs.json'), qr = url => { const q = qrcode(0, 'M'); q.addData(url); q.make(); return Array.from({ length: q.getModuleCount() }, (_, y) => Array.from({ length: q.getModuleCount() }, (_, x) => +q.isDark(y, x)).join('')); };
       const data = {
         designs: about.order.filter(n => designs.includes(n)).map(n => ({ id: n, ...json('designs', n, 'design.json'), ...about.designs[n], url: `https://sem6-${n}.vercel.app`, qr: qr(`https://sem6-${n}.vercel.app`), log: log(n) })),
         openings: openings.map(n => ({ id: n, ...json('studio', 'openings', n, 'design.json'), ...json('studio', 'openings', n, 'study.json'), log: log('openings', n) })),
