@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--head-->
+<script>/* The first pixel already has the colour of the day. The last visit wrote down which colour holds until when. */
+try { const c = JSON.parse(localStorage.getItem('give.first')).find(([end]) => end > Date.now()); if (c && !/[?&]at=/.test(location.search)) document.documentElement.style.background = c[1]; } catch {}</script>
+</head>
+<body>
+<canvas id="sheet" aria-hidden="true"></canvas>
+<main id="stage" tabindex="0" aria-label="Timetable. Arrow keys move from day to day.">
+  <div id="list"></div>
+</main>
+<p id="who"><i></i></p>
+<button id="sample" aria-expanded="false"><i></i></button>
+<button id="week" aria-pressed="false"><i>Week</i></button>
+<p id="about" hidden></p>
+<!--script-->
+</body>
+</html>

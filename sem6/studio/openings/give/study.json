@@ -1,0 +1,23 @@
+{
+ "name": "Give",
+ "line": "Your day is one strip of rubber. Classes are stiff. Free time stretches.",
+ "opens": "First visit, in class: the strip is packed solid, today’s blocks tight against tomorrow’s, with L104 on top and readable from the first frame. At 140 ms it is let go. Everything soft gives at once: the hour after the lab opens, the night opens, and tomorrow drops away until only a thread of its colour is left at the foot. It looks settled by 0.6 seconds and the last swing is over at 1.8. Coming back: the strip is let go at once and softly, and rests by 0.68 seconds.",
+ "signature": "Free time opens up. Pull the day anywhere and only the free hours stretch, while every class stays as stiff as it is.",
+ "motion": "Real springs, worked out from the day: a class has the weight of its hours and a free hour is a spring, softer the longer it is. So a full day hardly moves and a loose one swings. It overshoots a little, because rubber does, and only when it is let go.",
+ "knows": "The gap you are sitting in opens all the way. After the last class the strip draws back and tomorrow hangs on it. On a holiday the next day’s strip drops out of sight and leaves one thread. The colour is how heavy the day is, in the order of exercise bands: yellow, red, green, blue, black.",
+ "becomes": "The strip is the timetable. Pull to feel the day, flick to reach tomorrow, and “Week” turns five strips to hang side by side. On a desktop they hang there from the start.",
+ "good": [
+  "You see the shape of your day before you read it, and the free time is the largest and lightest thing on it",
+  "One cause for everything that moves: every curve is only as narrow as it has been pulled",
+  "Each day has its own movement, because its own hours make it",
+  "Nothing on it looks like an app, and yet it is only text on a colour",
+  "The whole page is 60 KB and does nothing at rest"
+ ],
+ "weak": [
+  "The curve can look like a graphic shape until you touch it",
+  "On a day without any gap between classes there is little to give, so that opening is mostly the night",
+  "The colours follow a code nobody is told",
+  "I have only seen it drawn by software here, never in a hand"
+ ],
+ "poster": "poster.webp"
+}

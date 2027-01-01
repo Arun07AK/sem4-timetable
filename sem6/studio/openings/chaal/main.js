@@ -101,9 +101,10 @@ function buildDays() {
 }
 function mark(item) {
   if (marks.has(item.i)) return marks.get(item.i); const b = item.block, o = { a: el('div', 'm', floor), z: null }; marks.set(item.i, o);
-  if (wide) { if (b) { el('b', '', o.a, at(b.start)); el('span', '', o.a, b.short); el('span', '', o.a, b.room || ''); } return o; }
+  if (wide) { if (b) { el('b', '', o.a, at(b.start)); el('span', '', o.a, b.short); el('span', '', o.a, b.room || ''); } o.a.style.visibility = 'hidden'; return o; }
   const gap = item.i === live.i && (live.mood === 'gap' || live.mood === 'free') && live.a.today.blocks.filter(x => x.end <= live.a.minute).at(-1);
   if (b) { o.a.textContent = gap ? at(gap.end) : at(b.start); o.z = el('div', 'm', floor, gap ? at(b.start) : at(b.end)); o.w = o.z.offsetWidth; if (item.i === live.i) { const f0 = gap ? gap.end : b.start, f1 = gap ? b.start : b.end, k = (live.a.minute - f0) / (f1 - f0); if (isoOf(live.t) === item.iso && k >= 0 && k <= 1) o.k = k; } }
+  for (const e of [o.a, o.z]) if (e) e.style.visibility = 'hidden'; // until show() has given it a place
   return o;
 }
 const unmark = () => { marks.forEach(o => { o.a.remove(); o.z?.remove(); }); marks.clear(); };

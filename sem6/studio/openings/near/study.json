@@ -1,0 +1,22 @@
+{
+ "name": "Near",
+ "line": "Your classes lie behind a sheet of film. The closer one is in time, the nearer it is to the film, so the sharper you see it.",
+ "opens": "First visit, in class: the words are there and still from the first frame, and the rooms are only shadows behind the film. After a quarter of a second the film comes down from the top left corner. L104 touches it and turns hard and red by about 330 ms. Then the next room settles at its own distance, and all is at rest at 1.7 seconds. Coming back: the film is almost down already, the room is sharp within a quarter of a second and everything rests by 0.63 seconds.",
+ "signature": "The next room gets sharper as its class gets closer, all day. Lay a finger on any room and the film touches it there.",
+ "motion": "One surface moves and nothing else does. Words never travel. The film comes down and peels off, and a class leaves faster than it came. There is no bounce, because film has none.",
+ "knows": "In class one room is in contact. In a free hour nothing touches and the next room comes closer by the minute. After the last class the film peels off and tomorrow lies faint underneath. Weekends, holidays and mid-semester tests are far away and say so in words.",
+ "becomes": "There is no change to make: the opening ends as the timetable. Drag to move through the week, tap a day at the top, press a far room to read it.",
+ "good": [
+  "You can see how soon a class is before you read a number",
+  "Words stay where they are, so nothing has to be found again after the opening",
+  "One draw call, one read of a prepared picture for each pixel, and no frames at all at rest",
+  "Pressing a room is the same physics as the opening"
+ ],
+ "weak": [
+  "Blur can look like a page that is still loading to somebody who has never seen it",
+  "It reaches less far than Give: the picture is the same kind of picture every day",
+  "On software drawing a frame takes about 40 ms. I could not test a real phone chip here",
+  "A far room needs a press or its plain words for anyone with weak sight"
+ ],
+ "poster": "poster.webp"
+}

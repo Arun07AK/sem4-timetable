@@ -1,0 +1,716 @@
+{
+ "decisions": [
+  {
+   "title": "What the screen is made of",
+   "level": "macro",
+   "problem": "The brief asked for one material that carries the information itself. Twenty were on paper before anything was built: film, rubber, pleats, plastic that whitens, heat paper, cuts in canvas, suede, lenticular print, magic slate, pop-it domes, moire gratings, stressed glass, polarisers, soap film, sand on a plate, paper slits, a wheat field, a pin screen, bubble wrap and watermarks. Three were roughed out in the browser.",
+   "options": [
+    {
+     "name": "Diffusing film",
+     "note": "A room is sharp only where it touches the film. Distance can mean time.",
+     "img": "far-film.webp"
+    },
+    {
+     "name": "Pleats",
+     "note": "A folded sheet showing today from one side and tomorrow from the other. Half way through nothing could be read."
+    },
+    {
+     "name": "Plastic that whitens where it is bent",
+     "note": "Would have looked like soft grey buttons."
+    },
+    {
+     "name": "A surface that reacts to heat",
+     "note": "Turns into an airbrushed gradient."
+    },
+    {
+     "name": "Lenticular print",
+     "note": "Too close to the fluted glass everybody is using."
+    },
+    {
+     "name": "Moire gratings",
+     "note": "Clever for a minute, tiring for a semester."
+    },
+    {
+     "name": "Magic slate",
+     "note": "Folded into the film: lifting the sheet wipes it."
+    }
+   ],
+   "choice": "Film. Each class is as far behind it as it is away in time.",
+   "why": "A student sees how soon the next class is without reading a number.",
+   "tradeoff": "Everything that is not now is less clear on purpose.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "How a class that is far away looks",
+   "level": "macro",
+   "problem": "If this is only an effect, the idea is dead. It has to tell you something.",
+   "options": [
+    {
+     "name": "Film",
+     "note": "Near and far on one scale",
+     "img": "far-film.webp"
+    },
+    {
+     "name": "Smaller",
+     "note": "Reads as less important, not as later",
+     "img": "far-smaller.webp"
+    },
+    {
+     "name": "Paler",
+     "note": "Reads as switched off",
+     "img": "far-paler.webp"
+    },
+    {
+     "name": "Outline",
+     "note": "Reads as a style",
+     "img": "far-outline.webp"
+    }
+   ],
+   "choice": "Blur that grows with the minutes left, and the edges keep their colour.",
+   "why": "Blur has a meaning everybody has lived with: too far to read yet.",
+   "tradeoff": "A far room is harder to read, so its time and name stay sharp and a press brings it in.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How minutes become blur",
+   "level": "macro",
+   "problem": "A straight scale makes the afternoon vanish. A flat scale says nothing.",
+   "options": [
+    {
+     "name": "Straight",
+     "note": "The first hour hardly changes and the evening is gone",
+     "img": "curve-straight.webp"
+    },
+    {
+     "name": "By order",
+     "note": "Fifty minutes and five hours look one step apart",
+     "img": "curve-order.webp"
+    },
+    {
+     "name": "Bending",
+     "note": "Every minute shows close up, whole days hardly differ",
+     "img": "curve-real.webp"
+    }
+   ],
+   "choice": "11 px × (1 − 1 / (1 + (minutes / 70)^0.6)).",
+   "why": "The last hour before class is where a minute matters.",
+   "tradeoff": "You cannot tell Thursday from Friday by blur. The words do that.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Which one tells you better how soon your next class is: blur by the real minutes, or simply one step for each room?"
+  },
+  {
+   "title": "The colour",
+   "level": "macro",
+   "problem": "One room has to be unmistakable from the door of a corridor.",
+   "options": [
+    {
+     "name": "Vermilion",
+     "note": "Stays a colour when it is blurred",
+     "img": "colour-1.webp"
+    },
+    {
+     "name": "Dark green",
+     "note": "Turns to grey mist",
+     "img": "colour-4.webp"
+    },
+    {
+     "name": "Blue",
+     "note": "Calm, but blurred blue looks like a screenshot of a link",
+     "img": "colour-7.webp"
+    },
+    {
+     "name": "Ink",
+     "note": "Elegant, and dead when it is blurred",
+     "img": "colour-8.webp"
+    }
+   ],
+   "choice": "#d62f17 on #e2e7ea, with text in #11181d. At night #ffb199 on #14191d.",
+   "why": "Red light carries through a diffuser. It is the one that still has a colour at the far end.",
+   "tradeoff": "Red can mean trouble. There is nothing else red on the page, so it only means “here”.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Vermilion or ink? Vermilion finds you faster, ink is calmer."
+  },
+  {
+   "title": "The typeface",
+   "level": "macro",
+   "problem": "The numbers have to stay legible while blurred, and they are most of the page.",
+   "options": [
+    {
+     "name": "Funnel Display",
+     "note": "Square shoulders and an open 4",
+     "img": "type-8.webp"
+    },
+    {
+     "name": "Google Sans Flex",
+     "note": "The flag of the 1 melts into the stem",
+     "img": "type-1.webp"
+    },
+    {
+     "name": "Stack Sans Headline",
+     "note": "Lovely sharp, too much like itself when blurred",
+     "img": "type-5.webp"
+    },
+    {
+     "name": "Mona Sans",
+     "note": "Fine, and everywhere",
+     "img": "type-10.webp"
+    }
+   ],
+   "choice": "Funnel Display at 560 for rooms, 9 KB with only the letters we use.",
+   "why": "A slab foot on the 1 and a wide 0 keep LT401 and LT101 apart even when they are soft.",
+   "tradeoff": "Nothing else on the page can have character.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What moves in the opening",
+   "level": "macro",
+   "problem": "In the first rounds the page slid up while the film came down.",
+   "options": [
+    {
+     "name": "Page and film",
+     "note": "Two stories at once. I kept reading the slide and missed the film.",
+     "img": "strip-before.webp"
+    },
+    {
+     "name": "Only the film",
+     "note": "The words are still from the first frame",
+     "img": "strip-after.webp"
+    }
+   ],
+   "choice": "Words never move. The film comes down from the top left over 1.6 s on a first visit, 0.6 s on a return.",
+   "why": "You can start reading at the first frame, because what you read stays there.",
+   "tradeoff": "The first 250 ms are very quiet.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Where the film touches first",
+   "level": "micro",
+   "problem": "The film has to look like a sheet being laid down, and not like a camera finding focus.",
+   "options": [
+    {
+     "name": "From the corner",
+     "note": "A sheet being laid down",
+     "img": "strip-after.webp"
+    }
+   ],
+   "choice": "Contact runs out from the top left, about 1.7 screen widths.",
+   "why": "Reading starts there too, so the first letter to be sharp is the first one you need.",
+   "tradeoff": "For a moment the 4 is less clear than the L.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Coming back",
+   "level": "micro",
+   "problem": "Somebody opens this ten times a day.",
+   "options": [
+    {
+     "name": "The first visit, shortened",
+     "note": "The film starts almost down",
+     "img": "strip-return.webp"
+    }
+   ],
+   "choice": "The film starts close to contact, and everything rests by 0.63 s in class.",
+   "why": "The room is sharp after about a quarter of a second, and the hundredth time it is only a small settling.",
+   "tradeoff": "Who only ever returns never sees the full sweep.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Before the first class",
+   "level": "micro",
+   "problem": "In the morning nothing is touching yet, but the page still scrolled up into place.",
+   "options": [
+    {
+     "name": "Scroll into place",
+     "note": "Movement with nothing to say",
+     "img": "strip-morning-before.webp"
+    },
+    {
+     "name": "Even approach",
+     "note": "All rooms come nearer together",
+     "img": "strip-morning-after.webp"
+    }
+   ],
+   "choice": "In the morning the film comes down level and stops short. Nothing becomes sharp.",
+   "why": "If a room is hard and red you should be in it. That has to be true every time.",
+   "tradeoff": "The morning opening is the plainest one.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "After a class ends",
+   "level": "micro",
+   "problem": "The old room faded behind the words “Free till 1:00” for half an hour.",
+   "options": [
+    {
+     "name": "Slow fade",
+     "note": "Words on top of a ghost",
+     "img": "strip-gap-before.webp"
+    },
+    {
+     "name": "Gone on the minute",
+     "note": "A clean page with the next room on it",
+     "img": "strip-gap-after.webp"
+    }
+   ],
+   "choice": "The room lets go at the minute the class ends. If you run time forwards by hand you still see it peel.",
+   "why": "Nobody needs the old room, and two texts on one spot is a mistake, not a texture.",
+   "tradeoff": "The moment of leaving is only seen when the page is open.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "After the last class",
+   "level": "micro",
+   "problem": "The day needed its own ending.",
+   "options": [
+    {
+     "name": "Peel, then lay it down again",
+     "note": "The second sweep undid the first"
+    },
+    {
+     "name": "The film peels off",
+     "note": "The last room lets go, tomorrow lies faint below"
+    }
+   ],
+   "choice": "On a visit after the last class the contact runs backwards once, then tomorrow comes up. 0.7 s on a return.",
+   "why": "“Done for today” is the best news of the day and should feel like something letting go.",
+   "tradeoff": "It is the longest of the openings, 1.8 s on a first visit.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "A finger on a far room",
+   "level": "macro",
+   "problem": "You sometimes need tomorrow’s room now.",
+   "options": [
+    {
+     "name": "Press the film on to it",
+     "note": "The same thing the opening does, under your finger",
+     "img": "colour-2.webp"
+    }
+   ],
+   "choice": "Pressing makes contact around the finger with a spring of 300 ms and no bounce. A mouse presses just by being there.",
+   "why": "It is found by accident while scrolling, and it needs no button.",
+   "tradeoff": "Nothing on the page tells you about it.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Names and times are never blurred",
+   "level": "micro",
+   "problem": "A beautiful page that hides the time is a bad timetable.",
+   "options": [
+    {
+     "name": "Only the room is behind it",
+     "note": "Times and subjects stay sharp"
+    }
+   ],
+   "choice": "Real text on top of the film, AA contrast in the quiet grey too.",
+   "why": "The answer to “when and what” never depends on an effect.",
+   "tradeoff": "Two layers, and a strict eye would notice they obey different rules.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "How the blur is made",
+   "level": "macro",
+   "problem": "A blur per pixel was the plan, and it took 110 ms a frame in software drawing.",
+   "options": [
+    {
+     "name": "Work it out for every pixel, every frame",
+     "note": "Right, and far too slow"
+    },
+    {
+     "name": "Prepare six sizes of every number once",
+     "note": "One read per pixel afterwards"
+    }
+   ],
+   "choice": "Each number is drawn once into a small picture at six levels of blur. A pixel then reads once between two levels.",
+   "why": "A frame went from 76 to about 40 ms in software drawing here. On a phone chip that is a small fraction of a frame, by reasoning, not by measurement.",
+   "tradeoff": "Some graphics memory, and a moment of work for each new number, one at a time while nothing moves.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How sharp the canvas is",
+   "level": "micro",
+   "problem": "At three pixels to a point a phone fills nine times the area.",
+   "options": [
+    {
+     "name": "Two pixels to a point",
+     "note": "110 ms a frame in software drawing, with the first version of the blur"
+    },
+    {
+     "name": "One and a half",
+     "note": "Blurred things need no more"
+    }
+   ],
+   "choice": "The canvas is capped at 1.5 pixels to a point. Everything that is sharp is real text on top.",
+   "why": "Nobody can see the resolution of a blur.",
+   "tradeoff": "The edge of a number being pressed is a little soft until it settles.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Semester 6 and the sample notice",
+   "level": "micro",
+   "problem": "Both have to be on the page and neither is news every morning.",
+   "options": [
+    {
+     "name": "At the foot",
+     "note": "Where a print has its edition"
+    }
+   ],
+   "choice": "“3Q11 Semester 6” bottom left, “Sample classes” bottom right. A tap on the second explains.",
+   "why": "There when you look for it, and not in the opening at all.",
+   "tradeoff": "On a small screen they take the place of one more line of the day.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Phones without the graphics",
+   "level": "micro",
+   "problem": "Some browsers refuse.",
+   "options": [
+    {
+     "name": "The same picture in plain CSS",
+     "note": "Real text with a CSS blur"
+    }
+   ],
+   "choice": "The same distances drawn as a CSS blur, without movement. Reduced motion shows the finished page.",
+   "why": "The idea is in the distances, not in the shader.",
+   "tradeoff": "No pressing there.",
+   "basis": "usability",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "far",
+   "title": "Ten ways to show that a class is far away",
+   "question": "Is blur really the clearest way to say “later”, or only the prettiest? I had already chosen it by eye, so I rendered this late, as a check on myself.",
+   "variants": [
+    {
+     "name": "Behind the film",
+     "img": "far-film.webp",
+     "verdict": "Later, and how much later. The only one with a scale people know from life.",
+     "chosen": true
+    },
+    {
+     "name": "Smaller",
+     "img": "far-smaller.webp",
+     "verdict": "Says less important. The afternoon is not less important.",
+     "chosen": false
+    },
+    {
+     "name": "Paler",
+     "img": "far-paler.webp",
+     "verdict": "Says switched off. Close to what every app does.",
+     "chosen": false
+    },
+    {
+     "name": "Outline",
+     "img": "far-outline.webp",
+     "verdict": "Sharp and pretty, but says nothing about when.",
+     "chosen": false
+    },
+    {
+     "name": "Thin",
+     "img": "far-thin.webp",
+     "verdict": "Honest and quiet, the strongest rival. Hard to tell one hour from five.",
+     "chosen": false
+    },
+    {
+     "name": "Dots",
+     "img": "far-halftone.webp",
+     "verdict": "Print nostalgia. Breaks up at the size of a phone.",
+     "chosen": false
+    },
+    {
+     "name": "Blocks",
+     "img": "far-blocks.webp",
+     "verdict": "Looks like something is being censored.",
+     "chosen": false
+    },
+    {
+     "name": "Double",
+     "img": "far-double.webp",
+     "verdict": "Gives you a headache.",
+     "chosen": false
+    },
+    {
+     "name": "Sunk behind an edge",
+     "img": "far-sunk.webp",
+     "verdict": "Fun, and you cannot read the room.",
+     "chosen": false
+    },
+    {
+     "name": "Lying flat",
+     "img": "far-flat.webp",
+     "verdict": "A road sign. Needs a camera, which is somebody else’s study.",
+     "chosen": false
+    }
+   ],
+   "finding": "Thin came close. Blur won because it has a middle: you can see “nearly”."
+  },
+  {
+   "id": "curve",
+   "title": "How minutes turn into blur",
+   "question": "Three classes, 50, 150 and 350 minutes away. What should the scale do?",
+   "variants": [
+    {
+     "name": "Bending scale",
+     "img": "curve-real.webp",
+     "verdict": "The first room is nearly here and the last is still a room.",
+     "chosen": true
+    },
+    {
+     "name": "All the same",
+     "img": "curve-same.webp",
+     "verdict": "An effect, not information.",
+     "chosen": false
+    },
+    {
+     "name": "One step for each room",
+     "img": "curve-order.webp",
+     "verdict": "Tidy, but a class in ten minutes and one in fifty look the same.",
+     "chosen": false
+    },
+    {
+     "name": "Straight",
+     "img": "curve-straight.webp",
+     "verdict": "The afternoon is gone.",
+     "chosen": false
+    },
+    {
+     "name": "Square root",
+     "img": "curve-root.webp",
+     "verdict": "Close. The last hour changes too little.",
+     "chosen": false
+    },
+    {
+     "name": "Steep",
+     "img": "curve-steep.webp",
+     "verdict": "Only the next class exists.",
+     "chosen": false
+    }
+   ],
+   "finding": "It has to be steep close up and almost flat far away."
+  },
+  {
+   "id": "type",
+   "title": "Ten typefaces, sharp and blurred",
+   "question": "Which numbers survive the film?",
+   "variants": [
+    {
+     "name": "Google Sans Flex",
+     "img": "type-1.webp",
+     "verdict": "The 1 loses its flag.",
+     "chosen": false
+    },
+    {
+     "name": "Onest",
+     "img": "type-2.webp",
+     "verdict": "Good, a little plain.",
+     "chosen": false
+    },
+    {
+     "name": "Rethink Sans",
+     "img": "type-3.webp",
+     "verdict": "The cut 4 falls apart when blurred.",
+     "chosen": false
+    },
+    {
+     "name": "Host Grotesk",
+     "img": "type-4.webp",
+     "verdict": "Thin feet disappear.",
+     "chosen": false
+    },
+    {
+     "name": "Stack Sans Headline",
+     "img": "type-5.webp",
+     "verdict": "Beautiful sharp. The feet touch.",
+     "chosen": false
+    },
+    {
+     "name": "Familjen Grotesk",
+     "img": "type-6.webp",
+     "verdict": "Charming, slightly narrow.",
+     "chosen": false
+    },
+    {
+     "name": "Golos Text",
+     "img": "type-7.webp",
+     "verdict": "Solid, no voice.",
+     "chosen": false
+    },
+    {
+     "name": "Funnel Display",
+     "img": "type-8.webp",
+     "verdict": "Square, open, and still itself when soft.",
+     "chosen": true
+    },
+    {
+     "name": "TASA Orbiter",
+     "img": "type-9.webp",
+     "verdict": "Tall, closes up.",
+     "chosen": false
+    },
+    {
+     "name": "Mona Sans",
+     "img": "type-10.webp",
+     "verdict": "Fine. Seen everywhere.",
+     "chosen": false
+    }
+   ],
+   "finding": "Wide numbers with flat feet hold up best."
+  },
+  {
+   "id": "colour",
+   "title": "Which colour carries through a diffuser",
+   "question": "Six colours on the first rough, and the film lifted and pressed.",
+   "variants": [
+    {
+     "name": "Vermilion",
+     "img": "colour-1.webp",
+     "verdict": "Still a colour at the far end.",
+     "chosen": true
+    },
+    {
+     "name": "Vermilion, pressed",
+     "img": "colour-2.webp",
+     "verdict": "Pressing it reads as contact at once. This stayed in the design.",
+     "chosen": true
+    },
+    {
+     "name": "Vermilion, film lifted",
+     "img": "colour-3.webp",
+     "verdict": "The first frame of the opening.",
+     "chosen": false
+    },
+    {
+     "name": "Dark green",
+     "img": "colour-4.webp",
+     "verdict": "Fades to grey.",
+     "chosen": false
+    },
+    {
+     "name": "Black",
+     "img": "colour-5.webp",
+     "verdict": "A cinema poster. Kept in another form for the night.",
+     "chosen": false
+    },
+    {
+     "name": "Crimson on pink",
+     "img": "colour-6.webp",
+     "verdict": "Sweet, and everything swims together.",
+     "chosen": false
+    },
+    {
+     "name": "Blue",
+     "img": "colour-7.webp",
+     "verdict": "Looks like a link.",
+     "chosen": false
+    },
+    {
+     "name": "Ink",
+     "img": "colour-8.webp",
+     "verdict": "The calm answer. Lost because the far rooms look like a fault.",
+     "chosen": false
+    }
+   ],
+   "finding": "Warm colours keep their name when they are soft."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "Only the film moves",
+   "before": "strip-before.webp",
+   "after": "strip-after.webp",
+   "what": "The page used to slide up under the film. Now every word is where it will stay, from the first frame."
+  },
+  {
+   "title": "Morning stands still too",
+   "before": "strip-morning-before.webp",
+   "after": "strip-morning-after.webp",
+   "what": "No scroll before the first class. The rooms only come nearer."
+  },
+  {
+   "title": "The old room lets go",
+   "before": "strip-gap-before.webp",
+   "after": "strip-gap-after.webp",
+   "what": "Five minutes after a lab, L104 still lay under the words. Now it leaves with the bell."
+  },
+  {
+   "title": "From the first round to the last",
+   "before": "strip-round1.webp",
+   "after": "strip-after.webp",
+   "what": "Less shading on the film, less travel, a clearer order: this room, then the next one."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "The first rough, with every class as its own room",
+   "img": "rough-first.webp",
+   "why": "Three times LT401 in a row is three times the same news. Classes that stay in one room became one room with three times.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "The usual blurred panel with text on it",
+   "now": "No panel anywhere. The blur is on the information itself and means time."
+  },
+  {
+   "was": "The page sliding up into place, which my early rounds had",
+   "now": "Words do not move"
+  },
+  {
+   "was": "The usual centred number",
+   "now": "One left edge, 22 px in, and empty space on the right"
+  },
+  {
+   "was": "The usual bar of tabs at the bottom",
+   "now": "Five day names at the top, as plain words"
+  },
+  {
+   "was": "Near black for night",
+   "now": "Kept, but warm: salmon numbers on slate, because red goes brown in the dark"
+  }
+ ],
+ "five": [
+  {
+   "decision": "Distance means time",
+   "explored": "Ten ways to say “later”, rendered in the real screen",
+   "found": "Blur is the only one with a middle"
+  },
+  {
+   "decision": "The scale bends",
+   "explored": "Six scales for the same three classes",
+   "found": "Steep in the last hour, flat beyond a day"
+  },
+  {
+   "decision": "Only the film moves",
+   "explored": "Four rounds of film strips at 33 ms",
+   "found": "Taking the slide away made the film visible"
+  },
+  {
+   "decision": "Hard and red means “be here now”",
+   "explored": "Film strips of the morning, a gap, a lab and the evening",
+   "found": "It has to be kept for a class that is running"
+  },
+  {
+   "decision": "Prepare the blur once",
+   "explored": "Two ways to draw it, timed with software drawing",
+   "found": "Six prepared sizes look the same and cost a little over half"
+  }
+ ]
+}

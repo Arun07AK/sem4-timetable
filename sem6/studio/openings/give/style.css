@@ -1,0 +1,43 @@
+@font-face { font-family: Rubik; src: url(fonts/rubik.woff2) format('woff2'); font-weight: 300 900; font-display: block; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { font: 480 18px/24px Rubik, sans-serif; font-feature-settings: 'tnum'; letter-spacing: -.004em; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+#sheet { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; cursor: grab; }
+#stage:active { cursor: grabbing; }
+.place, .free, .day { position: absolute; left: 0; top: 0; contain: layout style; will-change: transform; white-space: nowrap; }
+.place b { position: absolute; font-weight: 600; letter-spacing: -.05em; line-height: 0; transform-origin: 0 0; }
+.place dl { position: absolute; display: grid; grid-template-columns: max-content max-content; column-gap: 11px; }
+.place dt, .place dd { opacity: .86; }
+.place .on { opacity: 1; }
+.place .past { opacity: .62; }
+.place .tail { grid-column: 1 / 3; }
+.place .w { font-size: 15px; line-height: 19px; grid-template-columns: max-content; }
+.wide .place .w { font-size: 18px; line-height: 24px; grid-template-columns: max-content max-content; }
+.place p { position: absolute; top: -40px; }
+[aria-current] { font-weight: 640; }
+.free, .day { text-align: right; width: 340px; margin-left: -340px; pointer-events: none; }
+.free span { display: block; }
+.day span { display: block; padding-right: 12px; }
+.day button { pointer-events: auto; }
+.day.w { width: 150px; margin-left: -150px; font-size: 15px; line-height: 19px; }
+.day.w button { padding: 0 8px; text-align: right; }
+.day.w .why { white-space: normal; width: calc(20vw - 2px); margin: 92px 0 0 auto; padding-right: 7px; letter-spacing: -.02em; overflow-wrap: break-word; }
+.wide .day.w { font-size: 18px; line-height: 24px; width: 250px; margin-left: -250px; }
+.wide .day.w button { padding: 0 12px; }
+.wide .day.w .why { width: 210px; margin-top: 0; padding-right: 12px; }
+.wide .place.six .w { font-size: 15px; }
+i { font-style: normal; display: inline-block; }
+.place p { position: absolute; top: -40px; }
+[aria-current] { font-weight: 640; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; min-width: 44px; height: 44px; padding: 0 12px; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; border-radius: 8px; }
+#sample, #week { position: fixed; right: 10px; }
+#sample { top: calc(env(safe-area-inset-top) + 12px); }
+#week { bottom: calc(env(safe-area-inset-bottom) + 22px); }
+#who { position: fixed; left: 22px; top: calc(env(safe-area-inset-top) + 22px); pointer-events: none; }
+.wide #who { top: auto; bottom: 32px; left: 18px; }
+.wide #sample { top: auto; bottom: 22px; right: 24px; }
+.wide #week { left: calc(20vw + 6px); right: auto; }
+#about { position: fixed; right: 22px; top: calc(env(safe-area-inset-top) + 58px); width: 270px; text-align: right; text-wrap: pretty; }
+.wide #about { top: auto; right: 36px; bottom: 82px; width: calc(20vw - 60px); }

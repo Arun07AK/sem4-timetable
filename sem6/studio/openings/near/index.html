@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--head-->
+<script>/* The film is dark after eight in the evening. Decide before the first paint. */
+{ const m = /at=[\d-]+T(\d\d)/.exec(location.search), h = m ? +m[1] : new Date(Date.now() + 198e5).getUTCHours(); if (h >= 20 || h < 6) document.documentElement.classList.add('night'); }</script>
+</head>
+<body>
+<canvas id="film" aria-hidden="true"></canvas>
+<main id="stage" tabindex="0" aria-label="Timetable. Arrow keys move from class to class.">
+  <p id="status"></p>
+  <ol id="items"></ol>
+</main>
+<nav id="days" aria-label="Days of this week"></nav>
+<footer><p id="who"></p><button id="back" hidden>Now</button><button id="sample" aria-expanded="false"></button></footer>
+<p id="about" hidden></p>
+<!--script-->
+</body>
+</html>

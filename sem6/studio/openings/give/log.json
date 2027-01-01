@@ -1,0 +1,667 @@
+{
+ "decisions": [
+  {
+   "title": "What the screen is made of",
+   "level": "macro",
+   "problem": "The brief asked for a material with a real behaviour that carries the day itself.",
+   "options": [
+    {
+     "name": "Rubber",
+     "note": "Classes stiff, free time soft. The day gives where you are free.",
+     "img": "free-neck.webp"
+    },
+    {
+     "name": "Diffusing film",
+     "note": "Became the other study, Near."
+    },
+    {
+     "name": "Pleats",
+     "note": "Roughed out and dropped",
+     "img": "pleat-half.webp"
+    },
+    {
+     "name": "Cuts in a tight canvas",
+     "note": "The wrong associations."
+    },
+    {
+     "name": "Suede that shows strokes",
+     "note": "Too near to the embroidered cloth that exists already."
+    },
+    {
+     "name": "Bubble wrap, pop-it",
+     "note": "A toy, and a grid of round cards."
+    },
+    {
+     "name": "Sand on a vibrating plate",
+     "note": "Lovely physics and nothing to do with a Tuesday."
+    }
+   ],
+   "choice": "One strip of rubber for each day.",
+   "why": "“Give” is exactly what a free hour is: the place where the day can move.",
+   "tradeoff": "It needs one pull before you understand it completely.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "How free time looks",
+   "level": "macro",
+   "problem": "Free time is the thing students look for, and most timetables draw it as nothing.",
+   "options": [
+    {
+     "name": "The neck",
+     "note": "Free time becomes a light shape with its own size",
+     "img": "free-neck.webp"
+    },
+    {
+     "name": "An empty gap",
+     "note": "Cards with space between them",
+     "img": "free-gap.webp"
+    },
+    {
+     "name": "A lighter tint",
+     "note": "A colour key to learn",
+     "img": "free-tint.webp"
+    },
+    {
+     "name": "A narrower band",
+     "note": "Right idea, no tension in it",
+     "img": "free-band.webp"
+    }
+   ],
+   "choice": "The strip narrows over free time. 50 minutes leaves 60 per cent of the width, two hours about 39.",
+   "why": "You can see how long you are free from two metres away.",
+   "tradeoff": "A waist costs height, so a day with four gaps is taller than the screen.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "One side or both",
+   "level": "macro",
+   "problem": "Rubber narrows from both sides. The page has text on the left.",
+   "options": [
+    {
+     "name": "Both sides",
+     "note": "Correct, and it looks like an hourglass or a bow tie. The words lose their edge.",
+     "img": "free-both.webp"
+    },
+    {
+     "name": "Right side only",
+     "note": "The left edge stays a ruler for every line",
+     "img": "free-neck.webp"
+    }
+   ],
+   "choice": "Pulled in from the right only.",
+   "why": "Every room and time starts at the same place, and the light shape is large enough to hold “1h 40m free”.",
+   "tradeoff": "A strip that only gives on one side is not quite physics.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "One side or both? One side reads better, both sides looks more like rubber."
+  },
+  {
+   "title": "The curve of the neck",
+   "level": "micro",
+   "problem": "The eye is strict about how something narrows when it is pulled.",
+   "options": [
+    {
+     "name": "Round",
+     "note": "A drop",
+     "img": "neck-round.webp"
+    },
+    {
+     "name": "Tight corners",
+     "note": "A cutlery handle",
+     "img": "neck-tight.webp"
+    },
+    {
+     "name": "Real",
+     "note": "A hyperbolic cosine, which spreads from the stiff end the way it does in rubber",
+     "img": "free-neck.webp"
+    }
+   ],
+   "choice": "cosh, with a settling length tied to the strip, and never longer than half the gap.",
+   "why": "The eye knows how a rubber band narrows even when nobody can say it.",
+   "tradeoff": "A little more work for each pixel than a plain curve.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What decides the movement",
+   "level": "macro",
+   "problem": "Blocks that arrive one after the other on set delays are a staggered list, whatever they look like.",
+   "options": [
+    {
+     "name": "The day’s own equations",
+     "note": "Weight from the hours, softness from the gaps"
+    }
+   ],
+   "choice": "The chain is solved into its natural vibrations once for each day. A frame only adds up a few springs.",
+   "why": "Monday and Friday open differently because they are different, and I did not choose how.",
+   "tradeoff": "No single knob to turn when something feels wrong.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The first frame",
+   "level": "macro",
+   "problem": "The strip began half open, and the yellow of tomorrow jumped.",
+   "options": [
+    {
+     "name": "Half open",
+     "note": "Three things start at once and nothing says why",
+     "img": "strip-before.webp"
+    },
+    {
+     "name": "Packed solid",
+     "note": "Everything that is free is shut, then let go once",
+     "img": "strip-after.webp"
+    }
+   ],
+   "choice": "Today and tomorrow start tight against each other, without a pixel of free time between them, and hold for 140 ms.",
+   "why": "One event explains the whole opening: it was pressed together and now it is not.",
+   "tradeoff": "For 140 ms you see tomorrow’s room in large type. Yours is on top and lit, so I accepted it.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How wide a neck is while it moves",
+   "level": "micro",
+   "problem": "In some frames a neck had a flat cut across it, because its limits were applied after its shape.",
+   "options": [
+    {
+     "name": "By the pull alone",
+     "note": "Width follows length, always",
+     "img": "strip-after.webp"
+    }
+   ],
+   "choice": "Every neck is as narrow as it is stretched, in the opening, under a finger and between days.",
+   "why": "There is no frame in which the shape is wrong, because there is nothing to keep in step.",
+   "tradeoff": "The neck between two days needed one shared seam.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Coming back",
+   "level": "micro",
+   "problem": "Somebody opens this ten times a day.",
+   "options": [
+    {
+     "name": "The same release, softer and without the wait",
+     "note": "No hold, less swing",
+     "img": "strip-return.webp"
+    }
+   ],
+   "choice": "No hold, about 0.6 of the time and more damping. It rests by 0.68 s.",
+   "why": "The room is readable in the first frame in both forms. Only the free time around it moves.",
+   "tradeoff": "Close to the limit of 0.7 s.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "After the last class",
+   "level": "micro",
+   "problem": "The rooms crossed each other on the way down.",
+   "options": [
+    {
+     "name": "Fixed clamps",
+     "note": "Flat cuts where the clamp bit",
+     "img": "strip-done-before.webp"
+    },
+    {
+     "name": "Blocks may touch, never overlap",
+     "note": "They push each other",
+     "img": "strip-done-after.webp"
+    }
+   ],
+   "choice": "Today draws back to a thread at the top and tomorrow hangs from it. Blocks push and cannot pass.",
+   "why": "The day letting go of you is the feeling at ten past five.",
+   "tradeoff": "Tomorrow’s last room can sit below the edge of the screen.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The colour of a day",
+   "level": "macro",
+   "problem": "One colour every day is calm and says nothing.",
+   "options": [
+    {
+     "name": "One colour",
+     "note": "How the first rough had it",
+     "img": "rough-a.webp"
+    },
+    {
+     "name": "By how heavy the day is",
+     "note": "Yellow up to 3 hours, red 5, green 6, blue 7, black 8 and more",
+     "img": "day-light.webp"
+    }
+   ],
+   "choice": "The order of exercise bands, light to heavy.",
+   "why": "A student knows after a week that a black Monday is a black Monday, and the very first pixel already says it.",
+   "tradeoff": "Nobody is told. It works as decoration until you notice.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Should the colour tell you how heavy the day is, or should the app have one colour that is yours?"
+  },
+  {
+   "title": "The typeface",
+   "level": "macro",
+   "problem": "The numbers are the strip, so they need its corners.",
+   "options": [
+    {
+     "name": "Rubik",
+     "note": "Soft corners and a flat foot",
+     "img": "type-1.webp"
+    },
+    {
+     "name": "Anybody",
+     "note": "Almost too square",
+     "img": "type-7.webp"
+    },
+    {
+     "name": "Epilogue",
+     "note": "Good shapes, no softness",
+     "img": "type-10.webp"
+    },
+    {
+     "name": "Gabarito",
+     "note": "Too sweet",
+     "img": "type-4.webp"
+    }
+   ],
+   "choice": "Rubik at 600, 20 KB with only the letters we use.",
+   "why": "Its corners are rounded by about as much as a cut edge of rubber.",
+   "tradeoff": "It is known. At this size and weight it still looks like ours.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How big a room is",
+   "level": "micro",
+   "problem": "All rooms in one size would make the day a list.",
+   "options": [
+    {
+     "name": "By the block",
+     "note": "The strip sets the size"
+    }
+   ],
+   "choice": "The room you are in is the largest. The others follow from how many blocks the day has.",
+   "why": "What counts now is what you can read at arm’s length.",
+   "tradeoff": "A day with five rooms has smaller numbers than a day with two.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Times without cards",
+   "level": "micro",
+   "problem": "Three classes in one room are one stay, not three boxes.",
+   "options": [
+    {
+     "name": "One room, three lines",
+     "note": "The room once, the times under it"
+    }
+   ],
+   "choice": "Classes in the same room without a break are one stiff block.",
+   "why": "You only have to know where to go when it changes.",
+   "tradeoff": "The moment between two classes in the same room is only a bold line.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Pulling",
+   "level": "macro",
+   "problem": "A scroll that only scrolls wastes the material.",
+   "options": [
+    {
+     "name": "Stretch",
+     "note": "Only what is free gives",
+     "img": "pull.webp"
+    }
+   ],
+   "choice": "A pull stretches the free hours and shows their times (“11:20 to 1:00”). A flick goes to the next day.",
+   "why": "The answer to “when exactly am I free” is where your thumb already is.",
+   "tradeoff": "Two meanings for one hand. The distance decides.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Neighbouring days while flicking",
+   "level": "micro",
+   "problem": "In a fast flick the last room of one day ran over the first room of the next.",
+   "options": [
+    {
+     "name": "Let them cross",
+     "note": "Two rooms on one spot for three frames"
+    },
+    {
+     "name": "Push",
+     "note": "They shut against each other and spring open again"
+    }
+   ],
+   "choice": "The strips of two days obey the same rule as two blocks: touch, never overlap.",
+   "why": "It also looks better: the night snaps shut and opens again.",
+   "tradeoff": "A few more numbers for each frame. It still takes about 2 ms with this machine slowed down six times.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A word on the edge",
+   "level": "micro",
+   "problem": "While a gap opens, its label lies half on the colour and half on the light.",
+   "options": [
+    {
+     "name": "Two inks",
+     "note": "Each letter changes colour exactly at the edge"
+    }
+   ],
+   "choice": "The label is drawn in two inks with the cut where the strip’s edge is.",
+   "why": "It can be read in every frame of the movement.",
+   "tradeoff": "More work than anyone will ever notice.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Semester 6 and the sample notice",
+   "level": "micro",
+   "problem": "They belong to the page and not to the day.",
+   "options": [
+    {
+     "name": "On the top edge",
+     "note": "Fixed, like the print on a strip"
+    }
+   ],
+   "choice": "“3Q11 Semester 6” and “Sample classes” on the top line, in the same size as everything else. A tap explains.",
+   "why": "Always in the same place, in every state.",
+   "tradeoff": "The top line is the first thing in the corner of your eye.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The very first pixel",
+   "level": "micro",
+   "problem": "The colour depends on the day, and the script comes after the first paint.",
+   "options": [
+    {
+     "name": "Always blue",
+     "note": "A yellow day flashes blue"
+    },
+    {
+     "name": "Remember the coming days",
+     "note": "The page knows its colour before it knows anything else"
+    }
+   ],
+   "choice": "The page keeps the next days’ colours and sets the right one in the first line of the document.",
+   "why": "On a return there is no flash, so the opening starts from rest.",
+   "tradeoff": "The very first visit can start with the wrong colour for an instant.",
+   "basis": "seen on screen",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "free",
+   "title": "Ten ways to draw a free hour",
+   "question": "Is the neck the best picture of free time, or only the one I fell for? Rendered late, in the real screen, as a check on myself.",
+   "variants": [
+    {
+     "name": "The neck",
+     "img": "free-neck.webp",
+     "verdict": "Size, lightness and tension at once. And it tells you what a pull will do.",
+     "chosen": true
+    },
+    {
+     "name": "An empty gap",
+     "img": "free-gap.webp",
+     "verdict": "Two cards. Free time is nothing.",
+     "chosen": false
+    },
+    {
+     "name": "A line between them",
+     "img": "free-line.webp",
+     "verdict": "A transit map.",
+     "chosen": false
+    },
+    {
+     "name": "Tinted",
+     "img": "free-tint.webp",
+     "verdict": "You have to learn that pale means free.",
+     "chosen": false
+    },
+    {
+     "name": "Narrower band",
+     "img": "free-band.webp",
+     "verdict": "Clear and dead. Like a chart.",
+     "chosen": false
+    },
+    {
+     "name": "Ramp",
+     "img": "free-ramp.webp",
+     "verdict": "Sharp and graphic. The strongest rival, but it points like an arrow.",
+     "chosen": false
+    },
+    {
+     "name": "Hatching",
+     "img": "free-hatch.webp",
+     "verdict": "Building site.",
+     "chosen": false
+    },
+    {
+     "name": "A spring",
+     "img": "free-spring.webp",
+     "verdict": "Explains the joke.",
+     "chosen": false
+    },
+    {
+     "name": "Sagging band",
+     "img": "free-sag.webp",
+     "verdict": "Loose where it should be tight.",
+     "chosen": false
+    },
+    {
+     "name": "Pulled in from both sides",
+     "img": "free-both.webp",
+     "verdict": "The most like rubber. The words lose their edge and the light is cut in two.",
+     "chosen": false
+    }
+   ],
+   "finding": "The light shape on the right does the work. That settled the one-sided neck."
+  },
+  {
+   "id": "neck",
+   "title": "The shape of the neck",
+   "question": "How narrow, and how does it get there?",
+   "variants": [
+    {
+     "name": "As it is",
+     "img": "free-neck.webp",
+     "verdict": "Leaves the block early and is narrow only in the middle.",
+     "chosen": true
+    },
+    {
+     "name": "Rounder",
+     "img": "neck-round.webp",
+     "verdict": "Nearly the same, slightly limp.",
+     "chosen": false
+    },
+    {
+     "name": "Tight corners",
+     "img": "neck-tight.webp",
+     "verdict": "Punched out of sheet metal.",
+     "chosen": false
+    },
+    {
+     "name": "Very thin",
+     "img": "neck-thin.webp",
+     "verdict": "Looks about to tear. Nobody wants that for a lunch break.",
+     "chosen": false
+    },
+    {
+     "name": "Hardly narrower",
+     "img": "neck-fat.webp",
+     "verdict": "A dent.",
+     "chosen": false
+    },
+    {
+     "name": "Both sides",
+     "img": "neck-both.webp",
+     "verdict": "See above.",
+     "chosen": false
+    }
+   ],
+   "finding": "The night may go down to a thread. A gap inside the day may not."
+  },
+  {
+   "id": "type",
+   "title": "Ten typefaces, ten colours",
+   "question": "Which letters are made of the same stuff, and how do the bands look?",
+   "variants": [
+    {
+     "name": "Rubik on green",
+     "img": "type-1.webp",
+     "verdict": "The corners of the letters are the corners of a rubber strip.",
+     "chosen": true
+    },
+    {
+     "name": "Onest on red",
+     "img": "type-2.webp",
+     "verdict": "Clear and a little cold.",
+     "chosen": false
+    },
+    {
+     "name": "Parkinsans on blue",
+     "img": "type-3.webp",
+     "verdict": "Friendly. The foot of the 1 runs into the L.",
+     "chosen": false
+    },
+    {
+     "name": "Gabarito on yellow",
+     "img": "type-4.webp",
+     "verdict": "Happy, slightly childish.",
+     "chosen": false
+    },
+    {
+     "name": "Mona Sans on violet",
+     "img": "type-5.webp",
+     "verdict": "Correct. Nothing to do with rubber.",
+     "chosen": false
+    },
+    {
+     "name": "Golos Text on orange",
+     "img": "type-6.webp",
+     "verdict": "Letters run into each other when tight.",
+     "chosen": false
+    },
+    {
+     "name": "Anybody on graphite",
+     "img": "type-7.webp",
+     "verdict": "Fits the idea almost too well. Square like a gym logo.",
+     "chosen": false
+    },
+    {
+     "name": "Google Sans Flex on pink",
+     "img": "type-8.webp",
+     "verdict": "Smooth, no grip.",
+     "chosen": false
+    },
+    {
+     "name": "Schibsted Grotesk on olive",
+     "img": "type-9.webp",
+     "verdict": "Newspaper voice.",
+     "chosen": false
+    },
+    {
+     "name": "Epilogue on sea blue",
+     "img": "type-10.webp",
+     "verdict": "Good shapes, loose spacing.",
+     "chosen": false
+    }
+   ],
+   "finding": "Rubik. The colours here were only a look at colours, and the neck was still drawn from both sides."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "Pressed together, then let go",
+   "before": "strip-before.webp",
+   "after": "strip-after.webp",
+   "what": "The first frame used to have blank blue in it and a yellow bar that nothing explained. Now it is today against tomorrow, and one release."
+  },
+  {
+   "title": "The evening",
+   "before": "strip-done-before.webp",
+   "after": "strip-done-after.webp",
+   "what": "In the first version F201 ran over the lines of LT401 at 300 ms. Blocks now push each other."
+  },
+  {
+   "title": "From both sides to one",
+   "before": "rough-a.webp",
+   "after": "free-neck.webp",
+   "what": "The first rough, and the same moment now."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Pleats",
+   "img": "pleat-half.webp",
+   "why": "A folded sheet with today on one side of each fold and tomorrow on the other, turning with your thumb. Wonderful half way, and half way is exactly where nothing can be read.",
+   "promising": true
+  },
+  {
+   "name": "Pleats in green",
+   "img": "pleat-green.webp",
+   "why": "Calmer colours did not help. The stripes are the problem.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "The usual cards with space between them",
+   "now": "One piece. The space is part of it."
+  },
+  {
+   "was": "The usual single spring for everything",
+   "now": "Each day works out its own"
+  },
+  {
+   "was": "The usual single brand colour",
+   "now": "The colour is how heavy the day is"
+  },
+  {
+   "was": "The usual button for the next day",
+   "now": "Tomorrow hangs at the foot of today, and its colour shows. The word can be tapped."
+  },
+  {
+   "was": "The usual rounded corners on the blocks",
+   "now": "Square. Only the letters are soft."
+  },
+  {
+   "was": "The usual hint for a gesture",
+   "now": "None. The neck looks pulled already."
+  }
+ ],
+ "five": [
+  {
+   "decision": "Free time is a shape",
+   "explored": "Ten ways to draw a free hour in the real screen",
+   "found": "The light part has to be large enough to be a place"
+  },
+  {
+   "decision": "Only the right side gives",
+   "explored": "Both, side by side",
+   "found": "The left edge is a ruler for every line of text"
+  },
+  {
+   "decision": "The day makes its own movement",
+   "explored": "Film strips of a lab, a gap, a morning, an evening, a weekend and a holiday",
+   "found": "They really do open differently, and nobody had to set it"
+  },
+  {
+   "decision": "Start packed solid",
+   "explored": "Four rounds of film strips at 33 ms",
+   "found": "One release explains everything that follows"
+  },
+  {
+   "decision": "The colour is the weight of the day",
+   "explored": "Ten colours on one sheet",
+   "found": "Saturated colours can carry white or near-black text, so a whole day can be one colour and the colour is free to mean something"
+  }
+ ]
+}

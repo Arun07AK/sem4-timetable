@@ -1,0 +1,36 @@
+@font-face { font-family: Funnel; src: url(fonts/funnel.woff2) format('woff2'); font-weight: 300 800; font-display: block; }
+:root { --film: #e2e7ea; --ink: #11181d; --quiet: #55616a; --near: #d62f17; color-scheme: light; }
+:root.night { --film: #14191d; --ink: #e9edef; --quiet: #98a4ac; --near: #ffb199; color-scheme: dark; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--film); }
+body { font: 500 18px/24px Funnel, sans-serif; color: var(--ink); font-feature-settings: 'tnum'; letter-spacing: -.005em; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+#film { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#stage { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; cursor: default; }
+#items { list-style: none; }
+.place { position: absolute; left: 0; top: 0; contain: layout style; transform-origin: 0 0; will-change: transform; }
+.place b { position: absolute; font-weight: 560; line-height: 0; white-space: pre; color: var(--near); opacity: 0; }
+.place h2 { position: absolute; font: inherit; white-space: nowrap; color: var(--quiet); }
+.place dl { position: absolute; display: grid; grid-template-columns: max-content max-content; column-gap: 12px; white-space: nowrap; color: var(--quiet); }
+.place h2.on, .place dl .on { color: var(--ink); }
+.place dl .tail { grid-column: 1 / 3; }
+#status { position: absolute; left: 0; top: 0; will-change: transform; white-space: nowrap; }
+#status span { color: var(--quiet); }
+#days { position: fixed; top: 0; left: 0; right: 0; display: flex; padding: max(10px, env(safe-area-inset-top)) 10px 26px; background: linear-gradient(var(--film) 62%, transparent); pointer-events: none; }
+button { font: inherit; letter-spacing: inherit; color: var(--quiet); background: none; border: 0; min-width: 44px; height: 44px; padding: 0 12px; cursor: pointer; pointer-events: auto; touch-action: manipulation; transition: color .25s; }
+button[aria-current], button:hover { color: var(--ink); }
+button:focus-visible, #stage:focus-visible::after { outline: 2px solid var(--near); outline-offset: -4px; border-radius: 6px; }
+footer { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 30px 10px max(8px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--film) 55%); pointer-events: none; }
+#who { padding-left: 12px; color: var(--quiet); }
+#about { position: fixed; left: 22px; right: 22px; top: 28%; max-width: 30em; text-wrap: pretty; pointer-events: none; }
+.hush #items, .hush #status { opacity: 0; transition: opacity .2s; }
+#items, #status { transition: opacity .35s .1s; }
+/* No graphics chip: the letters stay real text, and distance is paleness and a still blur. */
+.plain #film { display: none; }
+.plain .place b { opacity: var(--s, 1); filter: blur(var(--r, 0)); }
+.wide { font-size: 15px; line-height: 21px; }
+.wide #days { padding: 0; }
+.wide #days button { position: absolute; text-align: left; padding: 0; }
+.wide footer { padding: 30px 44px 22px; }
+.wide .six { font-size: 15px; }
+footer > * { white-space: nowrap; }
+@media (max-width: 340px) { #stage, footer button, #who { font-size: 16px; } }
