@@ -8,7 +8,9 @@ const para = t => String(t || '').split('\n').filter(Boolean).map(p => h('p', {}
 const list = (items, cls = '') => h('ul', { className: cls }, (items || []).map(t => h('li', {}, t)));
 const pic = (owner, f, alt = '') => h('img', { src: img(owner, f), alt, loading: 'lazy', decoding: 'async', onclick: () => big(owner, [[f, alt]], 0) });
 
-// ---------- the six, all at once ----------
+const COUNT = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][D.length], HOME = `${COUNT} timetables for Semester 6`;
+
+// ---------- all of them at once ----------
 function six() {
   const cards = D.map(d => {
     const s = screen({ id: d.id, size: PHONE, poster: img(d.id, 'phone.webp'), tone: d.theme, title: d.name });
@@ -16,8 +18,8 @@ function six() {
   });
   const row = h('ul', { className: 'six' }, cards.map(c => c.el)), page = h('div', { className: 'home' }, row, ribbon()); main.append(page);
   const fit = () => {
-    const W = innerWidth, H = innerHeight, m = small.matches, cols = m ? 1 : W > 1100 ? 6 : 3;
-    const room = H - (m ? 296 : 300), w = m ? Math.min(W * 0.78, room * PHONE[0] / PHONE[1]) : cols === 6 ? Math.min((W - 80 - 5 * 24) / 6, room * PHONE[0] / PHONE[1]) : (W - 80 - 48) / 3; row.style.setProperty('--w', `${w}px`); cards.forEach(c => c.s.fit(w));
+    const W = innerWidth, H = innerHeight, m = small.matches, n = D.length, one = W > 1100;
+    const room = H - (m ? 296 : 300), w = m ? Math.min(W * 0.78, room * PHONE[0] / PHONE[1]) : one ? Math.min((W - 80 - (n - 1) * 24) / n, room * PHONE[0] / PHONE[1]) : (W - 80 - 48) / 3; row.style.setProperty('--w', `${w}px`); cards.forEach(c => c.s.fit(w));
   };
   fit(); let look;
   if (small.matches) { look = new IntersectionObserver(es => es.forEach(e => { const c = cards.find(q => q.el === e.target); if (e.isIntersecting) { if (!c.s.wanted) c.s.load(); } else c.s.rest(); }), { root: row, rootMargin: '0px 30% 0px 30%' }); cards.forEach(c => look.observe(c.el)); } else cards.forEach(c => c.s.load());
@@ -95,7 +97,7 @@ function openings(id) {
     [...grid.querySelectorAll('a')].forEach(a => a.classList.toggle('on', a.dataset.p === o.path)); history.replaceState(null, '', `#/openings/${o.path}`);
   };
   const card = o => { const a = h('a', { href: `#/openings/${o.path}`, onclick(e) { e.preventDefault(); show(o); if (small.matches) scrollTo({ top: 0, behavior: 'smooth' }); } }, h('img', { src: o.img, alt: '', loading: 'lazy', style: `background:${o.theme}` }), h('b', {}, o.name)); a.dataset.p = o.path; return h('li', {}, a); };
-  const grid = h('div', { className: 'pickers' }, O.length ? [h('h2', {}, `${O.length} openings made on their own`), h('ul', {}, all.filter(o => !o.full).map(card))] : null, h('h2', {}, 'How the six open'), h('ul', {}, all.filter(o => o.full).map(card)));
+  const grid = h('div', { className: 'pickers' }, O.length ? [h('h2', {}, `${O.length} openings made on their own`), h('ul', {}, all.filter(o => !o.full).map(card))] : null, h('h2', {}, `How the ${COUNT.toLowerCase()} open`), h('ul', {}, all.filter(o => o.full).map(card)));
   main.append(h('div', { className: 'openings' }, h('div', { className: 'left' }, stage, controls), h('div', { className: 'right' }, grid, words))); if (cur) show(cur);
   addEventListener('resize', fit); return () => { removeEventListener('resize', fit); cancelAnimationFrame(raf); };
 }
@@ -103,7 +105,7 @@ function openings(id) {
 // ---------- the working papers ----------
 function workings() {
   const logs = [...D.filter(d => d.log), ...O.filter(o => o.log).map(o => ({ ...o, owner: `openings/${o.id}`, at: `openings/openings/${o.id}` }))], exps = logs.flatMap(d => (d.log.experiments || []).map(e => ({ d, e })));
-  main.append(h('div', { className: 'workings' }, h('h1', {}, 'Workings'), h('p', { className: 'lead' }, `${exps.reduce((n, x) => n + x.e.variants.length, 0)} things were drawn and compared on the way to these six. Tap any picture to see it large.`),
+  main.append(h('div', { className: 'workings' }, h('h1', {}, 'Workings'), h('p', { className: 'lead' }, `${exps.reduce((n, x) => n + x.e.variants.length, 0)} things were drawn and compared on the way to these ${COUNT.toLowerCase()}. Tap any picture to see it large.`),
     exps.map(({ d, e }) => h('div', {}, h('p', { className: 'of' }, h('a', { href: `#/${d.at || d.id}` }, d.name)), experiment(d.owner || d.id, e, e.variants.filter(v => v.img).map(v => [v.img, `${v.name}. ${v.verdict}`])))),
     V?.disagreements?.length ? h('section', {}, h('h2', {}, 'Where the reviewers disagreed'), h('ul', { className: 'fights' }, V.disagreements.map(f => h('li', {}, h('h3', {}, f.about), h('div', {}, f.sides.map(x => h('p', {}, h('b', {}, x.who), ' ', x.says))), h('p', { className: 'found' }, f.settled))))) : null,
     h('section', { className: 'made flat' }, h('h2', {}, 'Every decision, in one place'), logs.filter(d => d.log.decisions?.length).map(d => h('details', {}, h('summary', {}, `${d.name}: ${d.log.decisions.length}`), d.log.decisions.map(q => decision(d.owner || d.id, q)))))));
@@ -122,12 +124,12 @@ function verdict() {
 }
 
 // ---------- finding the way ----------
-const PAGES = [['', 'Six'], ['versus', 'Two'], ['openings', 'Openings'], ['workings', 'Workings'], ['verdict', 'Verdict']];
+const PAGES = [['', COUNT], ['versus', 'Two'], ['openings', 'Openings'], ['workings', 'Workings'], ['verdict', 'Verdict']];
 let leave = null;
 function go() {
   const [a = '', ...rest] = location.hash.replace(/^#\/?/, '').split('/'); leave?.(); closeAll(); watchersOfPicks.clear(); main.replaceChildren(); document.body.dataset.page = by(a) ? 'room' : a || 'home'; if (a === 'openings') setClock({ other: null, rate: 1 });
   $('nav').replaceChildren(...PAGES.filter(p => p[0] !== 'openings' || O.length || D.length).map(([p, t]) => h('a', { href: `#/${p}`, 'aria-current': (by(a) ? '' : a) === p ? 'page' : null }, t)));
   leave = by(a) ? room(by(a)) : a === 'versus' ? versus(...rest) : a === 'openings' ? openings(rest.join('/')) : a === 'workings' ? workings() : a === 'verdict' ? verdict() : six(); scrollTo(0, 0);
-  document.title = by(a) ? `${by(a).name}, Semester 6` : 'Six timetables for Semester 6';
+  document.title = by(a) ? `${by(a).name}, Semester 6` : HOME; document.querySelector('.home').textContent = HOME;
 }
 addEventListener('hashchange', go); small.addEventListener('change', go); go();

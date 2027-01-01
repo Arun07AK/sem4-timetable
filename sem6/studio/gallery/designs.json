@@ -131,11 +131,26 @@
   "bagh": {
    "name": "Bagh",
    "line": "The semester, stitched one class at a time.",
-   "philosophy": "",
-   "special": "",
-   "try": [],
-   "good": [],
-   "weak": []
+   "philosophy": "A bagh is a Punjabi shawl stitched so closely in gold silk that the cloth underneath disappears. It could take years, a little every day, and that is what a semester is. Every class is a lozenge. Each time it meets, it gains a ring of silk, and by May the whole week is gold.",
+   "special": "The class you are sitting in is being stitched while you sit there. The time left and the whole semester are one drawing.",
+   "try": [
+    "Open it during a class and watch the ring close",
+    "Tap Week, then drag along the stitches from January to May",
+    "Turn the cloth over to see names and rooms",
+    "Tap the lozenge, then “I missed it”: a ring comes out",
+    "Look at the end of the semester"
+   ],
+   "good": [
+    "It belongs to Punjab and could not have come from anywhere else",
+    "It gets richer because you turned up",
+    "Missed classes and attendance are part of the picture, not a separate page"
+   ],
+   "weak": [
+    "In January it is mostly bare cloth, and the gold has to be earned",
+    "Only a dark version, so bright sun is harder",
+    "Names and rooms of the week are one tap further away than in the others",
+    "The first load is heavy on a weak phone"
+   ]
   }
  }
 }
