@@ -1,0 +1,32 @@
+@font-face { font-family: I; src: url(fonts/imbue.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
+@font-face { font-family: Y; src: url(fonts/ysabeau.woff2) format('woff2'); font-weight: 1 1000; font-display: block; }
+:root { --g: #26483b; --t: #f1ecd9; --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--g); color: var(--t); }
+body { font: 450 17px/1 Y, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+button:disabled { cursor: default; }
+:focus { outline: none; } :focus-visible { outline: 1.5px solid currentColor; outline-offset: -2px; }
+#field { position: fixed; inset: 0; width: 100%; height: 100%; }
+#land { position: fixed; inset: 0; overflow: hidden; touch-action: none; visibility: hidden; } .on #land { visibility: visible; }
+#land > * { position: absolute; } #top { z-index: 2; } #rows, #bar { z-index: 1; }
+.sr { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#rows, #bar, #top { inset: 0; pointer-events: none; }
+.w { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: auto; touch-action: none; }
+p.w { pointer-events: none; }
+.w > span { position: absolute; display: block; white-space: pre; } .w.off { visibility: hidden; }
+.w b { font-weight: 700; } .w .soft { opacity: .78; }
+#sky::after { content: ''; position: absolute; left: -12px; right: 0; top: calc(var(--up) * -1); height: calc(var(--up) + var(--down)); }
+#heading { left: 0; top: 0; font: inherit; } #sky { position: absolute; }
+#sky, #note, #ground { left: 0; top: 0; white-space: nowrap; transform-origin: 0 100%; } #ground { pointer-events: none; width: 0; height: 0; }
+#sky > span, #ground > span { position: absolute; left: 0; top: 0; display: block; white-space: pre; }
+#room, #fig { font-family: I; font-weight: 380; } .i { font-family: I; font-weight: 380; }
+.big { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 85%; white-space: pre; }
+#note u { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+#note:disabled u { text-decoration: none; }
+dialog { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; overflow: auto; border: 0; padding: calc(var(--st) + 30px) 24px 0; background: var(--g); color: inherit; font-size: 18px; line-height: 1.4; overscroll-behavior: contain; animation: in .2s .06s both; } @keyframes in { from { opacity: 0; } } dialog::backdrop { background: none; }
+dialog h2 { font: 380 72px/1 I; margin: 0 0 12px -2px; } dialog ul { list-style: none; margin: 14px 0 0; } dialog li button { min-height: 44px; width: 100%; } dialog li button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+#keys { display: none; max-width: 30em; } #shut { position: sticky; bottom: 0; width: 100%; min-height: calc(62px + var(--sb)); padding-bottom: var(--sb); background: var(--g); font-weight: 700; }
+@media (min-width: 900px) and (min-height: 600px) { dialog[open] { display: grid; grid: auto auto 1fr auto / 29vw minmax(0, 32em); column-gap: 5.8vw; align-content: start; padding: 84px 6.67vw 0; font-size: 20px; } dialog h2 { font-size: 104px; grid-column: 1; grid-row: 1; } #long { grid-row: 2; } #keys { grid-row: 3; margin-top: 24px; } #moments { grid-column: 2; grid-row: 1 / 4; margin: 0; } #moments button { min-height: 46px; } #shut { grid-row: 4; min-height: 92px; } }
+@media (max-height: 480px) and (min-width: 560px) { #moments { columns: 2; } }
+@media (hover: hover) and (pointer: fine) { #keys { display: block; } button.w:hover > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } button.w.i:hover > span:first-child { text-decoration: none; } }

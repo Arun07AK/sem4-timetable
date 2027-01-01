@@ -1,0 +1,807 @@
+{
+ "decisions": [
+  {
+   "title": "What one patch of the cloth stands for",
+   "level": "macro",
+   "problem": "A semester is about 350 classes. Laid out one by one they make a grid that reads like a contribution graph, and no single class is big enough to touch or to find again.",
+   "options": [
+    {
+     "name": "One patch for every class of the semester, 20 columns by 44 rows",
+     "note": "Honest and dense, but each class is 16 px wide on a phone and the whole looks like a heatmap",
+     "img": "whole-columns.webp"
+    },
+    {
+     "name": "One flower a day, a petal a class",
+     "note": "The calmest picture, but a day with three or five classes makes a broken flower and a class has no fixed place",
+     "img": "whole-flowers.webp"
+    },
+    {
+     "name": "One lozenge for the whole semester, a ring a day",
+     "note": "The best poster of the ten. It cannot answer 'what do I have on Thursday'",
+     "img": "whole-one.webp"
+    }
+   ],
+   "choice": "The cloth is the week: five columns, eleven rows of 50 minutes. Each class of the week is one lozenge that gains one ring every time it meets.",
+   "why": "The week stays in the place a student already knows, at a size a thumb can hit, and the semester shows as how far each lozenge has grown. One picture holds both.",
+   "tradeoff": "In the first weeks the cloth is mostly bare. That is calm, and it is true, but the rich cloth has to be earned.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Where today's answer sits beside the cloth",
+   "level": "macro",
+   "problem": "The room has to be readable in one look, and the cloth has to stay a cloth. They want the same space.",
+   "options": [
+    {
+     "name": "The whole week, words below",
+     "note": "Nothing says which of its classes is on",
+     "img": "sit-week.webp"
+    },
+    {
+     "name": "The room stitched inside the lozenge",
+     "note": "Striking, but the number loses contrast against silk and moves as rings grow",
+     "img": "sit-inside.webp"
+    },
+    {
+     "name": "Lozenge cut off by the edge",
+     "note": "Dramatic, and the ring being stitched now is the part that gets cut off",
+     "img": "sit-cropped.webp"
+    },
+    {
+     "name": "The day as a column of names",
+     "note": "Every class is there, so nothing is the answer",
+     "img": "sit-column.webp"
+    }
+   ],
+   "choice": "One lozenge, whole, in the upper part of the screen, and the answer under it on bare cloth: room 88 px (76 on a small phone), class name 24 px, minutes 19 px.",
+   "why": "You read L104 first, then the class, then how long is left. The same thing in the same place at every hour.",
+   "tradeoff": "The week is one tap away and not on the first screen.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "How the time left is drawn",
+   "level": "macro",
+   "problem": "A bar or a ring is what every timetable uses, and a number alone cannot be read from across a desk.",
+   "options": [
+    {
+     "name": "No other version was drawn",
+     "note": "The ring came with the idea of a cloth that grows, and I worked on how it looks and not on whether"
+    }
+   ],
+   "choice": "The class is stitched as it happens. The outer ring closes clockwise from the top over the length of the class, and the part still to come is a dashed guide. The minutes are also written out.",
+   "why": "Halfway round means halfway through. When the class ends the ring is closed and stays in the cloth for the rest of the semester.",
+   "tradeoff": "At a glance it gives about a quarter of an hour's accuracy. The words carry the exact number.",
+   "basis": "taste",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "One silk",
+   "level": "macro",
+   "problem": "Eight courses usually mean eight colours, and eight colours make a loud screen.",
+   "options": [
+    {
+     "name": "A colour for each course",
+     "note": "Ruled out by your steering (one silk in one colour). Not drawn"
+    },
+    {
+     "name": "A second silk for Saturdays that run another day's classes",
+     "note": "I planned it and dropped it before drawing it. The swap is already said in words, and a colour used on a few days of the year has to be explained"
+    }
+   ],
+   "choice": "Silk #d99a30 on madder #40191c. Courses differ by how the lozenge is divided and by the direction of the stitch, which turns the same silk light or dark.",
+   "why": "The pattern tells your courses apart without a key, and the screen stays one colour.",
+   "tradeoff": "A course can't be recognised by colour from far away. The short name does that work.",
+   "basis": "taste",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "The colour of the cloth",
+   "level": "macro",
+   "problem": "The ground covers nine tenths of every screen, so it is the mood.",
+   "options": [
+    {
+     "name": "Indigo",
+     "note": "Beautiful and cold. The gold turns a little green on it",
+     "img": "ground-indigo.webp"
+    },
+    {
+     "name": "Undyed khaddar with gold",
+     "note": "The silk loses its glow on a pale ground",
+     "img": "ground-thirma-gold.webp"
+    },
+    {
+     "name": "Undyed khaddar with madder silk",
+     "note": "Strong, and close to the cream page I was told to avoid",
+     "img": "ground-thirma.webp"
+    },
+    {
+     "name": "Rust",
+     "note": "Cheerful by day and tiring by night",
+     "img": "ground-rust.webp"
+    },
+    {
+     "name": "Walnut",
+     "note": "Calm, but near black with gold is a look everybody has seen",
+     "img": "ground-walnut.webp"
+    }
+   ],
+   "choice": "Madder, taken darker and a little cooler than the first render: #40191c for the cloth, #3f181c for the page behind it.",
+   "why": "The silk is warmest against it and it can be read in a dark room as well as in a corridor.",
+   "tradeoff": "There is no light version. In full sun a dark screen is harder to read.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Should the cloth stay madder red, or would you rather have indigo?"
+  },
+  {
+   "title": "The typeface",
+   "level": "macro",
+   "problem": "Almost the whole screen is one room number and a few words, so the figures matter most.",
+   "options": [
+    {
+     "name": "Tiro Gurmukhi",
+     "note": "Good figures, but the serif looks like a book",
+     "img": "type-tiro.webp"
+    },
+    {
+     "name": "Hedvig Letters Serif",
+     "note": "Same, and heavier than the stitch beside it",
+     "img": "type-hedvig.webp"
+    },
+    {
+     "name": "Anek Gurmukhi",
+     "note": "Plain. It could belong to any app",
+     "img": "type-anek.webp"
+    },
+    {
+     "name": "Ysabeau",
+     "note": "Its figures hang below the line, so L104 looks uneven",
+     "img": "type-ysabeau.webp"
+    },
+    {
+     "name": "Petrona",
+     "note": "Sharp and a little formal",
+     "img": "type-petrona.webp"
+    }
+   ],
+   "choice": "Gotu, one weight, one 17 KB file. Size and two tones do all the ranking.",
+   "why": "Its strokes thicken and thin like a drawn thread and its 0 and 4 are open and calm at 76 px.",
+   "tradeoff": "There is no bold. Anything important has to be bigger, lighter or gold.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "How a long class looks different from a short one",
+   "level": "macro",
+   "problem": "A lab is twice as long as a lecture. If both look the same the week lies about your day.",
+   "options": [
+    {
+     "name": "No other version was drawn",
+     "note": "All ten cloths that kept the week used true heights"
+    }
+   ],
+   "choice": "Height is time everywhere. One hour is one row, a lab is a lozenge two rows tall, and a free hour is bare cloth.",
+   "why": "You can see a long afternoon or a gap before reading a word.",
+   "tradeoff": "Lozenges come in two proportions, so the cloth is less regular than a real bagh.",
+   "basis": "usability",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "How names appear on the week",
+   "level": "macro",
+   "problem": "A cloth full of silk has no room for words. A week without words is a pattern and not a timetable.",
+   "options": [
+    {
+     "name": "Names on bare cloth, silk gone",
+     "note": "Clear, but turning the cloth over threw the cloth away",
+     "img": "r4-names.webp"
+    }
+   ],
+   "choice": "Each lozenge turns over: its middle opens to bare cloth for the short name and room, and the silk moves to the four corners.",
+   "why": "The week can be read and is still the same cloth. The course pattern stays visible in the corners.",
+   "tradeoff": "At 320 px wide a one-hour class shows its name only, and the room is one tap away.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "Which side of the week you see first",
+   "level": "micro",
+   "problem": "The names are more useful. The cloth is the picture you would want to keep.",
+   "options": [
+    {
+     "name": "Cloth first",
+     "note": "Better looking, but one extra tap to read a class",
+     "img": "week-cloth.webp"
+    }
+   ],
+   "choice": "Names first on a phone. Cloth first on a computer, where the day beside it has all the names. It remembers what you last chose.",
+   "why": "Most people open the week to check something.",
+   "tradeoff": "The best view of the cloth is one tap away on a phone.",
+   "basis": "usability",
+   "askAK": true,
+   "ask": "When you open Week on your phone, should it show names or cloth?"
+  },
+  {
+   "title": "Moving between weeks",
+   "level": "macro",
+   "problem": "Fifteen weeks need a way through that a thumb and a keyboard can both use.",
+   "options": [
+    {
+     "name": "No other version was drawn",
+     "note": "The thread was the first thing I made here and it stayed"
+    }
+   ],
+   "choice": "One line of stitches under the cloth, a stitch a week. Drag along it, swipe the cloth, or use the arrow keys.",
+   "why": "Dragging also shows the cloth growing from January to May.",
+   "tradeoff": "It is thin, so it needs the month names under it.",
+   "basis": "usability",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "The form of the day",
+   "level": "macro",
+   "problem": "A day is a list, and lists are where most timetables start to look alike.",
+   "options": [
+    {
+     "name": "The day with the whole week showing behind it",
+     "note": "Names and patches collide",
+     "img": "sit-column.webp"
+    }
+   ],
+   "choice": "Time, silk, name, room, each placed at its true hour, so the free hours are empty.",
+   "why": "Your lunch gap is a gap you can see.",
+   "tradeoff": "On a small phone a busy day gets close to the edges.",
+   "basis": "usability",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "The screen before classes start",
+   "level": "macro",
+   "problem": "This is the first thing anyone will see, and nothing has been stitched yet.",
+   "options": [
+    {
+     "name": "Only the first small stitches",
+     "note": "It looked like scattered crumbs",
+     "img": "r2-before.webp"
+    }
+   ],
+   "choice": "The whole week drawn in thin outline with the first stitch of every class in place, over 'Classes start on Monday'.",
+   "why": "It shows the work about to begin and already has the shape of your week.",
+   "tradeoff": "The outlines are fine lines, and on a low resolution screen I draw them fainter.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "What happens in the first two seconds",
+   "level": "macro",
+   "problem": "The first visit is the only chance to show what the cloth will become.",
+   "options": [
+    {
+     "name": "All the patches swell and fly past",
+     "note": "The neighbours crossed the words, and the lozenge overshot and came back",
+     "img": "open-first-before.webp"
+    }
+   ],
+   "choice": "May's finished cloth, whole, for a moment. The rest sinks away, one lozenge stays and grows, and its last ring unpicks back to this minute. The answer is readable from the first frame.",
+   "why": "You see the semester, then your place in it.",
+   "tradeoff": "The tool calls it settled at 2.1 seconds. The eye sees it end near 1.6.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "What happens when you come back",
+   "level": "macro",
+   "problem": "You may open this six times a day. Anything long becomes a toll.",
+   "options": [
+    {
+     "name": "No other version was drawn",
+     "note": "The brief asked for a shorter return. Several filmed rounds went into its timing and the light on the new silk"
+    }
+   ],
+   "choice": "The minutes since your last look are stitched in front of you, and the new silk catches the light as it lands. Most of it is over in under half a second.",
+   "why": "It tells you how long you were away without a word.",
+   "tradeoff": "Come back within the same minute and only the light moves.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "Missing a class",
+   "level": "macro",
+   "problem": "Attendance matters here, and marking eight classes a day present is work nobody keeps up.",
+   "options": [
+    {
+     "name": "No other version was drawn",
+     "note": "The brief already asked for attended unless told otherwise"
+    }
+   ],
+   "choice": "You were there unless you say so. Tap the lozenge, then 'I missed it', and that ring comes out of the cloth.",
+   "why": "Only the exception costs a tap, and the total you can still miss updates at once.",
+   "tradeoff": "The number is only as honest as you are.",
+   "basis": "usability",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "Choosing your section",
+   "level": "macro",
+   "problem": "A first visit should not be a form.",
+   "options": [
+    {
+     "name": "No other version was drawn",
+     "note": "The brief asked for about three taps and no form"
+    }
+   ],
+   "choice": "The name of your section is completed in place. 3Q is already written, you tap two gold digits, and the cloth behind rearranges itself. Electives wait until you meet them.",
+   "why": "Two taps to your own timetable.",
+   "tradeoff": "It relies on every section being named 3Q and two digits.",
+   "basis": "usability",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "When you have not chosen an elective",
+   "level": "micro",
+   "problem": "A missing choice usually becomes a warning or a setup page.",
+   "options": [
+    {
+     "name": "No other version was drawn",
+     "note": "The brief asked for electives to wait"
+    }
+   ],
+   "choice": "The lozenge has an empty middle and the screen asks 'Which is yours?' when that class is next.",
+   "why": "The question comes when you know the answer.",
+   "tradeoff": "The timetable stays unfinished until that hour.",
+   "basis": "usability",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "The navigation",
+   "level": "micro",
+   "problem": "Four places to go, always within reach, without an app's row of icons.",
+   "options": [
+    {
+     "name": "No other version was drawn",
+     "note": "Words from the start"
+    }
+   ],
+   "choice": "Four words along the bottom: Now, Today, Tomorrow, Week. The one you are on is lighter. On a Friday 'Tomorrow' says Monday.",
+   "why": "They read like a sentence and the thumb rests on them.",
+   "tradeoff": "The chosen word is marked by tone only, so it is quiet.",
+   "basis": "usability",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "Semester 6 and your section",
+   "level": "micro",
+   "problem": "It has to be on every screen without becoming a title bar.",
+   "options": [
+    {
+     "name": "The section in the bottom row",
+     "note": "It looked like a fifth place to go, and the semester was nowhere",
+     "img": "r3-lab.webp"
+    }
+   ],
+   "choice": "'Semester 6, 3Q11' at 15 px at the top right, and it opens your section. 'Sample classes' sits opposite while the data is a sample.",
+   "why": "You know whose timetable it is, and the same words lead to changing it.",
+   "tradeoff": "It is small. It is also the only way to the course list on a phone.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "What gold words mean",
+   "level": "micro",
+   "problem": "Gold words were being used for holidays and for things you can tap, and I could no longer say what gold meant.",
+   "options": [
+    {
+     "name": "Gold for any notice",
+     "note": "A holiday three days away was gold, and took three lines",
+     "img": "r2-gap.webp"
+    }
+   ],
+   "choice": "Gold words are for what is on now, what you can do next, and a change in the usual days. Everything else is ink #f3e6cf or soft #cfab8f.",
+   "why": "One gold word on a screen is found at once.",
+   "tradeoff": "Ordinary links such as 'Change' are quiet.",
+   "basis": "taste",
+   "askAK": false,
+   "ask": ""
+  },
+  {
+   "title": "How the camera moves",
+   "level": "micro",
+   "problem": "Going from one class to the whole week swung the lozenge away to the side and back again.",
+   "options": [
+    {
+     "name": "Always zoom from the middle of the week",
+     "note": "What I had. The class you were looking at left the screen and came back"
+    }
+   ],
+   "choice": "It zooms out around the class you were looking at, so the lozenge shrinks into its own place.",
+   "why": "You never lose the thing you were looking at, and you learn where it sits in the week.",
+   "tradeoff": "The zoom is slightly different for each class.",
+   "basis": "seen on screen",
+   "askAK": false,
+   "ask": ""
+  }
+ ],
+ "experiments": [
+  {
+   "id": "whole",
+   "title": "Ten ways to see the semester as one cloth",
+   "question": "How do 70 teaching days and 11 hours a day become a composition? All ten show 3Q11 in mid-April with eight missed hours, in the same silk on the same cloth.",
+   "variants": [
+    {
+     "name": "A column a day, four bands of four weeks",
+     "img": "whole-columns.webp",
+     "verdict": "Every class is there and none can be found. Reads as a heatmap.",
+     "chosen": false
+    },
+    {
+     "name": "A row a day: silk over for a class, under for a free hour",
+     "img": "whole-rows.webp",
+     "verdict": "The truest to a darning stitch, and looks like a punched card.",
+     "chosen": false
+    },
+    {
+     "name": "Laharia: every day a wave",
+     "img": "whole-laharia.webp",
+     "verdict": "Lovely movement, but hours go up and down the wave and the eye loses them.",
+     "chosen": false
+    },
+    {
+     "name": "A great lozenge a week, a ring a day",
+     "img": "whole-fifteen.webp",
+     "verdict": "Free hours break the rings into hooks. Restless.",
+     "chosen": false
+    },
+    {
+     "name": "One lozenge for the semester, a ring a day",
+     "img": "whole-one.webp",
+     "verdict": "A poster. No use on a Tuesday.",
+     "chosen": false
+    },
+    {
+     "name": "Fine stripes, five days across",
+     "img": "whole-stripes.webp",
+     "verdict": "Quiet and modern, closer to a barcode than to phulkari.",
+     "chosen": false
+    },
+    {
+     "name": "A flower a day, a petal a class",
+     "img": "whole-flowers.webp",
+     "verdict": "The calmest. Odd numbers of classes make broken flowers.",
+     "chosen": false
+    },
+    {
+     "name": "The week, a ring each time a class meets",
+     "img": "whole-rings.webp",
+     "verdict": "The week stays readable and the semester shows as growth. A missed class is one bare ring.",
+     "chosen": true
+    },
+    {
+     "name": "The week, each class filled row by row",
+     "img": "whole-filled.webp",
+     "verdict": "Same idea with no figure in it. Turns into progress bars.",
+     "chosen": false
+    },
+    {
+     "name": "A strip for every course",
+     "img": "whole-courses.webp",
+     "verdict": "Good for attendance, but it is a bar chart and the week is gone.",
+     "chosen": false
+    }
+   ],
+   "finding": "The week had been missing from every plan that started with the semester. Folding the semester into the week, one ring at a time, removed a whole screen."
+  },
+  {
+   "id": "sit",
+   "title": "Seven ways for the answer to sit with the cloth",
+   "question": "Where does the room number go so that it is read first and the cloth is still a cloth?",
+   "variants": [
+    {
+     "name": "One whole lozenge, words below",
+     "img": "sit-object.webp",
+     "verdict": "The eye lands on the silk, then falls straight onto L104. Quiet all round.",
+     "chosen": true
+    },
+    {
+     "name": "Lozenge cut by the edge",
+     "img": "sit-cropped.webp",
+     "verdict": "The most dramatic. It hides the part of the ring that is being stitched.",
+     "chosen": false
+    },
+    {
+     "name": "The day as a column",
+     "img": "sit-column.webp",
+     "verdict": "A list again, and the patches collide with the names.",
+     "chosen": false
+    },
+    {
+     "name": "Hanging from the top",
+     "img": "sit-pendant.webp",
+     "verdict": "Elegant, but it shows less than half the ring.",
+     "chosen": false
+    },
+    {
+     "name": "The week above, words below",
+     "img": "sit-week.webp",
+     "verdict": "Nothing says which class is on. It became the screen for days without classes.",
+     "chosen": false
+    },
+    {
+     "name": "The room inside the lozenge",
+     "img": "sit-inside.webp",
+     "verdict": "One object and no second place to look. The number is harder to read on silk.",
+     "chosen": false
+    },
+    {
+     "name": "Cloth on the left, words on the right",
+     "img": "sit-side.webp",
+     "verdict": "Long course names run out of room.",
+     "chosen": false
+    }
+   ],
+   "finding": "The lozenge works as an object with space around it. The week layout was wrong for a class and right for holidays, tests and the days before the semester, so both stayed."
+  },
+  {
+   "id": "ground",
+   "title": "Eight cloths for one silk",
+   "question": "Which ground makes the silk glow and stays calm for a whole semester? Phulkari has been worked on madder red, indigo and undyed khaddar among others, so several of these are real grounds.",
+   "variants": [
+    {
+     "name": "Madder",
+     "img": "ground-madder.webp",
+     "verdict": "Warm, and the silk is brightest here. Later taken darker.",
+     "chosen": true
+    },
+    {
+     "name": "Deep madder",
+     "img": "ground-deep.webp",
+     "verdict": "Richer at night, and close to brown-black.",
+     "chosen": false
+    },
+    {
+     "name": "Indigo",
+     "img": "ground-indigo.webp",
+     "verdict": "The best of the others. Cooler, and the gold looks greener.",
+     "chosen": false
+    },
+    {
+     "name": "Rust",
+     "img": "ground-rust.webp",
+     "verdict": "Lively. It competes with the silk.",
+     "chosen": false
+    },
+    {
+     "name": "Walnut",
+     "img": "ground-walnut.webp",
+     "verdict": "Calm, but black with gold is familiar.",
+     "chosen": false
+    },
+    {
+     "name": "Undyed, madder silk",
+     "img": "ground-thirma.webp",
+     "verdict": "Clear in daylight. The silk turns into flat red.",
+     "chosen": false
+    },
+    {
+     "name": "Undyed, gold silk",
+     "img": "ground-thirma-gold.webp",
+     "verdict": "The sheen disappears.",
+     "chosen": false
+    },
+    {
+     "name": "Plum",
+     "img": "ground-plum.webp",
+     "verdict": "Soft, and the gold goes pale.",
+     "chosen": false
+    }
+   ],
+   "finding": "Sheen needs a dark ground. The final cloth is a madder taken darker and a little cooler than the one shown here."
+  },
+  {
+   "id": "type",
+   "title": "Six typefaces for L104",
+   "question": "Which letters belong beside stitched silk?",
+   "variants": [
+    {
+     "name": "Gotu",
+     "img": "type-gotu.webp",
+     "verdict": "Thick and thin like a thread, with open figures.",
+     "chosen": true
+    },
+    {
+     "name": "Tiro Gurmukhi",
+     "img": "type-tiro.webp",
+     "verdict": "A book page.",
+     "chosen": false
+    },
+    {
+     "name": "Hedvig Letters Serif",
+     "img": "type-hedvig.webp",
+     "verdict": "Handsome. The serifs add a second texture next to the stitch.",
+     "chosen": false
+    },
+    {
+     "name": "Anek Gurmukhi",
+     "img": "type-anek.webp",
+     "verdict": "Neutral. Says nothing.",
+     "chosen": false
+    },
+    {
+     "name": "Ysabeau",
+     "img": "type-ysabeau.webp",
+     "verdict": "Lovely words, uneven room numbers.",
+     "chosen": false
+    },
+    {
+     "name": "Petrona",
+     "img": "type-petrona.webp",
+     "verdict": "A little sharp for this cloth.",
+     "chosen": false
+    }
+   ],
+   "finding": "Serifs fought with the stitch. A plain skeleton with a soft change of weight sat next to it."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "A class in progress",
+   "before": "r3-lab.webp",
+   "after": "now.webp",
+   "what": "The silk got its light back: each side of a ring now catches it differently. The section left the bottom row and became 'Semester 6, 3Q11' at the top."
+  },
+  {
+   "title": "Before the semester",
+   "before": "r2-before.webp",
+   "after": "before.webp",
+   "what": "Scattered stitches became a drawn week waiting to be filled."
+  },
+  {
+   "title": "Between classes",
+   "before": "r2-gap.webp",
+   "after": "gap.webp",
+   "what": "The note under the answer went from three lines to one, because a holiday is now mentioned the day before and not earlier. The next ring is a clean dashed guide."
+  },
+  {
+   "title": "Today",
+   "before": "r3-today.webp",
+   "after": "today.webp",
+   "what": "The class that is on has the one gold time, and a lab says when it ends."
+  },
+  {
+   "title": "The week with names",
+   "before": "r4-names.webp",
+   "after": "week-names.webp",
+   "what": "The silk used to vanish when the names came. Now it moves to the corners."
+  },
+  {
+   "title": "The cloth in Week",
+   "before": "r3-week.webp",
+   "after": "week-cloth.webp",
+   "what": "The browser's own blue slider button was showing where the line of weeks belongs. It is now a line of stitches, one for each week."
+  },
+  {
+   "title": "First visit, frame by frame",
+   "before": "open-first-before.webp",
+   "after": "open-first-after.webp",
+   "what": "The other patches no longer fly across the words, the lozenge no longer overshoots, and the last ring is unpicked to this minute."
+  },
+  {
+   "title": "Coming back, frame by frame",
+   "before": "open-return-before.webp",
+   "after": "open-return-after.webp",
+   "what": "The new silk catches the light while it lands."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "One lozenge for the whole semester",
+   "img": "whole-one.webp",
+   "why": "The strongest picture of all, and it can't tell you about Thursday.",
+   "promising": true
+  },
+  {
+   "name": "A flower a day",
+   "img": "whole-flowers.webp",
+   "why": "Very calm. Days with three or five classes make broken flowers.",
+   "promising": true
+  },
+  {
+   "name": "The room stitched inside the lozenge",
+   "img": "sit-inside.webp",
+   "why": "One object, nothing else to look at. The number in dark brown on gold is harder to read than cream on bare cloth.",
+   "promising": true
+  },
+  {
+   "name": "Indigo cloth",
+   "img": "ground-indigo.webp",
+   "why": "Madder was warmer. This would be my second choice.",
+   "promising": true
+  },
+  {
+   "name": "Every class of the semester laid out",
+   "img": "whole-columns.webp",
+   "why": "It is the literal version of the idea, and it reads like a heatmap.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Coarse, even stitches on an even grid of threads, which looked like a computer's idea of cloth (r1-stitch.webp)",
+   "now": "Finer khaddar with threads that wander, and floss whose brightness depends on its direction"
+  },
+  {
+   "was": "A colour for each course",
+   "now": "One silk, and the direction of the stitch"
+  },
+  {
+   "was": "A progress bar for the class",
+   "now": "The ring being stitched"
+  },
+  {
+   "was": "A dark ground",
+   "now": "Kept. I tried pale cloth with two silks and both went flat"
+  },
+  {
+   "was": "Centred text under a centred object",
+   "now": "Words are set from the left margin. The lozenge alone is centred"
+  },
+  {
+   "was": "The word 'hours' repeated on all eight rows of the course list",
+   "now": "Said once above the list, and read out on each row for screen readers"
+  },
+  {
+   "was": "Arrows from an icon set",
+   "now": "Redrawn at the angle of the lozenge"
+  },
+  {
+   "was": "New text fading in over the old",
+   "now": "Old words leave first, then new ones arrive, and the cloth moves between them"
+  },
+  {
+   "was": "Every screen ending in four words along the bottom, which many apps do",
+   "now": "Kept, as plain words. Thumbs reach it and nobody has to learn it"
+  }
+ ],
+ "five": [
+  {
+   "decision": "The cloth is the week, and the semester grows inside it",
+   "explored": "Ten ways to turn 350 classes into one cloth",
+   "found": "Folding the semester into the week removed a whole screen and kept every class where you expect it."
+  },
+  {
+   "decision": "The class is stitched while you sit in it",
+   "explored": "Seven ways to place the answer, then the minute's stitch as a strip of frames",
+   "found": "Time passing and the semester growing are the same drawing."
+  },
+  {
+   "decision": "One silk",
+   "explored": "Eight grounds, and eight ways to divide a lozenge, one for each course",
+   "found": "Direction alone is enough to tell courses apart up close, and the screen stays calm."
+  },
+  {
+   "decision": "Names come by turning the lozenge over",
+   "explored": "Names on bare cloth, then silk in the corners",
+   "found": "Reading the week doesn't have to mean leaving the cloth."
+  },
+  {
+   "decision": "The first visit shows May and comes back to today",
+   "explored": "Seven filmed rounds of the first opening, and several of the return",
+   "found": "Less movement said more. What was cut was everything that crossed the words."
+  }
+ ]
+}

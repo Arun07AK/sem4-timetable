@@ -1,0 +1,9 @@
+{
+  "title": "Bagh, your semester",
+  "short": "Bagh",
+  "description": "Your classes this semester, worked into one cloth.",
+  "theme": "#3f181c",
+  "background": "#3f181c",
+  "statusBar": "black-translucent",
+  "preload": ["gotu"]
+}
