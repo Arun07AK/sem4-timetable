@@ -199,14 +199,14 @@ const picker = (() => {
     draw(tone) {
       if (k.x < 0.004) return; const e = x.map(v => v.x), f = y.map(v => v.x);
       for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) { const on = held && held[0] === i && held[1] === j, a = on && mode === 'week' ? k.x ** 4 : k.x; const w = e[i + 1] - e[i], h = f[j + 1] - f[j] - 12, iw = w - 14, d = (iw - 5) / 2; if (iw < 6 || h < 4) continue; g2d.ink = tone(a * (on ? 0.5 : held ? 0.14 : 0.26)); fill(g2d, String(j + 1), e[i] + 7, f[j] + 6, d, h, HEAVY, { n: 1 }); g2d.ink = tone(a * (on ? 1 : held ? 0.3 : 0.72)); fill(g2d, String(i + 1), e[i] + 12 + d, f[j] + 6, d, h, HEAVY, { n: 1 }); }
-      if (base === null) { ctx.fillStyle = css(colours()[1]); write(ctx, 'Which section are you in? 3Q…', side + 7, areaTop() - 20, 19 * K, { alpha: smooth(0.6, 1, k.x) }); }
+      if (base === null) { ctx.fillStyle = css(colours()[1]); const alpha = smooth(0.6, 1, k.x); write(ctx, W < 380 ? 'Which section? 3Q…' : 'Which section are you in? 3Q…', side + 7, areaTop() - 20, 19 * K, { alpha }); write(ctx, TERM.name, W - side - 7, areaTop() - 20, 19 * K, { alpha, align: 'right' }); }
     },
   };
 })();
 
 // ---------- the page around the canvas ----------
 function tellDom(p) {
-  $('who').hidden = mode !== 'week'; $('who').textContent = me().who.section; $('who').ariaLabel = `Section ${me().who.section}. Change section or electives`;
+  $('who').hidden = mode !== 'week'; $('who').textContent = `${me().who.section}, ${TERM.name}`; $('who').ariaLabel = `Section ${me().who.section}. Change section or electives`;
   $('sample').hidden = !TERM.sample || mode !== 'week'; if (TERM.sample) $('sample').textContent = TERM.sample.short; $('back').hidden = !focus || opened || mode !== 'week' || (mouse && p === R.p);
   const n = mode === 'week' && $('back').hidden && !opened ? news() : null; $('news').hidden = !n; if (n) { $('news').textContent = n.text; $('news').onclick = () => showWeek(mondayOf(n.iso), n.iso); }
   const lit = focus || R.on, [l, r] = lit ? texts(lit) : ['', ''], line = lit ? [lit.title || 'Free', lit.block && (lit.block.room ? `room ${lit.block.room}` : 'room not announced'), `${lit.day.name} ${formatDate(lit.day.iso)}`, l, r].filter(Boolean).join(', ') : '';
@@ -316,7 +316,7 @@ function poster() {
 }
 
 // ---------- beginnings ----------
-function pick() { mode = 'pick'; opened = false; $('more').hidden = true; extra.set(0); ['who', 'sample', 'back'].forEach(i => ($(i).hidden = true)); picker.show(!me()); $('say').textContent = 'Which section are you in?'; shown = null; $('list').replaceChildren(...SECTIONS.map(s => el('button', s, { onfocus: () => picker.lit(s), onclick: () => choose(s) }))); }
+function pick() { mode = 'pick'; opened = false; $('more').hidden = true; extra.set(0); ['who', 'sample', 'back'].forEach(i => ($(i).hidden = true)); picker.show(!me()); $('heading').textContent = `Timetable, ${TERM.name}`; $('say').textContent = 'Which section are you in?'; shown = null; $('list').replaceChildren(...SECTIONS.map(s => el('button', s, { onfocus: () => picker.lit(s), onclick: () => choose(s) }))); }
 function choose(section) { if (!section) return; buzz(10); pages.clear(); focus = null; sheets.length = 0; const same = me(); store.set({ section, ...(same ? {} : { PE: '', GE: '' }) }); arrive(section); }
 // The week starts as the inside of the section's own cell and opens to the size of the screen.
 function arrive(section, spring) {

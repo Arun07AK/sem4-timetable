@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { TERM } from './core/term.js';
 const root = dirname(fileURLToPath(import.meta.url));
 const json = (...p) => JSON.parse(readFileSync(join(root, ...p), 'utf8')), has = (...p) => existsSync(join(root, ...p));
 const designs = readdirSync(join(root, 'designs')).filter(n => n !== 'gallery' && has('designs', n, 'main.js') && has('designs', n, 'design.json'));
@@ -47,6 +48,8 @@ async function make(name, out) {
   const src = join(root, name.includes('/') ? 'studio' : 'designs', name);
   rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'assets'), { recursive: true });
   const meta = JSON.parse(readFileSync(join(src, 'design.json'), 'utf8')); // { title, short, description, theme, background }
+  // The browser tab and the home-screen page carry the semester, as the Semester V site's did.
+  if (!meta.title.includes(TERM.name)) meta.title = `${meta.short}, ${TERM.name}`;
   const result = await build({
     entryPoints: { app: join(src, 'main.js'), style: join(src, 'style.css') },
     bundle: true, minify: true, format: 'esm', target: ['es2022', 'safari16'], outdir: join(out, 'assets'),
@@ -63,6 +66,7 @@ async function make(name, out) {
   const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${meta.title}</title><meta name="description" content="${meta.description}"><meta name="theme-color" content="${meta.theme}"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="${meta.statusBar || 'default'}"><meta name="apple-mobile-web-app-title" content="${meta.short}"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">${preload}`;
   const page = readFileSync(join(src, 'index.html'), 'utf8')
     .replace('<!--head-->', () => `${head}<style>${styles}</style>`).replace('<!--script-->', () => `<script type="module">${code}</script>`);
+  if (/Sem(ester)? VI?\b/.test(page)) console.warn(`${name}: says ${page.match(/Sem(ester)? VI?\b/)[0]} somewhere, use TERM.name (${TERM.name})`);
   writeFileSync(join(out, 'index.html'), page);
   rmSync(join(out, 'assets', js)); rmSync(join(out, 'assets', css));
   if (existsSync(join(src, 'public'))) cpSync(join(src, 'public'), out, { recursive: true });

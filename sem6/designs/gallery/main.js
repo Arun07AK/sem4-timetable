@@ -128,6 +128,6 @@ function go() {
   const [a = '', ...rest] = location.hash.replace(/^#\/?/, '').split('/'); leave?.(); closeAll(); watchersOfPicks.clear(); main.replaceChildren(); document.body.dataset.page = by(a) ? 'room' : a || 'home'; if (a === 'openings') setClock({ other: null, rate: 1 });
   $('nav').replaceChildren(...PAGES.filter(p => p[0] !== 'openings' || O.length || D.length).map(([p, t]) => h('a', { href: `#/${p}`, 'aria-current': (by(a) ? '' : a) === p ? 'page' : null }, t)));
   leave = by(a) ? room(by(a)) : a === 'versus' ? versus(...rest) : a === 'openings' ? openings(rest.join('/')) : a === 'workings' ? workings() : a === 'verdict' ? verdict() : six(); scrollTo(0, 0);
-  document.title = by(a) ? `${by(a).name}, Six timetables` : 'Six timetables';
+  document.title = by(a) ? `${by(a).name}, Semester 6` : 'Six timetables for Semester 6';
 }
 addEventListener('hashchange', go); small.addEventListener('change', go); go();

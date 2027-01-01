@@ -1,15 +1,15 @@
 // Everything that changes from one semester to the next lives in this file and data/timetable.js.
 
 export const TERM = {
-  name: 'Semester VI',
-  short: 'Sem VI',
+  name: 'Semester 6',
+  short: 'Sem 6',
   range: 'January to May 2027',
   college: 'CSE, Thapar',
-  // The Semester VI classes are not out yet. Until they are, Semester V's stand in for them
+  // The Semester 6 timetable is not out yet. Until it is, Semester V's classes stand in for it
   // and every design says so. Set to null once data/timetable.js holds the real thing.
   sample: {
     short: 'Sample classes',
-    long: 'The Semester VI classes are not out yet, so these are the Semester V ones. The dates, holidays and exams are the real Semester VI calendar.',
+    long: 'The Semester 6 timetable is not out yet, so these are last semester’s classes, as a sample. The dates, holidays and exams are the real Semester 6 calendar.',
   },
   // From the Dean of Academic Affairs' calendar for the even semester 2026-27.
   teaching: [['2027-01-04', '2027-02-26'], ['2027-03-23', '2027-05-07']],
