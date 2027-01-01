@@ -5,12 +5,12 @@ from geo import *
 
 HC = A([0, 0, .778])                       # hood centre
 HA, HB, HT, HL = .2445, .229, .222, .2150   # hood half width, half depth, up, down
-FC_Z, FA, FCz, FB, FY, FP = .754, .2145, .2155, .179, -.050, 2.2   # face dome
+FC_Z, FA, FCz, FB, FY, FP, FCL = .754, .2145, .2040, .179, -.050, 2.2, .1915   # face dome; the last one is its height below the middle, so the chin comes round to the hood's edge
 RIM_A, RIM_C, RIM_L = .2120, .1910, .1815   # visible face outline, front view: half width, up, down
 def rim_z(s, k=1.): return FC_Z + np.where(s > 0, RIM_C, RIM_L)*s*k
 
 def face_y(x, z):
-    r = np.sqrt((x / FA) ** 2 + ((z - FC_Z) / FCz) ** 2); r = np.clip(r, 0, .9995)
+    dz = z - FC_Z; r = np.sqrt((x / FA) ** 2 + (dz / np.where(dz > 0, FCz, FCL)) ** 2); r = np.clip(r, 0, .9995)
     return FY - FB * (1 - r ** FP) ** (1 / FP)
 def face_pt(x, z, h=0.):
     """Point on the face at front-view position x, z, lifted h along the surface normal."""
@@ -29,10 +29,10 @@ def hood_pt(th, ph):
 def rim_y(ph):
     """Depth of the hood's edge: far back at the temples, forward over the brow and under the chin."""
     s = np.sin(ph)
-    return -.043 - np.where(s > 0, .091*abs(s)**3.2, .077*abs(s)**2.2)
+    return -.034 - np.where(s > 0, .085*abs(s)**4.2, .066*abs(s)**2.2)
 def rim_w(ph):
     """Thickness of the hood's edge, seen from the front."""
-    s = np.sin(ph); return .0300*np.cos(ph)**2 + np.where(s > 0, .0140, .0072)*s**2
+    s, c = np.sin(ph), np.cos(ph); return .0300*c**2 + np.where(s > 0, .0140 + .0720*c**2, .0072)*s**2
 
 def hood(D):
     p = Part('hood'); n = D['hood_n']; ph = np.arange(n)/n*2*np.pi; ry = rim_y(ph)
@@ -42,13 +42,13 @@ def hood(D):
     sc = np.sqrt(1 - (ry/HB)**2); dz = O[:, 2] - HC[2]; cc = np.where(dz > 0, HT, HL)
     po = np.arctan2(dz/cc, O[:, 0]/HA); th0 = np.arccos(-ry/HB)
     def skin(th):
-        k = 1 - sstep(0, 1.05, th - th0); return hood_pt(th, po) + (O - hood_pt(th0, po))*k[:, None]
+        k = 1 - sstep(0, .80, th - th0); return hood_pt(th, po) + (O - hood_pt(th0, po))*k[:, None]
     dO = unit(skin(th0 + .02) - skin(th0)); w = rim_w(ph)[:, None]; fwd = A([0, -1., 0]); r = np.minimum(w*.5, .0115)
     # a soft roll: up from inside the opening, over the front, back onto the outside
     t = np.linspace(0, 1, D['hood_rim']); E1 = skin(th0 + .055)
     R = [I + A([0, .030, 0]) - out*.0005, I + A([0, .010, 0]) + out*.0006] + list(bezier(I + out*.0012, I + out*.0018 + fwd*r*1.15, O - dO*r*.95 - out*.0008 + fwd*r*.25, E1, t))
-    s_ = np.arange(1, D['hood_m'] + 1)/D['hood_m']; a0 = th0 + .055
-    R += [skin(a0 + (np.pi - .0005 - a0)*q) for q in s_]; p.rings(R, 'hood'); return p
+    tn = [.45, .55, .70] + [1.]*(len(R) - 3); s_ = np.arange(1, D['hood_m'] + 1)/D['hood_m']; a0 = th0 + .055
+    R += [skin(a0 + (np.pi - .0005 - a0)*q) for q in s_]; p.rings(R, 'hood', tint=np.repeat(A(tn + [1.]*len(s_))[:, None], n, 1)); return p      # a dark line where the face goes in
 
 def face(D):
     p = Part('face'); n = D['face_n']; m = D['face_m']; ph = np.arange(n)/n*2*np.pi; c, s = np.cos(ph), np.sin(ph)
@@ -57,7 +57,7 @@ def face(D):
     # the dome turns back softly into the opening
     T = unit(at(k1) - at(k1 - .01)); E = np.stack([RIM_A*.9935*c, rim_y(ph) + .002, rim_z(s, .9935)], -1); g = np.linalg.norm(E - R[-1], axis=1)[:, None]
     t = np.linspace(0, 1, D['face_e'])[1:]; R += list(bezier(R[-1], R[-1] + T*g*.45, E - A([0, 1, 0])*g*.45, E, t)); R.append(E + A([0, .022, 0]))
-    p.rings(R[::-1], 'ivory', cap1=True, tag='dome')
+    k = len(R); tn = np.ones(k); tn[-1] = .55; tn[-2] = .72; p.rings(R[::-1], 'ivory', cap1=True, tint=np.repeat(tn[::-1][:, None], n, 1), tag='dome')
     # neck
     nn = D['neck_n']; z = np.linspace(.515, .605, 6); cc = circle(nn, .0640, .0510); p.rings([np.stack([cc[:, 0], -.024 + cc[:, 1], np.full(nn, q)], -1) for q in z], 'ivory', tag='neck')
     return p
@@ -68,8 +68,8 @@ def disc(nu):
     x = u*np.sqrt(1 - v*v/2); y = v*np.sqrt(1 - u*u/2)
     return x.ravel(), y.ravel(), rings_faces(nu, nu, closed=False)
 
-EYE = dict(x=.0974, z=.7668, a=.0243, b=.0316)
-GL = dict(dx=-.0042, dz=.0106, r=.0058)
+EYE = dict(x=.0974, z=.7785, a=.0243, b=.0316)
+GL = dict(dx=-.0038, dz=.0112, r=.0072)
 ARCH = dict(half=.0385, rise=.0262, r=.0080, dz=-.003)
 
 def stadium(x, y, half, r):
@@ -103,7 +103,7 @@ def eye(D, side):
     p.S['blink' + side] = S
     return p
 
-CHEEK = dict(x=.1240, z=.7025, a=.0236, b=.0245)
+CHEEK = dict(x=.1240, z=.7125, a=.0236, b=.0245)
 def polar(n, radii):
     """Rings of points from the middle out, for anything with a clean round edge. Returns x, y and the faces of rings plus a middle fan."""
     c = circle(n, 1, 1); P = np.vstack([c*r for r in radii] + [np.zeros((1, 2))]); k = len(radii); F = rings_faces(k, n); m = len(P) - 1
@@ -116,7 +116,7 @@ def cheeks(D):
         S.append(face_pt(sx*(CHEEK['x'] + .002) + x*CHEEK['a']*1.05, CHEEK['z'] + .0085 + y*CHEEK['b']*.97, h*1.12))
     p.S['smile'] = np.vstack(S); return p
 
-MOUTH = dict(z=.7105, half=.0388, rise=.0168, r=.0101)
+MOUTH = dict(z=.7232, half=.0430, rise=.0186, r=.0101)
 def mouth(D):
     p = Part('mouth'); nu, nv = D['mouth_n']; u, v = np.meshgrid(np.linspace(-1, 1, nu), np.linspace(-1, 1, nv), indexing='xy')
     x = (u*np.sqrt(1 - v*v/2)).ravel(); y = (v*np.sqrt(1 - u*u/2)).ravel(); F = rings_faces(nv, nu, closed=False)
@@ -124,9 +124,9 @@ def mouth(D):
         dx, dz, yn = stroke(x, y, half, rise, r, -1); ends = np.clip(1 - np.abs(x)**8, 0, 1)
         return face_pt(dx, z + dz, -.0016 + hi*np.sqrt(np.clip(1 - yn**2*.999, 0, 1) * ends))
     p.add(smile(**{k: MOUTH[k] for k in ('half', 'rise', 'r', 'z')}), F, 'gloss')
-    p.S['smile'] = smile(.0490, .0262, .0108, .7185)
+    p.S['smile'] = smile(.0515, .0270, .0108, .7300)
     d = np.sqrt(np.clip(1 - x*x - y*y, 0, 1))
-    p.S['oh'] = face_pt(x*.0165, .7030 + y*.0205, -.0016 + .0110*d**.7)
+    p.S['oh'] = face_pt(x*.0165, .7155 + y*.0205, -.0016 + .0110*d**.7)
     return p
 
 BUN = A([-.066, .096, 1.019])

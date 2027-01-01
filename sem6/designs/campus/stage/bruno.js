@@ -51,10 +51,10 @@ export class Bruno {
       for (const b of this.round) { if (b.bone === 'pack') continue; const d = V.sub(b.rest, P), l = Math.max(V.len(d), b.r * .98); open *= 1 - Math.min(1, clamp(V.dot(N, d) / l * .5 * (1 + b.r / l)) * b.r * b.r / (l * l)) * b.k; }
       m.ao[i] = Math.min(255, m.ao[i] / Math.max(.25, open));
       if (/^legs/.test(m.name)) m.ao[i] = Math.max(m.ao[i], 255 * smooth((P[1] - .095) / .03)); // the part of the leg that hides in the trousers when he stands comes out when he sits
-      if (/^face/.test(m.name)) m.ao[i] = Math.max(m.ao[i], 255 * smooth((P[2] - .06) / .07)); // the front of the face is smooth; only its rim stays shaded
+      if (/^face/.test(m.name)) m.ao[i] = Math.max(m.ao[i], 255 * smooth((P[2] - .06) / .07), P[1] < .59 && Math.hypot(P[0], P[2]) < .09 ? 215 : 0); // the neck shows when he lifts his chin; the front of the face is smooth; only its rim stays shaded
     }
   }
-  reset() { this.face = { blinkL: 0, blinkR: 0, smile: 0, oh: 0, lookX: 0, lookY: 0 }; this.hand = {}; this.cloth = {}; this.packed = true; }
+  reset() { this.face = { blinkL: 0, blinkR: 0, smile: 0, oh: 0, lookX: 0, lookY: 0 }; this.hand = {}; this.cloth = {}; this.lap = 0; this.packed = true; }
   // After rig.solve(): morph what changed and hand back everything to draw.
   solids() {
     const f = this.face, r = this.rig; f.oh = smooth(clamp((f.oh - .28) / .24)); f.smile *= 1 - f.oh; // a line or a round mouth, hardly ever something between
@@ -70,10 +70,10 @@ export class Bruno {
     }
     return out;
   }
-  // The cloth goes where the thighs go: lap, side, or one knee up high.
+  // The cloth goes where the thighs go: lap, side, or one knee up high. lap: at least this much, for a seat where the thighs slope down over the edge and the hem still lies on the knees.
   #follow() {
     const r = this.rig, back = Q.inv(r.G[r.at.hips]), C = this.cloth, lap = [];
-    for (const k of ['L', 'R']) { const d = V.norm(Q.turn(back, V.sub(r.P[r.at['shin' + k]], r.P[r.at['thigh' + k]]))); if (k === 'R') d[0] = -d[0]; const [sit, wide, deep] = folds(d); C['sit' + k] = sit; C['wide' + k] = wide; C['deep' + k] = deep; lap.push(Math.min(1, sit + deep)); }
+    for (const k of ['L', 'R']) { const d = V.norm(Q.turn(back, V.sub(r.P[r.at['shin' + k]], r.P[r.at['thigh' + k]]))); if (k === 'R') d[0] = -d[0]; let [sit, wide, deep] = folds(d); sit = Math.max(sit, this.lap); C['sit' + k] = sit; C['wide' + k] = wide; C['deep' + k] = deep; lap.push(Math.min(1, sit + deep)); }
     C.sit = Math.max((lap[0] + lap[1]) / 2, .75 * Math.max(...lap));
   }
   #morph(p) {

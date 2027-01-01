@@ -12,11 +12,12 @@ export class Tails {
     for (const b of this.list) {
       const i = r.at[b.bone], p = r.bones[i].parent, to = this.aim(r, b); r.G[i] = r.q[i] ? Q.mul(r.G[p], r.q[i]) : r.G[p]; if (!(('tail' + b.bone + 'x') in S.names)) continue;
       const was = V.sub(to, r.P[i]), now = V.add(was, V.mul(V.sub(S.get3('tail' + b.bone, a), to), b.gain)), axis = V.cross(was, now), s = V.len(axis); if (s < 1e-9) continue;
-      r.G[i] = Q.mul(Q.axis(V.mul(axis, 1 / s), clamp(Math.atan2(s, V.dot(was, now)), 0, b.most)), r.G[i]);
+      r.G[i] = Q.mul(Q.axis(V.mul(axis, 1 / s), b.most * Math.tanh(Math.atan2(s, V.dot(was, now)) / b.most)), r.G[i]);
     }
   }
 }
-export const softBits = (rig, k = 1) => new Tails([...['L', 'R'].map((s, i) => ['ear' + s, V.add(rig.rest('ear' + s), [0, .1, 0]), 3 + i * .35, .2, .9 * k, .5]), ...('pack' in rig.at ? [['pack', V.add(rig.rest('chest'), [0, -.12, -.16]), 5, .35, .5 * k, .16]] : [])]);
+// Ears: late, past the mark once, then still. The right one is a little quicker, so they never move as a pair.
+export const softBits = (rig, k = 1) => new Tails([...['L', 'R'].map((s, i) => ['ear' + s, V.add(rig.rest('ear' + s), [0, .1, 0]), 2.7 + i * .25, .46, k, .62]), ...('pack' in rig.at ? [['pack', V.add(rig.rest('chest'), [0, -.12, -.16]), 5, .35, .5 * k, .16]] : [])]);
 
 // A foot on a surface. at: where the ball of the foot touches, in the surface's own space. lift: heel off the ground (or toes, when negative).
 export function plant(rig, k, base, at, { yaw = 0, lift = 0, tip = 0, pole = null } = {}) {

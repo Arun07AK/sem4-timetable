@@ -7,7 +7,7 @@ import { paint } from '../bruno.js';
 import { surface, ellipsoid } from '../shapes.js';
 import { look, gaze, softBits, plant, palm } from './body.js';
 
-const R = .40, END = .60, FROM = 2.42, STEP = .22, HELD = .69, LIME = paint('#c2e414');
+const R = .40, END = .60, FROM = 2.42, STEP = .22, HELD = .585, LIME = paint('#c2e414');
 const VS = '#version 300 es\nprecision highp float;' + `layout(location=0) in vec3 aP; layout(location=5) in vec2 aU; uniform mat4 uView, uModel; out vec3 vP; out vec2 vU; void main(){ vec4 p=uModel*vec4(aP,1.); vP=p.xyz; vU=aU; gl_Position=uView*p; }`;
 const FS = '#version 300 es\nprecision highp float;' + `in vec3 vP; in vec2 vU; out vec4 o; uniform sampler2D uMap; uniform vec4 uBox; uniform vec3 uPaper, uMid, uEye; uniform float uSide, uHas;
 vec2 flat2(vec3 p){ return uEye.xy+(p.xy-uEye.xy)*uEye.z/(uEye.z-p.z); }
@@ -24,7 +24,7 @@ export function sun({ seed = 5, quick = false, scenery = [], paper = [.992, .992
   const rock = t => { const u = t - GO + .12; return u < 0 ? 0 : -.075 * Math.exp(-3.0 * u) * Math.sin(6.6 * u); };
   const X = t => END + roll(t) + rock(t), turned = t => -(roll(t) + rock(t)) / R;
   const foot = (k, t) => { // planted while the body goes past, then quickly to the next place
-    const d = all - roll(t), off = (k === 'L' ? .10 : .60) - all / (2 * STEP), f0 = d / (2 * STEP) + off, n = Math.floor(f0), f = f0 - n, at = n => FROM + HELD - (n + .31 - off) * 2 * STEP + (k === 'L' ? 0 : .05), s = clamp((f - .62) / .38);
+    const d = all - roll(t), off = (k === 'L' ? .10 : .60) - all / (2 * STEP), f0 = d / (2 * STEP) + off, n = Math.floor(f0), f = f0 - n, at = n => FROM + HELD - (n + .42 - off) * 2 * STEP + (k === 'L' ? 0 : .05), s = clamp((f - .62) / .38);
     return { x: mix(at(n), at(n + 1), smooth(s)), y: Math.sin(s * Math.PI) * .06, lift: s > 0 ? Math.sin(s * Math.PI) * rad(30) : smooth((f - .3) / .32) * rad(k === 'L' ? 14 : 20) };
   };
   const T = {
@@ -51,16 +51,16 @@ export function sun({ seed = 5, quick = false, scenery = [], paper = [.992, .992
       const g = n => S.get(n, a), x = X(t), u = t - spin, whirl = smooth(u / 1.05) * (u < 1.05 ? 1 : 0), yaw = rad(26) + whirl * TAU, mid = [x, R + .003, .03], ang = turned(t), away = g('away'), rest = g('lean'), f = bruno.face;
       T.mid = mid; T.q = Q.mul(Q.axis([0, 1, 0], yaw), Q.axis([0, 0, 1], ang)); T.face = Math.cos(yaw); const m = (T.m = M.from(T.q, mid, [1, 1, 1])); for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) skin[r * 4 + c] = m[c * 4 + r];
       // the body leans into it while it is heavy, and less once it stands
-      const go = clamp((roll(t) - roll(t + .05)) / .05 / 1.3), d = (all - roll(t)) / STEP, lean = rad(mix(26, 36, go)) - away * rad(14) + (g('hips') - x - HELD) * -1.2, bob = Math.abs(Math.sin(d * Math.PI)) * .016 * go, br = Math.sin(t * 1.6) * .5 + .5;
+      const go = clamp((roll(t) - roll(t + .05)) / .05 / 1.3), d = (all - roll(t)) / STEP, lean = rad(mix(15, 25, go)) - away * rad(14) + (g('hips') - x - HELD) * -1.2, bob = Math.abs(Math.sin(d * Math.PI)) * .016 * go, br = Math.sin(t * 1.6) * .5 + .5;
       rig.t = [0, 0, 0]; rig.hips = V.sub([g('hips') + away * .05, .212 + bob - away * .012 + rest * .012, .10], rig.rest('hips'));
-      rig.turn('hips', lean * .4, rad(-58) + rest * rad(8), 0); rig.turn('spine', lean * .35, rad(-6), 0); rig.turn('chest', lean * .35 - br * rad(1.5) * rest, Math.sin(d * Math.PI) * rad(7) * go, 0);
+      rig.turn('hips', lean * .4, rad(-78) + rest * rad(6), 0); rig.turn('spine', lean * .35, rad(-6), 0); rig.turn('chest', lean * .35 - br * rad(1.5) * rest, Math.sin(d * Math.PI) * rad(7) * go, 0);
       rig.face('head', Q.euler(-g('headY') + lean * .12, g('headX'), g('cock') + rad(-4) * rest));
       const base = { p: [0, 0, 0], q: Q.id() };
       for (const [k, z, turn] of [['L', .20, -62], ['R', -.02, -74]]) { const p = foot(k, t); plant(rig, k, base, [p.x, p.y, z], { yaw: rad(turn), lift: p.lift, pole: [-1, .2, k === 'L' ? .25 : -.1] }); for (const b of ['thigh', 'shin']) rig.s[rig.at[b + k]] = 1.25; }
-      for (const [k, z, mid0, o] of [['L', .055, -.10, 0], ['R', -.045, .46, .5]]) { // hand over hand on the rim
-        const s = ang / .85 + o, n = s - Math.floor(s), back = clamp((n - .66) / .34), th = mid0 + (back ? mix(.33, -.33, smooth(back)) : n - .33) * .85, off = Math.sin(back * Math.PI) * .05 + away * (k === 'L' ? .16 : .2), c = Math.cos(th), i = Math.sin(th);
+      for (const [k, z, mid0, o] of [['L', .075, .08, 0], ['R', -.045, .40, .5]]) { // hand over hand on the rim
+        const s = ang / .42 + o, n = s - Math.floor(s), back = clamp((n - .66) / .34), th = mid0 + (back ? mix(.33, -.33, smooth(back)) : n - .33) * .42, off = Math.sin(back * Math.PI) * .05 + away * (k === 'L' ? .16 : .2), c = Math.cos(th), i = Math.sin(th);
         const p = [x + Math.cos(rad(26)) * R * c + (k === 'L' ? -.02 : .034) + off, mid[1] + R * i + away * .10, mid[2] + z - R * c * Math.sin(rad(26)) * 0 + away * (k === 'L' ? .08 : -.06)];
-        rig.pin('hand' + k, p, palm(k, [-i * .6 - .25, c, k === 'L' ? -.25 : .1], [-c, -i, 0]), [.35, -.8, k === 'L' ? .5 : -.4]); rig.pins['hand' + k].give = 1.8; bruno.hand['open' + k] = .35 + away * .6;
+        rig.pin('hand' + k, p, palm(k, [-i * .6 - .25, c, k === 'L' ? -.25 : .1], [-c, -i, 0]), [.35, -.8, k === 'L' ? .5 : -.4]); rig.pins['hand' + k].give = 1.05; bruno.hand['open' + k] = .35 + away * .6;
       }
       const joy = on(u, .98, .12, .9, .35), b = B.now(t); f.blinkL = f.blinkR = Math.max(b, joy, on(t, GO + .55, .1, .3, .25) * (quick ? 0 : .0)); f.smile = clamp(.3 + on(t, peek, .1, 1.2, .5) * .5 + joy); f.oh = on(u, .1, .08, .55, .12); gaze(S, f, a);
     },

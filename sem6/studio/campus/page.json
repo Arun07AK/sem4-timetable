@@ -198,7 +198,7 @@
    "tradeoff": "The plane covers half of the campus.",
    "basis": "taste",
    "askAK": true,
-   "ask": "Is the campus needed in the morning, or may it appear only in the evening, so Bruno can be larger? Pictures: page-hero-small and page-strip-big."
+   "ask": "Is the campus needed in the morning, or may it appear only in the evening, so Bruno can be larger? Pictures: page-sun-campus and page-strip-big."
   },
   {
    "title": "Large screens get their own order",
@@ -275,7 +275,7 @@
      "note": "it happens while nobody has chosen yet"
     }
    ],
-   "choice": "On the first visit Bruno crouches by the campus and takes off when the batch is chosen. Later visits start at rest with a gust and a wink.",
+   "choice": "On the first visit Bruno crouches by the campus and takes off when the batch is chosen. Later visits start at rest with a gust and a wink. While he waits he stands in front of the two open places of the code.",
    "why": "The first tap does something nice.",
    "tradeoff": "Someone who chooses very fast sees only the end.",
    "basis": "taste",
@@ -435,7 +435,7 @@
    ],
    "choice": "Names and rooms stay at 15 points with narrower letters. Only CorpFin goes to 13.9. Lab names are 11.5.",
    "why": "The week with the most change is as easy to read as the others.",
-   "tradeoff": "Words come close to the edge of their tile.",
+   "tradeoff": "Words come close to the edge of their tile. The closer lines this needs are for phones only. On a large screen they pushed names into rooms, until that week was looked at there too.",
    "basis": "seen on screen",
    "askAK": false
   },

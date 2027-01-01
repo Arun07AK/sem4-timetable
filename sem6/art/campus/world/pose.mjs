@@ -1,7 +1,7 @@
 // Writes down how Bruno stands at rest in the living stage, so that the big stills show the very same pose as the page.
-//   node pose.mjs <model.bin> <out.json>      Reads the stage's own acting code, changes nothing there. Axes as in the stage: y up, z towards us.
+//   node pose.mjs <model.bin> <out.json> [another copy of the stage folder]      Reads the stage's own acting code, changes nothing there. Axes as in the stage: y up, z towards us.
 import { readFile, writeFile } from 'node:fs/promises';
-const at = new URL('../../../designs/campus/stage/', import.meta.url), get = f => import(new URL(f, at));
+const at = process.argv[4] ? new URL(process.argv[4].replace(/\/?$/, '/'), 'file:///') : new URL('../../../designs/campus/stage/', import.meta.url), get = f => import(new URL(f, at));
 const { open } = await get('load.js'), { Bruno } = await get('bruno.js'), { STEP } = await get('motion.js'), { M } = await get('math.js'), { flight } = await get('act/flight.js'), { terrace } = await get('act/terrace.js'), { gunzipSync } = await import('node:zlib');
 let b = await readFile(process.argv[2]); if (b[0] === 0x1f && b[1] === 0x8b) b = gunzipSync(b); const model = open(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
 const gl = { mesh: () => ({}), quad: () => ({}), texture: () => ({}), refill() {} }, out = {};

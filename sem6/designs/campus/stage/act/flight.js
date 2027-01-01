@@ -13,20 +13,20 @@ const nose = (yaw, up, bank) => Q.mul(Q.mul(Q.axis([0, 1, 0], yaw), Q.axis([1, 0
 // ---- the first two seconds
 // where the plane is, in the scene
 const WAY = path([[0, .34, .165, .44], [.16, .325, .158, .45], [.34, .44, .185, .42], [.58, .66, .33, .10], [.82, .90, .375, -.18], [1.08, 1.10, .31, -.14], [1.34, 1.215, .145, .18], [1.60, 1.20, .135, .27], [1.95, 1.18, .165, .28], [2.4, 1.18, .155, .28]]);
-const YAW = curve([[0, rad(78)], [.2, rad(80)], [.5, rad(104)], [.8, rad(98)], [1.1, rad(64)], [1.4, rad(68)], [1.75, rad(78)], [2.3, rad(75)]]);
+const YAW = curve([[0, rad(78)], [.2, rad(80)], [.5, rad(94)], [.8, rad(80)], [1.1, rad(60)], [1.4, rad(67)], [1.75, rad(78)], [2.3, rad(75)]]);
 const UP = curve([[0, 0], [.17, rad(-2)], [.36, rad(18)], [.60, rad(21)], [.85, rad(3)], [1.10, rad(-9)], [1.36, rad(7)], [1.62, rad(16)], [1.95, rad(10)], [2.3, rad(12)]]);
 const BANK = curve([[0, rad(12)], [.16, rad(13)], [.36, rad(8)], [.5, rad(9)], [.78, rad(44)], [1.02, rad(42)], [1.34, rad(8)], [1.62, rad(25)], [1.9, rad(17)], [2.2, rad(19)]]);
 // the body over it: hips above the paper, how low he sits, how far he leans
-const HIPS = path([[0, -.01, .092, -.10], [.14, -.01, .070, -.125], [.30, 0, .190, .04], [.46, 0, .150, .03], [.80, 0, .118, .03], [1.08, 0, .125, .02], [1.36, 0, .078, .0], [1.66, 0, .178, .03], [1.95, 0, .152, .03], [2.3, 0, .164, .03]]);
-const FOLD = curve([[0, rad(66)], [.14, rad(78)], [.30, rad(20)], [.5, rad(26)], [.85, rad(34)], [1.1, rad(28)], [1.34, rad(36)], [1.66, rad(8)], [2.0, rad(17)], [2.3, rad(13)]]);      // chest over the knees
+const HIPS = path([[0, .02, .098, -.08], [.14, .02, .082, -.095], [.30, 0, .185, .02], [.46, 0, .150, .01], [.80, 0, .112, .0], [1.08, 0, .118, .0], [1.36, 0, .078, -.01], [1.66, 0, .158, .0], [1.95, 0, .124, -.015], [2.3, 0, .134, -.015]]);
+const FOLD = curve([[0, rad(61)], [.14, rad(69)], [.30, rad(20)], [.5, rad(26)], [.85, rad(34)], [1.1, rad(28)], [1.34, rad(36)], [1.66, rad(8)], [2.0, rad(17)], [2.3, rad(13)]]);      // chest over the knees
 const SIDE = curve([[0, rad(-4)], [.3, 0], [.62, rad(-4)], [.84, rad(10)], [1.06, rad(8)], [1.36, rad(-9)], [1.62, rad(6)], [1.92, rad(-2)], [2.3, 0]]);                        // into the turn
-const TURN = curve([[0, rad(-58)], [.3, rad(-52)], [.6, rad(-62)], [1.0, rad(-52)], [1.5, rad(-54)], [2.3, rad(-58)]]);                                          // hips, seen from the nose
+const TURN = curve([[0, rad(-66)], [.14, rad(-66)], [.3, rad(-52)], [.6, rad(-62)], [1.0, rad(-52)], [1.5, rad(-50)], [2.3, rad(-50)]]);                                          // hips, seen from the nose
 const LEAD = curve([[0, rad(34)], [.05, rad(54)], [.45, rad(56)], [.62, rad(34)], [.95, rad(-2)], [1.3, rad(22)], [1.62, rad(46)], [1.9, rad(20)], [2.1, rad(8)], [2.6, rad(9)]]), LEAP = curve([[0, rad(4)], [.06, rad(16)], [.5, rad(10)], [.8, rad(-4)], [1.1, rad(-8)], [1.5, rad(6)], [2, rad(2)]]); // where the eyes go
-const FL = [.02, 0, .262], FR = [-.03, 0, -.30], BASE = rad(19);
+const FL = [.03, 0, .245], FR = [-.035, 0, -.235], BASE = rad(19), BACK = rad(-96), KNEE = [-.4, .8, .6]; // the back foot and knee turn out along the leg
 // where the arms point in the picture: one ahead, one trailing, always clear of the body. [right, up, towards us]
-const AHEAD = path([[0, .8, -.5, .4], [.2, .8, -.35, .45], [.36, .86, .30, .36], [.6, .92, .30, .28], [.85, .96, .12, .26], [1.08, .92, .30, .24], [1.36, .76, .66, .16], [1.6, .97, -.06, .24], [1.9, .96, .24, .20], [2.3, .97, .17, .18]]);
-const TRAIL = path([[0, -.95, .34, .20], [.15, -.86, .56, .10], [.34, -.74, -.62, .26], [.6, -.95, .10, .16], [.85, -.93, .40, -.02], [1.08, -.97, .22, .02], [1.36, -.74, .66, .14], [1.62, -.82, -.56, .18], [1.92, -.95, -.20, .18], [2.3, -.93, -.33, .16]]);
-const OUT = curve([[0, 1.16], [.16, 1.14], [.34, 1.14], [.6, 1.3], [.85, 1.55], [1.05, 1.5], [1.36, 1.25], [1.62, 1.2], [2, 1.26]]);
+const AHEAD = path([[0, .8, -.5, .3], [.2, .8, -.35, .3], [.36, .93, .26, .14], [.6, .97, .20, .10], [.85, .98, .06, .10], [1.08, .97, .20, .08], [1.36, .84, .50, .06], [1.6, .98, -.10, .12], [1.9, .97, .22, .08], [2.3, .98, .15, .08]]);
+const TRAIL = path([[0, -.97, .02, .16], [.15, -.93, .30, .08], [.34, -.80, -.58, .14], [.6, -.97, .12, .06], [.85, -.92, .36, .0], [1.08, -.95, .26, .0], [1.36, -.90, .42, .08], [1.62, -.86, -.50, .10], [1.92, -.97, -.20, .10], [2.3, -.95, -.30, .10]]);
+const OUT = 1.03; // as long as his arms really are, a hair over
 
 export function flight({ seed = 5, quick = false, print = null, scenery = [], perch = [0, 0] } = {}) {
   let S, B, D, craft, views, ink, flip, flips, floor, peek, next;
@@ -36,13 +36,13 @@ export function flight({ seed = 5, quick = false, print = null, scenery = [], pe
   const gust = t => { const u = t - START - .22; return quick && u > 0 && u < 2.5 ? Math.exp(-3.1 * u) * Math.sin(8.2 * u) : 0; };
   const hover = t => [Math.sin(t * 1.31) * .6 + Math.sin(t * .83 + 1) * .4, Math.sin(t * 1.07 + .6) * .55 + Math.sin(t * 1.73) * .45, Math.sin(t * .91 + 2) * .6 + Math.sin(t * 1.47) * .4];
   const F = {
-    length: quick ? 1.6 : 2.3, rest: REST - START, top: 1.5 + Math.max(0, perch[1]), low: .2, camera: { eye: [0, .72, 9], box: [-2, -.24, 2, -.24 + 4 / 3] }, still: 0,
+    length: quick ? 1.6 : 2.3, rest: REST - START, top: 1.5 + Math.max(0, perch[1]), low: .2, camera: { eye: [perch[0], .72, 9], /* the eye goes along, so he is seen from where his still was taken */ box: [-2, -.24, 2, -.24 + 4 / 3] }, still: 0,
     frame: (w, h, [x0, y0, x1]) => [x0, y0, x1, y0 + h * (x1 - x0) / w],
-    start({ gl, rig }) {
+    start({ gl, rig, bruno }) {
       ink = gl;
       S = F.sim = new Sim(); F.tails = softBits(rig, 1.15); B = new Blinks(seed * 31 + 3); D = dice(seed * 17 + 1); B.soon(0, quick ? 2.6 : 2.9); flip = -9; flips = 0; peek = 1.72; next = 7;
       if (quick) { for (let t = -REST; t < 0; t += STEP) F.step(t); peek = REST - .2; B = new Blinks(seed * 31 + 3); D = dice(seed * 17 + 1); B.soon(0, 2.6); } // the first visit, unseen, so that he starts in the very pose of the still
-      craft ||= plane(gl); if (print) craft.print = gl.texture(print, 0, 0, { mips: true }); floor ||= gl.quad([[-5, 0, 3], [5, 0, 3], [5, 0, -5], [-5, 0, -5]]);
+      craft ||= plane(gl, bruno.model.props); if (print) craft.print = gl.texture(print, 0, 0, { mips: true }); floor ||= gl.quad([[-5, 0, 3], [5, 0, 3], [5, 0, -5], [-5, 0, -5]]);
       views ||= scenery.map(v => view(gl, v, F.camera.eye));
     },
     step(t0) {
@@ -68,13 +68,13 @@ export function flight({ seed = 5, quick = false, print = null, scenery = [], pe
       rig.face('head', Q.euler(-g('headY') + load * rad(8) - tuck * rad(6), g('headX'), rad(7) * ramp(t, 1.5, 2.2) + g('cock') + (bank - BASE) * .3 + live * h[0] * rad(1)));
       // legs: soles stay on the paper, or tuck up while it rolls
       const pushing = on(t, .2, .1, .0, .14);
-      plant(rig, 'L', base, V.add(FL, [0, TOP + up + tuck * .05, 0]), { yaw: rad(-22), lift: tuck * rad(24), pole: Q.turn(q, [-.35, .2, 1]) });
-      plant(rig, 'R', base, V.add(FR, [0, TOP + up + tuck * .05, 0]), { yaw: rad(-62), lift: Math.max(pushing * rad(38), tuck * rad(30), on(t, 1.36, .1, .05, .2) * rad(10)), pole: Q.turn(q, [-1, .25, .25]) });
-      for (const k of ['thighL', 'shinL', 'thighR', 'shinR']) rig.s[rig.at[k]] = 1.34;
+      plant(rig, 'L', base, V.add(FL, [0, TOP + up + tuck * .05, 0]), { yaw: rad(-22), lift: tuck * rad(24), pole: Q.turn(q, KNEE) });
+      plant(rig, 'R', base, V.add(FR, [0, TOP + up + tuck * .05, 0]), { yaw: BACK, lift: Math.max(pushing * rad(38), tuck * rad(30), on(t, 1.36, .1, .05, .2) * rad(10)), pole: Q.turn(q, [Math.sin(BACK), .25, Math.cos(BACK)]) });
+      for (const k of ['thighL', 'shinL', 'thighR', 'shinR']) rig.s[rig.at[k]] = 1.38;
       // arms: a wide, honest balance. The air gets under them when he drops.
-const air2 = d => V.add(d, [0, gu * .55 - load * .7 + up * 3.4 + give * .45, 0]); aim(rig, 'L', V.add(air2(AHEAD(t)), [0, h[0] * .05 * live, 0]), { reach: Math.min(OUT(t), 1.3) - load * .15, bend: .5 }); aim(rig, 'R', V.add(air2(TRAIL(t)), [0, -h[0] * .05 * live, 0]), { reach: OUT(t) - load * .15, bend: .5, give: 1.6 });
-      if (t < .36) { const away = ramp(t, .17, .3), touch = V.add(p, Q.turn(q, [-.13, TOP + .045, .07])); if (away < 1) { const was = rig.pins.handL; rig.pin('handL', r => { const o = was(r), q0 = palm('L', Q.turn(q, [-.3, -.35, 1]), [0, -1, 0]); return { p: V.mix(touch, o.p, away), q: G => Q.slerp(q0, o.q(G), away), pole: V.mix([.9, .2, -.4], o.pole, away) }; }); } }
-      bruno.hand.pointL = ramp(t, 1.5, 1.9) * (1 - tuck); bruno.hand.flatL = 1 - ramp(t, .18, .32); bruno.hand.openR = ramp(t, .4, .7) * .7 * (1 - live * .6);
+const air2 = d => V.add(d, [0, gu * .55 - load * .7 + up * 3.4 + give * .45, 0]); aim(rig, 'L', V.add(air2(AHEAD(t)), [0, h[0] * .05 * live, 0]), { reach: OUT - load * .15, bend: .5, give: 1.05 }); aim(rig, 'R', V.add(air2(TRAIL(t)), [0, -h[0] * .05 * live, 0]), { reach: OUT - load * .15, bend: .5, give: 1.05 });
+      if (t < .36) { const away = ramp(t, .155, .27), touch = V.add(p, Q.turn(q, [-.115, TOP + .094, .12])); if (away < 1) { const was = rig.pins.handL; rig.pin('handL', r => { const o = was(r), q0 = palm('L', Q.turn(q, [-.35, -1, .1]), Q.turn(q, [1, -.3, 0])); return { p: V.mix(touch, o.p, away), q: G => Q.slerp(q0, o.q(G), away), pole: V.mix([.9, .2, -.4], o.pole, away) }; }); } }
+      bruno.hand.pointL = ramp(t, 1.5, 1.9) * (1 - tuck);  bruno.hand.openR = 1 - .3 * live; const spread = on(t, .3, .1, 1.05, .2) * (1 - tuck); bruno.hand.openL = Math.max(spread * (1 - bruno.hand.pointL), .8 * (1 - ramp(t, .18, .3)));
       // face
       const wink = quick ? on(t, REST + .78, .08, .34, .26) : t < REST ? on(t, 1.84, .08, .34, .26) : 0, joy = on(u, .62, .1, .9, .35), b = B.now(t0); f.blinkR = Math.max(b, wink, joy); f.blinkL = Math.max(b, joy); f.smile = clamp(.35 + on(t, 1.6, .2, .9, .6) * .6 + joy); f.oh = on(u, .2, .08, .3, .12) * .9 + on(t, 1.22, .1, .14, .2) * .6; gaze(S, f, a);
     },

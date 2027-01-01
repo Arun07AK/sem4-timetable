@@ -1,4 +1,4 @@
-// node pack.mjs <rig.glb> <out.bin> [--max-hands]   Turns the sculptor's GLB into the small file the page loads.
+// node pack.mjs <rig.glb> <out.bin> [plane.glb]   Turns the sculptor's Bruno and the folded plane into the small file the page loads.
 // Positions in 16 bits, normals in 8, four bones a point, baked shade in 8, then gzip. Nothing is thrown away that shows at 3x.
 import { readFileSync, writeFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { fileURLToPath } from 'node:url';
 const SIZE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }, TYPE = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
@@ -46,7 +46,7 @@ export function pack({ bones, parts, extra }, { keep = () => true } = {}) {
   const meshes = parts.filter(keep).map(p => {
     let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < p.pos.length; i++) { lo[i % 3] = Math.min(lo[i % 3], p.pos[i]); hi[i % 3] = Math.max(hi[i % 3], p.pos[i]); } const mid = lo.map((x, i) => (x + hi[i]) / 2), half = Math.max(...hi.map((x, i) => (x - lo[i]) / 2)) * 1.0001 || 1;
     const P = new Int16Array(p.count * 3).map((_, i) => Math.round((p.pos[i] - mid[i % 3]) / half * 32767)), Nn = new Int8Array(p.count * 3).map((_, i) => Math.round(Math.max(-1, Math.min(1, p.nrm[i])) * 127));
-    const o = { name: p.name, mat: p.mat, ...(p.base ? { paint: p.base.map(x => +x.toFixed(4)) } : {}), count: p.count, box: [...mid, half].map(x => +x.toFixed(6)), pos: put(planes(P, 3)), nrm: put(planes(Nn, 3)), tris: p.idx.length / 3 };
+    const o = { name: p.name, mat: p.mat, ...(p.prop ? { prop: p.prop } : {}), ...(p.base ? { paint: p.base.map(x => +x.toFixed(4)) } : {}), count: p.count, box: [...mid, half].map(x => +x.toFixed(6)), pos: put(planes(P, 3)), nrm: put(planes(Nn, 3)), tris: p.idx.length / 3 };
     if (p.ao) o.ao = put(planes(new Uint8Array(p.count).map((_, i) => Math.round(Math.min(1, p.ao[i]) * 255)), 1)); if (p.uv) o.uv = put(planes(new Uint16Array(p.count * 2).map((_, i) => Math.round(Math.max(0, Math.min(1, p.uv[i])) * 65535)), 2));
     if (p.J) { const one = p.J[0], solid = p.J.every((j, i) => i % 4 || j === one) && p.W.every((w, i) => (i % 4 ? w < .002 : w > .998)); if (solid) o.bone = one; else { const Wq = new Uint8Array(p.count * 4); for (let i = 0; i < p.count; i++) { let s = 0; for (let j = 0; j < 4; j++) s += p.W[i * 4 + j]; let left = 255; for (let j = 3; j > 0; j--) { const w = Math.round(p.W[i * 4 + j] / s * 255); Wq[i * 4 + j] = w; left -= w; } Wq[i * 4] = left; } o.joints = put(planes(Uint8Array.from(p.J), 4)); o.weights = put(planes(Wq, 4)); } }
     const I = p.count > 65535 ? new Uint32Array(p.idx.length) : new Uint16Array(p.idx.length); for (let i = 0; i < I.length; i++) I[i] = p.idx[i] - (i ? p.idx[i - 1] : 0); o.idx = put(I); o.wide = p.count > 65535;
@@ -56,5 +56,13 @@ export function pack({ bones, parts, extra }, { keep = () => true } = {}) {
   const head = Buffer.from(JSON.stringify({ bones: bones.map(b => ({ ...b, pos: b.pos.map(x => +x.toFixed(5)) })), extra, meshes }) + '   '), jl = head.length - (head.length % 4), out = Buffer.concat([Buffer.from(new Uint32Array([jl]).buffer), head.subarray(0, jl), ...chunks]);
   return { raw: out, gz: gzipSync(out, { level: 9 }), tris: meshes.reduce((n, m) => n + m.tris, 0), verts: meshes.reduce((n, m) => n + m.count, 0), meshes };
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) { const m0 = model(process.argv[2]), turned = m0.parts.map(p => [p.name, heal(p)]).filter(x => x[1]); if (turned.length) console.log('inside out, turned round:', turned.map(x => x.join(' ')).join(', ')); const r = pack(m0, { keep: p => !/^strapsDown/.test(p.name) }); // the loose straps belong to the bag when it stands beside him, and there it is part of the picture
+// The plane: nose towards +z, folded along x = 0. Its wings get two bones of their own, so the paper can bend, and the week lies on top.
+export function folded(file) {
+  const { parts } = model(file), half = Math.max(...parts.flatMap(p => Array.from({ length: p.count }, (_, i) => Math.abs(p.pos[i * 3])))), long = Math.max(...parts.flatMap(p => Array.from({ length: p.count }, (_, i) => Math.abs(p.pos[i * 3 + 2]))));
+  return parts.map(p => { const top = p.mat !== 'lime', J = new Float64Array(p.count * 4), W = new Float64Array(p.count * 4), uv = new Float64Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) { const x = p.pos[i * 3], z = p.pos[i * 3 + 2], w = Math.max(0, (Math.abs(x) - .02) / (half - .02)) ** 1.15, printed = top && !(p.uv[i * 2] === 0 && p.uv[i * 2 + 1] === 1); J[i * 4 + 1] = x > 0 ? 1 : 2; W[i * 4] = 1 - w; W[i * 4 + 1] = w; if (printed) { uv[i * 2] = .5 - x / half / 2; uv[i * 2 + 1] = .5 + z / long / 2; } }
+    return { ...p, name: 'plane.' + (top ? 'top' : 'low'), prop: 'plane', J, W, uv: top ? uv : null, ao: p.ao && p.ao.map(a => .45 + .55 * a) }; });
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) { const m0 = model(process.argv[2]), turned = m0.parts.map(p => [p.name, heal(p)]).filter(x => x[1]); if (turned.length) console.log('inside out, turned round:', turned.map(x => x.join(' ')).join(', ')); if (process.argv[4]) m0.parts.push(...folded(process.argv[4]));
+  const r = pack(m0, { keep: p => !/^strapsDown/.test(p.name) }); // the loose straps belong to the bag when it stands beside him, and there it is part of the picture
   writeFileSync(process.argv[3], r.gz); console.log(`${process.argv[3]}: ${(r.gz.length / 1024).toFixed(0)} KB gzipped (${(r.raw.length / 1024).toFixed(0)} raw), ${r.tris} triangles, ${r.verts} points`); for (const m of r.meshes) console.log(`  ${m.name}  ${m.mat}  ${m.tris} tris${m.morphs ? '  morphs ' + m.morphs.map(x => x.name) : ''}`); }

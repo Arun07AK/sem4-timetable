@@ -22,7 +22,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 #page { --end: calc(var(--st) + var(--strip) + 70px + var(--keys) + var(--top) + var(--rows) * var(--rh)); background: linear-gradient(var(--page) 0, var(--page) 24%, var(--early) 33%, var(--dawn) 47%, var(--noon) 70%, var(--dusk) 100%) 0 0 / 100% var(--end) no-repeat, linear-gradient(var(--dusk) var(--end), var(--peach) calc(var(--end) + var(--fade, 260px))); }
 .wait { visibility: hidden; } #gift.wait { display: none; }
 #top { position: relative; height: var(--strip); }
-#opening { position: absolute; inset: 0; pointer-events: none; }
+#opening { position: absolute; inset: 0; pointer-events: none; } #opening.front { z-index: 2; } /* the open places of the code are not things yet: he stands before them */
 /* a layer in the scene: --u is one unit on the screen, the corner of the frame is at (--fx, --fz) */
 .l { position: absolute; display: block; width: calc((var(--x1) - var(--x0)) * var(--u)); height: calc((var(--z1) - var(--z0)) * var(--u)); bottom: calc((var(--z0) + .18) * var(--u)); left: calc((var(--x0) + 2) * var(--u)); }
 .morning:not(.numeral) { left: auto; right: calc((2 - var(--x1)) * var(--u)); }

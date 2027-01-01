@@ -26,7 +26,7 @@ def studio(light='morning', samples=32, floor=True, threads=3):
         l.energy, l.color, l.angle = q['strength'], q['color'], math.radians(q['angle']); o.rotation_euler = Vector(q['dir']).to_track_quat('-Z', 'Y').to_euler(); L = [o]
     elif light == 'morning':
         bg.inputs[0].default_value = (1, .985, .965, 1); bg.inputs[1].default_value = .55
-        L = [area('key', (-1.5, -2.7, 3.0), (0, 0, .6), 2.6, 64, (1, .985, .96)), area('fill', (2.6, -2.0, 1.0), (0, 0, .6), 2.6, 14, (1, .98, .97)), area('top', (0, .3, 3.4), (0, 0, .6), 3.0, 22, (1, .99, .98))]
+        L = [area('key', (-1.5, -2.7, 3.0), (0, 0, .6), 2.6, 64, (1, .985, .96)), area('fill', (2.6, -2.0, 1.0), (0, 0, .6), 2.6, 18, (1, .98, .97)), area('top', (0, .3, 3.4), (0, 0, .6), 3.0, 30, (1, .99, .98))]
     else:
         bg.inputs[0].default_value = (1, .80, .62, 1); bg.inputs[1].default_value = .55
         L = [area('key', (-2.2, -2.2, 2.2), (0, 0, .6), .45, 95, (1, .80, .58))]

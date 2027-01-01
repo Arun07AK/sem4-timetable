@@ -18,8 +18,22 @@ def settle(s, zero=.016, edge=26):
     h, w = a.shape; fx = np.clip(np.minimum(np.arange(w), w - 1 - np.arange(w)) / edge, 0, 1); fy = np.clip(np.minimum(np.arange(h), h - 1 - np.arange(h)) / edge, 0, 1); f = fy[:, None] * fx[None]; s = s.copy(); s[..., 3] = a * f * f * (3 - 2 * f); return s
 
 
+def ease(a, much=.6, knee=.86):
+    """the sunlit cream is redder than white can be. Cut off, only its red is lost and it turns yellow green, so the brightest tones are eased down with their hue"""
+    top = np.maximum(a[..., :3].max(-1), 1e-5); soft = np.where(top > knee, knee + (1 - knee) * (1 - np.exp(-(top - knee) / (1 - knee))), top); o = a.copy(); o[..., :3] *= (1 - much + much * soft / top)[..., None]; return o
+
+
+SKIN, INK = np.array([1.07, 1.09, 1.20]), np.array([1.15, 1.0, .90])      # evening: how much his ivory is lifted and cooled, and how much charcoal gains so that it is not black
+
+
 def grade(a, kind, name):
-    """the darkroom: young leaves lean to the lime of the sun and the concrete opens up a little. Nothing else is touched"""
+    """the darkroom. Evening: pale things keep their cream, charcoal is not black. Morning: young leaves lean to the lime of the sun and the concrete opens up a little"""
+    if kind == 'terrace' and name in ('campus', 'birds', 'props', 'bruno'):
+        top = np.maximum(a[..., :3].max(-1), 1e-5); c = (top - a[..., :3].min(-1)) / top; o = a.copy(); dark = np.clip((.10 - top) / .05, 0, 1)[..., None]
+        if name == 'bruno': pale = (np.clip((.80 - c) / .12, 0, 1) * np.clip((top - .12) / .12, 0, 1))[..., None]; o[..., :3] *= 1 + pale * (SKIN - 1)
+        o = ease(o, .6)
+        if name in ('props', 'bruno'): o[..., :3] *= 1 + dark * INK * (.6 if name == 'props' else .25)
+        return o
     if (kind, name) != ('morning', 'campus'): return a
     r, g, b = a[..., 0], a[..., 1], a[..., 2]; top = np.maximum(a[..., :3].max(-1), 1e-5); c = (top - a[..., :3].min(-1)) / top; leaf = np.clip((c - .45) / .25, 0, 1) * np.clip((g / np.maximum(r, 1e-5) - 1.0) / .25, 0, 1); pale = np.clip((.22 - c) / .12, 0, 1) * np.clip(top / .5, 0, 1)
     o = a.copy(); o[..., :3] = a[..., :3] * (1 + leaf[..., None] * np.array([.62, .40, -.05]) + pale[..., None] * np.array([.135, .115, .080])); return o

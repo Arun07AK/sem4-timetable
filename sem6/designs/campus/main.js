@@ -42,7 +42,7 @@ function label() {
 }
 function line() { const a = answer(me(), now(), !me().week(current()).some(d => d.blocks.length)); $('answer').firstElementChild.textContent = a.a; $('answer').lastElementChild.textContent = a.b; for (const e of $('answer').children) { e.style.fontStretch = ''; if (e.scrollWidth > e.clientWidth) e.style.fontStretch = '76%'; } $('answer').disabled = !a.block; $('answer').link = a; if (a.a !== said) { if (said) $('say').textContent = `${a.a}. ${a.b}`; said = a.a; } }
 let dropping = false; // the solid code lands when it has just been chosen, and is simply there otherwise
-function title(code) { $('code').innerHTML = code.length < 4 ? `${code}<i>${'00'.slice(code.length - 2)}</i>` : code; $('batch').setAttribute('aria-label', me() ? `${me().who.section}. Change batch` : 'Choose your batch'); world.batch(code.length < 4 ? '' : code, !dropping); }
+function title(code) { $('opening').classList.toggle('front', code.length < 4); $('code').innerHTML = code.length < 4 ? `${code}<i>${'00'.slice(code.length - 2)}</i>` : code; $('batch').setAttribute('aria-label', me() ? `${me().who.section}. Change batch` : 'Choose your batch'); world.batch(code.length < 4 ? '' : code, !dropping); }
 function all() {
   const t = me(); document.documentElement.classList.toggle('new', !t); $('term').firstElementChild.textContent = `Thapar / CSE / ${TERM.name}`; $('range').textContent = TERM.range.replace('January', 'Jan');
   $('sample').hidden = !TERM.sample || !t; $('sample').textContent = TERM.sample?.short || '';

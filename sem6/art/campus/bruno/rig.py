@@ -123,9 +123,9 @@ def add_shapes(P):
 
 # ------------------------------------------------------------------ materials (sRGB, roughness, extras)
 # name: colour, roughness, specular, sheen, metal, fabric
-MAT = dict(ivory=('#f1e7da', .58, .30, .10, 0, 'flock'), hood=('#322e2b', .82, .20, .16, 0, 'fleece'), tee=('#c3d90c', .88, .15, .12, 0, 'jersey'), shorts=('#2a2826', .90, .14, .10, 0, 'twill'),
-           shoe=('#eeeae5', .55, .32, 0, 0, 'leather'), sole=('#eae5df', .62, .30, 0, 0, None), sock=('#ece8e3', .92, .15, .2, 0, 'rib'), lime=('#d2e208', .45, .35, 0, 0, None), gloss=('#0b0a0a', .14, .50, 0, 0, None),
-           glint=('#ffffff', .30, .50, 0, 0, None), pack=('#2c2a28', .92, .14, .10, 0, 'canvas'), buckle=('#1b1a1a', .42, .40, 0, 0, None), metal=('#c9c9ca', .28, .50, 0, 1, None))
+MAT = dict(ivory=('#f4e6d8', .58, .22, .10, 0, 'flock'), hood=('#272423', .64, .18, .30, 0, 'fleece'), tee=('#cbda0a', .88, .15, .12, 0, 'jersey'), shorts=('#292725', .80, .16, .10, 0, 'twill'),
+           shoe=('#eeeae5', .55, .32, 0, 0, 'leather'), sole=('#eae5df', .62, .30, 0, 0, None), sock=('#ece8e3', .92, .15, .2, 0, 'rib'), lime=('#d0e004', .50, .14, 0, 0, None), gloss=('#090808', .12, .30, 0, 0, None),
+           glint=('#ffffff', .30, .50, 0, 0, None), pack=('#2a2827', .74, .20, .10, 0, 'canvas'), buckle=('#1b1a1a', .42, .40, 0, 0, None), metal=('#c9c9ca', .28, .50, 0, 1, None))
 def lin(h):
     c = A([int(h[i:i+2], 16) for i in (1, 3, 5)])/255; return np.where(c <= .04045, c/12.92, ((c+.055)/1.055)**2.4)
 def material(n):
@@ -134,8 +134,8 @@ def material(n):
     h, r, sp, sh, me, fab = MAT[n]; m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; I = b.inputs
     I['Base Color'].default_value = (*lin(h), 1); I['Roughness'].default_value = r; I['Metallic'].default_value = me; m.diffuse_color = (*lin(h), 1); return m
 
-FABRIC = dict(  # (noise scale, strength, depth) fine grain; (thread scale, strength) weave
-    flock=((230, .30, .0008), None), fleece=((170, .55, .0012), None), jersey=((210, .50, .0010), (300, .18)), twill=((190, .45, .0010), (330, .30)), leather=((150, .16, .0006), None), rib=((200, .4, .0010), None), canvas=((150, .50, .0014), (250, .55)))
+FABRIC = dict(  # grain: noise scale, strength, depth, and how much the colour itself is flecked
+    flock=(230, .30, .0008, .03), fleece=(210, 1., .0014, .20), jersey=(330, .70, .0010, .05), twill=(250, .9, .0013, .22), leather=(150, .16, .0006, .02), rib=(200, .40, .0010, .05), canvas=(250, 1., .0022, .32))
 def dress(level, ao=False):
     """Real cloth for the still pictures: stitch ink, grain and weave, all fixed to the resting body so nothing swims when he moves."""
     for n, (h, r, sp, sh, me, fab) in MAT.items():
@@ -144,18 +144,17 @@ def dress(level, ao=False):
         T = m.node_tree; N, K = T.nodes, T.links; b = N['Principled BSDF']; I = b.inputs; I['Specular IOR Level'].default_value = sp
         if level != 'hero': continue
         if sh: I['Sheen Weight'].default_value = sh; I['Sheen Roughness'].default_value = .5; I['Sheen Tint'].default_value = (*np.minimum(lin(h)*2 + .05, 1), 1)
-        if n == 'ivory': I['Subsurface Weight'].default_value = .18; I['Subsurface Radius'].default_value = (1, .62, .42); I['Subsurface Scale'].default_value = .012
+        if n == 'ivory': I['Subsurface Weight'].default_value = .35; I['Subsurface Radius'].default_value = (1, .52, .32); I['Subsurface Scale'].default_value = .018
         ink = N.new('ShaderNodeAttribute'); ink.attribute_name = 'Ink'; mix = N.new('ShaderNodeVectorMath'); mix.operation = 'MULTIPLY'; mix.inputs[0].default_value = lin(h); K.new(ink.outputs['Color'], mix.inputs[1]); K.new(mix.outputs[0], I['Base Color'])
         if not fab: continue
-        (sc, st, de), we = FABRIC[fab]; rest = N.new('ShaderNodeAttribute'); rest.attribute_name = 'Rest'; last = [None]
+        sc, st, de, fl = FABRIC[fab]; rest = N.new('ShaderNodeAttribute'); rest.attribute_name = 'Rest'; last = [None]
         def bump_of(out, strength, depth):
             q = N.new('ShaderNodeBump'); q.inputs['Strength'].default_value = strength; q.inputs['Distance'].default_value = depth; K.new(out, q.inputs['Height'])
             if last[0]: K.new(last[0].outputs[0], q.inputs['Normal'])
             last[0] = q
         t = N.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = sc; t.inputs['Detail'].default_value = 3; K.new(rest.outputs['Vector'], t.inputs['Vector']); bump_of(t.outputs[0], st, de)
-        if we:
-            for d in ('X', 'Z'):
-                w = N.new('ShaderNodeTexWave'); w.bands_direction = d; w.inputs['Scale'].default_value = we[0]/6.283; w.inputs['Distortion'].default_value = .6; K.new(rest.outputs['Vector'], w.inputs['Vector']); bump_of(w.outputs[0], we[1], .0008)
+        g = N.new('ShaderNodeMapRange'); g.inputs['From Min'].default_value = .32; g.inputs['From Max'].default_value = .68; g.inputs['To Min'].default_value = 1 - fl; g.inputs['To Max'].default_value = 1 + fl; K.new(t.outputs[0], g.inputs['Value'])
+        v = N.new('ShaderNodeVectorMath'); v.operation = 'SCALE'; K.new(mix.outputs[0], v.inputs[0]); K.new(g.outputs[0], v.inputs['Scale']); K.new(v.outputs[0], I['Base Color'])
         K.new(last[0].outputs[0], I['Normal'])
 
 def armature():

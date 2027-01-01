@@ -239,13 +239,29 @@
    "askAK": false
   },
   {
-   "title": "The evening sun has two colours",
+   "title": "His ivory in the evening sun",
    "level": "micro",
-   "problem": "The light that is right for the peach wall turned Bruno’s ivory yellow.",
-   "options": [],
-   "choice": "Everything keeps the wall’s light. Only Bruno gets a pinker one. The parked plane had it too for one try and turned pink beside the cream building.",
-   "why": "His forehead is now 254 237 216. In AK’s drawing it is 252 236 217. Before it was 254 247 216.",
-   "tradeoff": "Not how real light works. Nobody has to know.",
+   "problem": "The light that is right for the peach wall turned Bruno’s ivory yellow on the forehead.",
+   "options": [
+    {
+     "name": "As it came",
+     "note": "yellow forehead",
+     "img": "world-face-yellow.webp"
+    },
+    {
+     "name": "A pinker sun on him alone",
+     "note": "better forehead, pink face",
+     "img": "world-face-pink.webp"
+    },
+    {
+     "name": "The wall’s light, his ivory corrected afterwards",
+     "note": "chosen",
+     "img": "world-face-cream.webp"
+    }
+   ],
+   "choice": "One sun for everything. Afterwards his ivory is made a little cooler, and only the brightest tones are eased down.",
+   "why": "The middle of his face is now 239 215 190, on AK’s sheet 241 219 198. With the pink sun it was 239 207 183.",
+   "tradeoff": "It is a correction after the picture, not pure light. The shaded side is still a little darker than AK’s.",
    "basis": "seen on screen",
    "askAK": false
   },
@@ -446,7 +462,7 @@
   {
    "decision": "One camera and one light, written down as numbers",
    "explored": "Calibration balls in both lights, compared with AK’s colours.",
-   "found": "The wall and the skin need two different evening suns."
+   "found": "Measure a face in three places, not one. A light that was right on the forehead was wrong on the cheek."
   }
  ]
 }

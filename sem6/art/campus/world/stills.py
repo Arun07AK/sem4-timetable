@@ -13,12 +13,21 @@ def ours(s):
     s = np.array(s, float).reshape(3, 4); return C @ s[:, :3] @ C.T, C @ s[:, 3]
 
 
+def legs(thigh):
+    """the sculptor's own rule for how the trouser legs fold"""
+    import sys
+    there = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../bruno'))
+    if there not in sys.path: sys.path.append(there)          # last, so that nothing of ours is hidden by a file of the same name
+    import poses; return poses.leg_shapes(thigh)
+
+
 def bruno(pose, file, wink=1.0, smile=None, sit=0, packed=None, fix=None):
     """link him in, bend him, freeze him. Returns his meshes."""
     import scenes
-    J = json.load(open(L.SCRATCH + '/poses/stage.json'))[pose]; out = []; face, hand = J['face'], J['hand']; packed = J['pack'] if packed is None else packed
+    J = json.load(open(os.environ.get('POSES', L.SCRATCH + '/poses/stage.json')))[pose]; out = []; face, hand = J['face'], J['hand']; packed = J['pack'] if packed is None else packed
     val = dict(blinkL=0, blinkR=wink, smile=face['smile'] if smile is None else smile, oh=0, **(dict(sit=sit) if sit else {})); S = {n: ours(b['skin']) for n, b in J['bones'].items()}
     if fix: fix(S)
+    h = np.linalg.inv(S['hips'][0]); val.update(legs({k: h @ S['thigh' + k][0] for k in 'LR'}))   # how the cloth folds follows from how the thighs stand
     for o in scenes.bring(file):
         if o.type != 'MESH' or (o.name.split('.')[0] in ('pack', 'straps') and not packed) or o.name.startswith('strapsDown'): bpy.data.objects.remove(o); continue
         n = o.name.split('.')[0]; me = o.data; co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3).astype(float); base = co.copy()
@@ -43,6 +52,6 @@ def bruno(pose, file, wink=1.0, smile=None, sit=0, packed=None, fix=None):
 
 def craft(pose, mats):
     """the plane he stands on"""
-    J = json.load(open(L.SCRATCH + '/poses/stage.json'))[pose]['plane']; o = plane.build(mats, name='craft'); co = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3).astype(float)
+    J = json.load(open(os.environ.get('POSES', L.SCRATCH + '/poses/stage.json')))[pose]['plane']; o = plane.build(mats, name='craft'); co = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3).astype(float)
     k, l, r = (ours(s) for s in J); w = np.clip(np.abs(co[:, 0]) / (plane.SPAN / 2), 0, 1) ** 1.15; w[co[:, 2] < -.01] = 0; side = np.where((co[:, 0] > 0)[:, None], co @ l[0].T + l[1], co @ r[0].T + r[1])
     o.data.vertices.foreach_set('co', ((co @ k[0].T + k[1]) * (1 - w[:, None]) + side * w[:, None]).astype(np.float32).ravel()); o.data.update(); return o

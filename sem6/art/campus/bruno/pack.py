@@ -3,6 +3,7 @@ metal pulls, padded straps with buckles, and the same straps hanging for when th
 import numpy as np
 from geo import *
 import cloth
+from cloth import dash
 
 Y0, Y1, Y2 = .0745, .2150, .2490        # back of the bag, front panel, front of the pocket
 HWZ = [(.2830, .0), (.2832, .092), (.2865, .1140), (.2950, .1290), (.3100, .1390), (.3350, .1455), (.3700, .1475), (.4200, .1440), (.4600, .1360), (.4950, .1215), (.5230, .0990), (.5430, .0730), (.5560, .0440), (.5620, .0200), (.5635, .0)]
@@ -34,7 +35,9 @@ def cord(P, r, m, closed=True):
 def pull(p, D, c, ax, up, lay=0.):
     """Zip slider and its looped metal pull, hanging down."""
     c = A(c, float); ax, up = unit(A(ax, float)), unit(A(up, float)); n, m = D['pull_n'], D['pull_m']
-    p.rings(wire(c + ax*.0040, ax, up, .0070, .0090, .0028, n, m, .0056), 'metal', tag='pull')
+    sd = np.cross(up, ax); R = []      # the slider, a small rounded block
+    for h, hw, hh in ((-.002, .0062, .0092), (.0036, .0062, .0092), (.0056, .0050, .0078)): q = rrect(max(8, n//2), hw, hh, .0044); R.append(c + ax*h + q[:, :1]*sd + q[:, 1:]*up)
+    p.rings(R, 'metal', cap1=True, tag='pull')
     p.rings(wire(c + ax*.0062 - up*.0250, ax, up + ax*.06, .0090, .0175, .0029, n, m, .0068), 'metal', tag='pull')
 
 def pack(D):
@@ -42,31 +45,36 @@ def pack(D):
     g = lambda a, b, k: [(lerp(a, b, t), 0) for t in np.linspace(0, 1, k)]
     # back panel, edge, gusset with the zip channel in its middle, edge, front panel
     zc = .1440; G = [(zc - .0120, .0000, 1.), (zc - .0105, .0016, .7), (zc - .0060, .0022, .72), (zc - .0030, .0006, .9), (zc, .0002, .6), (zc + .0030, .0006, .9), (zc + .0060, .0022, .72), (zc + .0105, .0016, .7), (zc + .0120, .0000, 1.)]
-    rows = [(Y0 + .004, .012, .35), (Y0 + .001, .012, .9), (Y0 + .0015, .0085), (Y0 + .0050, .0030), (Y0 + .0120, .0002), (Y0 + .0300, -.0008)]; tn = [1.]*6
+    rows = [(Y0 + .004, .020, .35), (Y0 + .001, .020, .9), (Y0 + .0015, .0145), (Y0 + .0050, .0076), (Y0 + .0110, .0030), (Y0 + .0190, .0008), (Y0 + .0320, -.0008)]; tn = [1.]*7
     for y, i, t in G: rows.append((y, i)); tn.append(t)
-    rows += [(.1700, -.0008), (.1900, .0004), (.2010, .0035), (.2080, .0085), (Y1 - .0025, .0165), (Y1, .0270), (Y1 + .0015, .0270, .72), (Y1 + .0022, .0270, .40)]; tn += [1.]*8
-    p.rings(slab(_arch, n, rows, (0, .42)), 'pack', cap0=True, cap1=True, tint=np.repeat(A(tn)[:, None], n, 1), tag='body')
-    for y, i, r in ((Y0 + .0035, .0040, .0030), (.2035, .0035, .0031)):
+    rows += [(.1700, -.0008), (.1860, .0006), (.1965, .0040), (.2045, .0095), (.2102, .0170)]; tn += [1.]*5
+    if D['seam'] >= 1: q = dash(n, .85, 1.9); rows += [(.2118, .0205), (.2120, .0210), (.2128, .0228), (.2130, .0233)]; tn += [1., q, q, 1.]      # a row of thread inside the piping
+    rows += [(Y1 - .0008, .0290), (Y1 + .0008, .0290, .72), (Y1 + .0016, .0290, .40)]; tn += [1.]*3; zip_ = [i for i, r in enumerate(rows) if r[0] == zc][0]
+    if D['seam'] >= 1: tn[zip_] = np.where(np.arange(n) % 4 < 2, 2.4, .5)
+    p.rings(slab(_arch, n, rows, (0, .42)), 'pack', cap0=True, cap1=True, tint=A([np.broadcast_to(q, n) for q in tn]), tag='body')
+    for y, i, r in ((Y0 + .0165, .0026, .0026), (.2050, .0118, .0030)):
         p.rings(cord(soft(np.stack([_arch(n, i)[:, 0], np.full(n, y), _arch(n, i)[:, 1]], -1)), r, m), 'pack', tag='pipe')
     # side seam: below it the gusset is a second layer of canvas
     for s in (1, -1):
         y = np.linspace(Y0 + .010, .200, D['flap_m']); w = spline(HWZ, A([.4300]))[0][0]; p.rings(soft(sweep(np.stack([np.full(len(y), s*(w + .0006)), y, np.full(len(y), .4300)], -1), circle(D['flap_n'], .0026, .0030), up=(0, 0, 1))), 'pack', cap0=True, cap1=True, tag='flap')
     # pocket
-    k = D['pocket_n']; rows = [(.1950, .0), (.2230, .0), (.2330, .0014), (.2400, .0050), (.2450, .0110), (.2480, .0200), (Y2, .0300), (Y2 + .0012, .0300, .72), (Y2 + .0016, .0300, .40)]
-    p.rings(slab(_pocket, k, rows, (0, .372)), 'pack', cap1=True, tag='pocket')
-    p.rings(cord(soft(np.stack([_pocket(k, .0035)[:, 0], np.full(k, .2385), _pocket(k, .0035)[:, 1]], -1)), .0028, m), 'pack', tag='pipe')
+    k = D['pocket_n']; rows = [(.1950, .0), (.2200, .0), (.2290, .0014), (.2370, .0050), (.2430, .0108), (.2468, .0180)]; tn = [1.]*6
+    if D['seam'] >= 1: q = dash(k, .68, 1.9); rows += [(.2474, .0200), (.2475, .0205), (.2479, .0221), (.2480, .0226)]; tn += [1., q, q, 1.]
+    rows += [(Y2, .0300), (Y2 + .0012, .0300, .72), (Y2 + .0016, .0300, .40)]; tn += [1.]*3
+    p.rings(slab(_pocket, k, rows, (0, .372)), 'pack', cap1=True, tint=A([np.broadcast_to(q, k) for q in tn]), tag='pocket')
+    p.rings(cord(soft(np.stack([_pocket(k, .0110)[:, 0], np.full(k, .2430), _pocket(k, .0110)[:, 1]], -1)), .0028, m), 'pack', tag='pipe')
     # flap seam across the pocket: a thin lip
     u = np.linspace(-1, 1, D['flap_m']); x = u*.1055; y = np.interp(abs(x), [0, .050, .066, .078, .090, .1000, .1055], [Y2 + .0020, Y2 + .0016, Y2 + .0008, Y2 - .0010, Y2 - .0052, Y2 - .0120, Y2 - .0200]); q = circle(D['flap_n'], .0036, .0042, 2.2)
-    p.rings(soft(sweep(np.stack([x, y, np.full(len(u), .3950)], -1), q, up=(0, 1, 0))), 'pack', cap0=True, cap1=True, tint=np.full(len(u)*len(q), .9), tag='flap')
+    p.rings(soft(sweep(np.stack([x, y, np.full(len(u), .4120)], -1), q, up=(0, 1, 0))), 'pack', cap0=True, cap1=True, tint=np.full(len(u)*len(q), .9), tag='flap')
     # handle
     a = np.linspace(-.16, 1.16, D['handle_m'])*np.pi; C = np.stack([.0500*np.cos(a), .1300 + .0230*np.sin(a), .5540 + .0500*np.sin(a)**.9 if False else .5540 + .0500*np.sin(a)], -1)
     p.rings(sweep(C, rrect(D['handle_n'], .0100, .0075, .0066), up=(0, 1, 0)), 'pack', cap0=True, cap1=True, tag='handle')
-    for s in (1, -1): pull(p, D, (s*.1395, zc, .4480), (s, 0, .10), (0, 0, 1))
-    pull(p, D, (-.0950, Y2 - .0052, .3980), (-.25, 1, 0), (0, 0, 1)); return p
+    for s in (1, -1): pull(p, D, (s*.1395, zc, .4540), (s, 0, .10), (0, 0, 1))
+    pull(p, D, (-.0950, Y2 - .0052, .4270), (-.25, 1, 0), (0, 0, 1)); return p
 
 # strap in shirt coordinates: angle round the body (0 = his side, minus = front), height, distance off the cloth
-STRAP = [(38, .5560, .008), (10, .5600, .008), (-10, .5560, .0075), (-22, .5440, .0070), (-29, .5220, .0065), (-32, .4950, .0060), (-31, .4650, .0058), (-25, .4360, .0056), (-14, .4120, .0054), (0, .3930, .0054), (18, .3780, .0056), (36, .3660, .0060)]
-P_TOP, P_LOW = A([.0720, .0880, .5480]), A([.1360, .0880, .3500])
+STRAP = [(38, .5560, .008), (10, .5600, .008), (-10, .5560, .0075), (-22, .5440, .0070), (-29, .5220, .0065), (-32, .4950, .0060), (-31, .4650, .0058), (-26, .4345, .0056), (-17, .4095, .0054), (-3, .3880, .0054), (15, .3720, .0056), (35, .3610, .0060)]
+P_TOP, P_LOW = A([.0720, .0880, .5480]), A([.1360, .0880, .3460])
 def on_shirt(a, z, off):
     rx, ry, yc, q = spline(cloth.TEE, z)[0]; f = lambda a, z: (lambda r, t: A([r[0]*np.sign(np.cos(t))*abs(np.cos(t))**(2/r[3]), r[2] + r[1]*np.sign(np.sin(t))*abs(np.sin(t))**(2/r[3]), z]))(spline(cloth.TEE, z)[0], np.radians(a))
     e = 1.5; P = f(a, z); da = f(a+e, z) - f(a-e, z); dz = f(a, min(z+.003, .5635)) - f(a, z-.003); N = unit(np.cross(da, dz)); N = N if N @ (P - A([0, -.03, .45])) > 0 else -N; return P + N*off, N

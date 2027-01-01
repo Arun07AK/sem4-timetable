@@ -17,6 +17,6 @@ export function open(buf) {
     }
     m.pos = pos; m.nrm = nrm;
   }
-  return head;
+  head.props = head.meshes.filter(m => m.prop); head.meshes = head.meshes.filter(m => !m.prop); return head;
 }
 const padded = (C, a, c) => { const o = new C(c * 4); for (let i = 0; i < c; i++) { o[i * 4] = a[i * 3]; o[i * 4 + 1] = a[i * 3 + 1]; o[i * 4 + 2] = a[i * 3 + 2]; } return o; };

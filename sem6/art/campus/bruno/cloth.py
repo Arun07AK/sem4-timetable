@@ -21,7 +21,7 @@ def drape(P, k=1.):
 def dash(n, length, full=.72, every=.0105):
     """Tint of one row of stitches: dashes when the mesh is fine enough, a soft line when it is not."""
     k = round(length/every)
-    if n < k*4: return np.full(n, lerp(1, full, .55))
+    if n < k*4: return np.full(n, lerp(1, min(full, 2 - full), .55))
     u = (np.arange(n)/n*k) % 1; return np.where(u < .70, full, 1.)
 
 def tee(D):
@@ -42,7 +42,7 @@ def tee(D):
         S, t = sleeve(D); S = S*A([s, 1, 1]); p.rings(S, 'tee', cap0=True, tint=t, tag='sleeve' + side)
     return p
 
-SL = [A([.066, -.027, .507]), A([.120, -.027, .513]), A([.154, -.024, .481]), A([.1795, -.020, .4470])]   # sleeve centre line
+SL = [A([.066, -.027, .507]), A([.120, -.027, .513]), A([.152, -.024, .480]), A([.1760, -.021, .4460])]   # sleeve centre line
 def sleeve(D):
     n = D['sleeve_n']; m = D['sleeve_m']; t = np.linspace(0, 1, m); C = bezier(*SL, t)
     T = unit(np.gradient(C, axis=0)); T[-1] = unit(A([.63, 0, -.78])); R = []; TN = []
@@ -51,7 +51,7 @@ def sleeve(D):
         v = A([0, -1., 0]); u = unit(np.cross(v, tt)); u = u if u[2] > 0 else -u
         w = 1 + k*(.020*np.sin(a*3 + .8) + .012*np.sin(a*5 - .4))
         return c + (np.cos(a)*w)[:, None]*u*ru + (np.sin(a)*w)[:, None]*v*rv
-    ru = spline([(0, .052), (.35, .0560), (.7, .0505), (1, .0480)], t)[:, 0]; rv = spline([(0, .054), (.35, .0640), (.7, .0625), (1, .0598)], t)[:, 0]
+    ru = spline([(0, .052), (.35, .0560), (.7, .0490), (1, .0452)], t)[:, 0]; rv = spline([(0, .054), (.35, .0640), (.7, .0585), (1, .0530)], t)[:, 0]
     for i in range(m): R.append(ring(C[i], T[i], ru[i], rv[i], .6*t[i])); TN.append(np.ones(n))
     e, tt = C[-1], T[-1]; a0, b0 = ru[-1], rv[-1]
     for d, g, q in ((.0006, -.0005, dash(n, .34)), (.0018, -.0006, dash(n, .34)), (.0034, .0, 1), (.0110, .0005, 1), (.0150, -.0004, 1), (.0166, -.0026, 1), (.0162, -.0050, 1), (.0120, -.0064, .8), (-.022, -.0070, .5)):
@@ -107,9 +107,16 @@ def shorts(D):
         for z in np.linspace(.2525, H + .0172, D['shorts_l'])[1:]:
             k = (.2525 - z)/(.2525 - H - .0172); r = lerp(ring0, end, k); r[:, 2] = lerp(ring0[:, 2], z, min(1, (.2525 - z)/.010)); L.append(r)
         tn = [np.ones(n)]*len(L)
-        for dz, g, q in ((.0158, -.0004, dash(n, .52, .62)), (.0146, -.0005, dash(n, .52, .62)), (.0130, .0, 1), (.005, .0010, 1), (.0008, .0002, 1), (-.0008, -.0022, 1), (.0002, -.0048, 1), (.0045, -.0060, .8), (.0110, -.0085, .55), (.0160, -.0125, .4)):
+        for dz, g, q in ((.0158, -.0004, dash(n, .50, 1.7)), (.0146, -.0005, dash(n, .50, 1.7)), (.0130, .0, 1), (.005, .0010, 1), (.0008, .0002, 1), (-.0008, -.0022, 1), (.0002, -.0048, 1), (.0045, -.0060, .8), (.0110, -.0085, .55), (.0160, -.0125, .4)):
             L.append(leg(H + dz, rx + g, ry + g, cx + .0003, cy)); tn.append(np.broadcast_to(q, n))
         p.rings(L, 'shorts', flip=(s < 0), cap1=True, tint=A(tn), tag='leg' + side); p.sit.append((s, side, ring0, c0, len(L) - len(LIP)))      # closed inside, so nothing shows through
+    if D['seam'] >= 1:      # the sewing: one seam down the middle, front and back, the curved fly on his left, and one down each side
+        for t in ('seatL', 'seatR', 'legL', 'legR'):
+            a, b = p.tags[t]; x, y, z = p.V[a:b].T; front = y < -.06; low = z < .2165
+            mid = bump(x, 0, .0013)*(abs(y + .027) > .05)*(z > .225); side = bump(y, -.026, .0013)*(abs(x) > .10)*~low
+            fx = .0170*np.sqrt(np.clip(1 - np.clip((.2880 - z)/.0240, 0, 1)**2, 0, 1)); fly = (bump(x, fx, .0010) + .8*bump(x, fx - .0035, .0008))*front*(z > .2640)*(np.sin(z*900) > -.45)
+            p.V[a:b, 1] += .0011*mid*np.where(front, 1, -1) - .0007*sstep(-.0012, .0012, fx - x)*front*(z > .2640)*(x > 0); p.V[a:b, 0] -= .0011*side*np.sign(x)
+            p.C[a:b] *= 1 - .45*mid - .45*side + .8*fly
     return p
 
 LIP = ((-.0006, -.0012), (-.0008, -.0002), (.0002, .0014), (.0016, .0070), (-.0008, .0125), (-.0062, .0155), (-.0125, .0135), (-.0155, .0070), (-.0165, -.0015), (-.0200, -.0060))      # rolled hem and lining: (wider, further out)

@@ -85,7 +85,7 @@ def terrace(quick=False):
     bd = [G.bird((bx * 1.055, .52, L.H + (bz - L.H) * 1.055), sp, t, f, cast) for (bx, bz, sp, t), f in zip(P['birds'], (.8, 1.05))]
     pl = plane.build(paper(), length=.30, span=.21, keel=.050, th=.0024, lift=.016, curl=.004, name='parked'); K.aim(pl, (P['plane'][0], P['plane'][1], .052), (-.86, -.50, -.10), (-.05, -.38, .9))
     card(c[:1], (-.55, .80, -.15), .40, (1, .96, .90))
-    return rec, dict(sun=s, campus=c, birds=bd, props=[pl] + pack((P['pack'][0], P['pack'][1]), 16), **him(os.environ.get('POSE', 'kick')))
+    return rec, dict(sun=s, campus=c, birds=bd, props=[pl] + pack((P['pack'][0], P['pack'][1]), float(os.environ.get('TURN', -26))), **him(os.environ.get('POSE', 'kick')))
 
 
 # ---------------------------------------------------------------- what the sculptor made
@@ -131,7 +131,7 @@ def pack(at, turn, size=1.0):
 
 
 # ---------------------------------------------------------------- rendering
-KEY = {('terrace', n): (.98, .85, .90) for n in ('bruno', 'props')}   # the evening sun on Bruno and his things: on the wall's own yellower key his ivory turned to butter
+KEY = {}                                                   # a key colour for one layer alone, if it ever needs one: {('terrace', 'bruno'): (r, g, b)}. Bruno had a pinker one for a while: right on his forehead, pink in his face
 ONTO = dict(campus=('sun',), bruno=())                     # which earlier layers a shadow also falls on
 
 

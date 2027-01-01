@@ -55,40 +55,55 @@ def box(hw, ht, round_=.0):
     return lerp(b, o, round_)
 
 POSES = {   # fingers: (curl at the knuckle, curl at the middle, spread, length, half width, half thickness); pinky, middle, index
-    'rest':  dict(f=[(8, 30, -1, .46, .0226, .0365), (6, 28, 0, .54, .0226, .0375), (8, 30, 1, .48, .0226, .0365)], th=((.52, .72, .46), (.06, .96, .26), 1.25, .0225), palm=(.016, .042, .073), hw=(.0465, .0540, .0545), ht=(.0385, .0420, .0425), cup=.002, gap=.0345),
+    'rest':  dict(f=[(0, 24, 2, .46, .0250, .0420), (0, 24, 0, .52, .0250, .0430), (0, 24, -2, .47, .0250, .0420)], th=((.10, .35, .92), (-.06, .98, .18), 1.25, .0215), tip=(.97, .78), mid=.92, palm=(.014, .037, .057), hw=(.0455, .0520, .0525), ht=(.0400, .0455, .0450), cup=.001, gap=.0300, tilt=.0),
     'open':  dict(f=[(0, 6, -24, 1.06, .0175, .0190), (-3, 4, -3, 1.18, .0180, .0195), (-1, 5, 17, 1.12, .0180, .0190)], th=((.90, .42, .14), (.66, .74, .06), 1.18, .0188), palm=(.012, .031, .051), hw=(.0470, .0545, .0560), ht=(.0420, .0410, .0360), cup=0, gap=.0360),
     'flat':  dict(f=[(6, 20, -12, .84, .0236, .0228), (4, 20, 0, .94, .0232, .0234), (6, 20, 11, .87, .0236, .0228)], th=((.86, .50, .10), (.52, .85, .06), 1.10, .0195), palm=(.012, .032, .053), hw=(.0475, .0565, .0580), ht=(.0420, .0390, .0340), cup=0, gap=.0365),
     'point': dict(f=[(98, 96, 3, .80, .0195, .0215), (94, 96, 1, .84, .0195, .0215), (-5, 3, 2, 1.62, .0188, .0198)], th=((.34, .66, .66), (-.30, .74, .58), 1.0, .0190), palm=(.014, .033, .052), hw=(.0475, .0550, .0545), ht=(.0425, .0440, .0390), cup=.002, gap=.0345),
 }
 FL = .0455
+FIST = (A([0, .042, .002]), A([.0485, .0470, .0460]), 2.3, .70)      # middle, half sizes, squareness, how far
 def hand_cage(pose):
     """Cage vertices of the hand in hand space: w (thumb side), f (to the fingertips), p (palm side)."""
     q = POSES[pose]; V = []
-    for f, hw, ht, r, c in zip(q['palm'], q['hw'], q['ht'], (.60, .28, .05), (0, 0, q['cup'])): V += [[w, f, p + c] for w, p in box(hw, ht, r)]
+    for f, hw, ht, r, c, k in zip(q['palm'], q['hw'], q['ht'], (.60, .28, .05), (0, 0, q['cup']), (0, .4, 1)): V += [[w, f - q.get('tilt', 0)*k*p/ht, p + c] for w, p in box(hw, ht, r)]      # tilt: the row of knuckles leans, as in a loose fist
     F = []
     for a in (0, 8): F += [(a+i, a+(i+1) % 8, a+8+(i+1) % 8, a+8+i) for i in range(8) if not (a == 0 and i == 3)]
     K = 16; kn = q['palm'][2]
     for k, idx in enumerate(((0, 1, 6, 7), (1, 2, 5, 6), (2, 3, 4, 5))):
         c1, c2, sp, ln, hw, ht = q['f'][k]; c1, c2, sp = np.radians([c1, c2, sp]); P = A([(k-1)*q['gap'], kn, q['cup']]); prev = [K+i for i in idx]; side = A([np.cos(sp), -np.sin(sp), 0])
-        for j, (seg, ang, s, t) in enumerate(((.34, c1*.60, 1.0, 1.0), (.34, c1 + c2*.45, .97, .95), (.42, c1 + c2, .60, .44))):
+        for j, (seg, ang, s, t) in enumerate(((.34, c1*.60, 1.0, 1.0), (.34, c1 + c2*.45, .97, q.get('mid', .95)), (.42, c1 + c2, *q.get('tip', (.60, .44))))):
             fw = A([np.sin(sp)*np.cos(ang), np.cos(sp)*np.cos(ang), np.sin(ang)]); P = P + fw*FL*ln*seg
             pn = unit(np.cross(side, fw)); pn = pn if pn @ A([0, -np.sin(ang), np.cos(ang)]) > 0 else -pn
             o = len(V); h = hw*s; v = ht*t; V += [(P - side*h - pn*v).tolist(), (P + side*h - pn*v).tolist(), (P + side*h + pn*v).tolist(), (P - side*h + pn*v).tolist()]
             F += [(prev[i], prev[(i+1) % 4], o+(i+1) % 4, o+i) for i in range(4)]; prev = [o, o+1, o+2, o+3]
         F.append(tuple(prev))
     # thumb, from the open quad between the first two rings on the thumb side
-    d0, d1, ln, th = q['th']; d0, d1 = unit(A(d0)), unit(A(d1)); prev = [3, 4, 12, 11]; P = A(V)[prev].mean(0); pn0 = A([0, 0, 1.])
+    d0, d1, ln, th = q['th']; d0, d1 = unit(A(d0)), unit(A(d1)); prev = [3, 4, 12, 11]; P = A(V)[prev].mean(0); pn0 = A([0, 0, 1.]); b0 = A([-1., .5, 0])
     for j, (seg, d, s) in enumerate(((.012, d0, 1.04), (.016, unit(d0+d1), 1.0), (.0135, d1, .72))):
-        P = P + d*seg*ln; p_ = unit(pn0 - d*(pn0@d)); b = unit(np.cross(p_, d)); b = b if b[1] > 0 else -b; h = th*s; o = len(V)
+        P = P + d*seg*ln; p_ = unit(pn0 - d*(pn0@d)); b = unit(np.cross(p_, d)); b = b0 = b if b@b0 > 0 else -b; h = th*s; o = len(V)
         V += [(P - p_*h - b*h).tolist(), (P + p_*h - b*h).tolist(), (P + p_*h + b*h).tolist(), (P - p_*h + b*h).tolist()]
         F += [(prev[i], prev[(i+1) % 4], o+(i+1) % 4, o+i) for i in range(4)]; prev = [o, o+1, o+2, o+3]
     F.append(tuple(prev)); return A(V), F
 
+def calm(V, F, w, times):
+    """Smooth a mesh where w says so."""
+    E = np.array(sorted({tuple(sorted((f[i], f[(i+1) % len(f)]))) for f in F for i in range(len(f))})); c = np.bincount(E.ravel(), minlength=len(V))[:, None]; V = V.copy()
+    for _ in range(times):
+        S = np.zeros_like(V); np.add.at(S, E[:, 0], V[E[:, 1]]); np.add.at(S, E[:, 1], V[E[:, 0]]); V += (S/c - V)*w[:, None]*.6
+    return V
+
+def fist(L, th, fine):
+    """The resting hand is a closed mitten: pull it most of the way onto one round shape, so the folds
+    stay shallow. The thumb (th, 0 to 1) keeps more of its own shape."""
+    c, R, e, k = FIST; k = k if fine else .84; d = L - c; r = np.linalg.norm(d, axis=1) + 1e-9; u = d/r[:, None]
+    w, f, q = L.T; fold = 1 - (.055 if fine else .030)*np.exp(-((abs(w) - .0155)/.0030)**2)*sstep(.050, .072, f)*(1 - th)
+    return c + u*lerp(r, (abs(u/R)**e).sum(1)**(-1/e)*(1 + .10*th)*fold, k*(1 - .45*th)*sstep(.002, .040, f))[:, None]
+
 def arm(D, side):
     p = Part('arm' + side); s = 1 if side == 'L' else -1
     # arm rings: (segment, position along it, half width front to back, half thickness, weights upper/fore/hand)
-    ST = [(0, .06, .0290, .0290, (1, 0, 0)), (0, .34, .0330, .0320, (1, 0, 0)), (0, .62, .0345, .0328, (1, 0, 0)), (0, .84, .0362, .0345, (.84, .16, 0)), (0, .99, .0385, .0364, (.52, .48, 0)),
-          (1, .16, .0400, .0378, (.18, .82, 0)), (1, .42, .0402, .0382, (0, 1, 0)), (1, .74, .0392, .0372, (0, .90, .10)), (1, .99, .0384, .0362, (0, .5, .5))]
+    ST = [(0, .06, .0290, .0290, (1, 0, 0)), (0, .34, .0330, .0320, (1, 0, 0)), (0, .62, .0345, .0328, (1, 0, 0)), (0, .84, .0362, .0325, (.84, .16, 0)), (0, .99, .0384, .0328, (.52, .48, 0)),
+          (1, .16, .0402, .0338, (.18, .82, 0)), (1, .42, .0410, .0350, (0, 1, 0)), (1, .74, .0410, .0362, (0, .90, .10)), (1, .99, .0402, .0366, (0, .5, .5))]
     fw = A([0, -1., 0]); V = []; W = []
     def fr(d): W_ = unit(fw - d*(fw@d)); P_ = np.cross(d, W_); P_ = P_ if P_[0] < 0 else -P_; return W_, P_
     dU, dF, dH = unit(EL-SH), unit(WR-EL), unit(TIP-WR)
@@ -106,6 +121,7 @@ def arm(D, side):
     def world(pose): return np.vstack([A(V), WR + hand_cage(pose)[0] @ M])
     W += [(0, .14, .86)]*8 + [(0, 0, 1)]*(len(H)-8)
     sd = Subdiv(F, len(V)+len(H), D['arm_level']); X = {k: sd(world(k)) for k in POSES}; W = sd(A(W, float))
+    nt = len(V) + len(H); L = fist((X['rest'] - WR) @ M.T, sd((np.arange(nt) >= nt - 12)*1.), D['arm_level'] > 2); X['rest'] = WR + calm(L, sd.F, bump(abs(L[:, 0]), .0155, .0060)*bump(L[:, 1], .0600, .0110)*(L[:, 2] < 0), 3*4**(D['arm_level'] - 1)) @ M      # the last twelve cage points are the thumb
     m = A([s, 1, 1]); p.add(X['rest']*m, sd.F, 'ivory', flip=(s < 0))
     for k in ('point', 'open', 'flat'): p.S[k] = X[k]*m
     p.W = {'upperArm'+side: W[:, 0], 'forearm'+side: W[:, 1], 'hand'+side: W[:, 2]}

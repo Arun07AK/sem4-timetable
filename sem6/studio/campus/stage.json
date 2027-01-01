@@ -15,7 +15,7 @@
      "note": "not built: it cannot answer a tap in the middle of a swing and it repeats"
     }
    ],
-   "choice": "Real 3D in the browser, with a small renderer written for this page. 26 KB of code and 246 KB for his body, zipped.",
+   "choice": "Real 3D in the browser, with a small renderer written for this page. 25 KB of code and 158 KB for his body and the plane, zipped.",
    "why": "Every kick is different and he can answer whenever he is touched.",
    "tradeoff": "It needs WebGL. Without it, or with reduced motion, a still picture stays.",
    "basis": "seen on screen",
@@ -109,7 +109,7 @@
    ],
    "choice": "Arms are now aimed in the picture, not from the chest: one always points ahead, one always trails. Crouch lowered, feet wider, hips between the heels.",
    "why": "The pose was checked as a solid black shape at phone size. It reads as a flyer without a face.",
-   "tradeoff": "The arms stretch up to half their length in the bank.",
+   "tradeoff": "In that first version the arms stretched up to half their length in the bank. The next round took that away.",
    "basis": "seen on screen",
    "askAK": false
   },
@@ -131,7 +131,7 @@
    ],
    "choice": "Chest 15 degrees back in total, hands a fifth wider, head tipped 15 degrees.",
    "why": "He looks at rest, like in AK's sheet, and the swing of the legs has a body behind it.",
-   "tradeoff": "The short arms of this model have to stretch to reach the ledge.",
+   "tradeoff": "In that first version the arms had to stretch 1.7 times to reach the ledge. The next round took that away.",
    "basis": "seen on screen",
    "askAK": false
   },
@@ -204,7 +204,7 @@
    "level": "macro",
    "problem": "A student opens this several times a day.",
    "options": [],
-   "choice": "The return visit starts in the exact pose of the still: a small gust lifts the plane, his knees take it, he winks, 1.6 seconds in all. The change from still to live differs by .4 percent, only along edges.",
+   "choice": "The return visit starts in the exact pose of the still: a small gust lifts the plane, his knees take it, he winks, 1.6 seconds in all. The change from still to live differs by .7 percent in the opening and .4 on the terrace, along edges, in the fine lattice and leaves, and in the print on the wing.",
    "why": "No wait and no jump. The whole flight is kept for the first time.",
    "tradeoff": "",
    "basis": "seen on screen",
@@ -217,10 +217,126 @@
    "options": [],
    "choice": "He stops when scrolled away or when the page is hidden, and the picture gets coarser if frames run long.",
    "why": "The week must stay quick on a cheap phone.",
-   "tradeoff": "Frame rate on a real phone has not been measured. Only the work was counted: 64,000 triangles a frame on the terrace, 80,000 in flight.",
+   "tradeoff": "Frame rate on a real phone has not been measured. Only the work was counted: 36,000 triangles a frame on the terrace, 50,000 in flight.",
    "basis": "usability",
    "askAK": true,
    "ask": "Could you open the page on your own phone and tell us if he moves smoothly?"
+  },
+  {
+   "title": "Arms keep one length",
+   "level": "macro",
+   "problem": "The final body has short arms. To reach the ledge they were pulled to 1.7 times their length, and to 1.3 or 1.4 in flight.",
+   "options": [
+    {
+     "name": "Pull the arms",
+     "note": "the body could stay, but the arms grow and shrink while he moves",
+     "img": "stage-terrace-after.webp"
+    },
+    {
+     "name": "Move the body",
+     "note": "hips lower, spine settled, hands closer",
+     "img": "stage-arms-real.webp"
+    },
+    {
+     "name": "One longer arm for the whole scene",
+     "note": "built and looked at, not in the page yet: about a quarter longer, nearly all of it forearm",
+     "img": "stage-arms-longer.webp"
+    }
+   ],
+   "choice": "The body moves and the arms stay within 5 percent of the model.",
+   "why": "An arm that changes its length while he moves looks like rubber.",
+   "tradeoff": "The forearms almost disappear under the sleeves. In the two acting drawings we measured, AK's own arms are about a quarter longer than the model's.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Should his arms be as long as on your standing sheet, or as long as you draw them when he sits and flies?"
+  },
+  {
+   "title": "He pushes off from his fingertips",
+   "level": "micro",
+   "problem": "On the final body the old crouch lay flat on its shirt and hid both shoes.",
+   "options": [
+    {
+     "name": "Before",
+     "note": "flat",
+     "img": "stage-crouch-after.webp"
+    },
+    {
+     "name": "After",
+     "note": "on his fingertips, hips up",
+     "img": "stage-crouch-v1.webp"
+    }
+   ],
+   "choice": "One hand on its fingertips, hips higher, body turned a little.",
+   "why": "Both shoes and the hand can be seen, so the jump is expected before it comes.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A narrower stance",
+   "level": "micro",
+   "problem": "Our legs were wider apart than in AK's frame.",
+   "options": [
+    {
+     "name": "Before",
+     "note": "wide",
+     "img": "stage-balance-after.webp"
+    },
+    {
+     "name": "After",
+     "note": "narrower, both shoes clear",
+     "img": "stage-balance-v1.webp"
+    }
+   ],
+   "choice": "Feet .48 apart instead of .56, back foot turned out along its leg. In the bank the plane turns 18 degrees further.",
+   "why": "Both shoes read in the bank, where the far wing used to hide one.",
+   "tradeoff": "As a black shape the trailing arm still melts into the backpack for about a third of a second. In colour it reads.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The ears swing once",
+   "level": "micro",
+   "problem": "At the landing the ears rang four or five times and hit their limit twice.",
+   "options": [],
+   "choice": "They drag 32 degrees, swing 24 the other way, give one small echo of 11, and are still at about 2.3 seconds.",
+   "why": "One clear swing says soft. Five say loose.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The grey shins",
+   "level": "micro",
+   "problem": "On the longer legs the skin looked grey and dirty.",
+   "options": [],
+   "choice": "Two causes. The light was worked out wrongly on stretched limbs, and the shade of the trousers was painted into the skin. Both are corrected.",
+   "why": "His legs have the same ivory as his face.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "One plane for picture and scene",
+   "level": "micro",
+   "problem": "The still picture and the live scene had two different planes.",
+   "options": [],
+   "choice": "Both now use the same folded model, with the week printed on it.",
+   "why": "Nothing changes shape when the live one takes over.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The camera goes along on a wide screen",
+   "level": "micro",
+   "problem": "On a wide screen he landed 4.5 pixels left of his still and was seen a few degrees from the side.",
+   "options": [],
+   "choice": "The camera moves with the place where he rests.",
+   "why": "No shift is left between still and live.",
+   "tradeoff": "",
+   "basis": "seen on screen",
+   "askAK": false
   }
  ],
  "experiments": [
@@ -269,6 +385,24 @@
    "before": "stage-terrace-before.webp",
    "after": "stage-terrace-after.webp",
    "what": "Leaning back, higher kick, matte ivory."
+  },
+  {
+   "title": "The crouch on the final body",
+   "before": "stage-crouch-after.webp",
+   "after": "stage-crouch-v1.webp",
+   "what": "Off his shirt, onto his fingertips."
+  },
+  {
+   "title": "The balance on the final body",
+   "before": "stage-balance-after.webp",
+   "after": "stage-balance-v1.webp",
+   "what": "Feet closer, arms no longer pulled."
+  },
+  {
+   "title": "The terrace on the final body",
+   "before": "stage-terrace-after.webp",
+   "after": "stage-terrace-v1.webp",
+   "what": "Cloth follows the legs, arms keep their length. The forearms are shorter, which is why there is a question for AK."
   }
  ],
  "rejected": [

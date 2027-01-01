@@ -8,7 +8,7 @@ export const BALLS = 14;
 const SKIN = `
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec4 aJ; layout(location=3) in vec4 aW; layout(location=4) in float aA; layout(location=5) in vec2 aU; layout(location=6) in vec3 aC;
 uniform vec4 uSkin[72]; uniform vec4 uBox; // rest pose = aP * uBox.w + uBox.xyz
-void skin(out vec3 P, out vec3 N){ vec4 p=vec4(aP*uBox.w+uBox.xyz,1.); ivec4 j=ivec4(aJ)*3; vec4 a=uSkin[j.x]*aW.x+uSkin[j.y]*aW.y+uSkin[j.z]*aW.z+uSkin[j.w]*aW.w, b=uSkin[j.x+1]*aW.x+uSkin[j.y+1]*aW.y+uSkin[j.z+1]*aW.z+uSkin[j.w+1]*aW.w, c=uSkin[j.x+2]*aW.x+uSkin[j.y+2]*aW.y+uSkin[j.z+2]*aW.z+uSkin[j.w+2]*aW.w; P=vec3(dot(a,p),dot(b,p),dot(c,p)); N=vec3(dot(a.xyz,aN),dot(b.xyz,aN),dot(c.xyz,aN)); }
+void skin(out vec3 P, out vec3 N){ vec4 p=vec4(aP*uBox.w+uBox.xyz,1.); ivec4 j=ivec4(aJ)*3; vec4 a=uSkin[j.x]*aW.x+uSkin[j.y]*aW.y+uSkin[j.z]*aW.z+uSkin[j.w]*aW.w, b=uSkin[j.x+1]*aW.x+uSkin[j.y+1]*aW.y+uSkin[j.z+1]*aW.z+uSkin[j.w+1]*aW.w, c=uSkin[j.x+2]*aW.x+uSkin[j.y+2]*aW.y+uSkin[j.z+2]*aW.z+uSkin[j.w+2]*aW.w; P=vec3(dot(a,p),dot(b,p),dot(c,p)); N=vec3(dot(cross(b.xyz,c.xyz),aN),dot(cross(c.xyz,a.xyz),aN),dot(cross(a.xyz,b.xyz),aN)); } // the turned-round inverse, so a longer limb keeps its roundness
 `;
 // Big round parts block the sky for each other and pass their colour on: the tee warms the chin, the head darkens the collar.
 const BOUNCE = `
