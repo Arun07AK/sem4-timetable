@@ -4,6 +4,7 @@
 //   { id, name, line,
 //     sizes: { phone: [1290, 2796], wide: [2880, 1800] },          // pixels. Any shapes you design for; never one stretched into the other
 //     editions: [{ id: 'light', name: 'Light', tone: '#e9e7e2' }], // tone: the colour a page should show around it
+//     says: { ERM: 'Ethics' },                                  // optional: what this picture calls a subject, where that differs from the data's short code
 //     type: { big: 'type/big.json', small: 'type/small.json' },    // made by tools/outline.py
 //     art: ({ size, edition, week }) => ({ ml: 'art/ml.webp' }),   // optional pictures, loaded before drawing
 //     draw(g, week, { W, H, size, edition, type, art }) {} }       // g is a 2D canvas context. Same input, same picture, every time
