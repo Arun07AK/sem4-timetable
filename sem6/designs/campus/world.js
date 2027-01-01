@@ -19,7 +19,7 @@ export const world = {
     $('opening').append(...scene(a.morning, 'morning'));
     const live = !still && a.stage !== 0 && 'WebGL2RenderingContext' in window && !navigator.connection?.saveData; if (live && first) $('opening').classList.add('soon');
     const days = () => { const t = table(); return t && ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'].map(d => t.weekday(d)); };
-    let seen = false; const see = new IntersectionObserver(e => { if (seen || !e.some(x => x.isIntersecting)) return; seen = true; see.disconnect(); $('sunset').append(...scene(a.terrace, 'evening')); if (live) idle(() => alive('terrace', $('sunset'))); }, { rootMargin: '500px' }); if (a.terrace) see.observe($('terrace'));
+    let seen = false; const see = new IntersectionObserver(e => { if (seen || !e.some(x => x.isIntersecting)) return; seen = true; see.disconnect(); $('sunset').append(...scene(a.terrace, 'evening')); if (live) idle(() => alive('terrace', $('sunset'))); }, { rootMargin: '160px' }); if (a.terrace) idle(() => see.observe($('terrace')));
     if (live && a.morning) idle(async () => { const b = await alive('opening', $('opening'), { visit: first ? 'first' : 'return', days, campus: a.morning.find(l => l.name === 'campus'), hold: first && !table() }); opening = b; $('opening').classList.remove('soon'); if (b && go) go(); });
   },
   // The batch code as an object. It takes the place of the typed one when it has arrived, and lands.

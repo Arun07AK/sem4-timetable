@@ -183,13 +183,34 @@
      "name": "Both campuses",
      "note": "the same building twice, side by side",
      "img": "print-wide-before.webp"
+    },
+    {
+     "name": "One campus, tall scene",
+     "note": "the scene took a third of the height and the words were 25 points",
+     "img": "print-wide-scene.webp"
     }
    ],
-   "choice": "Days run down and hours run across, so the light goes from left to right. One ground line, one campus: Bruno leaves in the morning at the left and sits in the evening at the right.",
-   "why": "The whole picture becomes one day, and the section can be larger.",
-   "tradeoff": "On a phone held sideways its smallest words are about 7 points, so the phone keeps the upright picture.",
+   "choice": "Days run down and hours run across, so the light goes from left to right. The week has two thirds of the height, with names and rooms at 28.5 points. Below it is one ground line: Bruno leaves in the morning at the left and sits in the evening at the right.",
+   "why": "Compared at 1440 points wide, the larger words win at once, and the smaller scene leaves more open ground for him to fly over.",
+   "tradeoff": "The scene is smaller. On a phone held sideways the small words are about 7 to 8 points, so the phone keeps the upright picture.",
    "basis": "seen on screen",
-   "img": "print-wide-after.webp",
+   "img": "print-wide-week.webp",
+   "askAK": false
+  },
+  {
+   "title": "An elective without hours",
+   "level": "micro",
+   "problem": "The timetable has no hours yet for Introduction to Cognitive Science. A student who chose it got a picture that left it out without a word.",
+   "options": [
+    {
+     "name": "Leave it out",
+     "note": "looks like a mistake of ours, or of theirs"
+    }
+   ],
+   "choice": "A line under the semester says that CogSci has no hours yet.",
+   "why": "The picture is kept for months, so it has to say what it does not know.",
+   "tradeoff": "One more line at the top for those students.",
+   "basis": "found while preparing a reading test",
    "askAK": false
   }
  ],
@@ -339,7 +360,14 @@
    "title": "Every week there is",
    "question": "Does each word stand in the right day and hour, for every section and every choice of electives?",
    "variants": [],
-   "finding": "1,275 weeks with 31,690 classes and 31,870 free hours, read back from the printed words: 0 wrong, upright and on its side."
+   "finding": "1,275 weeks with 31,690 classes and 31,870 free hours, read back from the printed words: 0 wrong, upright and on its side. The check could not see a class that the data leaves out, so an elective without hours slipped through until we looked for it. It is checked now."
+  },
+  {
+   "id": "noise",
+   "title": "Where the megabytes were",
+   "question": "Why is a picture of flat tiles 4 MB?",
+   "variants": [],
+   "finding": "The browser scatters fine noise into every soft gradient, and noise cannot be packed small. With each blend laid down in whole steps of colour, the wide picture went from 4.1 to 1.1 MB and the upright one from 2.8 to 1.7 MB. Side by side we saw no difference."
   }
  ],
  "before_after": [
@@ -365,7 +393,13 @@
    "title": "One ground, one campus",
    "before": "print-wide-before.webp",
    "after": "print-wide-after.webp",
-   "what": "On its side the second building went, the section grew, and everything stands on one line."
+   "what": "On its side the second building went, and everything stands on one line."
+  },
+  {
+   "title": "The week takes the room",
+   "before": "print-wide-scene.webp",
+   "after": "print-wide-week.webp",
+   "what": "The words grew by 14 percent and the scene gave up the height."
   }
  ],
  "rejected": [
@@ -380,6 +414,11 @@
    "img": "print-d.webp",
    "why": "The same hall is printed large again and again, and the subject fades.",
    "promising": true
+  },
+  {
+   "name": "A dark edition",
+   "why": "The picture is one day of light, from a white morning to a sunset wall, and both scenes are lit for it. In the dark that idea is gone. Decided without drawing one.",
+   "promising": false
   }
  ],
  "defaults": [

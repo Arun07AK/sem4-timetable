@@ -4,7 +4,7 @@ import numpy as np
 from geo import *
 
 HC = A([0, 0, .778])                       # hood centre
-HA, HB, HT, HL = .2445, .229, .222, .2195   # hood half width, half depth, up, down
+HA, HB, HT, HL = .2445, .229, .222, .2150   # hood half width, half depth, up, down
 FC_Z, FA, FCz, FB, FY, FP = .754, .2145, .2155, .179, -.050, 2.2   # face dome
 RIM_A, RIM_C = .2120, .1910                # visible face outline, front view
 
@@ -31,7 +31,7 @@ def rim_y(ph):
     return -.043 - np.where(s > 0, .091*abs(s)**3.2, .077*abs(s)**2.2)
 def rim_w(ph):
     """Thickness of the hood's edge, seen from the front."""
-    s = np.sin(ph); return .0300*np.cos(ph)**2 + np.where(s > 0, .0135, .0095)*s**2
+    s = np.sin(ph); return .0300*np.cos(ph)**2 + np.where(s > 0, .0140, .0080)*s**2
 
 def hood(D):
     p = Part('hood'); n = D['hood_n']; ph = np.arange(n)/n*2*np.pi; ry = rim_y(ph)
@@ -54,7 +54,7 @@ def face(D):
     def at(k): x, z = RIM_A*k*c, FC_Z + RIM_C*k*s; return np.stack([x, face_y(x, z), z], -1)
     k1 = .952; q = np.linspace(0, 1, m + 1)[1:]**.88; R = [at(k1*i) for i in q]
     # the dome turns back softly into the opening
-    T = unit(at(k1) - at(k1 - .01)); E = np.stack([RIM_A*.9985*c, rim_y(ph) + .002, FC_Z + RIM_C*.9985*s], -1); g = np.linalg.norm(E - R[-1], axis=1)[:, None]
+    T = unit(at(k1) - at(k1 - .01)); E = np.stack([RIM_A*.9935*c, rim_y(ph) + .002, FC_Z + RIM_C*.9935*s], -1); g = np.linalg.norm(E - R[-1], axis=1)[:, None]
     t = np.linspace(0, 1, D['face_e'])[1:]; R += list(bezier(R[-1], R[-1] + T*g*.45, E - A([0, 1, 0])*g*.45, E, t)); R.append(E + A([0, .022, 0]))
     p.rings(R[::-1], 'ivory', cap1=True, tag='dome')
     # neck
@@ -69,7 +69,7 @@ def disc(nu):
 
 EYE = dict(x=.0974, z=.7668, a=.0243, b=.0316)
 GL = dict(dx=-.0042, dz=.0106, r=.0058)
-ARCH = dict(half=.0345, rise=.0250, r=.0080, dz=-.003)
+ARCH = dict(half=.0385, rise=.0262, r=.0080, dz=-.003)
 
 def stadium(x, y, half, r):
     """Move unit disc points to a capsule of half length `half` (to cap centres) and radius r."""
@@ -111,7 +111,7 @@ def cheeks(D):
         S.append(face_pt(sx*(CHEEK['x'] + .002) + x*CHEEK['a']*1.05, CHEEK['z'] + .0085 + y*CHEEK['b']*.97, h*1.12))
     p.S['smile'] = np.vstack(S); return p
 
-MOUTH = dict(z=.7108, half=.0453, rise=.0169, r=.0097)
+MOUTH = dict(z=.7105, half=.0388, rise=.0168, r=.0101)
 def mouth(D):
     p = Part('mouth'); nu, nv = D['mouth_n']; u, v = np.meshgrid(np.linspace(-1, 1, nu), np.linspace(-1, 1, nv), indexing='xy')
     x = (u*np.sqrt(1 - v*v/2)).ravel(); y = (v*np.sqrt(1 - u*u/2)).ravel(); F = rings_faces(nv, nu, closed=False)
@@ -119,9 +119,9 @@ def mouth(D):
         dx, dz, yn = stroke(x, y, half, rise, r, -1); ends = np.clip(1 - np.abs(x)**8, 0, 1)
         return face_pt(dx, z + dz, -.0016 + hi*np.sqrt(np.clip(1 - yn**2*.999, 0, 1) * ends))
     p.add(smile(**{k: MOUTH[k] for k in ('half', 'rise', 'r', 'z')}), F, 'gloss')
-    p.S['smile'] = smile(.0560, .0270, .0101, .7180)
+    p.S['smile'] = smile(.0490, .0262, .0108, .7185)
     d = np.sqrt(np.clip(1 - x*x - y*y, 0, 1))
-    p.S['oh'] = face_pt(x*.0165, .7030 - y*.0205, -.0016 + .0100*d**.7)
+    p.S['oh'] = face_pt(x*.0165, .7030 + y*.0205, -.0016 + .0110*d**.7)
     return p
 
 BUN = A([-.066, .096, 1.019])
@@ -132,11 +132,11 @@ def ears(D):
     th = np.linspace(1e-3, np.pi - 1e-3, nv); ph = np.arange(nu)/nu*2*np.pi
     up = unit(A([-.16, .30, 1.])); ax = unit(EAR_AX - up*(EAR_AX@up)); f = np.cross(up, ax)
     for side, s in (('R', -1), ('L', 1)):
-        c = BUN + ax*s*.0400 + (A([0, 0, -.0095]) if s < 0 else A([0, 0, .0075]))
+        c = BUN + ax*s*.0385 + (A([0, 0, -.0075]) if s < 0 else A([0, 0, .0060]))
         R = []
         for t in th:
             l = np.cos(t); r = np.sin(t)                                       # l runs away from the partner
             k = l if l > -.45 else -.45 + (l + .45)*.35                        # pressed flat on the inside
-            R.append(c + ax*s*k*.0670 + r*(.0730*np.cos(ph)[:, None]*up + .0715*np.sin(ph)[:, None]*f))
+            R.append(c + ax*s*k*.0700 + r*(.0775*np.cos(ph)[:, None]*up + .0765*np.sin(ph)[:, None]*f))
         p.rings(R, 'ivory', flip=(s > 0), tag='ear' + side)
     return p

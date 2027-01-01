@@ -20,7 +20,7 @@ void main(){ float r=length(vU); if(r>1.) discard; vec2 c=flat2(uMid), d=flat2(v
 
 export function sun({ seed = 5, quick = false, scenery = [], paper = [.992, .992, .992], onLight = null } = {}) {
   let S, B, D, gl3, ring, dots, glass, map, pool, floor, spin, next, peek; const skin = new Float32Array(12), all = FROM - END;
-  const GO = quick ? .55 : 1.42, roll = curve(quick ? [[0, .34], [GO, 0]] : [[0, all], [.9, all * .30], [GO, 0]]); // what is still to go, in scene units
+  const GO = quick ? .55 : 1.42, roll = curve(quick ? [[0, .34], [GO, 0]] : [[-.34, all], [.78, all * .30], [GO, 0]]); // what is still to go, in scene units
   const rock = t => { const u = t - GO + .12; return u < 0 ? 0 : -.075 * Math.exp(-3.0 * u) * Math.sin(6.6 * u); };
   const X = t => END + roll(t) + rock(t), turned = t => -(roll(t) + rock(t)) / R;
   const foot = (k, t) => { // planted while the body goes past, then quickly to the next place

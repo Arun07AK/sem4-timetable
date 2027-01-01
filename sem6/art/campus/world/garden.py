@@ -9,19 +9,19 @@ import layout as L, kit as K
 from kit import mat, obj, lin, smin, cone
 
 # trunk, limbs (points, radii) and crown pads (centre, radius). Height 1, x sideways, y depth.
-BIG = dict(trunk=[((0, 0, -.01), .046), ((.004, 0, .05), .033), ((.014, 0, .20), .027), ((.002, 0, .40), .024)],
-           limbs=[([(.006, 0, .33), (-.11, .01, .425), (-.255, 0, .50)], (.016, .012, .008), [0]),
-                  ([(.002, 0, .38), (-.085, -.02, .55), (-.215, -.03, .655)], (.018, .013, .008), [1, 2]),
-                  ([(.002, 0, .40), (-.022, .02, .62), (-.075, .01, .80)], (.019, .014, .009), [3, 4]),
-                  ([(.002, 0, .40), (.065, -.02, .60), (.135, 0, .755)], (.018, .013, .008), [5, 6]),
-                  ([(.010, 0, .32), (.115, .02, .46), (.255, 0, .60)], (.017, .012, .008), [7, 8])],
+BIG = dict(trunk=[((0, 0, -.01), .034), ((.004, 0, .05), .0235), ((.014, 0, .20), .0195), ((.002, 0, .40), .0175)],
+           limbs=[([(.006, 0, .33), (-.11, .01, .425), (-.255, 0, .50)], (.0115, .0085, .006), [0]),
+                  ([(.002, 0, .38), (-.085, -.02, .55), (-.215, -.03, .655)], (.013, .0095, .006), [1, 2]),
+                  ([(.002, 0, .40), (-.022, .02, .62), (-.075, .01, .80)], (.0135, .010, .0065), [3, 4]),
+                  ([(.002, 0, .40), (.065, -.02, .60), (.135, 0, .755)], (.013, .0095, .006), [5, 6]),
+                  ([(.010, 0, .32), (.115, .02, .46), (.255, 0, .60)], (.012, .009, .006), [7, 8])],
            pads=[((-.300, .00, .545), .118), ((-.330, .00, .690), .125), ((-.175, -.05, .735), .135), ((-.165, .03, .860), .135), ((.000, -.02, .925), .145),
                  ((.085, .04, .815), .125), ((.215, -.03, .840), .130), ((.300, .02, .685), .135), ((.195, -.05, .665), .085)])
-SMALL = dict(trunk=[((0, 0, -.01), .050), ((-.004, 0, .06), .034), ((-.018, 0, .22), .028), ((-.004, 0, .42), .024)],
-             limbs=[([(-.008, 0, .36), (-.120, .01, .50), (-.270, 0, .605)], (.018, .013, .009), [0]),
-                    ([(-.004, 0, .40), (-.050, -.02, .60), (-.130, 0, .745)], (.018, .014, .009), [1, 2]),
-                    ([(-.002, 0, .40), (.055, .02, .60), (.120, 0, .740)], (.018, .014, .009), [3]),
-                    ([(-.006, 0, .35), (.125, 0, .49), (.280, 0, .600)], (.018, .013, .009), [4])],
+SMALL = dict(trunk=[((0, 0, -.01), .037), ((-.004, 0, .06), .025), ((-.018, 0, .22), .021), ((-.004, 0, .42), .0185)],
+             limbs=[([(-.008, 0, .36), (-.120, .01, .50), (-.270, 0, .605)], (.013, .010, .007), [0]),
+                    ([(-.004, 0, .40), (-.050, -.02, .60), (-.130, 0, .745)], (.013, .0105, .007), [1, 2]),
+                    ([(-.002, 0, .40), (.055, .02, .60), (.120, 0, .740)], (.013, .0105, .007), [3]),
+                    ([(-.006, 0, .35), (.125, 0, .49), (.280, 0, .600)], (.013, .010, .007), [4])],
              pads=[((-.300, 0, .655), .150), ((-.165, -.03, .800), .150), ((.015, .02, .890), .165), ((.170, -.02, .800), .155), ((.315, 0, .650), .150)])
 
 
@@ -36,13 +36,13 @@ def bones(t, seed):
             c, R = np.array(t['pads'][p][0]), t['pads'][p][1]
             for a in np.linspace(-1, 1, 4):
                 e = c + np.array([a * R * .68, rng.uniform(-.25, .25) * R, -.10 * R - abs(a) * .05 * R]); m = (q[4 if a * (c[0] - q[3][0]) < 0 else 5] + e) / 2 + [0, 0, -.18 * R]
-                s = q[3] if abs(a) > .5 else q[5]; out += [(s, m, r[4] * .72, r[5] * .62), (m, e, r[5] * .62, .0036)]
+                s = q[3] if abs(a) > .5 else q[5]; out += [(s, m, r[4] * .72, r[5] * .62), (m, e, r[5] * .62, .0030)]
     return out
 
 
 def wood(name, t, at, h, material, seed=1, res=.0042, flat=1.0):
     """the sticks melted into one branch"""
-    cache = L.SCRATCH + '/cache/wood2_%s_%d.npz' % (name, round(res * 1e4))
+    cache = L.SCRATCH + '/cache/wood3_%s_%d.npz' % (name, round(res * 1e4))
     if os.path.exists(cache): z = np.load(cache); V, Q = z['v'], z['q']
     else:
         B = bones(t, seed); P = np.concatenate([np.array([b[0], b[1]]) for b in B]); lo, hi = P.min(0) - .06, P.max(0) + .06
@@ -50,7 +50,7 @@ def wood(name, t, at, h, material, seed=1, res=.0042, flat=1.0):
         for a, b, ra, rb in B:                              # only look near each stick
             a, b = np.array(a), np.array(b); l = np.minimum(a, b) - .055; u = np.maximum(a, b) + .055
             s = tuple(slice(max(0, int((l[i] - lo[i]) / res)), int((u[i] - lo[i]) / res) + 2) for i in range(3))
-            F[s] = smin(F[s], cone(G[s], a, b, ra, rb), .012)
+            F[s] = smin(F[s], cone(G[s], a, b, ra, rb), .010)
         ang = np.arctan2(G[..., 1], G[..., 0]); F -= .006 * np.clip(1 - G[..., 2] / .07, 0, 1) ** 2 * (1 + .9 * np.cos(ang * 5 + .6)) * (G[..., 2] > -.02)   # root flare
         F = np.maximum(F, -G[..., 2])
         V, Q = K.nets(F, ax); np.savez(cache, v=V, q=Q)
@@ -156,10 +156,10 @@ def paper_tree(name, t, at, h, bark, seed=3, per=46):
 
 def paper_bush(name, at, w, seed=5):
     rng = np.random.default_rng(seed); P, D, R = [], [], []
-    for i in range(24):
-        a = rng.uniform(-1, 1); z = rng.uniform(.1, 1) * (.52 * (1 - a * a) + .04); y = rng.uniform(-.5, .5) * (1 - a * a * .6); P.append([a, y, z]); d = np.array([a * .7, y, z + .2]); D.append(d / np.linalg.norm(d)); R.append(rng.uniform(.17, .24))
+    for i in range(34):
+        a = rng.uniform(-1, 1) * .9; z = rng.uniform(.25, 1) * (.66 * (1 - a * a) + .10); y = rng.uniform(-.5, .5) * (1 - a * a * .6); P.append([a, y, z]); d = np.array([a * .7, y, z + .2]); D.append(d / np.linalg.norm(d)); R.append(rng.uniform(.22, .31))
     P = np.array(P) * [w / 2, w / 2 * .6, w / 2] + np.array(at); R = np.array(R) * w / 2; P[:, 2] = np.maximum(P[:, 2], at[2] + R * .5)
-    return [tufts(name, P, np.array(D), R, rng, leaf_material(), per=60, leaf=.36, lift=(P[:, 2] - at[2]) / (w * .28) - .7)]
+    return [tufts(name, P, np.array(D), R, rng, leaf_material(), per=70, leaf=.30, lift=(P[:, 2] - at[2]) / (w * .30) - .6)]
 
 
 def lawn(at, rx, ry, holes=(), n=26000, seed=9, edge=None):
@@ -187,15 +187,15 @@ def felt_sun(at, R, color, thread, thick=.034, seed=2, fuzz=1.0):
     V = [(at[0], at[1] - thick - .010, at[2])]; F = [(0, 1 + (i + 1) % N, 1 + i) for i in range(N)]
     for r, y in rows: V += [(at[0] + r * w_ * math.cos(a), at[1] + y, at[2] + r * w_ * math.sin(a)) for a, w_ in zip(th, wob(th))]
     for k in range(len(rows) - 1): F += [(1 + k * N + i, 1 + k * N + (i + 1) % N, 1 + (k + 1) * N + (i + 1) % N, 1 + (k + 1) * N + i) for i in range(N)]
-    c = lin(color); m = mat('felt' + color, color, .95, bump=[('noise', 46, .35, .010), ('noise', 210, .55, .006), ('noise', 700, .5, .003)], sheen=.55, spec=.12, var=(26, .12)); o = [obj('sun', V, F, m)]
+    c = lin(color); m = mat('felt' + color, color, .95, bump=[('noise', 60, .26, .008), ('noise', 330, .42, .004)], sheen=.40, spec=.10, var=(22, .06)); o = [obj('sun', V, F, m)]
     # loose fibres: a halo at the rim and a nap over the front
     def hairs(p, d, ln, w):
         n = len(p); k = np.cross(d, rng.normal(size=(n, 3))); k /= np.linalg.norm(k, axis=1)[:, None] + 1e-9; q = [p, p + d * ln[:, None] * .5 + k * ln[:, None] * .12, p + d * ln[:, None] * .85 + k * ln[:, None] * .42]; s = np.cross(d, [0, 1., 0]); s /= np.linalg.norm(s, axis=1)[:, None] + 1e-6; s = s * w
         V = np.stack([q[0] - s, q[0] + s, q[1] + s * .8, q[1] - s * .8, q[2] + s * .3, q[2] - s * .3], 1).reshape(-1, 3); j = np.arange(n)[:, None] * 6; return V, np.concatenate([j + [0, 1, 2, 3], j + [3, 2, 4, 5]])
-    n = int(5200 * fuzz * R / .3); a = rng.uniform(0, 2 * math.pi, n); y = rng.uniform(-thick, -.004, n); p = np.stack([at[0] + (R - .002) * wob(a) * np.cos(a), at[1] + y, at[2] + (R - .002) * wob(a) * np.sin(a)], 1); d = np.stack([np.cos(a), rng.normal(0, .5, n), np.sin(a)], 1) + rng.normal(0, .55, (n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
-    v1, q1 = hairs(p, d, rng.gamma(2.2, .0032, n) + .002, .00042)
+    n = int(13000 * fuzz * R / .3); a = rng.uniform(0, 2 * math.pi, n); y = rng.uniform(-thick, -.004, n); p = np.stack([at[0] + (R - .002) * wob(a) * np.cos(a), at[1] + y, at[2] + (R - .002) * wob(a) * np.sin(a)], 1); d = np.stack([np.cos(a), rng.normal(0, .5, n), np.sin(a)], 1) + rng.normal(0, .55, (n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
+    v1, q1 = hairs(p, d, rng.gamma(2.4, .0011, n) + .0010, .00028)
     n = int(15000 * fuzz * (R / .3) ** 2); a = rng.uniform(0, 2 * math.pi, n); r = np.sqrt(rng.uniform(0, 1, n)) * (R - .012); p = np.stack([at[0] + r * np.cos(a), at[1] - thick - .010 * (1 - (r / R) ** 2.4) + .0006, at[2] + r * np.sin(a)], 1); d = np.stack([rng.normal(size=n), -np.abs(rng.normal(0, .22, n)) - .05, rng.normal(size=n)], 1); d /= np.linalg.norm(d, axis=1)[:, None]
-    v2, q2 = hairs(p, d, rng.uniform(.006, .016, n), .00038); o.append(obj('fuzz', np.concatenate([v1, v2]), np.concatenate([q1, q2 + len(v1)]), mat('fuzz' + color, color, .9, spec=.1, sheen=.4)))
+    v2, q2 = hairs(p, d, rng.uniform(.004, .011, n), .00030); o.append(obj('fuzz', np.concatenate([v1, v2]), np.concatenate([q1, q2 + len(v1)]), mat('fuzz' + color, color, .9, spec=.1, sheen=.4)))
     # running stitch, sunk a little into the felt
     b = K.Boxes(); k = int(round(2 * math.pi * R / .0345)); rs = R - .0235
     for i in range(k):
@@ -210,9 +210,9 @@ def bird(at, span, tilt, flap, material):
     a = math.radians(tilt); c, s = math.cos(a), math.sin(a); S = span / 2
     def f(P):
         X = (P[..., 0] * c + P[..., 2] * s) / S; Z = (-P[..., 0] * s + P[..., 2] * c) / S; Y = P[..., 1] / S * 1.7; G = np.stack([X, Y, Z], -1)
-        D = cone(G, (-.10, 0, -.10), (.15, -.06, .015), .050, .105)                                    # body, head to the right
+        D = cone(G, (-.10, 0, -.10), (.15, -.06, .015), .060, .120)                                    # body, head to the right
         D = smin(D, cone(G, (.15, -.06, .015), (.235, -.06, .020), .085, .028), .03); D = smin(D, cone(G, (-.10, 0, -.10), (-.215, .0, -.150), .050, .020), .05)
         for side, e, t, k in ((-1, (-.42, .0, .30 * flap), (-1.0, .03, .16 * flap), .10), (1, (.36, .03, .36 * flap), (.90, .05, .36 * flap), .11)):
-            D = smin(D, cone(G, (.02 * side, .0, -.01), e, .095, .072), .09); D = smin(D, cone(G, e, t, .072, .016), .05)
+            D = smin(D, cone(G, (.02 * side, .0, -.01), e, .110, .088), .09); D = smin(D, cone(G, e, t, .088, .020), .05)
         return D * S
     o = K.clay('bird', f, (-S * 1.15, -S * .30, -S * .6), (S * 1.15, S * .22, S * .75), S * .020, material, 3); o.location = at; return o

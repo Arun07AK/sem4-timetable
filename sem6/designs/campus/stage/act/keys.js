@@ -16,11 +16,11 @@ export function keys({ seed = 5, today = 0, last = null, keys: where = null, onK
     start({ gl, rig }) {
       S = T.sim = new Sim(); T.tails = softBits(rig, 1.25); B = new Blinks(seed * 31 + 5); D = dice(seed * 17 + 8); joy = bounce = -9; peek = next = 99; hop = null;
       const from = last ?? -1; here = from; queue = []; if (from === today) queue = [[today, .3]]; else for (let i = from; i !== today;) { i += Math.sign(today - from); queue.push([i, i === today ? .34 : .24]); } // on every key if he comes from outside
-      if (last !== null && queue.length > 2) queue = [[today, .55]]; T.x = here < 0 ? X0 - .35 : mid(here); S.set('squash', 0); floor ||= gl.quad([[-5, 0, 1.2], [5, 0, 1.2], [5, 0, -1.2], [-5, 0, -1.2]]); B.soon(0, 2.9);
+      if (last !== null && queue.length > 2) queue = [[today, .55]]; T.x = here < 0 ? X0 - .26 : mid(here); S.set('squash', 0); floor ||= gl.quad([[-5, 0, 1.2], [5, 0, 1.2], [5, 0, -1.2], [-5, 0, -1.2]]); B.soon(0, 2.9);
       if (here >= 0) S.set('k' + here, 1);
     },
     step(t) {
-      if (!hop && queue.length && t > .05) { const [to, h] = queue.shift(), end = !queue.length, crouch = here < 0 || end ? .10 : .055, air = Math.sqrt(h) * .50; hop = { t, to, from: T.x, x: mid(to), h, crouch, air, end, dir: Math.sign(mid(to) - T.x) }; }
+      if (!hop && queue.length) { const [to, h] = queue.shift(), end = !queue.length, crouch = here < 0 ? .01 : end ? .10 : .055, air = Math.sqrt(h) * .50; hop = { t, to, from: T.x, x: mid(to), h, crouch, air, end, dir: Math.sign(mid(to) - T.x) }; }
       if (hop) { const u = t - hop.t; if (!hop.left && u > hop.crouch) { hop.left = true; if (here >= 0) S.kick('k' + here, -9); here = -2; S.kick('squash', -.9); }
         if (u >= hop.crouch + hop.air) { here = hop.to; T.x = hop.x; S.kick('squash', 1.25 + hop.h * 1.6); S.kick('k' + here, 16); if (hop.end) { S.kick('wob', hop.dir * 1.6); peek = Math.max(t + .42, 0); next = t + D.in(7, 11); } T.dir = hop.dir; hop = null; } }
       const u = hop ? t - hop.t : 0, low = hop && u < hop.crouch, fly = hop && !low, going = hop || queue.length;

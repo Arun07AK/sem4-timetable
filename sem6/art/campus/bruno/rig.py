@@ -82,17 +82,52 @@ def weights(p):
         W = {k: w*(1-q) for k, w in W.items()}; W['pack'] = q; return norm(W)
     raise KeyError(n)
 
+def add_sit(P):
+    """The `sit` morph. The seated shape is designed in place, then taken back through the bones, so it lands exactly when the thighs are up."""
+    import poses; by = {p.name: p for p in P}
+    if 'tee' in by: by['tee'].S['sit'] = cloth.tee_sit(by['tee'].V)
+    if 'shorts' in by:
+        p = by['shorts']; q = poses.sit(); W = weights(p); T = cloth.shorts_sit(p); M = np.zeros((len(p.V), 3, 3)); t = np.zeros((len(p.V), 3))
+        for b, w in W.items():
+            r = np.eye(3) if b == 'hips' else q.r[b]; h = A(SK[b][1]); M += w[:, None, None]*r; t += w[:, None]*(h - r @ h)
+        p.S['sit'] = np.linalg.solve(M, (T - t)[..., None])[..., 0]
+
 # ------------------------------------------------------------------ materials (sRGB, roughness, extras)
-MAT = dict(ivory=('#efe6da', .55, {}), hood=('#3a3633', .62, {}), tee=('#c3e011', .78, {}), shorts=('#2b2929', .85, {}), shoe=('#f4f1ec', .55, {}), sole=('#efebe4', .60, {}), sock=('#f2eee8', .9, {}),
-           lime=('#cdea12', .40, {}), gloss=('#0c0b0c', .16, {}), glint=('#ffffff', .30, {}), pack=('#2a2827', .88, {}), buckle=('#232222', .45, {}), metal=('#b9b9bb', .30, {'metal': 1.}))
+# name: colour, roughness, specular, sheen, metal, fabric
+MAT = dict(ivory=('#f1e7da', .58, .30, .10, 0, 'flock'), hood=('#383431', .80, .22, .25, 0, 'fleece'), tee=('#c3d90c', .88, .15, .12, 0, 'jersey'), shorts=('#2a2826', .90, .14, .10, 0, 'twill'),
+           shoe=('#eeeae5', .55, .32, 0, 0, 'leather'), sole=('#eae5df', .62, .30, 0, 0, None), sock=('#ece8e3', .92, .15, .2, 0, 'rib'), lime=('#d2e208', .45, .35, 0, 0, None), gloss=('#0b0a0a', .14, .50, 0, 0, None),
+           glint=('#ffffff', .30, .50, 0, 0, None), pack=('#2c2a28', .92, .14, .10, 0, 'canvas'), buckle=('#1b1a1a', .42, .40, 0, 0, None), metal=('#c9c9ca', .28, .50, 0, 1, None))
 def lin(h):
     c = A([int(h[i:i+2], 16) for i in (1, 3, 5)])/255; return np.where(c <= .04045, c/12.92, ((c+.055)/1.055)**2.4)
 def material(n):
     m = bpy.data.materials.get(n)
     if m: return m
-    h, r, x = MAT[n]; m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (*lin(h), 1); b.inputs['Roughness'].default_value = r; b.inputs['Metallic'].default_value = x.get('metal', 0)
-    m.diffuse_color = (*lin(h), 1); return m
+    h, r, sp, sh, me, fab = MAT[n]; m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; I = b.inputs
+    I['Base Color'].default_value = (*lin(h), 1); I['Roughness'].default_value = r; I['Metallic'].default_value = me; m.diffuse_color = (*lin(h), 1); return m
+
+FABRIC = dict(  # (noise scale, strength, depth) fine grain; (thread scale, strength) weave
+    flock=((230, .30, .0008), None), fleece=((170, .55, .0012), None), jersey=((210, .50, .0010), (300, .18)), twill=((190, .45, .0010), (330, .30)), leather=((150, .16, .0006), None), rib=((200, .4, .0010), None), canvas=((150, .50, .0014), (250, .55)))
+def dress(level, ao=False):
+    """Real cloth for the still pictures: stitch ink, grain and weave, all fixed to the resting body so nothing swims when he moves."""
+    for n, (h, r, sp, sh, me, fab) in MAT.items():
+        m = bpy.data.materials.get(n)
+        if not m: continue
+        T = m.node_tree; N, K = T.nodes, T.links; b = N['Principled BSDF']; I = b.inputs; I['Specular IOR Level'].default_value = sp
+        if level != 'hero': continue
+        if sh: I['Sheen Weight'].default_value = sh; I['Sheen Roughness'].default_value = .5; I['Sheen Tint'].default_value = (*np.minimum(lin(h)*2 + .05, 1), 1)
+        if n == 'ivory': I['Subsurface Weight'].default_value = .18; I['Subsurface Radius'].default_value = (1, .62, .42); I['Subsurface Scale'].default_value = .012
+        ink = N.new('ShaderNodeAttribute'); ink.attribute_name = 'Ink'; mix = N.new('ShaderNodeVectorMath'); mix.operation = 'MULTIPLY'; mix.inputs[0].default_value = lin(h); K.new(ink.outputs['Color'], mix.inputs[1]); K.new(mix.outputs[0], I['Base Color'])
+        if not fab: continue
+        (sc, st, de), we = FABRIC[fab]; rest = N.new('ShaderNodeAttribute'); rest.attribute_name = 'Rest'; last = [None]
+        def bump_of(out, strength, depth):
+            q = N.new('ShaderNodeBump'); q.inputs['Strength'].default_value = strength; q.inputs['Distance'].default_value = depth; K.new(out, q.inputs['Height'])
+            if last[0]: K.new(last[0].outputs[0], q.inputs['Normal'])
+            last[0] = q
+        t = N.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = sc; t.inputs['Detail'].default_value = 3; K.new(rest.outputs['Vector'], t.inputs['Vector']); bump_of(t.outputs[0], st, de)
+        if we:
+            for d in ('X', 'Z'):
+                w = N.new('ShaderNodeTexWave'); w.bands_direction = d; w.inputs['Scale'].default_value = we[0]/6.283; w.inputs['Distortion'].default_value = .6; K.new(rest.outputs['Vector'], w.inputs['Vector']); bump_of(w.outputs[0], we[1], .0008)
+        K.new(last[0].outputs[0], I['Normal'])
 
 def armature():
     a = bpy.data.armatures.new('Bruno'); o = bpy.data.objects.new('BrunoRig', a); bpy.context.scene.collection.objects.link(o)
@@ -108,9 +143,9 @@ def to_object(p, rig, color=None):
     me = bpy.data.meshes.new(p.name); me.from_pydata(p.V.tolist(), [], p.F); names = list(dict.fromkeys(p.M))
     for n in names: me.materials.append(material(n))
     me.polygons.foreach_set('material_index', [names.index(m) for m in p.M]); me.polygons.foreach_set('use_smooth', [True]*len(p.F))
-    c = np.ones((len(p.V), 4), np.float32); col = p.C if color is None else color
-    c[:, :3] = col[:, None] if col.ndim == 1 else col
-    ca = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', c.ravel()); me.color_attributes.active_color = ca
+    c = np.ones((len(p.V), 4), np.float32); c[:, :3] = p.C[:, None] if color is None else color*p.C[:, None]; ink = np.ones_like(c); ink[:, :3] = p.C[:, None]
+    k = me.attributes.new('Ink', 'FLOAT_COLOR', 'POINT'); k.data.foreach_set('color', ink.ravel()); k = me.attributes.new('Rest', 'FLOAT_VECTOR', 'POINT'); k.data.foreach_set('vector', p.V.astype(np.float32).ravel())
+    ca = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', c.ravel()); me.color_attributes.active_color = ca; me.color_attributes.render_color_index = list(me.color_attributes).index(ca)
     o = bpy.data.objects.new(p.name, me); bpy.context.scene.collection.objects.link(o); o.parent = rig
     for b, w in weights(p).items():
         g = o.vertex_groups.new(name=b)

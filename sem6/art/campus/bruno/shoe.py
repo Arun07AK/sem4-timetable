@@ -55,10 +55,9 @@ def shoe(D, side):
     j = np.arange(n); nr = D['ribs']; ph = j/n*nr*2*np.pi; notch = np.clip(np.cos(ph)*1.0 - .55, 0, 1)/.45 if n >= nr*4 else (j % max(1, n//nr) == 0)*1.
     R, tn = [], []
     for i, z, rb, q in rows: R.append(up3(outline(n, i) if True else 0, z)); R[-1][:, :2] -= unit(R[-1][:, :2] - A([0, SC]))*(.0022*rb*notch)[:, None]; tn.append(q - .38*rb*notch)
-    p.rings(place(A(R), s), 'sole', tint=A(tn), tag='wall')
-    # underside: rim, step, recessed panel with bars across
-    U = [up3(O(i), z) for i, z in ((.0062, .0), (.0150, .0), (.0172, .0014), (.0180, .0068))]
-    p.rings(place(A(U), s), 'sole', cap1=True, tint=np.repeat(A([.9, 1, .9, .42])[:, None], n, 1), tag='under')
+    # underside, one closed skin with the wall: recessed panel, step, rim
+    U = [up3(O(i), z) for i, z in ((.0300, .0068), (.0180, .0068), (.0172, .0014), (.0150, .0))]
+    p.rings(place(A(U + R), s), 'sole', cap0=True, tint=np.vstack([np.repeat(A([.42, .42, .9, 1])[:, None], n, 1), A(tn)]), tag='wall')
     NB = 8; f0, f1 = SC - SA + .0195, SC + SA - .0195; step = (f1 - f0)/NB; nl = D['bar_n']
     for k in range(NB):
         a, b = f0 + step*k + .0026, f0 + step*(k+1) - .0026; rows = []; tt = []

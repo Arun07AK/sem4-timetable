@@ -25,19 +25,19 @@ def unit(v):
 
 # direction the light travels, colour (linear), strength (W/m2 of a Blender sun), angular size (degrees)
 # Sunset: the wall paint is pale; the peach comes from paint times a neutral warm key times a warm fill.
-SUNSET = dict(dir=unit((0.70, 0.58, -0.44)), color=(1.0, 1.0, 0.885), strength=2.14, angle=2.2,
-              world=(1.0, 0.755, 0.54), world_strength=0.545)
+SUNSET = dict(dir=unit((0.70, 0.58, -0.44)), color=(1.0, 1.0, 0.885), strength=2.22, angle=2.2,
+              world=(1.0, 0.755, 0.54), world_strength=0.565)
 DAY = dict(dir=unit((0.42, 0.66, -0.78)), color=(1.0, 0.985, 0.955), strength=1.75, angle=24.0,
            world=(1.0, 1.0, 1.0), world_strength=0.485)
 WALL_PAINT = '#f9e8d7'
 
 # where things stand
 PLACES = dict(
-    morning=dict(campus=(0.24, 0.0), hb=0.42, sun=(0.19, 0.50, 0.245), bruno=(1.18, 0.0),
+    morning=dict(campus=(0.24, 0.0), hb=0.392, sun=(0.19, 0.49, 0.245), bruno=(1.18, 0.0),
                  numerals=dict(x0=-1.875, cap=0.62)),
     terrace=dict(campus=(-0.72, 0.0), hb=0.56, sun=(-0.76, 0.43, 0.345),
                  birds=[(-0.27, 0.62, 0.115, -8), (-0.085, 0.71, 0.13, 10)],
-                 plane=(0.50, 0.17), pack=(0.77, 0.27), bruno=(1.23, 0.0)))
+                 plane=(0.455, 0.15), pack=(0.77, 0.27), bruno=(1.23, 0.0)))
 
 # paint (sRGB hex)
 INK, IVORY, LIME, LIME2 = '#2b2b2b', '#f3ece2', '#d8fb2c', '#b9dc10'

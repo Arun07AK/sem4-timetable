@@ -27,7 +27,7 @@ def face(origin, angle, mirror, to):
 CONCRETE, DARK, RAIL, GLASS = 0, 1, 2, 3
 
 
-def jaali(b, to, s0, s1, z0, z1, t, bay, kind='tall'):
+def jaali(b, to, s0, s1, z0, z1, t, bay, kind='beat'):
     """one bay of the sunscreen: deep concrete fins that catch the raking light"""
     w, h = s1 - s0, z1 - z0; bv = .0035
     def up(x, lo=0, hi=1, r=.0085, d=.10, f=0): b.box((x - r, t + f, z0 + h * lo), (x + r, t + d, z0 + h * hi), to, bv)
@@ -52,13 +52,13 @@ def jaali(b, to, s0, s1, z0, z1, t, bay, kind='tall'):
                 x0, x1 = s0 + w * i / C, s0 + w * (i + 1) / C
                 if (i + j + bay) % 2: [up(x0 + (x1 - x0) * u, j / R, (j + 1) / R, r=.0065, f=.012) for u in (1 / 3, 2 / 3)]
                 else: [shelf((j + v) / R, r=.0065, f=.012, x0=x0, x1=x1) for v in (1 / 3, 2 / 3)]
-    elif kind == 'beat':                                          # five cells to a bay, one bay a weekday: narrow at the ends, wide in the middle, a shelf that steps
-        seq = [1, 1.5, 2, 1.5, 1, 1.5, 2, 1.5, 1]; x = 0
-        for q in seq[:-1]: x += q; up(s0 + w * x / sum(seq), d=.12)
-        shelf(.66, r=.010, f=-.012, d=.13); shelf(.33, r=.010, f=-.012, d=.13)
+    elif kind == 'beat':                                          # narrow at the ends of a bay, wide in the middle, like a breath; one bay for each weekday
+        seq = [1, 1.45, 1.9, 1.9, 1.45, 1]; x = 0
+        for q in seq[:-1]: x += q; up(s0 + w * x / sum(seq), r=.0095, d=.055, f=.006)
+        for z in (.25, .5, .75): shelf(z, r=.0095, d=.055, f=-.004)
 
 
-def block(b, to, L, W, H, bays, pier=.42, end=.12, screen='tall', flat=False):
+def block(b, to, L, W, H, bays, pier=.42, end=.12, screen='beat', flat=False):
     bv = .010
     zs, zt, zp = .40 * H, .505 * H, .875 * H          # slab underside, sill, lintel
     # end wall, cast in lifts: real joints you can feel
@@ -101,12 +101,12 @@ def ramp(b, to, pts, t0, t1, rail=.135):
             b.tube([(s, t, z(s) - .005), (s, t, z(s) + rail)], .0095, to, RAIL)
 
 
-def campus(mats, ox, hb, k, y0, screen='tall', flat=False):
+def campus(mats, ox, hb, k, y0, screen='beat', flat=False, second=3.95, tail=5.0):
     to = relief(ox, hb, k, y0); b = Boxes(); a = math.radians(35)
     one = face((0, 0), a, False, to)
     block(b, one, 4.7, 1.35, 1.0, 5, screen=screen, flat=flat)
-    two = face((3.95, .72), math.radians(30), True, to)
-    block(b, two, 3.3, 1.5, .76, 4, pier=.34, screen=screen, flat=flat)
+    two = face((second, .72), math.radians(30), True, to)
+    block(b, two, 3.3, 1.5 if second > 3.5 else 1.15, .76, 4, pier=.34, screen=screen, flat=flat)
     walk = face((-.20, -.34), math.radians(20), False, to)
-    ramp(b, walk, [(0, .02), (2.75, .235), (3.35, .235), (5.0, .02)], 0, .30)
+    ramp(b, walk, [(0, .02), (2.75, .235), (3.35, .235), (tail, .02)], 0, .30)
     return b.build('campus', mats)

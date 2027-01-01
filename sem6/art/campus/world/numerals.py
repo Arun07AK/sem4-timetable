@@ -31,7 +31,7 @@ def shoot(name, objs, box, ppu, spp, fl, out):
 
 
 def main(mode='final', only=()):
-    ppu, spp, h = (300, 32, .0125) if mode == 'r0' else (760, 128, .0085)
+    ppu, spp, h = (300, 32, .0125) if mode == 'r0' else (540, 48, .0085)
     out = L.SCRATCH + ('/r0' if mode == 'r0' else '/png'); fl = scene(); m = ink(); lime = mat('smile', L.LIME2, .55, bump=[('noise', 150, .1, .002)], subsurface=.1); meta = {}
     f = L.SCRATCH + '/numerals-%s.json' % mode
     if os.path.exists(f): meta = json.load(open(f))
@@ -44,7 +44,14 @@ def main(mode='final', only=()):
         box = [round(b, 4) for b in (left - .10, -.13, left + w * CAP + .30, CAP * 1.06 + .06)]
         shoot(code, objs, box, ppu, spp, fl, out)
         meta[code] = dict(box=[float(b) for b in box], left=round(float(left), 4), width=round(float(w * CAP), 4), narrow=float(k), at=[round(float(x * CAP), 4) for x in xs])
-        json.dump(meta, open(f, 'w'), indent=1); print(code, meta[code], flush=True)
+        json.dump(meta, open(f, 'w'), indent=1); publish('r0' if mode == 'r0' else 'png', meta, '.png', ppu); print(code, meta[code], flush=True)
+
+
+def publish(folder, meta, ext, ppu):
+    """write the codes into that folder's layout.json: src, box, and where the ground and the left edge are"""
+    f = L.SCRATCH + '/%s/layout.json' % folder; J = json.load(open(f)) if os.path.exists(f) else {}
+    J['numerals'] = {c: dict(src='numerals/%s%s' % (c, ext), box=m['box'], ppu=ppu, left=m['left'], width=m['width'], ground=0, cap=CAP, at=m['at'], anchor_px=[round((m['left'] - m['box'][0]) * ppu, 1), round(m['box'][3] * ppu, 1)]) for c, m in meta.items()}
+    json.dump(J, open(f, 'w'), indent=1)
 
 
 def prep(h=.0085):

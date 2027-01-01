@@ -1,0 +1,530 @@
+{
+ "decisions": [
+  {
+   "title": "The week is the page",
+   "level": "macro",
+   "problem": "A student opens this to see where to go, not to visit a site.",
+   "options": [
+    {
+     "name": "Title first, week after a scroll",
+     "note": "the answer would be one gesture away"
+    }
+   ],
+   "choice": "The strip is 143 points high on a 390 phone. Eleven hours and the five days are on the first screen.",
+   "why": "Nothing has to be tapped to know the room.",
+   "tradeoff": "The title picture is small.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "One room is one piece",
+   "level": "macro",
+   "problem": "In the example all lecture hours look alike, so a change of room has to be read.",
+   "options": [
+    {
+     "name": "One tile per class",
+     "note": "staying and walking look the same",
+     "img": "page-week-tray.webp"
+    },
+    {
+     "name": "Room said once",
+     "note": "unclear which hour it belongs to",
+     "img": "page-week-slab.webp"
+    }
+   ],
+   "choice": "Classes back to back in one room share one tile. A gap of 6 points means walk.",
+   "why": "Moves can be counted without reading a room.",
+   "tradeoff": "A shared tile is taller, so single classes look smaller beside it.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The hour you are in turns lime",
+   "level": "macro",
+   "problem": "The live page knows the time. It may use one sign for it.",
+   "options": [
+    {
+     "name": "Lime rises with time",
+     "note": "cuts through the room number",
+     "img": "page-now-pour.webp"
+    },
+    {
+     "name": "A ring",
+     "note": "weak on charcoal",
+     "img": "page-now-ring.webp"
+    },
+    {
+     "name": "Only the clock",
+     "note": "far from the class",
+     "img": "page-now-clock.webp"
+    }
+   ],
+   "choice": "The whole class, or the whole free hour, is lit. Nothing else moves with the clock.",
+   "why": "The eye lands on the right tile first.",
+   "tradeoff": "A lab is lime instead of charcoal while it runs. Its icon and the word lab stay.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "While a class runs, should the whole tile turn lime, or keep its colour and get a lime ring? Pictures: page-now-whole and page-now-ring."
+  },
+  {
+   "title": "Today has a floor",
+   "level": "micro",
+   "problem": "Today must be found again when scrolled, without a second loud colour.",
+   "options": [
+    {
+     "name": "Grey channels for all days",
+     "note": "made five boxes of every week",
+     "img": "page-before-grey-channels.webp"
+    }
+   ],
+   "choice": "A faint channel from today's first class to the last. Its gaps say how long they are free.",
+   "why": "Free time in the day at hand gets a number, the other days stay quiet.",
+   "tradeoff": "The channel is easy to miss in bright sun.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Other weekday keys are paler",
+   "level": "micro",
+   "problem": "Five equal lime keys do not say which day it is.",
+   "options": [
+    {
+     "name": "All five vivid, as in the picture",
+     "note": "today is not marked",
+     "img": "page-keys-vivid.webp"
+    }
+   ],
+   "choice": "Today's key is #dffd45 to #cdf01f, the others #eff8c1 to #e4f2a5. A week without today has all five vivid.",
+   "why": "The day is found before the date is read.",
+   "tradeoff": "Page and picture differ here on purpose.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The page takes its light from the picture",
+   "level": "macro",
+   "problem": "Page and picture are made by two people and must look like one thing.",
+   "options": [
+    {
+     "name": "My own white tiles",
+     "note": "colder and flatter than the picture beside it",
+     "img": "page-before-own-light.webp"
+    }
+   ],
+   "choice": "Faces, rims and shadows are calculated from the same table of values (LIGHT in tokens.js).",
+   "why": "When the picture's light changes, the page changes with it.",
+   "tradeoff": "Each tile carries its own colours, about 3 KB more per week.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "No line between classes in one room",
+   "level": "micro",
+   "problem": "Names and rooms stand close together in a shared tile.",
+   "options": [
+    {
+     "name": "A thin line",
+     "note": "calm, but the picture has none",
+     "img": "page-crease.webp"
+    }
+   ],
+   "choice": "No line. Name and room sit 19 points apart, the next class starts 27 to 30 points lower.",
+   "why": "Weight and rhythm separate them.",
+   "tradeoff": "In the longest week on a small phone it is tight. Rows there are at least 44 points.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "The strip",
+   "level": "macro",
+   "problem": "Title, campus and Bruno have to share 143 points.",
+   "options": [
+    {
+     "name": "Above the campus",
+     "note": "52 points taller",
+     "img": "page-strip-above.webp"
+    },
+    {
+     "name": "Bruno large, no campus",
+     "note": "loses Thapar",
+     "img": "page-strip-big.webp"
+    },
+    {
+     "name": "Code in front",
+     "note": "harder to read",
+     "img": "page-strip-front.webp"
+    },
+    {
+     "name": "Low",
+     "note": "the code stops being an object",
+     "img": "page-strip-low.webp"
+    }
+   ],
+   "choice": "All three stand on one floor, side by side.",
+   "why": "The code is read first, then the face.",
+   "tradeoff": "The campus is half hidden.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Is the campus needed in the morning, or may it appear only in the evening, so Bruno can be larger? Pictures: page-strip-beside and page-strip-big."
+  },
+  {
+   "title": "Large screens get their own order",
+   "level": "macro",
+   "problem": "A stretched phone leaves tiles 250 points wide.",
+   "options": [
+    {
+     "name": "The phone layout, wider",
+     "note": "empty tiles, tiny title"
+    }
+   ],
+   "choice": "Title, answer and picture on the left, the week on the right, full height. Bruno flies above the campus, his shadow stays on the floor.",
+   "why": "Everything is visible at once on 1440 by 900.",
+   "tradeoff": "Another arrangement to keep in step.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The answer is one line",
+   "level": "macro",
+   "problem": "Some want only the next room.",
+   "options": [
+    {
+     "name": "A card for the next class",
+     "note": "repeats the week and pushes it down"
+    }
+   ],
+   "choice": "SE in LT401 at 1:00, and under it After a free 1h 40m.",
+   "why": "It can be read aloud to a friend as it stands.",
+   "tradeoff": "It is small. The week stays the hero.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Choosing takes four taps",
+   "level": "macro",
+   "problem": "Fifteen batches and two lists of electives are a lot for a first visit.",
+   "options": [
+    {
+     "name": "A list of fifteen",
+     "note": "reads like a form"
+    }
+   ],
+   "choice": "Two digits for the batch, then one tap for each elective. The code builds up in the title and the real week appears behind the question.",
+   "why": "Students already know their code as digits.",
+   "tradeoff": "The electives need full titles, so the sheet is tall.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Full names in the choice",
+   "level": "micro",
+   "problem": "Short names were unclear to someone choosing for the first time.",
+   "options": [
+    {
+     "name": "Short names first",
+     "note": "two names for one thing",
+     "img": "page-before-elective-words.webp"
+    }
+   ],
+   "choice": "Full titles, without Introduction to in front.",
+   "why": "One thing has one name.",
+   "tradeoff": "Some titles take three lines.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "He waits for you",
+   "level": "micro",
+   "problem": "The opening should have a cause.",
+   "options": [
+    {
+     "name": "Fly as soon as the page opens",
+     "note": "it happens while nobody has chosen yet"
+    }
+   ],
+   "choice": "On the first visit Bruno crouches by the campus and takes off when the batch is chosen. Later visits start at rest with a gust and a wink.",
+   "why": "The first tap does something nice.",
+   "tradeoff": "Someone who chooses very fast sees only the end.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "The still comes from the living Bruno",
+   "level": "micro",
+   "problem": "When the moving figure replaced the picture, a faceless stand in would have jumped.",
+   "options": [
+    {
+     "name": "A separate render",
+     "note": "pose and light never match exactly"
+    }
+   ],
+   "choice": "The first frame is baked from the stage at rest, 16 KB.",
+   "why": "Nothing moves when he wakes up.",
+   "tradeoff": "It must be baked again when his body changes.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Keeping the picture",
+   "level": "macro",
+   "problem": "It is the main thing to take away.",
+   "options": [
+    {
+     "name": "Only a button",
+     "note": "the file is a surprise"
+    }
+   ],
+   "choice": "The real file is shown first. One button, worded for the phone: Save to Photos, Save to gallery, or Hold the picture to save it inside other apps.",
+   "why": "Nobody has to know how their app saves files.",
+   "tradeoff": "Two entrances, one above and one below the week.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Weeks that are not normal",
+   "level": "micro",
+   "problem": "Tests, breaks and swapped Saturdays must be true.",
+   "options": [
+    {
+     "name": "Empty days",
+     "note": "looks like a fault"
+    }
+   ],
+   "choice": "Name, dates, and when classes start again. A Saturday that runs Monday's classes is a sixth column.",
+   "why": "An empty week explains itself.",
+   "tradeoff": "Six columns are narrower.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Dark surroundings",
+   "level": "micro",
+   "problem": "White at night hurts. A black week would be another design.",
+   "options": [
+    {
+     "name": "A dark version",
+     "note": "charcoal labs would vanish"
+    }
+   ],
+   "choice": "The paper is dimmed, not inverted.",
+   "why": "Labs stay the dark ones.",
+   "tradeoff": "Some people will expect a black page.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "At night, is a dimmed page right, or do you want a real dark version?"
+  }
+ ],
+ "experiments": [
+  {
+   "id": "week",
+   "title": "Seven ways to draw the live week",
+   "question": "How do staying, walking, free time and today show without reading?",
+   "variants": [
+    {
+     "name": "Tray, one tile per class",
+     "img": "page-week-tray.webp",
+     "verdict": "The example, tidied. Every hour looks the same, so staying and walking both have to be read.",
+     "chosen": false
+    },
+    {
+     "name": "Joined rooms, repeat in grey",
+     "img": "page-week-join.webp",
+     "verdict": "Joining says stay. Greying the second room made people hunt for it, so the grey went.",
+     "chosen": false
+    },
+    {
+     "name": "Joined rooms, room said once",
+     "img": "page-week-slab.webp",
+     "verdict": "Shortest to read, but which hour the room belongs to is no longer obvious.",
+     "chosen": false
+    },
+    {
+     "name": "Free hours as pills",
+     "img": "page-week-strip.webp",
+     "verdict": "Free time becomes the loudest shape of the week.",
+     "chosen": false
+    },
+    {
+     "name": "Every free hour named",
+     "img": "page-week-free.webp",
+     "verdict": "Useful for today, noise for the other four days.",
+     "chosen": false
+    },
+    {
+     "name": "Today opens wider",
+     "img": "page-week-open.webp",
+     "verdict": "Room for times, but the other days shrink and the words in today's short tiles were cut.",
+     "chosen": false
+    },
+    {
+     "name": "Today lit, the rest quiet",
+     "img": "page-week-press.webp",
+     "verdict": "The clearest answer to where am I now. Kept, together with the joined rooms.",
+     "chosen": true
+    }
+   ],
+   "finding": "Joined rooms and a lit today were the two ideas that answered without reading. The boxes around days left again when the picture's light came in."
+  },
+  {
+   "id": "now",
+   "title": "Six ways to say now",
+   "question": "Which single sign is found first and hides nothing?",
+   "variants": [
+    {
+     "name": "Lime rises with time",
+     "img": "page-now-pour.webp",
+     "verdict": "Pretty, but the edge runs through the room number.",
+     "chosen": false
+    },
+    {
+     "name": "The whole class turns lime",
+     "img": "page-now-whole.webp",
+     "verdict": "Found at once, and the words stay whole.",
+     "chosen": true
+    },
+    {
+     "name": "A lime ring",
+     "img": "page-now-ring.webp",
+     "verdict": "Clear on white, weak on charcoal.",
+     "chosen": false
+    },
+    {
+     "name": "Only the clock in the hours",
+     "img": "page-now-clock.webp",
+     "verdict": "Exact, but the eye has to travel across to the class.",
+     "chosen": false
+    },
+    {
+     "name": "Clock and a lip on the tile",
+     "img": "page-now-lip.webp",
+     "verdict": "Two signs for one fact.",
+     "chosen": false
+    },
+    {
+     "name": "A bar inside the edge",
+     "img": "page-now-bar.webp",
+     "verdict": "Looks like a loading bar and crowds short words.",
+     "chosen": false
+    }
+   ],
+   "finding": "Anything that moves through a tile cuts the words. Lighting the whole tile does not."
+  },
+  {
+   "id": "strip",
+   "title": "Five ways to stage the strip",
+   "question": "How do the code, the campus and Bruno share 143 points?",
+   "variants": [
+    {
+     "name": "Beside",
+     "img": "page-strip-beside.webp",
+     "verdict": "Title, campus and Bruno on one floor in 143 points. The campus is partly hidden.",
+     "chosen": true
+    },
+    {
+     "name": "Above the campus",
+     "img": "page-strip-above.webp",
+     "verdict": "The most air, but 52 points taller, and the last classes leave the first screen. Used on large screens, where there is room.",
+     "chosen": false
+    },
+    {
+     "name": "Bruno large, no campus",
+     "img": "page-strip-big.webp",
+     "verdict": "The calmest. Thapar is gone from the morning.",
+     "chosen": false
+    },
+    {
+     "name": "Code in front of the campus",
+     "img": "page-strip-front.webp",
+     "verdict": "The trees grow out of the letters and the code is harder to read.",
+     "chosen": false
+    },
+    {
+     "name": "Low",
+     "img": "page-strip-low.webp",
+     "verdict": "A little more of the week, but the code no longer feels like an object.",
+     "chosen": false
+    }
+   ],
+   "finding": "Above the campus is better where there is height, so large screens use it."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "From grey channels to one day of light",
+   "before": "page-before-grey-channels.webp",
+   "after": "page-after-light.webp",
+   "what": "Five boxes became an open page. Thin lines lead from the hours to the classes."
+  },
+  {
+   "title": "The page meets the picture",
+   "before": "page-before-own-light.webp",
+   "after": "page-final.webp",
+   "what": "Wider gaps between rooms, no lines inside a tile, light from one side, warmer evening."
+  },
+  {
+   "title": "A chosen class keeps its colour",
+   "before": "page-before-dim.webp",
+   "after": "page-after-dim.webp",
+   "what": "When other classes step back, the running lab no longer turns olive."
+  },
+  {
+   "title": "One name for one thing",
+   "before": "page-before-elective-words.webp",
+   "after": "page-after-elective-words.webp",
+   "what": "Short names left the list of electives."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Today opens wider",
+   "img": "page-week-open.webp",
+   "why": "The other days shrink, and a week is for comparing days.",
+   "promising": true
+  },
+  {
+   "name": "Bruno large, no campus",
+   "img": "page-strip-big.webp",
+   "why": "Thapar should be there in the morning too. AK may see it differently.",
+   "promising": true
+  }
+ ],
+ "defaults": [
+  {
+   "was": "A card for the next class",
+   "now": "One line of plain words"
+  },
+  {
+   "was": "A moving line for the time",
+   "now": "The class itself is lit"
+  },
+  {
+   "was": "Boxes around the days",
+   "now": "Open page"
+  },
+  {
+   "was": "A list to choose the batch from",
+   "now": "Two digits"
+  },
+  {
+   "was": "A fully dark version",
+   "now": "A dimmed page"
+  }
+ ],
+ "five": [
+  {
+   "decision": "One room is one piece",
+   "explored": "Seven drawings of the live week",
+   "found": "Gaps then mean walking, and moves are seen without reading."
+  },
+  {
+   "decision": "Now is the whole class in lime",
+   "explored": "Six signs for now, each at three times of day",
+   "found": "Every moving mark cut a room number in half."
+  },
+  {
+   "decision": "Page and picture share one table of light",
+   "explored": "My own tiles beside the picture, at the same size",
+   "found": "Small differences in white and shadow were enough to make them strangers."
+  }
+ ]
+}

@@ -8,6 +8,12 @@ import { upright, across, pictures } from './scene.js';
 const WIDTHS = TYPE.widths, CAP = .724, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const rgb = s => s.startsWith('#') ? [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)).concat(1) : s.match(/[\d.]+/g).map(Number);
 const mix = (a, b, t) => { const p = rgb(a), q = rgb(b), v = p.map((x, i) => x + (q[i] - x) * clamp(t)); return `rgba(${v.slice(0, 3).map(x => x.toFixed(1)).join(',')},${v[3].toFixed(3)})`; };
+// A blend laid down in whole steps of colour, each one even: a browser sprinkles a soft gradient with fine noise, and that noise alone was half the size of the saved file.
+// from and to are where the blend starts and ends, in pixels of the file; the steps lie across the page, or stand up when it runs sideways.
+function steps(g, colours, from, to, { side = false, first = from, last = to } = {}) {
+  const W = g.canvas.width, H = g.canvas.height, at = y => { const t = clamp((y + .5 - from) / (to - from)), n = Math.max(1, colours.findIndex(([a]) => a >= t)), [a, p] = colours[n - 1], [b, q] = colours[n]; return rgb(p).slice(0, 3).map((v, i) => Math.round(v + (rgb(q)[i] - v) * (t - a) / (b - a))).join(); };
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); for (let a = Math.max(0, Math.floor(first)), b = a, end = Math.min(side ? W : H, Math.ceil(last)), c = at(a); b++ < end;) { const n = b < end ? at(b) : ''; if (n === c) continue; g.fillStyle = `rgb(${c})`; side ? g.fillRect(a, 0, b - a, H) : g.fillRect(0, a, W, b - a); a = b; c = n; } g.restore();
+}
 // A corner that eases into its sides, as a moulded key's does, instead of a quarter circle.
 const box = (x, y, w, h, r) => { const p = new Path2D(), q = Math.min(r * 1.3, w / 2, h / 2), k = q * .37; p.moveTo(x + q, y); p.lineTo(x + w - q, y); p.bezierCurveTo(x + w - k, y, x + w, y + k, x + w, y + q); p.lineTo(x + w, y + h - q); p.bezierCurveTo(x + w, y + h - k, x + w - k, y + h, x + w - q, y + h); p.lineTo(x + q, y + h); p.bezierCurveTo(x + k, y + h, x, y + h - k, x, y + h - q); p.lineTo(x, y + q); p.bezierCurveTo(x, y + k, x + k, y, x + q, y); p.closePath(); return p; };
 
@@ -16,14 +22,14 @@ function plan(size, week, type, W, H) {
   const n = week.days.length, rows = (week.to - week.from) / 50;
   if (size === 'phone') {
     const h = H / (W / 390), M = 12, hero = 126, foot = 113, key = 26, left = M + type.time.width('12:10', 13) + 6, w = (390 - M - left) / n, top = hero + key + 8, end = h - foot - 3, row = (end - top) / rows, s = Math.min(17.4, row * .345), Y = m => top + (m - week.from) / 50 * row, gap = [4, 7];
-    return { k: W / 390, w: 390, h, M, hero, foot, s, gap, r: 10.5, depth: 1, light: (x, y) => clamp((y - top) / (end - top)), page: [0, hero, 0, h - foot - 4], scene: upright,
+    return { k: W / 390, w: 390, h, M, hero, foot, s, gap, r: 10.5, depth: 1, light: (x, y) => clamp((y - top) / (end - top)), page: [hero, h - foot - 4], scene: upright,
       cell: (i, a, b) => [left + i * w, Y(a), w, Y(b) - Y(a)], key: i => [left + i * w + gap[0] / 2, hero, w - gap[0], key, 15.6],
       hour: m => m === week.to ? [left - 4, Y(m) + 2, 13, 'right'] : [left - 4, Y(m) + row / 2 - s * 1.15 / 2 + 13 * CAP / 2, 13, 'right'], lead: (i, m) => [left + i * w, Y(m) + row / 2 - s * 1.15 / 2, left + (i + 1) * w, null] };
   }
-  const h = H / (W / 1440), M = 40, key = 92, left = M + key + 12, w = (1440 - M - 14 - left) / rows, top = 92, row = 108, s = Math.min(25, w * .24), X = m => left + (m - week.from) / 50 * w, gap = [10, 9];
-  return { k: W / 1440, w: 1440, h, M, s, gap, r: 17, depth: 1.5, wide: true, end: top + n * row, light: x => clamp((x - left) / (1440 - M - left)), page: [0, 0, 1440, 0], scene: across,
-    cell: (i, a, b) => [X(a), top + i * row, X(b) - X(a), row], key: i => [M, top + i * row + gap[1] / 2, key, row - gap[1], 24],
-    hour: m => m === week.to ? [1440 - M, top - 12, 18, 'right'] : [X(m) + w / 2 - gap[0] / 2, top - 12, 18, 'center'], lead: (i, m) => [X(m) + w / 2 - gap[0] / 2, top + i * row, null, top + (i + 1) * row] };
+  const h = H / (W / 1440), M = 40, key = 92, left = M + key + 12, w = (1440 - M - 14 - left) / rows, top = 88, row = 120, s = Math.min(28.5, w * .255), X = m => left + (m - week.from) / 50 * w, gap = [10, 9];
+  return { k: W / 1440, w: 1440, h, M, s, gap, r: 17, depth: 1.5, wide: true, end: top + n * row, light: x => clamp((x - left) / (1440 - M - left)), page: [0, 1440], scene: across,
+    cell: (i, a, b) => [X(a), top + i * row, X(b) - X(a), row], key: i => [M, top + i * row + gap[1] / 2, key, row - gap[1], 27],
+    hour: m => m === week.to ? [1440 - M, top - 12, Math.min(20, w * .18), 'right'] : [X(m) + w / 2 - gap[0] / 2, top - 12, Math.min(20, w * .18), 'center'], lead: (i, m) => [X(m) + w / 2 - gap[0] / 2, top + i * row, null, top + (i + 1) * row] };
 }
 
 function draw(g, week, { W, H, size, type, art }) {
@@ -32,7 +38,7 @@ function draw(g, week, { W, H, size, type, art }) {
   // A word as wide as it likes, then with narrower letters, and only after that smaller.
   const word = (kind, t, x, y, z, w, fill, align = 'center') => { const q = WIDTHS.find(q => type[kind + q].width(t, z) <= w) || 62, f = type[kind + q]; f.text(g, t, x, y, f.fit(t, w, z), { fill, align, optical: true }); };
 
-  const page = g.createLinearGradient(...P.page); LIGHT.page.forEach(([a, c]) => page.addColorStop(a, c)); g.fillStyle = page; g.fillRect(0, 0, P.w, P.h);
+  steps(g, LIGHT.page, P.page[0] * k, P.page[1] * k, { side: P.wide, first: 0, last: P.wide ? W : H });
   P.scene(g, week, { art, type, P, CAP });
 
   // Hours, each with a hairline to the last class that starts then. It crosses open page only and stops at every tile.
@@ -43,9 +49,9 @@ function draw(g, week, { W, H, size, type, art }) {
   // Tiles. All the shadows first, so that no tile throws one over its neighbour.
   const tiles = days.map((d, i) => { const [x, y, w, h, z] = P.key(i); return { x, y, w, h, z, skin: 'lime', day: d }; });
   days.forEach((d, i) => d.places.forEach(p => { const runs = []; for (const b of p.blocks) { const q = runs.at(-1); if (q && !b.lab && !q[0].lab) q.push(b); else runs.push([b]); } for (const a of runs) { const [x, y, w, h] = P.cell(i, a[0].start, a.at(-1).end); tiles.push({ x: x + (P.wide ? 0 : gx / 2), y: y + gy / 2, w: w - gx, h: h - gy, skin: a[0].lab ? 'dark' : 'pale', i, blocks: a }); } }));
-  for (const q of tiles) { q.path = box(q.x, q.y, q.w, q.h, r); const t = P.light(q.x + q.w / 2, q.y + q.h / 2); g.fillStyle = '#fff'; for (const { colour, blur, x, y } of [LIGHT.soft, LIGHT.close]) { const at = ([a, b]) => (a + b * t) * depth; shade(mix(...colour, t), at(blur), at(x), at(y)); g.fill(q.path); } clear(); }
-  for (const q of tiles) { const c = LIGHT[q.skin], a = P.light(q.x, q.y), b = P.light(q.x + q.w, q.y + q.h), f = g.createLinearGradient(q.x, q.y, q.x + q.w * .3, q.y + q.h), none = s => s.replace(/[\d.]+\)$/, '0)'); f.addColorStop(0, mix(...c.top, a)); f.addColorStop(1, mix(...c.low, b)); g.fillStyle = f; g.fill(q.path);
-    g.save(); g.clip(q.path); const u = Math.min(q.w, q.h), e = P.wide ? g.createLinearGradient(q.x, q.y, q.x + u * .5, q.y + q.h) : g.createLinearGradient(q.x, q.y, q.x + u * .8, q.y + q.h); e.addColorStop(0, mix(...c.rim, a)); e.addColorStop(.3, none(mix(...c.rim, a))); e.addColorStop(.72, none(mix(...c.edge, b))); e.addColorStop(1, mix(...c.edge, b)); g.strokeStyle = e; g.lineWidth = 1.5 * depth; g.stroke(q.path); g.restore();
+  for (const q of tiles) { q.path = box(q.x, q.y, q.w, q.h, r); const t = P.light(q.x + q.w / 2, q.y + q.h / 2); g.fillStyle = mix(...LIGHT[q.skin].low, t); for (const { colour, blur, x, y } of [LIGHT.soft, LIGHT.close]) { const at = ([a, b]) => (a + b * t) * depth; shade(mix(...colour, t), at(blur), at(x), at(y)); g.fill(q.path); } clear(); }
+  for (const q of tiles) { const c = LIGHT[q.skin], a = P.light(q.x, q.y), b = P.light(q.x + q.w, q.y + q.h), none = s => s.replace(/[\d.]+\)$/, '0)');
+    g.save(); g.clip(q.path); steps(g, [[0, mix(...c.top, P.wide ? (a + b) / 2 : a)], [1, mix(...c.low, P.wide ? (a + b) / 2 : b)]], q.y * k, (q.y + q.h) * k); const u = Math.min(q.w, q.h), e = P.wide ? g.createLinearGradient(q.x, q.y, q.x + u * .5, q.y + q.h) : g.createLinearGradient(q.x, q.y, q.x + u * .8, q.y + q.h); e.addColorStop(0, mix(...c.rim, a)); e.addColorStop(.3, none(mix(...c.rim, a))); e.addColorStop(.72, none(mix(...c.edge, b))); e.addColorStop(1, mix(...c.edge, b)); g.strokeStyle = e; g.lineWidth = 1.5 * depth; g.stroke(q.path); g.restore();
     if (q.day) word('name', q.day.short, q.x + q.w / 2, q.y + q.h / 2 + q.z * CAP / 2, q.z, q.w, C.ink); else for (const b of q.blocks) klass(b, q); }
 
   // Name and room are the same size. A room of several words takes two smaller lines; a room or a choice still to come does too, more quietly.

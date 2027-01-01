@@ -49,9 +49,10 @@ class Part:
     def rings(s, R, mat, closed=True, flip=False, cap0=False, cap1=False, tint=None, tag=None):
         """R: (rings, n, 3)."""
         R = A(R, float); nr, n = R.shape[:2]
-        sl = s.add(R, rings_faces(nr, n, closed), mat, flip, tint, tag)
+        sl = s.add(R, rings_faces(nr, n, closed), mat, flip, tint)
         if cap0: s.fan(sl.start, n, mat, not flip)
         if cap1: s.fan(sl.start + (nr - 1) * n, n, mat, flip)
+        if tag: s.tags[tag] = (sl.start, len(s.V))
         return sl
     def fan(s, start, n, mat, flip):
         c = s.V[start:start+n].mean(0); s.V = np.vstack([s.V, c[None]]); s.C = np.append(s.C, s.C[start:start+n].mean()); k = len(s.V) - 1

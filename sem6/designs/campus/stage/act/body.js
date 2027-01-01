@@ -31,6 +31,11 @@ export function arm(rig, k, { round, up, reach = .97, elbow = 0, hand = [0, 0, 0
   const d = [Math.cos(up) * Math.sin(round) * s, Math.sin(up), Math.cos(up) * Math.cos(round)], side = [Math.cos(round) * s, 0, -Math.sin(round)], back = V.cross(d, side);
   rig.pin('hand' + k, r => { const C = r.G[r.at.chest], A = r.P[r.at['upperArm' + k]], pole = V.add(V.mul(back, -Math.cos(elbow) * s), V.mul(side, Math.sin(elbow))); return { p: V.add(A, Q.turn(C, V.mul(d, len * reach))), q: G => Q.mul(G, Q.euler(hand[0], hand[1] * s, hand[2] * s)), pole: Q.turn(C, pole) }; });
 }
+// An arm by where it points in the picture, for poses that must read as a shape: right, up, towards us.
+export function aim(rig, k, dir, { reach = 1, bend = 0, give = 1.3 } = {}) {
+  const u = rig.rest('upperArm' + k), f = rig.rest('forearm' + k), h = rig.rest('hand' + k), len = V.len(V.sub(f, u)) + V.len(V.sub(h, f)), d = V.norm(dir);
+  rig.pin('hand' + k, r => { const A = r.P[r.at['upperArm' + k]], down = V.norm(V.mad([0, -1, -.35], d, -V.dot([0, -1, -.35], d))), s = k === 'L' ? 1 : -1, side = V.norm(V.cross(d, [0, 1, .001])), m = Q.basis(V.cross(d, down), d, down), was = Q.basis(V.cross([0, -1, 0], [-s, 0, 0]), [0, -1, 0], [-s, 0, 0]); return { p: V.add(A, V.mul(d, len * reach)), q: () => Q.mul(Q.mul(m, Q.inv(was)), Q.euler(0, 0, 0)), pole: V.add(V.mul(down, Math.cos(bend)), V.mul(side, Math.sin(bend) * s)) }; }); rig.pins['hand' + k].give = give;
+}
 // Eyes are quick, the head follows, and the eyes come back to the middle as it arrives. want: [turn, lift] in the world.
 export function look(S, want, { eyes = 11, head = 2.1, z = .8, share = .85 } = {}) { S.spring('eyeX', want[0], eyes, 1); S.spring('eyeY', want[1], eyes, 1); S.spring('headX', want[0] * share, head, z); S.spring('headY', want[1] * share, head, z); }
 export function gaze(S, face, a, base = [0, 0]) { face.lookX = clamp((S.get('eyeX', a) - S.get('headX', a)) * .8 + base[0], -.17, .17); face.lookY = clamp((S.get('eyeY', a) - S.get('headY', a)) * .8 + base[1], -.15, .15); }

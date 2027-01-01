@@ -32,7 +32,7 @@ def still(name, file, want, big=0):
     n = np.maximum(blur(free), 1e-3); y = np.stack([blur(x[..., c] * free) / n for c in range(4)], -1); y = np.where(free[..., None] > 0, y * np.clip((y[..., 3:] - 3) / 5, 0, 1), x)
     im = Image.fromarray(np.clip(y + .5, 0, 255).astype('u1'), 'RGBa').convert('RGBA')
     l, t, r, b = im.getchannel('A').point(lambda v: 255 if v > 3 else 0).getbbox(); im = im.crop((l, t, r, b))
-    d = dict(src=put(im, file, p, want, 82), box=[round(v, 4) for v in (x0 + l / p, z1 - b / p, x0 + r / p, z1 - t / p)])
+    d = dict(src=put(im, file, p, want, 78), box=[round(v, 4) for v in (x0 + l / p, z1 - b / p, x0 + r / p, z1 - t / p)])
     if big: d['big'] = put(im, file + '-2', p, big, 82)
     return d
 
@@ -43,7 +43,7 @@ w = {'morning': [layer(l, 'morning', False) for l in keep('morning')], 'terrace'
 if stills: w['morning'].append(dict(name='bruno', **still('opening', 'm-bruno', 300), wide=dict(**still('wide', 'm-bruno-wide', 300), up=info['wide']['up']))); w['terrace'].append(dict(name='bruno', **still('terrace', 't-bruno', 210, 300)))
 for code, n in N.items():
     f = f"{src}/{n.get('src', 'numerals/' + code + '.png')}"
-    if code.startswith('3Q') and os.path.exists(f): w['codes'][code] = dict(src=put(Image.open(f).convert('RGBA'), code, n.get('ppu', 300), 300, 80), box=n['box'])
+    if code.startswith('3Q') and os.path.exists(f): w['codes'][code] = dict(src=put(Image.open(f).convert('RGBA'), code, n.get('ppu', 300), 300, 72), box=n['box'])
 os.makedirs(out, exist_ok=True); [os.remove(f) for f in glob.glob(out + '/*')] # only now, when everything worked
 for k, v in files.items(): open(f'{out}/{k}.webp', 'wb').write(v)
 json.dump(w, open(here + '/world.json', 'w'), separators=(',', ':'))

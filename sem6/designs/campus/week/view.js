@@ -81,11 +81,11 @@ function widths(words) {
   const r = [...ruler.children].map(e => e.getBoundingClientRect().width / 100); fresh.forEach((k, i) => known.set(k, r.slice(i * WIDTHS.length, (i + 1) * WIDTHS.length))); ruler.replaceChildren();
 }
 export const forget = () => known.clear(); // the typeface has arrived: measure again
-export function fit(el, width, gap) {
+export function fit(el, width, gap, rh) {
   const cw = (width - gap * (el.cols - 1)) / el.cols, words = [...el.querySelectorAll('.t b, .t u, .t em')], W = e => e.tagName === 'B' ? TYPE.name.wght : e.tagName === 'EM' ? TYPE.small.wght : e.closest('.lab') ? TYPE.lit.wght : TYPE.room.wght, room = cw * (1 - TILE.pad * 2);
   widths(new Set(words.map(e => `${W(e)}|${e.textContent}`)));
   for (const e of words) {
-    const em = known.get(`${W(e)}|${e.textContent}`), size = e.tagName === 'B' ? Math.min(cw * TILE.name, 20) : e.tagName === 'U' ? Math.min(cw * TILE.room, 19.5) : Math.max(11, Math.min(cw * TILE.lab, 13.5));
+    const em = known.get(`${W(e)}|${e.textContent}`), size = e.tagName === 'EM' ? Math.max(11, Math.min(cw * TILE.lab, rh * .25)) : Math.min(cw * TILE.name, rh * .36);
     const k = em.findIndex(x => x * size <= room), at = k < 0 ? WIDTHS.length - 1 : k, s = k < 0 ? room / em[at] : size;
     e.style.fontStretch = WIDTHS[at] + '%'; e.style.fontSize = s.toFixed(2) + 'px';
   }

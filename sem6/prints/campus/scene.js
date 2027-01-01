@@ -1,8 +1,11 @@
 // The two scenes around the week. Every object is its own picture with its own shadow, and the page itself is the floor and the wall,
 // so nothing here has an edge. Sizes are in points, positions in the sets' units: 1 = Bruno, 0 = the ground or the ledge.
 import LAYERS from './layers.js';
+import { electiveOptions } from '../../core/engine.js';
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const term = ({ dates }) => { const [y, a] = dates.first.split('-'), [, b] = dates.last.split('-'); return `${MONTH[a - 1]} to ${MONTH[b - 1]} ${y}`; };
+// An elective that the timetable has no hours for must not vanish without a word.
+export const without = week => week.unscheduled.map(g => `${electiveOptions(g).find(o => o.code === week.who[g]).tiny} has no hours yet`).join(', ');
 const INK = '#1b1c1a', QUIET = '#5c605a', DUSK = '#3a2a1a';
 
 export const pictures = week => Object.fromEntries([...['morning', 'terrace'].flatMap(s => Object.keys(LAYERS[s]).map(n => [`${s}-${n}`, `art/${s}-${n}.webp`])), ...(LAYERS.code[week.section] ? [['code', `art/${week.section}.webp`]] : [])]);
@@ -31,15 +34,15 @@ export function upright(g, week, kit) {
   const { type, P: { M, h, hero } } = kit, z = 12.4;
   morning(g, week, kit, { ground: hero - 13, left: M, width: 180, campus: { left: 170, w: 166 }, sun: [309, 47, 42], bruno: { right: 387, top: 3, w: 150, h: 121 } });
   terrace(g, kit, { ledge: h - 35, u: 92, x: 188 });
-  const t = `Thapar / CSE / ${week.term}`; type.line.text(g, t, M, 20, z, { fill: INK }); if (week.sample) type.line.text(g, week.sample, M + type.line.width(t, z) + 8, 20, z, { fill: QUIET });
+  const t = `Thapar / CSE / ${week.term}`, no = without(week), y = no ? 17 : 20; type.line.text(g, t, M, y, z, { fill: INK }); if (week.sample) type.line.text(g, week.sample, M + type.line.width(t, z) + 8, y, z, { fill: QUIET }); if (no) type.line.text(g, no, M, 31, z, { fill: INK });
   type.line.text(g, term(week), M, h - 13, z, { fill: DUSK }); type.line.text(g, 'by arun ak', 200, h - 13, z, { fill: DUSK });
 }
 
 export function across(g, week, kit) {
-  const { type, P: { M, h } } = kit, ground = h - 60, z = 19;
+  const { type, P: { M, h } } = kit, ground = h - 50, z = 18;
   // One ground and one campus: Bruno leaves the morning on the left and is already sitting there in the evening on the right.
-  terrace(g, kit, { ledge: ground, u: 168, x: 1136, from: 740, fade: 260 });
-  morning(g, week, kit, { ground, left: M, width: 420, sun: [612, ground - 124, 76], bruno: { right: 772, top: ground - 205, w: 300, h: 224 } });
-  const t = `Thapar / CSE / ${week.term}`; type.line.text(g, t, M, 42, z, { fill: INK }); if (week.sample) type.line.text(g, week.sample, M + type.line.width(t, z) + 14, 42, z, { fill: QUIET });
-  type.line.text(g, 'by arun ak', 1440 - M, 42, z, { fill: DUSK, align: 'right' }); type.line.text(g, term(week), 1440 - M - type.line.width('by arun ak', z) - 24, 42, z, { fill: DUSK, align: 'right' });
+  terrace(g, kit, { ledge: ground, u: 138, x: 1198, from: 700, fade: 260 });
+  morning(g, week, kit, { ground, left: M, width: 352, sun: [604, ground - 92, 60], bruno: { right: 746, top: ground - 152, w: 260, h: 172 } });
+  const no = without(week); let x = M; for (const [t, fill] of [[`Thapar / CSE / ${week.term}`, INK], [week.sample, QUIET], [no, INK]]) if (t) { type.line.text(g, t, x, 38, z, { fill }); x += type.line.width(t, z) + 14; }
+  type.line.text(g, 'by arun ak', 1440 - M, 38, z, { fill: DUSK, align: 'right' }); type.line.text(g, term(week), 1440 - M - type.line.width('by arun ak', z) - 24, 38, z, { fill: DUSK, align: 'right' });
 }

@@ -12,15 +12,17 @@ else:
     P = build.parts(build.LEVEL[a.level]); only = [x for x in a.only.split(',') if x]; P = [p for p in P if not only or p.name in only]
     rig = R.armature(); ao = build.occlusion(P) if a.ao else {}; names = [p.name for p in P]
     for p in P: R.to_object(p, rig, ao.get(p.name))
-    if hasattr(R, 'dress'): R.dress(a.level, a.ao)
+    R.dress(a.level, a.ao)
 hide = [x for x in a.hide.split(',') if x]; hide += [] if 'straps' in hide else ['strapsDown']
 for n in names: bpy.data.objects[n].hide_render = n in hide
 if a.clay:
     m = bpy.data.materials.new('clay'); m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.55, .53, .50, 1); m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .5; bpy.context.view_layer.material_override = m
-render.studio(a.light, a.s, True); L = [o for o in bpy.data.objects if o.type == 'LIGHT']; ims = []; refs = []
+render.studio(a.light, a.s, True); floor = bpy.data.objects['floor']
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 1, poses.LEDGE - 1)); block = bpy.context.object; block.scale = (4, 2, 2); q = bpy.data.materials.new('block'); q.use_nodes = True; q.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*R.lin('#e9cfae'), 1); q.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .9; block.data.materials.append(q)
+ L = [o for o in bpy.data.objects if o.type == 'LIGHT']; ims = []; refs = []
 for sh in a.shots:
     b = (sh.split(':') + ['', '', ''])[:4]; yaw = render.VIEWS[b[0]] if b[0] in render.VIEWS else float(b[0]); x, z, sp = map(float, (b[1] or '0,.549,1.17647').split(','))
-    poses.apply(rig, b[2] or 'rest')
+    poses.apply(rig, b[2] or 'rest'); seated = b[2] in ('sit', 'swing'); floor.hide_render = seated; block.hide_render = not seated
     for q in filter(None, b[3].split(',')):
         k, v = q.split('=')
         for o in rig.children:

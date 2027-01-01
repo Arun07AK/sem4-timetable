@@ -75,5 +75,5 @@ Base colour sits on the material (linear factors, no pictures). `COLOR_0` is bak
 '''
 def write(path):
     b = '\n'.join('| `%s` | %s | %.3f, %.3f, %.3f | %.3f, %.3f, %.3f |' % (n, p or '', *h, *t) for n, (p, h, t, z) in R.SK.items())
-    m = '\n'.join('- `%s` %s, roughness %.2f' % (n, h, r) for n, (h, r, x) in R.MAT.items()); open(path, 'w').write(T % (b, m))
+    m = '\n'.join('- `%s` %s, roughness %.2f' % (n, h, r) for n, (h, r, *_) in R.MAT.items()); open(path, 'w').write(T % (b, m))
 if __name__ == '__main__': write(sys.argv[1])

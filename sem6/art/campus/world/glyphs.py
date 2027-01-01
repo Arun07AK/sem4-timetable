@@ -10,7 +10,7 @@ import layout as L
 
 CHARS = '0123456789Q'
 CORNER, CROOK = .042, .016                                   # outer corners, inner crooks
-HALF, EDGE, PUFF = .135, .085, .030                          # half depth, roundness of the front edge, pillow
+HALF, EDGE, PUFF = .135, .068, .034                          # half depth, roundness of the front edge, pillow
 STEM, ONE = .292, .300                                       # upright strokes of bowls; the stem of the 1
 WIDE = {'0': .76, '1': .415, '2': .70, '3': .705, '4': .765, '5': .71, '6': .74, '7': .68, '8': .73, '9': .74, 'Q': .90}
 
@@ -82,8 +82,8 @@ def drawing(ch, X, Z, k):
     if ch == '8':
         return cut(U(bowl(X, Z, W / 2, .738, W / 2 - .022, .262, 2.3), bowl(X, Z, W / 2, .285, W / 2, .285, 2.3)), bowl(X, Z, W / 2, .734, W / 2 - s - .012, .070, 2.1), bowl(X, Z, W / 2, .288, W / 2 - s, .086, 2.1))
     if ch == 'Q':
-        ring = cut(bowl(X, Z, W / 2, .542, W / 2, .472, 2.2), bowl(X, Z, W / 2, .552, W / 2 - s, .245, 2.1))
-        a, b = np.array([.475 * W, .400]), np.array([.935 * W, .095]); u = (b - a) / np.linalg.norm(b - a); n = np.array([-u[1], u[0]]); w = .118 * k ** .42; e = .060
+        ring = cut(bowl(X, Z, W / 2, .542, W / 2, .472, 2.2), bowl(X, Z, W / 2 - .006, .556, W / 2 - s * .925, .238, 2.1))
+        a, b = np.array([.500 * W, .420]), np.array([.930 * W, .085]); u = (b - a) / np.linalg.norm(b - a); n = np.array([-u[1], u[0]]); w = .096 * k ** .42; e = .030
         return U(ring, poly(X, Z, [a - u * e + n * w, b + u * e + n * w, b + u * e - n * w, a - u * e - n * w]))
 
 
@@ -103,10 +103,18 @@ def flat(ch, h=.008, k=1.0):
 
 
 # ---------------------------------------------------------------- the third dimension
+def soften(a, r):
+    """three box passes: takes the creases out of the pillow"""
+    n = max(1, int(r)); k = np.ones(2 * n + 1) / (2 * n + 1)
+    for _ in range(3):
+        for ax in (0, 1): a = np.apply_along_axis(lambda v: np.convolve(np.pad(v, n, mode='edge'), k, 'valid'), ax, a)
+    return a
+
+
 def blow(ax, az, D, half=HALF, edge=EDGE, puff=PUFF):
     from kit import nets
     h = ax[1] - ax[0]; ay = np.arange(-half - puff - .04, half + puff + .05, h)
-    t = np.clip(-D / .125, 0, 1); pf = puff * np.sin(t * math.pi / 2)
+    t = np.clip(-D / .125, 0, 1); pf = soften(puff * np.sin(t * math.pi / 2), .022 / h)
     qx = (D + edge)[:, None, :]; qy = np.abs(ay)[None, :, None] - (half + pf)[:, None, :] + edge
     F = np.minimum(np.maximum(qx, qy), 0) + np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) - edge
     return nets(F.astype(np.float32), [ax.astype(np.float32), ay.astype(np.float32), az.astype(np.float32)])
@@ -114,7 +122,7 @@ def blow(ax, az, D, half=HALF, edge=EDGE, puff=PUFF):
 
 def solid(ch, h=.0105, k=1.0):
     """vertices and quads in em. x from the figure's left edge, standing on z = 0, y centred. ch can be 'smile'."""
-    cache = os.path.join(L.SCRATCH, 'cache', 'g7_%d_%d_%s.npz' % (round(h * 1e4), round(k * 1000), ch))
+    cache = os.path.join(L.SCRATCH, 'cache', 'g8_%d_%d_%s.npz' % (round(h * 1e4), round(k * 1000), ch))
     if os.path.exists(cache):
         z = np.load(cache); return z['v'], z['f']
     if ch == 'smile':

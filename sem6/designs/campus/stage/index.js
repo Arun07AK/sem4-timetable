@@ -28,8 +28,9 @@ export async function mount(el, o = {}) {
     const [m, campus] = await Promise.all([(model ||= load(new URL('bruno.bin' + V, base))), picture(o.campus).catch(() => null)]); if (gone) return;
     const act = ACTS[name]({ seed: o.seed ?? dayNumber() % 9973, quick: o.visit === 'return', print: printed(), scenery: campus ? [campus] : [], today: o.today, keys: o.keys, onKey: o.onKey, onLight: o.onLight, last: o.last, perch: o.perch });
 const foot = act.foot?.() || 0, [x0, z0, x1] = o.frame || act.camera.box; // he may leave the strip for a moment, so the canvas reaches further up than the strip
-    if (act.top) canvas.style.cssText += `;height:auto;min-height:100%;aspect-ratio:${x1 - x0}/${act.top - z0}`; else canvas.style.cssText += `;height:calc(${100 + (act.headroom || 0) * 100}% + ${foot}px);bottom:${-foot}px`;
-    el.append(canvas); stage = createStage(canvas, { act, model: m, quality: o.quality ?? 'auto', still: quiet, rate: o.rate ?? 1, frame: o.frame ? (w, h) => [o.frame[0], o.frame[1], o.frame[2], o.frame[1] + h * (o.frame[2] - o.frame[0]) / w] : null, onLost: remove }); live = act;
+    const low = act.low || 0;
+    if (act.top) canvas.style.cssText += `;height:auto;min-height:100%;aspect-ratio:${x1 - x0}/${act.top - z0 + low};margin-bottom:${-low / (x1 - x0) * 100}%`; else canvas.style.cssText += `;height:calc(${100 + (act.headroom || 0) * 100}% + ${foot}px);bottom:${-foot}px`;
+    el.append(canvas); stage = createStage(canvas, { act, model: m, quality: o.quality ?? 'auto', still: quiet, rate: o.rate ?? 1, frame: o.frame || act.top ? (w, h) => [x0, z0 - low, x1, z0 - low + h * (x1 - x0) / w] : null, onLost: remove }); live = act;
     if (quiet) stage.seek(act.rest || 0); canvas.style.opacity = 1; if (still) still.style.visibility = 'hidden'; eye.observe(canvas); document.addEventListener('visibilitychange', flow);
   })().catch(e => { remove(); throw e; });
   return {

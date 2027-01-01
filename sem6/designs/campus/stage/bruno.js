@@ -5,17 +5,17 @@ import { Rig } from './rig.js';
 export const paint = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
 // col: paint. bleed: which colours creep round into the shade (light inside vinyl). wrap: how far light reaches past the edge.
 export const LOOKS = {
-  ivory: { col: paint('#f3e9dc'), bleed: [.26, .12, .04], wrap: .06, gloss: .55, rough: .52, sheen: .05 },
-  hood: { col: paint('#2e2b2a'), bleed: [.05, .04, .03], wrap: .06, gloss: .8, rough: .56, sheen: .25, sheenCol: [.5, .46, .42], two: true, under: 1 }, // the cloth runs on under the face shell and must not prick through it
+  ivory: { col: paint('#f3e9dc'), bleed: [.26, .12, .04], wrap: .13, gloss: .10, rough: .72, sheen: .12 },
+  hood: { col: paint('#2e2b2a'), bleed: [.05, .04, .03], wrap: .08, gloss: .26, rough: .7, sheen: .3, sheenCol: [.5, .46, .42], two: true, under: 9000 }, // the cloth runs on under the face shell and must not prick through it
   tee: { col: paint('#b4d811'), bleed: [.10, .12, 0], wrap: .08, gloss: .12, rough: .8, sheen: .35, grain: [260, .10, .10, 0], two: true },
   shorts: { col: paint('#2c2a29'), bleed: [.05, .04, .03], wrap: .08, gloss: .25, rough: .75, sheen: .4, sheenCol: [.35, .33, .3], grain: [260, .10, .1, 0], two: true },
-  shoe: { col: paint('#f2ede6'), bleed: [.18, .10, .05], wrap: .06, gloss: .4, rough: .5, two: true },
-  sole: { col: paint('#eee6dc'), bleed: [.18, .10, .05], wrap: .06, gloss: .25, rough: .6, two: true },
+  shoe: { col: paint('#f2ede6'), bleed: [.18, .10, .05], wrap: .12, gloss: .10, rough: .7, two: true },
+  sole: { col: paint('#eee6dc'), bleed: [.18, .10, .05], wrap: .1, gloss: .08, rough: .75, two: true },
   sock: { col: paint('#f1ece6'), bleed: [.18, .10, .05], wrap: .1, gloss: .1, rough: .9, sheen: .2 },
-  lime: { col: paint('#bfe312'), bleed: [.1, .12, 0], wrap: .08, gloss: .45, rough: .5 },
+  lime: { col: paint('#bfe312'), bleed: [.1, .12, 0], wrap: .1, gloss: .12, rough: .7 },
   gloss: { col: paint('#121010'), bleed: [0, 0, 0], wrap: .1, gloss: 1.6, rough: .24, two: true },
   glint: { col: [1, 1, 1], bleed: [0, 0, 0], wrap: .6, gloss: 0, rough: .5, glow: 1 },
-  pack: { col: paint('#2a2827'), bleed: [.05, .04, .03], wrap: .06, gloss: .3, rough: .7, sheen: .35, sheenCol: [.4, .37, .34], grain: [300, .12, .1, 0] },
+  pack: { col: paint('#2a2827'), bleed: [.05, .04, .03], wrap: .08, gloss: .16, rough: .75, sheen: .35, sheenCol: [.4, .37, .34], grain: [300, .12, .1, 0] },
   metal: { col: paint('#b9b4ac'), bleed: [0, 0, 0], wrap: .1, gloss: 2.5, rough: .3 },
 };
 
@@ -51,7 +51,8 @@ export class Bruno {
   reset() { this.face = { blinkL: 0, blinkR: 0, smile: 0, oh: 0, lookX: 0, lookY: 0 }; this.hand = {}; this.packed = true; }
   // After rig.solve(): morph what changed and hand back everything to draw.
   solids() {
-    const f = this.face, r = this.rig, head = r.at.head * 12, out = [], c = r.place('head', this.skull);
+    const f = this.face, r = this.rig; f.oh = smooth(clamp((f.oh - .28) / .24)); f.smile *= 1 - f.oh; // a line or a round mouth, hardly ever something between
+    const head = r.at.head * 12, out = [], c = r.place('head', this.skull);
     for (const k of ['L', 'R']) { // eyes slide over the face, turning about the middle of the head
       const E = this.eyes[k], s = this.skull; E.set(r.skin); const m = M.from(Q.mul(r.G[r.at.head], Q.euler(-f.lookY, f.lookX, 0)), [0, 0, 0]), q = this.model.standin ? 1 - .92 * clamp(f['blink' + k]) : 1;
       for (let i = 0; i < 3; i++) { const o = head + i * 4; E[o] = m[i]; E[o + 1] = m[4 + i] * q; E[o + 2] = m[8 + i]; E[o + 3] = c[i] - m[i] * s[0] - m[4 + i] * (s[1] - .79 * (1 - q)) - m[8 + i] * s[2]; }
@@ -66,7 +67,7 @@ export class Bruno {
   #morph(p) {
     const want = p.src.morphs.map(m => clamp(this.face[m.name] ?? this.hand[m.name + p.src.name.match(/[LR](?=\.|$)/)?.[0]] ?? 0, -.3, 1.2)); if (p.was && want.every((w, i) => Math.abs(w - p.was[i]) < .002)) return; p.was = want;
     const a = new Float32Array(p.src.pos), n = new Float32Array(p.src.nrm); p.src.morphs.forEach((m, k) => { const w = want[k]; if (w) for (let i = 0; i < a.length; i++) { a[i] += m.dp[i] * w; n[i] += m.dn[i] * w; } });
-    if (/^mouth/.test(p.src.name) && this.face.oh) for (let i = 2; i < a.length; i += 3) a[i] += .012 / (p.src.box?.[3] || 1) * this.face.oh; // the small round mouth sits on the face, not in it
+    if (/^mouth/.test(p.src.name) && this.face.oh) for (let i = 2; i < a.length; i += 3) a[i] += .012 / (p.src.box?.[3] || 1) * Math.min(1, this.face.oh * 5); // the small round mouth sits on the face, not in it
     this.gl.refill(p.mesh, 'pos', a); this.gl.refill(p.mesh, 'nrm', n);
   }
   balls() { return this.round.filter(b => b.bone !== 'pack' || this.packed).map(b => ({ p: this.rig.place(b.bone, b.rest), r: b.r, c: b.c, k: b.k })); }

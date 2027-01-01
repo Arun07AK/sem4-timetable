@@ -54,7 +54,7 @@ class Pose:
 def crouch():
     p = Pose(); p.t['hips'] = A([0, .03, -.105]); p.turn('hips', lean=24, turn=-4).turn('spine', lean=14).turn('chest', lean=16, tilt=6, turn=4).turn('neck', lean=-16); p.face('head', eul(lean=-2, tilt=-4, turn=8))
     p.sole('L', .125, -.045, yaw=18, knee=(.5, -1, .3)); p.sole('R', -.150, .060, yaw=22, pitch=26, knee=(-.6, -1, .2))
-    p.palm('L', .045, -.225, 0, yaw=-4, elbow=(.5, .6, 0)); p.aim('R', (-.300, .085, .330), (-.75, .25, -.45), (.2, .5, -.9), elbow=(-.1, .5, .9)); return p.morph(flatL=1)
+    p.palm('L', .045, -.225, 0, yaw=-4, elbow=(.5, .6, 0)); p.aim('R', (-.300, .085, .330), (-.75, .25, -.45), (.2, .5, -.9), elbow=(-.1, .5, .9)); return p.morph(flatL=1, sit=.6)
 def surf():
     p = Pose(); p.t['hips'] = A([0, 0, -.060]); p.turn('hips', lean=6, turn=-28).turn('spine', lean=4, turn=8).turn('chest', lean=3, turn=10, tilt=-3); p.face('head', eul(lean=2, tilt=7, turn=6))
     p.sole('L', .215, -.015, yaw=52, knee=(.8, -1, .2)); p.sole('R', -.215, .060, yaw=8, knee=(-.7, -1, .1))
@@ -68,13 +68,14 @@ def push():
     p.sole('L', .085, -.140, yaw=6, knee=(0, -1, .1)); p.sole('R', -.090, .230, yaw=10, pitch=32, knee=(0, -1, 0))
     p.aim('L', (.095, -.330, .470), (.05, -.45, 1), (0, -1, -.1), elbow=(.5, .2, -1)); p.aim('R', (-.085, -.335, .395), (-.05, -.5, 1), (0, -1, -.1), elbow=(-.5, .2, -1)); return p.morph(openL=.5, openR=.5)
 LEDGE = .200
-def sit(swing=0, smile=0):
-    """Sits on an edge at z = LEDGE; the drop is at y = EDGE."""
-    p = Pose(); p.t['hips'] = A([0, .02, LEDGE + .064 - .250]); p.turn('hips', lean=-6); p.t['spine'] = A([0, 0, -.018]); p.t['chest'] = A([0, 0, -.022]); p.turn('spine', lean=4).turn('chest', lean=4); p.face('head', eul(lean=2, tilt=-16, turn=4))
+def sit(swing=0):
+    """Sits on the edge of a block: its top is z = LEDGE, its front face is y = 0. He slouches: the chest comes down .075, which is
+    why the palms reach the top without long arms. The legs stretch 1.3 times, as in AK's seated drawings."""
+    p = Pose(); p.t['hips'] = A([0, .085, LEDGE + .064 - .250]); p.t['spine'] = A([0, 0, -.038]); p.t['chest'] = A([0, 0, -.037]); p.turn('chest', lean=3); p.face('head', eul(lean=2, tilt=-16, turn=4))
     for k, g, a in (('L', 1, swing), ('R', -1, 0)):
-        hp = p.fk('thigh'+k)[1]; kn = hp + A([.012*g, -.112, .006]); q = np.radians(-4 + a); an = kn + A([.006*g, -np.sin(q)*.140, -np.cos(q)*.140]); p.leg(k, an, rz(5*g) @ rx(-a*.75 + 6), knee=(0, -1, .9), maxs=1.4)
-        p.palm(k, .205*g, .020, LEDGE, yaw=34, elbow=(g, .5, 0), maxs=1.3)
-    return p.morph(flatL=1, flatR=1)
+        hp = p.fk('thigh'+k)[1]; kn = hp + A([.014*g, -.108, -.002]); q = np.radians(-2 + a); an = kn + A([.004*g, -np.sin(q)*.140, -np.cos(q)*.140]); p.leg(k, an, rz(6*g) @ rx(-a*.80 + 4), knee=(.05*g, -1, .9), maxs=1.45)
+        p.palm(k, .248*g, .060, LEDGE, yaw=58, elbow=(g, .6, .2), maxs=1.35)
+    return p.morph(flatL=1, flatR=1, sit=1)
 def swing(): return sit(swing=62)
 def wave():
     p = Pose(); p.turn('hips', tilt=-1).turn('chest', tilt=-3); p.face('head', eul(lean=-2, tilt=-8, turn=-4)); p.sole('L', .105, -.006, yaw=8); p.sole('R', -.105, -.006, yaw=8)

@@ -10,7 +10,7 @@ import { world } from './world.js';
 
 const $ = id => document.getElementById(id), FIRST = mondayOf(TERM.teaching[0][0]), LAST = mondayOf(TERM.exams.at(-1).to);
 const HEAD = '3Q';
-let shown = null, wide = 0, gap = 4, film = null, said = '', student = null, minute = null;
+let shown = null, wide = 0, gap = 4, tall = 47, film = null, said = '', student = null, minute = null;
 
 // The week worth showing: this one, or the next once Friday is over and no Saturday class is left.
 function current() {
@@ -21,8 +21,8 @@ function current() {
 const clampWeek = m => (m < FIRST || m > LAST ? null : m);
 
 // ---------- drawing ----------
-function size() { const cs = getComputedStyle($('week')); gap = parseFloat(cs.getPropertyValue('--gap')) || 4; wide = $('days').clientWidth - (parseFloat(cs.getPropertyValue('--side')) || 8); }
-function make(monday) { const p = view.pane(me(), monday, now()); view.fit(p, wide, gap); return p; }
+function size() { const cs = getComputedStyle($('week')); gap = parseFloat(cs.getPropertyValue('--gap')) || 4; wide = $('days').clientWidth - (parseFloat(cs.getPropertyValue('--side')) || 8); const h = [...$('hours').children].slice(0, 2).map(e => parseFloat(getComputedStyle(e).top)); tall = h[1] - h[0] || 47; }
+function make(monday) { const p = view.pane(me(), monday, now()); view.fit(p, wide, gap, tall); return p; }
 function week(monday = shown || current()) {
   shown = monday; film?.layer.remove(); const p = make(monday); $('days').replaceChildren(p); film = { el: p, layer: layer(p, { x: 0 }) }; label(); arrive(p);
 }
@@ -44,9 +44,9 @@ let dropping = false; // the solid code lands when it has just been chosen, and 
 function title(code) { $('code').innerHTML = code.length < 4 ? `${code}<i>${'00'.slice(code.length - 2)}</i>` : code; $('batch').setAttribute('aria-label', me() ? `${me().who.section}. Change batch` : 'Choose your batch'); world.batch(code.length < 4 ? '' : code, !dropping); }
 function all() {
   const t = me(); document.documentElement.classList.toggle('new', !t); $('term').firstElementChild.textContent = `Thapar / CSE / ${TERM.name}`; $('range').textContent = TERM.range.replace('January', 'Jan');
-  $('sample').hidden = !TERM.sample || !t; $('sample').textContent = TERM.sample?.short || ''; size();
+  $('sample').hidden = !TERM.sample || !t; $('sample').textContent = TERM.sample?.short || '';
   for (const id of ['answer', 'keep', 'info', 'turn', 'gift']) $(id).classList.toggle('wait', !t);
-  const rows = t ? view.rowsOf(t) : 11; document.documentElement.style.setProperty('--rows', rows); $('hours').innerHTML = view.hours(rows);
+  const rows = t ? view.rowsOf(t) : 11; document.documentElement.style.setProperty('--rows', rows); $('hours').innerHTML = view.hours(rows); size();
   if (!t) { title(HEAD); $('days').innerHTML = `<div class="pane empty" style="--cols:5">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d, i) => `<div class="day" style="--c:${i}"><div class="key">${d}</div></div>`).join('')}</div>`; return; }
   title(t.who.section); line(); week(); const key = JSON.stringify(t.who); if (key !== student) { student = key; clearTimeout(wait); wait = setTimeout(() => later(keep.prepareOnce), 700); keep.gift($('gift'), t.who); }
 }
@@ -113,6 +113,6 @@ const stamp = () => { const n = me().at(now()); return [n.iso, n.current?.id, n.
 
 let w0 = 0; addEventListener('resize', () => { if (innerWidth === w0) return; w0 = innerWidth; size(); if (me()) { const open = isOpen()?.name === 'class'; week(); if (!open) light(null); } });
 all(); w0 = innerWidth; if (me()) last = stamp(); if (film) film.home = current(); minute = Math.floor(now() / 6e4);
-document.fonts.load('700 16px G').then(() => { view.forget(); if (film) view.fit(film.el, wide, gap); world.fonts?.(); });
+document.fonts.load('700 16px G').then(() => { view.forget(); if (film) view.fit(film.el, wide, gap, tall); });
 if (!me()) batch({ first: true });
 world.start({ table: me, first: !me(), still: reducedMotion() });

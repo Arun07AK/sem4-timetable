@@ -163,7 +163,7 @@ export class Gl {
     for (const o of s.solids) if (!o.hide) {
       const m = o.mat; gl.uniform4fv(u.uSkin, o.skin); gl.uniform4fv(u.uBox, o.mesh.box || [0, 0, 0, 1]); gl.uniform3fv(u.uCol, m.col); gl.uniform3fv(u.uBleed, m.bleed); gl.uniform3fv(u.uSheen, m.sheenCol || m.col); gl.uniform4f(u.uMat, m.wrap, m.gloss, m.rough, m.sheen || 0); gl.uniform4fv(u.uGrain, m.grain || [0, 0, 0, 0]); gl.uniform1f(u.uFade, m.glow || 0);
       gl.uniform1i(u.uPic, o.map ? 1 : 0); gl.bindTexture(gl.TEXTURE_2D, o.map || this.white); if (m.two) gl.disable(gl.CULL_FACE); else { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); }
-      if (m.under) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(m.under * 2, 1600); } this.put(o.mesh); if (m.under) gl.disable(gl.POLYGON_OFFSET_FILL);
+      if (m.under) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(0, m.under); } this.put(o.mesh); if (m.under) gl.disable(gl.POLYGON_OFFSET_FILL);
     }
     gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     if (s.catchers.length) {

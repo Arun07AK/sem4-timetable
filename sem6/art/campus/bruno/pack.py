@@ -11,7 +11,7 @@ def _arch(n, inset=0., z0=0., k=1.):
     P = resample(np.vstack([np.stack([w, z], -1), np.stack([-w, z], -1)[::-1][1:-1]]), 720)
     N = unit(np.roll(P, -4, 0) - np.roll(P, 4, 0)); N = np.stack([N[:, 1], -N[:, 0]], -1); return resample(P - N*inset, n)
 def _pocket(n, inset=0.):
-    q = rrect(720, .1045 - inset, .0800 - inset, max(.034 - inset, .004)); q[:, 0] *= 1 - .035*q[:, 1]/.08; return resample(q + A([0, .3690]), n)
+    q = rrect(720, .1090 - inset, .0830 - inset, max(.034 - inset, .004)); q[:, 0] *= 1 - .035*q[:, 1]/.083; return resample(q + A([0, .3720]), n)
 def soft(P):
     """The bag gets a little thinner toward the top and its front panel swells."""
     P = P.copy(); k = sstep(.42, .575, P[..., 2]); P[..., 1] = Y0 + (P[..., 1] - Y0)*(1 - .13*k) + .008*k; return P
@@ -34,8 +34,8 @@ def cord(P, r, m, closed=True):
 def pull(p, D, c, ax, up, lay=0.):
     """Zip slider and its looped metal pull, hanging down."""
     c = A(c, float); ax, up = unit(A(ax, float)), unit(A(up, float)); n, m = D['pull_n'], D['pull_m']
-    p.rings(wire(c + ax*.0040, ax, up, .0062, .0078, .0024, n, m, .0050), 'metal', tag='pull')
-    p.rings(wire(c + ax*.0056 - up*.0215, ax, up + ax*.06, .0078, .0150, .0025, n, m, .0060), 'metal', tag='pull')
+    p.rings(wire(c + ax*.0040, ax, up, .0070, .0090, .0028, n, m, .0056), 'metal', tag='pull')
+    p.rings(wire(c + ax*.0062 - up*.0250, ax, up + ax*.06, .0090, .0175, .0029, n, m, .0068), 'metal', tag='pull')
 
 def pack(D):
     p = Part('pack'); n = D['pack_n']; m = D['pipe_m']
@@ -50,17 +50,17 @@ def pack(D):
         p.rings(cord(soft(np.stack([_arch(n, i)[:, 0], np.full(n, y), _arch(n, i)[:, 1]], -1)), r, m), 'pack', tag='pipe')
     # pocket
     k = D['pocket_n']; rows = [(.1950, .0), (.2230, .0), (.2330, .0014), (.2400, .0050), (.2450, .0110), (.2480, .0200), (Y2, .0300), (Y2 + .0012, .0300, .72), (Y2 + .0016, .0300, .40)]
-    R = slab(_pocket, k, rows, (0, .369)); z = R[..., 2]; f = (.0022*bump(z, .4010, .0026) - .0012*bump(z, .4065, .0030))*sstep(.215, .228, R[..., 1]); R[..., 1] -= f
-    p.rings(R, 'pack', cap1=True, tint=1 - .45*bump(z, .4010, .0024)*sstep(.215, .228, R[..., 1]), tag='pocket')
+    R = slab(_pocket, k, rows, (0, .369)); z = R[..., 2]; f = (.0022*bump(z, .3920, .0026) - .0012*bump(z, .3975, .0030))*sstep(.215, .228, R[..., 1]); R[..., 1] -= f
+    p.rings(R, 'pack', cap1=True, tint=1 - .45*bump(z, .3920, .0024)*sstep(.215, .228, R[..., 1]), tag='pocket')
     p.rings(cord(soft(np.stack([_pocket(k, .0035)[:, 0], np.full(k, .2385), _pocket(k, .0035)[:, 1]], -1)), .0028, m), 'pack', tag='pipe')
     # flap seam across the pocket: a thin lip
-    u = np.linspace(-1, 1, D['flap_m']); x = u*.0985; y = np.interp(abs(x), [0, .070, .088, .0985], [Y2 + .0012, Y2 - .0008, Y2 - .0060, Y2 - .0165]); q = circle(D['flap_n'], .0040, .0022, 2.4)
-    p.rings(soft(sweep(np.stack([x, y, np.full(len(u), .4040)], -1), q, up=(0, 1, 0))), 'pack', cap0=True, cap1=True, tag='flap')
+    u = np.linspace(-1, 1, D['flap_m']); x = u*.1030; y = np.interp(abs(x), [0, .074, .092, .1030], [Y2 + .0012, Y2 - .0008, Y2 - .0060, Y2 - .0165]); q = circle(D['flap_n'], .0040, .0022, 2.4)
+    p.rings(soft(sweep(np.stack([x, y, np.full(len(u), .3950)], -1), q, up=(0, 1, 0))), 'pack', cap0=True, cap1=True, tag='flap')
     # handle
     a = np.linspace(-.16, 1.16, D['handle_m'])*np.pi; C = np.stack([.0500*np.cos(a), .1300 + .0230*np.sin(a), .5540 + .0500*np.sin(a)**.9 if False else .5540 + .0500*np.sin(a)], -1)
     p.rings(sweep(C, rrect(D['handle_n'], .0100, .0075, .0066), up=(0, 1, 0)), 'pack', cap0=True, cap1=True, tag='handle')
     for s in (1, -1): pull(p, D, (s*.1420, zc, .4420), (s, 0, .10), (0, 0, 1))
-    pull(p, D, (-.0900, Y2 - .0050, .4060), (-.25, 1, 0), (0, 0, 1)); return p
+    pull(p, D, (-.0950, Y2 - .0052, .3980), (-.25, 1, 0), (0, 0, 1)); return p
 
 # strap in shirt coordinates: angle round the body (0 = his side, minus = front), height, distance off the cloth
 STRAP = [(38, .5560, .008), (10, .5600, .008), (-10, .5560, .0075), (-22, .5440, .0070), (-29, .5220, .0065), (-32, .4950, .0060), (-31, .4650, .0058), (-25, .4360, .0056), (-14, .4120, .0054), (0, .3930, .0054), (18, .3780, .0056), (36, .3660, .0060)]
@@ -72,21 +72,28 @@ def strap_line(m):
     t = np.linspace(0, len(STRAP)-1, 120); Q = spline([(i,) + q for i, q in enumerate(STRAP)], t); S, N = zip(*[on_shirt(*q) for q in Q]); S, N = A(S), A(N)
     n0, n1 = A([0, .25, 1.]), A([.95, .1, .0]); S = np.vstack([P_TOP[None], lerp(P_TOP, S[0], .5)[None] + A([0, 0, .008]), S, lerp(P_LOW, S[-1], .5)[None] + A([.004, 0, 0]), P_LOW[None]]); N = np.vstack([n0[None], n0[None], N, n1[None], n1[None]])
     L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(S, axis=0), axis=1))]); u = np.linspace(0, L[-1], m); S = np.stack([np.interp(u, L, S[:, k]) for k in range(3)], -1); N = np.stack([np.interp(u, L, N[:, k]) for k in range(3)], -1)
+    f = np.exp(-((S[:, 1] + .10)/.060)**2)[:, None]*(S[:, 2:] > .40); N = unit(N*(1 - .45*f) + A([0, -1., .12])*.45*f)    # turned a little to the front
     w = max(1, m//26)
     for _ in range(w*w*2): S[1:-1] = .25*S[:-2] + .5*S[1:-1] + .25*S[2:]; N[1:-1] = .25*N[:-2] + .5*N[1:-1] + .25*N[2:]
     return S, unit(N)
-def belt(p, D, S, N, m, side, kb=.40):
+def belt(p, D, S, N, m, side, kb=.40, rest_on=None):
     """Padded strap down to the buckle, flat webbing after it."""
-    k = np.linspace(0, 1, len(S)); q = rrect(D['strap_n'], 1, .36, .30); pad = 1 - sstep(kb - .02, kb + .02, k); w = lerp(.0128, .0178, pad); th = lerp(.0030, .0062, pad); R = []
+    k = np.linspace(0, 1, len(S)); q = rrect(D['strap_n'], 1, .36, .30); pad = 1 - sstep(kb - .02, kb + .02, k); w = lerp(.0150, .0192, pad); th = lerp(.0032, .0064, pad); R = []
     T, B, U = (lambda T: (T, unit(np.cross(T, N)), None))(unit(np.gradient(S, axis=0))); U = np.cross(B, T)
     for i in range(len(S)): R.append(S[i] + q[:, :1]*w[i]*B[i] + q[:, 1:]/.36*th[i]*U[i])
-    R = A(R); tn = 1 - .28*bump(abs(q[:, 0]), .80, .10)[None]*pad[:, None]*(q[:, 1] > 0)[None]
+    R = A(R)
+    if rest_on is not None:      # lift the strap, edge to edge, until its underside clears the cloth
+        w1 = max(1, len(S)//24)
+        for _ in range(3):
+            need = np.clip(.0010 - rest_on(R).min(1), 0, .02); need = A([need[max(0, i-w1):i+w1+1].max() for i in range(len(S))]); need = np.convolve(np.pad(need, w1, 'edge'), np.ones(2*w1+1)/(2*w1+1), 'valid')
+            R = R + need[:, None, None]*U[:, None]; S = S + need[:, None]*U
+    tn = 1 - .28*bump(abs(q[:, 0]), .80, .10)[None]*pad[:, None]*(q[:, 1] > 0)[None]
     p.rings(R*m, 'pack', cap0=True, cap1=True, tint=tn, tag='strap' + side); i = int(round(kb*(len(S)-1))); t = T[i]; nn = U[i]
     p.rings(wire(S[i] + nn*.0025, nn, t, .0205, .0175, .0046, D['buckle_n'], D['buckle_m'], .0070, .8)*m, 'buckle', tag='buckle' + side)
     u = np.linspace(-1, 1, 3)[:, None]; p.rings(sweep(S[i] + nn*.0050 + u*.0190*B[i], circle(D['buckle_m'], .0036, .0030), up=nn)*m, 'buckle', cap0=True, cap1=True, tag='buckle' + side)
 def straps(D):
     p = Part('straps')
-    for s, side in ((1, 'L'), (-1, 'R')): belt(p, D, *strap_line(D['strap_m']), A([s, 1, 1]), side)
+    for s, side in ((1, 'L'), (-1, 'R')): belt(p, D, *strap_line(D['strap_m']), A([s, 1, 1]), side, rest_on=cloth.shirt_gap)
     return p
 def straps_down(D):
     """The same straps at rest behind the bag when it stands on the ground (bag in its worn place, move both together)."""

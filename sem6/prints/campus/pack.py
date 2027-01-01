@@ -15,7 +15,7 @@ def save(im, box, name, need):
     f = f'{out}/art/{name}.webp'; im.save(f, 'WEBP', quality=78 if soft else 90, alpha_quality=90 if soft else 100, method=6, exact=False); total += os.path.getsize(f); return [round(v, 4) for v in box]
 for s in ('morning', 'terrace'):
     LAYERS[s] = {}
-    for l in layout[s]['layers']: LAYERS[s][l['name']] = save(Image.open(f"{src}/{l['src']}").convert('RGBA'), l['box'], f"{s}-{l['name']}", BIG.get((s, l['name']), NEED[s]))
+    for l in layout[s]['layers']: LAYERS[s][l['name']] = save(Image.open(os.path.join(src, l['src'])).convert('RGBA'), l['box'], f"{s}-{l['name']}", BIG.get((s, l['name']), NEED[s]))
 LAYERS['code'] = {}
 if len(a) > 2:
     for k, c in json.load(open(a[2])).items():

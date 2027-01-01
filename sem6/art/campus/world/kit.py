@@ -17,7 +17,7 @@ def reset():
     s.render.film_transparent = True
     s.render.image_settings.file_format = 'OPEN_EXR'
     s.render.image_settings.color_mode, s.render.image_settings.color_depth = 'RGBA', '32'
-    s.cycles.max_bounces, s.cycles.diffuse_bounces = 6, 4
+    s.cycles.max_bounces, s.cycles.diffuse_bounces = 5, 3
     s.cycles.transparent_max_bounces = 8
     s.cycles.use_denoising, s.cycles.denoiser = True, 'OPENIMAGEDENOISE'
     s.cycles.use_adaptive_sampling, s.cycles.adaptive_threshold = True, 0.01
@@ -90,7 +90,7 @@ def mat(name, color, rough=.7, bump=None, sheen=0, spec=.5, var=None, subsurface
     last = None
     for kind, scale, strength, dist in bump or []:
         if kind == 'noise':
-            t = N.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = scale; t.inputs['Detail'].default_value = 4; out = t.outputs[0]
+            t = N.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = scale; t.inputs['Detail'].default_value = 1.5; out = t.outputs[0]
         else:
             t = N.new('ShaderNodeTexVoronoi'); t.inputs['Scale'].default_value = scale; out = t.outputs[0]
         K.new(tc.outputs['Object'], t.inputs['Vector'])

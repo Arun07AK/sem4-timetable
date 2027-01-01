@@ -9,9 +9,9 @@ import layout as L, kit as K, building, plane, garden as G
 from kit import mat, obj
 
 idn = lambda p: tuple(p)
-WEAR = (.90, .95, .90)                                     # rain marks, clouding, dust at the foot: 1 is none
+WEAR = (.945, .965, .93)                                     # rain marks, clouding, dust at the foot: 1 is none
 CONC = [('noise', 30, .10, .006), ('noise', 260, .22, .0016)]
-SCREEN = os.environ.get('SCREEN', 'tall')
+SCREEN = os.environ.get('SCREEN', 'beat')
 
 
 def streaky(nt, p, tc):
@@ -39,31 +39,40 @@ def paper():
     return [mat('paper', L.IVORY, .82, bump=[('noise', 300, .10, .0012)], spec=.25), mat('paperlime', L.LIME2, .80, bump=[('noise', 300, .10, .0012)], spec=.25)]
 
 
+def bounce(objs):
+    """a white card to the right, out of shot, for the building alone: it opens up the long front"""
+    l = bpy.data.lights.new('card', 'SUN'); o = bpy.data.objects.new('card', l); bpy.context.scene.collection.objects.link(o)
+    from mathutils import Vector
+    l.energy, l.color, l.angle = .62, (1, .985, .96), math.radians(70); o.rotation_euler = Vector((-.62, .72, -.18)).to_track_quat('-Z', 'Y').to_euler()
+    c = bpy.data.collections.new('carded'); [c.objects.link(x) for x in objs[:1]]; o.light_linking.receiver_collection = c
+
+
 def morning(quick=False):
     K.sun(L.DAY); P = L.PLACES['morning']; x, hb = P['campus'][0], P['hb']
     fl = obj('floor', [(-14, -7, 0), (14, -7, 0), (14, 12, 0), (-14, 12, 0)], [(0, 1, 2, 3)], mat('page', '#ffffff', 1))
-    bark = mat('bark', '#8a6a50', .9, bump=[('noise', 120, .5, .004)], var=(30, .25))
-    c = [building.campus(concrete('#f7f3ec', '#a39b8f', '#b9b4aa'), x - .22, hb, .46, .06, screen=SCREEN)]
-    c += G.paper_tree('mbig', G.BIG, (x - .355, -.045, .008), .60, bark, per=20 if quick else 46) + G.paper_tree('msmall', G.SMALL, (x + .345, .02, .008), .33, bark, seed=8, per=16 if quick else 34)
-    c += G.paper_bush('mb1', (x - .44, -.03, .008), .21) + G.paper_bush('mb2', (x + .17, -.10, .008), .15, seed=11) + G.paper_bush('mb3', (x + .44, -.01, .008), .11, seed=12)
-    c += G.lawn((x - .005, .15, 0), .575, .33, n=6000 if quick else 30000)
-    stuck = plane.build(paper(), length=.060, span=.046, keel=.011, th=.0009, lift=.004, curl=.001, name='stuck')
-    K.aim(stuck, (x - .355 + .165, -.085, .535), (.80, -.35, .42), (-.35, -.55, .75)); c.append(stuck)
+    bark = mat('bark', '#8d7560', .9, bump=[('noise', 120, .5, .004)], var=(30, .25))
+    c = [building.campus(concrete('#fffaf2', '#857b6e', '#b5ada2'), x - .16, hb, .46, .06, screen=SCREEN, second=3.20, tail=3.95)]
+    c += G.paper_tree('mbig', G.BIG, (x - .340, -.045, .008), .60, bark, per=20 if quick else 46) + G.paper_tree('msmall', G.SMALL, (x + .345, .02, .008), .33, bark, seed=8, per=16 if quick else 34)
+    c += G.paper_bush('mb1', (x - .44, -.03, .008), .21) + G.paper_bush('mb2', (x + .17, -.10, .008), .15, seed=11) + G.paper_bush('mb3', (x + .515, -.03, .008), .20, seed=12)
+    c += G.lawn((x + .055, .15, 0), .645, .33, n=6000 if quick else 30000)
+    stuck = plane.build(paper(), length=.082, span=.062, keel=.015, th=.0012, lift=.005, curl=.0015, name='stuck')
+    K.aim(stuck, (x - .340 + .178, -.095, .555), (.86, -.30, .30), (-.25, -.60, .75)); c.append(stuck)
     sx, sz, r = P['sun']; k = 1 + .5 / L.D
-    return [fl], dict(sun=G.felt_sun((sx * k, .52, L.H + (sz - L.H) * k), r * k, L.LIME, '#b6d60f', fuzz=.3 if quick else 1), campus=c)
+    bounce(c)
+    return [fl], dict(sun=G.felt_sun((sx * k, .52, L.H + (sz - L.H) * k), r * k, '#eaff3c', '#c3e312', fuzz=.3 if quick else 1), campus=c)
 
 
 def terrace_wall():
     """troweled plaster wall and the ledge, its edge rubbed by years of sitting"""
-    w = K.Boxes(); w.box((-9, L.WALL, -2), (9, 1.2, 6), idn, 0); a = w.build('wall', [mat('wall', '#efe1d2', .95, bump=[('noise', 2.2, .10, .05), ('noise', 34, .10, .008), ('noise', 210, .30, .0022)], var=(3, .02))])
-    w = K.Boxes(); w.box((-9, 0, -4), (9, 1.2, 0), idn, .016); b = w.build('ledge', [mat('ledge', L.WALL_PAINT, .95, bump=[('noise', 5, .10, .03), ('noise', 60, .22, .008), ('noise', 230, .45, .0035)], var=(4, .03))])
+    w = K.Boxes(); w.box((-9, L.WALL, -2), (9, 1.2, 6), idn, 0); a = w.build('wall', [mat('wall', '#f5e4d3', .95, bump=[('noise', 2.2, .10, .05), ('noise', 190, .30, .0024)], var=(3, .02))])
+    w = K.Boxes(); w.box((-9, 0, -4), (9, 1.2, 0), idn, .016); b = w.build('ledge', [mat('ledge', L.WALL_PAINT, .95, bump=[('noise', 52, .22, .008), ('noise', 210, .45, .0035)], var=(4, .03))])
     return [a, b]
 
 
 def terrace(quick=False):
     K.sun(L.SUNSET); P = L.PLACES['terrace']; x, hb = P['campus'][0], P['hb']; rec = terrace_wall()
-    cream = '#f3e3d1'; cast = mat('cast', cream, .88, bump=[('noise', 120, .18, .003), ('noise', 420, .25, .0012)])
-    c = [building.campus(concrete(cream, '#c3a88e', cream, 'T'), x - .28, hb, .33, .20, screen=SCREEN)]
+    cream = '#f8ebda'; cast = mat('cast', cream, .88, bump=[('noise', 300, .25, .0016)])
+    c = [building.campus(concrete(cream, '#a88a6e', cream, 'T'), x - .28, hb, .33, .20, screen=SCREEN)]
     c += G.plaster_tree('tbig', G.BIG, (-1.50, .24, 0), .80, cast) + G.plaster_tree('tsmall', G.SMALL, (.045, .24, 0), .50, cast, seed=8)
     c += G.plaster_bush('tb1', (-1.53, .20, 0), .47, cast) + G.plaster_bush('tb2', (-.22, .13, 0), .34, cast, seed=6) + G.plaster_bush('tb3', (.125, .17, 0), .12, cast, seed=7)
     stuck = plane.build(paper(), length=.078, span=.060, keel=.014, th=.0012, lift=.005, curl=.0015, name='stuck')
