@@ -766,7 +766,7 @@
    "title": "Where the megabytes were",
    "question": "Why is a picture of flat tiles 4 MB?",
    "variants": [],
-   "finding": "The browser scatters fine noise into every soft gradient, and noise cannot be packed small. With each blend laid down in whole steps of colour, the wide picture went from 4.1 to 1.1 MB and the upright one from 2.8 to 1.7 MB. Side by side we saw no difference. The finished scenes brought some of it back: about 2.1 MB upright and 1.3 MB on its side. Later the whole steps went again: single lines now take turns between two shades, and the pictures stay between 0.8 and 1.3 MB."
+   "finding": "The browser scatters fine noise into every soft gradient, and noise cannot be packed small. With each blend laid down in whole steps of colour, the wide picture went from 4.1 to 1.1 MB and the upright one from 2.8 to 1.7 MB. Side by side we saw no difference. The finished scenes brought some of it back: about 2.1 MB upright and 1.3 MB on its side. Later the whole steps went again: single lines now take turns between two shades, and the three downloads of an ordinary week are 0.7 MB on its side, 0.8 for a lock screen and 1.1 upright."
   },
   {
    "id": "minutes",
@@ -1020,7 +1020,7 @@
   },
   {
    "was": "Long names shrink",
-   "now": "Long names get narrower letters first"
+   "now": "Long names get slightly narrower letters, and only then a little smaller"
   },
   {
    "was": "The same weight in white and in black",
