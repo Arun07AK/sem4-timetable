@@ -83,10 +83,14 @@ void main(){
 }`;
 const RECEIVE_FS = HEAD + LIGHTS + `
 in vec3 vP; in vec2 vU; out vec4 o; uniform sampler2D uCatch; uniform vec2 uSize; uniform vec3 uDark, uDeep; uniform vec4 uHow; // key strength, sky strength, fade start, fade end (from the middle)
-uniform vec3 uN; uniform vec4 uSole[${SOLES}]; uniform int uSoles;
-// Under a shoe the floor is dark only as far as the sole is close: a thin line when it stands, wide and faint when it lifts.
-float under(vec3 P){ float open=1.; for(int i=0;i+1<uSoles;i+=2){ vec3 a=uSole[i].xyz-P, e=uSole[i+1].xyz-uSole[i].xyz, f=e-uN*dot(e,uN); float ff=dot(f,f), t=clamp(-dot(a,f)/max(ff,1e-6),0.,1.); vec3 d=a+e*t; float h=max(dot(d,uN),0.), r=mix(uSole[i].w,uSole[i+1].w,t), w=.0035+h*.95, x=length(d-uN*dot(d,uN))-r; open*=1.-(1.-smoothstep(-w*.9,w*2.1,x))*(.92/(1.+h*20.))*(1.-smoothstep(.10,.22,h)); } return 1.-open; }
-void main(){ vec4 c=texture(uCatch,gl_FragCoord.xy/uSize); float e=1.-smoothstep(uHow.z,uHow.w,length(vU*2.-1.)); float u=under(vP)*min(uHow.y*1.5,1.), k=(1.-c.r)*uHow.x*e, a=(1.-(1.-(1.-c.g)*uHow.y)*(1.-u))*e, t=1.-(1.-k)*(1.-a); vec3 col=mix(uDark,uDeep,a); t=clamp(t+(speck(gl_FragCoord.xy)-.5)/255.,0.,1.); o=vec4(col*t,t); }`;
+uniform vec3 uN; uniform vec4 uSole[${SOLES}]; uniform int uSoles; uniform float uWide; const float SHOE=.06;
+// Under a shoe the floor is almost black where the sole touches it. From there the dark runs out softly to the side away from the light,
+// as far as the shoe is high, and a lifted shoe leaves only a wide, faint patch. x: how much is covered. y: how close a shoe is.
+vec2 under(vec3 P){ float open=1., near=0., n=max(dot(uL,uN),.3); vec3 l=(uL/n-uN*dot(uL,uN)/n)*uWide; for(int i=0;i+1<uSoles;i+=2){ vec3 a=uSole[i].xyz-P, e=uSole[i+1].xyz-uSole[i].xyz, f=e-uN*dot(e,uN); float ff=max(dot(f,f),1e-6), t=clamp(-dot(a,f)/ff,0.,1.), h=max(dot(a+e*t,uN),0.), y=h;
+  for(int k=0;k<2;k++){ vec3 d=a+e*t; d-=uN*dot(d,uN); y=clamp(dot(d,l)/max(dot(l,l),1e-6),h,h+SHOE*uWide); t=clamp(-dot(a-l*y,f)/ff,0.,1.); }
+  vec3 d=a+e*t; d-=uN*dot(d,uN)+l*y; float r=mix(uSole[i].w,uSole[i+1].w,t)-.003*(1.-uWide), x=length(d)-r, up=(y-h)/SHOE, w=mix(.0035+h*.95,.0045+h*.7,uWide)+(y-h)*.75, on=1.-smoothstep(.10,.22,h);
+  open*=1.-(1.-smoothstep(-w*mix(.9,.5,uWide),w*mix(2.1,1.7,uWide),x))*mix(1.,.15,up)*mix(.92,1.,uWide)/(1.+h*mix(20.,14.,uWide))*on; near=max(near,(1.-smoothstep(0.,.42,x))*on); } return vec2(1.-open,near); }
+void main(){ vec4 c=texture(uCatch,gl_FragCoord.xy/uSize); float e=1.-smoothstep(uHow.z,uHow.w,length(vU*2.-1.)); vec2 s=under(vP); float u=s.x*min(uHow.y*(1.5+.3*uWide),1.), k=(1.-c.r)*uHow.x*(1.+.8*uWide*s.y)*e, a=(1.-(1.-(1.-c.g)*uHow.y)*(1.-u))*e, t=1.-(1.-k)*(1.-a); vec3 col=mix(uDark,uDeep,a); t=clamp(t+(speck(gl_FragCoord.xy)-.5)/255.,0.,1.); o=vec4(col*t,t); }`;
 const PLATE_FS = HEAD + 'in vec3 vP; in vec2 vU; out vec4 o; uniform sampler2D uMap; uniform float uFade; void main(){ o=texture(uMap,vU)*uFade; }';
 
 export class Gl {
@@ -177,14 +181,14 @@ export class Gl {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     u = this.#use('body'); gl.uniformMatrix4fv(u.uView, false, s.view); this.#shadow(u, s); this.#balls(u, s.balls); this.#sky(u, s); gl.uniform1i(u.uTaps, this.taps[2]); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, this.cloth); gl.uniform1i(u.uCloth, 3); gl.activeTexture(gl.TEXTURE2); gl.uniform1i(u.uMap, 2);
     for (const o of s.solids) if (!o.hide) {
-      const m = o.mat; gl.uniform4fv(u.uSkin, o.skin); gl.uniform4fv(u.uBox, o.mesh.box || [0, 0, 0, 1]); gl.uniform3fv(u.uCol, m.col); gl.uniform3fv(u.uBleed, m.bleed); gl.uniform3fv(u.uSheen, m.sheenCol || m.col); gl.uniform4f(u.uMat, m.wrap, m.gloss, m.rough, m.sheen || 0); gl.uniform4fv(u.uGrain, m.grain || [0, 0, 0, 0]); gl.uniform1f(u.uFade, m.glow || 0); gl.uniform1f(u.uBare, o.bare || 0); gl.uniform3fv(u.uOver, o.over || [0, 0, 1]);
+      const m = o.mat; gl.uniform4fv(u.uSkin, o.skin); gl.uniform4fv(u.uBox, o.mesh.box || [0, 0, 0, 1]); gl.uniform3fv(u.uCol, m.skin && s.sky.skin ? m.col.map((x, i) => x * s.sky.skin[i]) : m.col); gl.uniform3fv(u.uBleed, m.bleed); gl.uniform3fv(u.uSheen, m.sheenCol || m.col); gl.uniform4f(u.uMat, m.wrap, m.gloss, m.rough, m.sheen || 0); gl.uniform4fv(u.uGrain, m.grain || [0, 0, 0, 0]); gl.uniform1f(u.uFade, m.glow || 0); gl.uniform1f(u.uBare, o.bare || 0); gl.uniform3fv(u.uOver, o.over || [0, 0, 1]);
       gl.uniform1i(u.uPic, o.map ? 1 : 0); gl.bindTexture(gl.TEXTURE_2D, o.map || this.white); if (m.two) gl.disable(gl.CULL_FACE); else { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); }
       if (m.under) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(0, m.under); } this.put(o.mesh); if (m.under) gl.disable(gl.POLYGON_OFFSET_FILL);
     }
     gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     if (s.catchers.length) {
       u = this.#use('receive'); gl.uniformMatrix4fv(u.uView, false, s.view); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, this.catchTex); gl.uniform1i(u.uCatch, 3); gl.uniform2f(u.uSize, this.canvas.width, this.canvas.height);
-      const f = this.soles.slice(0, SOLES); if (f.length) gl.uniform4fv(u.uSole, new Float32Array(f.flat())); gl.uniform1i(u.uSoles, f.length);
+      const f = this.soles.slice(0, SOLES); if (f.length) gl.uniform4fv(u.uSole, new Float32Array(f.flat())); gl.uniform1i(u.uSoles, f.length); gl.uniform3fv(u.uL, s.light.dir); gl.uniform1f(u.uWide, s.light.soft > .15 ? 1 : 0); // a low hard sun draws the feet by itself and keeps only the faint touch
       for (const c of s.catchers) { gl.uniform3fv(u.uN, c.quad.n3); gl.uniform3fv(u.uDark, c.dark); gl.uniform3fv(u.uDeep, c.deep); gl.uniform4fv(u.uHow, [c.key, c.sky, ...(c.fade || [9, 10])]); this.put(c.quad); }
     }
     for (const p of s.plates || []) if (p.map) { u = this.#use('plate'); gl.uniformMatrix4fv(u.uView, false, s.view); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, p.map); gl.uniform1i(u.uMap, 2); gl.uniform1f(u.uFade, p.fade ?? 1); this.put(p.quad); }

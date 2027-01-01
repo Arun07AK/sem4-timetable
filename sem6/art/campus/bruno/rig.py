@@ -101,8 +101,8 @@ def add_shapes(P):
         p = by['tee']; p.S['sit'] = cloth.tee_sit(p.V); p.S['deepL'] = cloth.tee_deep(p.V, 1); p.S['deepR'] = cloth.tee_deep(p.V, -1)
         for a, b in (p.tags['sleeveL'], p.tags['sleeveR']):
             for S in p.S.values(): S[a:b] = p.V[a:b]      # sleeves only follow the arms
-    for name in poses.ANCHOR:
-        q = poses.ANCHOR[name](); hr, hp = q.fk('hips'); hp = hp - hr @ A(SK['hips'][1]); G = {}
+    for name in poses.SHAPED:
+        q = poses.SHAPED[name](); hr, hp = q.fk('hips'); hp = hp - hr @ A(SK['hips'][1]); G = {}
         for b in SK:
             r, h = q.fk(b); r, h = hr.T @ r, hr.T @ (h - hp); G[b] = (r, h - r @ A(SK[b][1]))      # all seen from the hips
         if 'shorts' in by:

@@ -217,7 +217,7 @@
    "options": [],
    "choice": "He stops when scrolled away or when the page is hidden, and the picture gets coarser if frames run long.",
    "why": "The week must stay quick on a cheap phone.",
-   "tradeoff": "Frame rate on a real phone has not been measured. Only the work was counted: 36,000 triangles a frame on the terrace, 50,000 in flight.",
+   "tradeoff": "Frame rate on a real phone has not been measured. Only the work was counted: with the last body 84,000 triangles a frame on the terrace and 100,000 when he stands. A slow phone gets the light body, 30,000 and 36,000.",
    "basis": "usability",
    "askAK": true,
    "ask": "Could you open the page on your own phone and tell us if he moves smoothly?"
@@ -539,6 +539,48 @@
    "choice": "Weight on his right hand, which stands further out and further back. Hips turned 12 degrees to the campus while he looks the other way, body leaning 9 degrees, head tipped 10 more. One leg hangs, the other is at the top of a lazy swing.",
    "why": "He has had a long day. The leg stands still for an instant at the top of its swing, so the picture can turn into the living scene without a jerk.",
    "tradeoff": "At the very first moment one foot is in the air, and only after a few seconds do both hang.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Heavy lids in the evening",
+   "level": "micro",
+   "problem": "On the terrace his eyes were as wide open as in the morning.",
+   "options": [
+    {
+     "name": "Before",
+     "note": "wide open, he keeps this when he looks at us",
+     "img": "stage-lids-open.webp"
+    },
+    {
+     "name": "After",
+     "note": "the upper lids a third of the way down",
+     "img": "stage-lids-soft.webp"
+    }
+   ],
+   "choice": "Once he has settled the lids sink by about a third. They open when he looks at us, winks or laughs, and by half of that while he kicks.",
+   "why": "Same toy, later in the day. Looking up becomes a small event.",
+   "tradeoff": "At phone size it is felt more than seen.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "A lighter body for slow phones",
+   "level": "micro",
+   "problem": "The last body is the finest one and also the heaviest.",
+   "options": [
+    {
+     "name": "Only a coarser picture",
+     "note": "this was the plan until now: edges get rough on exactly the phones that are slow"
+    },
+    {
+     "name": "A second body with a third of the triangles",
+     "note": "chosen"
+    }
+   ],
+   "choice": "At the first sign of slow drawing he changes into the light body between two frames. Only such a phone fetches it, 67 KB. If it does not arrive he stays as he is.",
+   "why": "Side by side at eight times phone size only a corner of the hood and a speck on the knot give it away.",
+   "tradeoff": "Tested with a clock that pretends to be slow, not on a slow phone.",
    "basis": "seen on screen",
    "askAK": false
   }

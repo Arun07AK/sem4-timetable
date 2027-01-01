@@ -84,7 +84,7 @@ def shoe(D, side):
     # underside, one closed skin with the wall: recessed panel, step, rim
     U = [up3(O(i), z) for i, z in ((.0300, .0068), (.0180, .0068), (.0172, .0014), (.0150, .0))]
     p.rings(place(A(U + R), s), 'sole', cap0=True, tint=np.vstack([np.repeat(A([.42, .42, .9, 1])[:, None], n, 1), A(tn)]), tag='wall')
-    if D['seam'] < 1: k = A([0]*len(U) + [r[2] > .1 for r in rows]); p.K[:len(k)*n] = np.stack([np.repeat(k, n)*1., np.tile(np.arange(n) % 2*.5, len(k))], -1)
+    if D['seam'] < 1: k = A([0]*len(U) + [r[2] > .1 for r in rows]); p.K[:len(k)*n] = np.stack([np.repeat(k, n)*1., np.tile(np.arange(n) % 2*(36/n), len(k))], -1)
     NB = 8; f0, f1 = SC - SA + .0195, SC + SA - .0195; step = (f1 - f0)/NB; nl = D['bar_n']
     for k in range(NB):
         a, b = f0 + step*k + .0026, f0 + step*(k+1) - .0026; rows = []; tt = []

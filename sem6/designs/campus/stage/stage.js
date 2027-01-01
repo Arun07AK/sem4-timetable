@@ -6,7 +6,7 @@ import { STEP } from './motion.js';
 
 const LEVELS = [{ dpr: 3, size: 1024, taps: [20, 40, 18] }, { dpr: 2, size: 1024, taps: [14, 28, 14] }, { dpr: 1.5, size: 512, taps: [10, 18, 8] }, { dpr: 1, size: 512, taps: [8, 12, 5] }];
 
-export function createStage(canvas, { act, model, quality = 'auto', rate = 1, still = false, frame = null, onLost = () => {} } = {}) {
+export function createStage(canvas, { act, model, quality = 'auto', rate = 1, still = false, frame = null, onLost = () => {}, lean = null } = {}) {
   const gl = new Gl(canvas), bruno = new Bruno(gl, model), auto = quality === 'auto', ctx = { gl, bruno, rig: bruno.rig };
   let level = auto ? 0 : clamp(+quality || 0, 0, LEVELS.length - 1), cw = 0, ch = 0, t = 0, steps = 0, raf = 0, last = 0, running = false, dead = false, slow = 0, seen = 0, taps = [], view = null;
   // Springs begin where they want to be, not at zero.
@@ -33,13 +33,15 @@ export function createStage(canvas, { act, model, quality = 'auto', rate = 1, st
   }
   function tick(now) {
     if (!running) return; raf = requestAnimationFrame(tick); const dt = last ? (now - last) / 1000 : 0; last = now; if (document.hidden) return;
-    if (auto && dt > 0 && dt < .5 && ++seen > 20) { slow = slow * .95 + (dt > .0245 ? .05 : 0); if (slow > .55 && level < LEVELS.length - 1) { level++; slow = seen = 0; size(); } }
+    if (auto && dt > 0 && dt < .5 && ++seen > 20) { slow = slow * .95 + (dt > .0245 ? .05 : 0); if (slow > .55 && level < LEVELS.length - 1) { level++; slow = seen = 0; size(); lighter(); } }
     goTo(t + Math.min(dt, .1) * rate); draw();
   }
+  // lean: brings the light body. Asked for at the first sign of a slow phone, because that is the one saving nobody sees; he changes between two drawings.
+  let asked = false; const lighter = () => { if (!lean || asked) return; asked = true; lean().then(m => { if (!dead) bruno.wear(m); }).catch(() => {}); };
   const lost = e => { e.preventDefault(); stage.pause(); dead = true; onLost(); }; canvas.addEventListener('webglcontextlost', lost);
   const watch = new ResizeObserver(() => { if (canvas.clientWidth !== cw || canvas.clientHeight !== ch) { size(); draw(); } }); watch.observe(canvas);
   const stage = {
-    act, bruno, gl, get time() { return t; }, get level() { return level; }, get view() { return view; }, draw,
+    act, bruno, gl, lighter, get time() { return t; }, get level() { return level; }, get view() { return view; }, draw,
     resume() { if (running || dead || still) return; running = true; last = 0; raf = requestAnimationFrame(tick); },
     pause() { running = false; cancelAnimationFrame(raf); },
     // Show exactly this moment. Going back replays from the start, so it is always the same picture. log: taps to replay, [{ t, at }]

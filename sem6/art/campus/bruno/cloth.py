@@ -151,14 +151,15 @@ SHAPES = dict(
     sit=dict(reach=.085, turn=.66, h0=(.0815, .0790), h1=(.0655, .0632), seat=True, snug=.60),
     wide=dict(reach=.066, turn=.84, h0=(.0790, .0900), h1=(.0700, .0770)),
     across=dict(reach=.066, turn=.80, h0=(.0790, .0900), h1=(.0700, .0740), cross=True),
-    deep=dict(reach=.088, turn=.86, h0=(.0790, .0800), h1=(.0655, .0640), snug=.62))
+    deep=dict(reach=.088, turn=.86, h0=(.0790, .0800), h1=(.0655, .0640), snug=.62),
+    fold=dict(reach=.098, turn=.10, drop=.012, h0=(.0815, .0960), h1=(.0780, .0960), snug=.9))
 def shorts_to(p, name, way):
     """Where the trouser legs are when he steps, sits, stands wide or crouches: short tubes that turn with the thigh and close round it
     with a thick rolled hem. way: where each thigh points, before and after. Returns positions as posed, seen from the hips."""
     X = p.V.copy(); S = SHAPES[name]
     for s, side, ring0, c0, nl in p.sit:
         m = A([s, 1, 1]); ce, se = direction(ring0, c0, 2.25); R = []; d0, d1 = way[side]; top = A([.0765, -.027, .2525])*m; hip = A([.0770, -.0265, .2500])*m
-        full = swing_to(d0, d1, S['turn']); end = hip + d1*S['reach']; low = full @ A([0, 0, -1.]); bend = np.degrees(np.arccos(np.clip(d0 @ d1, -1, 1)))
+        full = swing_to(d0, d1, S['turn']); end = hip + d1*S['reach'] - A([0, 0, S.get('drop', 0)]); low = full @ A([0, 0, -1.]); bend = np.degrees(np.arccos(np.clip(d0 @ d1, -1, 1)))
         L = np.linalg.norm(end - top); P1 = top + A([0, 0, -1.])*L*lerp(.42, .22, sstep(40, 100, bend)); P2 = end - low*L*.45
         def ring(k, g=0., push=0.):
             T = swing_to(d0, d1, S['turn']*sstep(-.10, 1.02, k)) if k > 0 else np.eye(3); c = bezier(top, P1, P2, end, A([k]))[0]

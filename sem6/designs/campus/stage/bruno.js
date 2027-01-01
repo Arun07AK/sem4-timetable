@@ -1,5 +1,5 @@
 // The body: which material each part has, how the face changes, and the round shapes that shade their neighbours.
-import { V, Q, M, clamp, mix, smooth } from './math.js';
+import { V, Q, M, clamp, mix, smooth, ramp } from './math.js';
 import { Rig } from './rig.js';
 import { round } from './load.js';
 
@@ -7,7 +7,7 @@ export const paint = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i +
 // col: paint. bleed: which colours creep round into the shade (light inside vinyl). wrap: how far light reaches past the edge.
 // grain: size of the fibres, their relief, how flecked the colour is, and the shade of the sewing (0: none).
 export const LOOKS = {
-  ivory: { col: paint('#f4e6d8'), bleed: [.13, .10, .05], wrap: .12, gloss: .06, rough: .62, sheen: .10, grain: [6, .05, .035, 0] },
+  ivory: { col: paint('#f4e6d8'), bleed: [.13, .10, .05], wrap: .12, gloss: .06, rough: .62, sheen: .10, grain: [6, .05, .035, 0], skin: true },
   hood: { col: paint('#272423'), bleed: [.05, .04, .03], wrap: .10, gloss: .10, rough: .72, sheen: .5, sheenCol: [.22, .20, .185], grain: [8, .09, .09, 0], two: true, under: 6000 }, // the cloth runs on under the face shell and must not prick through it
   tee: { col: paint('#cbda0a'), bleed: [.08, .10, 0], wrap: .08, gloss: .05, rough: .88, sheen: .22, grain: [6, .12, .09, .68], two: true },
   shorts: { col: paint('#292725'), bleed: [.05, .04, .03], wrap: .08, gloss: .10, rough: .8, sheen: .3, sheenCol: [.28, .26, .24], grain: [7, .13, .16, 1.28], two: true },
@@ -52,9 +52,14 @@ export class Bruno {
       const i = r.at[bone], j = model.bones[i].pos, n = NUDGE[bone.replace(/[LR]$/, '')];
       return { bone, rest: p || (n ? V.add(j, n) : j), to: to && to in r.at ? to : '', end: to && to in r.at ? end || model.bones[r.at[to]].pos : null, r: rad, c, k };
     });
-    if (!model.eased) { model.eased = true; model.meshes.forEach(m => m.ao && this.#ease(m)); }
-    this.parts = model.meshes.map(m => ({ mesh: gl.mesh(m), mat: { ...(LOOKS[m.mat] || LOOKS.ivory), ...(m.paint && m.mat !== 'glint' ? { col: m.paint } : {}) }, src: m, group: m.group || (/^(pack|straps)/i.test(m.name) ? 'pack' : /^(eye|glint)/i.test(m.name) ? (/^[a-z]+R/i.test(m.name) && /R(\.|$)/.test(m.name) ? 'eyeR' : 'eyeL') : '') }));
+    this.wear(model);
     this.skull = [0, .78, 0]; this.eyes = { L: new Float32Array(r.skin.length), R: new Float32Array(r.skin.length) }; this.reset();
+  }
+  // Another body with the same bones and shapes, such as the light one. Works at any moment: the pose lives in the rig, so the next drawing simply has other triangles.
+  wear(model) {
+    if (this.model === model && this.parts) return; this.model = model; const gl = this.gl, kept = (this.bodies ||= new Map()); if (!model.eased) { model.eased = true; model.meshes.forEach(m => m.ao && this.#ease(m)); }
+    if (!kept.has(model)) kept.set(model, model.meshes.map(m => ({ mesh: gl.mesh(m), mat: { ...(LOOKS[m.mat] || LOOKS.ivory), ...(m.paint && m.mat !== 'glint' ? { col: m.paint } : {}) }, src: m, group: m.group || (/^(pack|straps)/i.test(m.name) ? 'pack' : /^(eye|glint)/i.test(m.name) ? (/^[a-z]+R/i.test(m.name) && /R(\.|$)/.test(m.name) ? 'eyeR' : 'eyeL') : '') })));
+    this.parts = kept.get(model);
   }
   // The baked shade already holds what the round shapes do at rest. Take that out, so that only the real creases stay baked.
   #ease(m) {
@@ -87,11 +92,14 @@ export class Bruno {
     this.gl.soles = this.#soles(); return out;
   }
   // Where the soles are: heel to ball and ball to tip of each shoe, for the dark line they press into the floor.
-  #soles() { const r = this.rig, o = []; for (const [k, s] of [['L', 1], ['R', -1]]) { if (!('toe' + k in r.at)) continue; const b = r.bones[r.at['toe' + k]].pos[2], p = (n, x, z, w) => o.push([...r.place(n + k, [x * s, .002, z]), w]); p('foot', .0853, -.034, .055); p('foot', .0985, b - .02, .078); p('toe', .0995, b - .01, .079); p('toe', .1005, .096, .075); } return o; }
+  #soles() { const r = this.rig, o = []; for (const [k, s] of [['L', 1], ['R', -1]]) { if (!('toe' + k in r.at)) continue; const b = r.bones[r.at['toe' + k]].pos[2], p = (n, x, z, w) => o.push([...r.place(n + k, [x * s, .002, z]), w]); p('foot', .0845, -.026, .058); p('foot', .0985, b - .02, .081); p('toe', .0995, b - .01, .082); p('toe', .1015, .100, .077); } return o; }
   // The cloth goes where the thighs go: lap, side, or one knee up high. lap: at least this much, for a seat: there only the lap counts.
   #follow() {
     const r = this.rig, back = Q.inv(r.G[r.at.hips]), C = this.cloth, lap = [];
-    for (const k of ['L', 'R']) { const d = V.norm(Q.turn(back, V.sub(r.P[r.at['shin' + k]], r.P[r.at['thigh' + k]]))); if (k === 'R') d[0] = -d[0]; const w = folds(d).map((v, i) => mix(v, i === 1 ? Math.max(v, 1) : 0, this.lap)); WAYS.forEach((n, i) => (C[n + k] = w[i])); lap.push(Math.min(1, .25 * w[0] + w[1] + w[4])); }
+    for (const k of ['L', 'R']) { const d = V.norm(Q.turn(back, V.sub(r.P[r.at['shin' + k]], r.P[r.at['thigh' + k]]))); if (k === 'R') d[0] = -d[0]; const w = folds(d).map((v, i) => mix(v, i === 1 ? Math.max(v, 1) : 0, this.lap)); lap.push(Math.min(1, .25 * w[0] + w[1] + w[4]));
+      // A low crouch: thigh level, shin folded back under it. There the trouser leg hangs straight down over the knee, whatever the thigh alone would say.
+      const s = V.norm(Q.turn(back, V.sub(r.P[r.at['foot' + k]], r.P[r.at['shin' + k]]))); if (k === 'R') s[0] = -s[0]; const f = ramp(-V.dot(d, s), .03, .36) * ramp(d[2], .78, .93) * (1 - this.lap);
+      WAYS.forEach((n, i) => (C[n + k] = w[i] * (i === 3 ? 1 : 1 - f))); C['fold' + k] = f * Math.min(1, w[0] + w[1] + w[2] + w[4]); }
     C.sit = Math.max((lap[0] + lap[1]) / 2, .75 * Math.max(...lap));
   }
   #morph(p) {

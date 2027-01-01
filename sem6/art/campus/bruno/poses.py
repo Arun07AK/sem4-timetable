@@ -1,7 +1,7 @@
 """Acting poses for Bruno, solved on the bare skeleton (no Blender needed), in the model's own axes:
 x = his left, -y = forward, z = up. Every rotation is given in those axes, so bone roll never matters."""
 import numpy as np
-from geo import A, unit, lerp
+from geo import A, unit, lerp, sstep
 try: import rig; SK = rig.SK
 except ImportError: SK = None
 
@@ -62,7 +62,7 @@ class Pose:
         return s.aim(k, P + R @ (A([.1446, -.1366, .4337])*g - s.rest('chest')), d([-.85, -.2, .45]), d([-.25, 1., -.1]), elbow=d([.9, .3, -.9]))
     def drive(s):
         """Shorts, legs and shirt follow the thighs."""
-        s.m.update(leg_shapes({k: s.r['thigh'+k] for k in 'LR'})); return s
+        s.m.update(leg_shapes({k: s.r['thigh'+k] for k in 'LR'}, {k: s.r['thigh'+k] @ s.r['shin'+k] for k in 'LR'})); return s
     def morph(s, **k): s.m.update(k); return s
 
 def crouch():
@@ -111,7 +111,7 @@ def from_stage(rig_ob, name, path=None):
     for pb in rig_ob.pose.bones:
         rest = A(arm[pb.name].matrix_local); par = pb.parent; s = inv @ S[pb.name] if pb.name in S else (M[par.name] if par else np.eye(4)); M[pb.name] = s
         pb.matrix_basis = Matrix((np.linalg.inv(rest) @ np.linalg.inv(M[par.name] if par else np.eye(4)) @ s @ rest).tolist())
-    return {**J.get('tug', {}), **J['hand'], **{k: v for k, v in J['face'].items() if not k.startswith('look')}, **leg_shapes({k: (np.linalg.inv(M['hips']) @ M['thigh'+k])[:3, :3] for k in 'LR'})}
+    return {**J.get('tug', {}), **J['hand'], **{k: v for k, v in J['face'].items() if not k.startswith('look')}, **leg_shapes(*({k: (np.linalg.inv(M['hips']) @ M[b+k])[:3, :3] for k in 'LR'} for b in ('thigh', 'shin')))}
 
 # the three places a thigh can go where the clothes have a shape of their own
 def wide_():
@@ -123,6 +123,10 @@ def deep_():
     for k, g in (('L', 1), ('R', -1)):
         h = p.fk('thigh'+k)[1]; kn = h + .114*unit(A([.46*g, -.74, .49])); p.chain('thigh'+k, 'shin'+k, 'foot'+k, kn, kn + .125*unit(A([.16*g, .10, -.97])), (0, -1., 1.), np.eye(3), (0, -1, 0))
     return p
+def fold_():
+    p = Pose()      # a low crouch: thighs level, shins folded back under them
+    for k, g in (('L', 1), ('R', -1)): h = p.fk('thigh'+k)[1]; kn = h + .114*unit(A([.05*g, -.965, -.25])); p.chain('thigh'+k, 'shin'+k, 'foot'+k, kn, kn + .125*unit(A([-.12*g, .66, -.74])), (0, -1., 1.), np.eye(3), (0, -1, 0))
+    return p
 def hang(k): return unit(A(SK['shin'+k][1]) - A(SK['thigh'+k][1]))
 def step_():
     p = Pose()
@@ -133,20 +137,24 @@ def across_():
     for k, g in (('L', 1), ('R', -1)): p.r['thigh'+k] = ry(40*g) @ rx(-42); p.r['shin'+k] = rx(50)
     return p
 ANCHOR = dict(step=step_, sit=sit, wide=wide_, across=across_, deep=deep_)
+SHAPED = {**ANCHOR, 'fold': fold_}
 def _ways():
     """Left thigh directions, seen from the hips: hanging, sit, wide, deep. And the small table that turns four angles into four shares."""
     # the last one, back, needs no shape of its own; it only keeps the others quiet there
     r0 = hang('L'); W = [r0] + [f().r['thighL'] @ r0 for f in ANCHOR.values()] + [rx(42) @ r0]; n = len(W); K = np.ones((n+1, n+1)); K[n, n] = 0
     K[:n, :n] = [[np.arccos(np.clip(a @ b, -1, 1)) for b in W] for a in W]; return A(W), np.linalg.inv(K)
 _W = None
-def leg_shapes(thigh):
+def leg_shapes(thigh, shin=None):
     """Shape values from how each thigh stands in the frame of his hips: {'L': 3x3, 'R': 3x3} -> sitL .. deepR, and sit for the shirt.
-    Each shape has the share of its own direction: 1 when the thigh points exactly there, sliding evenly to the others."""
+    Each shape has the share of its own direction: 1 when the thigh points exactly there, sliding evenly to the others.
+    With a level thigh and the shin folded back under it, fold takes over from all of them."""
     global _W; _W = _W or _ways(); W, K = _W; m = {}
     for s, k in ((1, 'L'), (-1, 'R')):
-        d = unit(thigh[k] @ hang(k))*A([s, 1, 1]); w = K[:-1] @ np.append(np.arccos(np.clip(W @ d, -1, 1)), 1)
-        for n, v in zip(ANCHOR, w[1:]): m[n+k] = float(np.clip(v, 0, 1))
-    u = {k: min(1, .25*m['step'+k] + m['sit'+k] + m['deep'+k]) for k in 'LR'}; m['sit'] = max((u['L'] + u['R'])/2, .75*max(u.values())); return m
+        d = unit(thigh[k] @ hang(k))*A([s, 1, 1]); w = K[:-1] @ np.append(np.arccos(np.clip(W @ d, -1, 1)), 1); w = np.clip(w[1:], 0, 1); f = 0
+        if shin: c = unit(thigh[k] @ hang(k)) @ unit(shin[k] @ (A(SK['foot'+k][1]) - A(SK['shin'+k][1]))); f = float(sstep(.03, .36, -c)*sstep(.78, .93, -d[1]))
+        for n, v in zip(ANCHOR, w): m[n+k] = float(v)*(1 - f*(n != 'across'))
+        m['fold'+k] = f*min(1, float(w.sum() - w[3])); m['u'+k] = min(1, .25*w[0] + w[1] + w[4])
+    u = {k: m.pop('u'+k) for k in 'LR'}; m['sit'] = max((u['L'] + u['R'])/2, .75*max(u.values())); return m
 
 def apply(rig_ob, name, p=None):
     import bpy; from mathutils import Matrix

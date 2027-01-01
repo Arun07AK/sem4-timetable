@@ -10,14 +10,14 @@
      "note": "every pose would be a new drawing, and he could not answer a tap"
     },
     {
-     "name": "One body, built twice: light for the page, dense for pictures",
+     "name": "One body, built three times: for the page, for slow phones and for pictures",
      "note": "chosen",
      "img": "bruno-pair-strap.webp"
     }
    ],
-   "choice": "One set of scripts builds both. 52,000 triangles and 150 KB zipped for the page with the paper plane in it, 965,000 triangles with real thread for the pictures.",
+   "choice": "One set of scripts builds all three. 52,000 triangles and 155 KB zipped for the page with the paper plane in it, 20,000 and 67 KB for slow phones, 965,000 with real thread for the pictures.",
    "why": "When a hand or a shoe changes, it changes everywhere.",
-   "tradeoff": "Two versions have to be checked after every change.",
+   "tradeoff": "Three versions have to be checked after every change.",
    "basis": "seen on screen",
    "askAK": false
   },
@@ -80,13 +80,18 @@
     },
     {
      "name": "Five shapes for each leg",
+     "note": "clean in the walk, small hooks beside the shins in a crouch",
+     "img": "bruno-crouch-before.webp"
+    },
+    {
+     "name": "A sixth one, only for the crouch",
      "note": "chosen",
-     "img": "bruno-walk-after.webp"
+     "img": "bruno-crouch-after.webp"
     }
    ],
-   "choice": "A step, a seat, out to the side, across the other leg, knee up high. Each is exactly right in its own direction and they blend between.",
+   "choice": "A step, a seat, out to the side, across the other leg, knee up high, and a low crouch. The crouch looks at the knee as well: when the shin folds back under a level thigh, the cloth hangs straight down over the knee.",
    "why": "He can walk, crouch, run and sit in the same shorts.",
-   "tradeoff": "Five shapes to keep right for each leg, and a small hook at the hem stays when he crouches.",
+   "tradeoff": "Six shapes to keep right for each leg. On the way down there is a pointed tip at the hem for a few hundredths of a second, and seen from behind the crouch has a hard corner.",
    "basis": "seen on screen",
    "askAK": false
   },
@@ -118,7 +123,7 @@
    ],
    "choice": "A step turns it .56 of the way, a seat .66, and the seat sits closer round the leg.",
    "why": "The edge reads as one round line.",
-   "tradeoff": "A trace of a hook beside the shins.",
+   "tradeoff": "None that we see from the front.",
    "basis": "seen on screen",
    "askAK": false
   },
@@ -239,7 +244,7 @@
    "tradeoff": "Sleepy eyes are left out.",
    "basis": "seen on screen",
    "askAK": true,
-   "ask": "Should he look at the evening sun with soft lids, or keep the round open eyes from your drawing?"
+   "ask": "In the evening his lids may now come down a little, never further than in the picture called calm. Or should he keep the round open eyes from your drawing?"
   },
   {
    "title": "Light that follows him",
@@ -310,7 +315,7 @@
     }
    ],
    "choice": "The edge of each seam carries its length, and the page draws the stitches. The notches of the soles work the same way.",
-   "why": "Shirt, straps and bag have visible thread at 300 px and the file stays at 150 KB.",
+   "why": "Shirt, straps and bag have visible thread at 300 px and the file stays at 155 KB.",
    "tradeoff": "Very close the stitches are flat.",
    "basis": "usability",
    "askAK": false
@@ -337,26 +342,32 @@
    "askAK": false
   },
   {
-   "title": "The skin follows the drawing, not my render",
+   "title": "The skin follows the drawing",
    "level": "micro",
-   "problem": "My own render came out greyer than the page.",
+   "problem": "My own render came out greyer than the drawing, and the page a little pinker than both.",
    "options": [
     {
      "name": "Match the render",
-     "note": "a little grey in the shade"
+     "note": "a little grey in the shade",
+     "img": "bruno-skin-render.webp"
     },
     {
-     "name": "Keep the warmer page",
+     "name": "Leave the page as it was",
+     "note": "pink in the morning light",
+     "img": "bruno-skin-before.webp"
+    },
+    {
+     "name": "Three steps in a hundred less red in the morning, the evening as it was",
      "note": "chosen",
-     "img": "bruno-pair-stand.webp"
+     "img": "bruno-skin-after.webp"
     }
    ],
-   "choice": "In the light #fbecdb, in the shade #decfc0. The drawing has #f9ecdc and #edddca.",
+   "choice": "In the light #f9eddc, in the shade #dbcfc0. The drawing has #f9ecdc and #edddca.",
    "why": "He looks alive next to the white page.",
-   "tradeoff": "Page and render differ by 2 to 9 steps of 255 in the face.",
+   "tradeoff": "Page and render differ by 0 to 5 steps of 255 in the face, and by up to 14 on the legs.",
    "basis": "seen on screen",
    "askAK": true,
-   "ask": "On the page his skin is a little warmer than in the saved picture. Which do you like better, left or right?"
+   "ask": "On the page his skin follows your drawing. In the saved picture it is a touch greyer. Is that right for you?"
   },
   {
    "title": "The edge between face and hood",
@@ -382,21 +393,31 @@
   {
    "title": "A shadow that lands with the foot",
    "level": "micro",
-   "problem": "A walk without contact looks like sliding.",
+   "problem": "A walk without contact looks like sliding, and standing he seemed to hover a little above the floor.",
    "options": [
     {
      "name": "Only the long soft shadow",
      "note": "the step has no weight"
     },
     {
-     "name": "A second, tight one under each sole",
+     "name": "A second, tight one all round each sole",
+     "note": "better, but he still stood a little above the floor",
+     "img": "bruno-shadow-before.webp"
+    },
+    {
+     "name": "Nearly black where the sole touches, then running out softly away from the light",
      "note": "chosen",
-     "img": "bruno-walk-after.webp"
+     "img": "bruno-shadow-after.webp"
+    },
+    {
+     "name": "The render, for comparison",
+     "note": "",
+     "img": "bruno-shadow-render.webp"
     }
    ],
-   "choice": "It grows darker and narrower while the shoe comes down, and lets go when the heel lifts.",
-   "why": "Each step has weight.",
-   "tradeoff": "Paler than in the render, so that the page stays light.",
+   "choice": "The dark line belongs to the sole. It grows with the shoe coming down and lets go when the heel lifts. Close to the feet the long shadow is denser too.",
+   "why": "He stands on the floor, and each step has weight.",
+   "tradeoff": "Beside the heel it is now as dark as the render within 15 in a hundred. Further out the long shadow stays about half as dark, so that the page stays light.",
    "basis": "seen on screen",
    "askAK": false
   },
@@ -422,6 +443,32 @@
    "askAK": false
   },
   {
+   "title": "A lighter body for slow phones",
+   "level": "macro",
+   "problem": "Two drawings of the body in each picture make 100,000 triangles. Nobody has measured that on a cheap phone.",
+   "options": [
+    {
+     "name": "Only draw fewer points on the screen",
+     "note": "already there, and it makes him soft"
+    },
+    {
+     "name": "A second body with a third of the triangles",
+     "note": "chosen",
+     "img": "bruno-light-ready.webp"
+    },
+    {
+     "name": "The same two, close up",
+     "note": "the edge of the hood and the knot get faint corners",
+     "img": "bruno-light-close.webp"
+    }
+   ],
+   "choice": "Same bones, same shapes, same colours, 67 KB. It is fetched only when the phone turns out to be slow, and he changes into it between two pictures without losing his pose.",
+   "why": "A slow phone draws 36,000 triangles instead of 100,000. Here one picture took 23 instead of 39 thousandths of a second.",
+   "tradeoff": "Corners at the knot when he is large. And a real slow phone still has to be tried.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
    "title": "What the phone gets",
    "level": "micro",
    "problem": "The body is the largest single file of the page.",
@@ -439,7 +486,7 @@
      "note": "chosen"
     }
    ],
-   "choice": "Each point is stored as its distance to a guess, the right arm and shoe are made from the left ones, and the roundness is worked out on the phone. 150 KB zipped.",
+   "choice": "Each point is stored as its distance to a guess, the right arm and shoe are made from the left ones, and the roundness is worked out on the phone. 155 KB zipped.",
    "why": "Twice the body for the same wait.",
    "tradeoff": "Only this page can read the file.",
    "basis": "usability",
@@ -632,6 +679,18 @@
  ],
  "before_after": [
   {
+   "title": "He gets ready to go",
+   "before": "bruno-crouch-before.webp",
+   "after": "bruno-crouch-after.webp",
+   "what": "The small hooks beside the shins are gone. The trouser edge is one line over the shoes."
+  },
+  {
+   "title": "He stands on the floor",
+   "before": "bruno-shadow-before.webp",
+   "after": "bruno-shadow-after.webp",
+   "what": "Nearly black directly under the soles, then soft."
+  },
+  {
    "title": "He walks towards us",
    "before": "bruno-walk-before.webp",
    "after": "bruno-walk-after.webp",
@@ -663,6 +722,12 @@
    "promising": false
   },
   {
+   "name": "Closing the hooks with the five shapes we had",
+   "why": "They only know where the thigh points. A crouch and a high knee look the same to them.",
+   "img": "bruno-crouch-before.webp",
+   "promising": false
+  },
+  {
    "name": "Three shapes for each trouser leg",
    "why": "Fine for a seat and a crouch. The walk needed a step and a leg that crosses.",
    "promising": false
@@ -682,7 +747,7 @@
   {
    "decision": "One Bruno for everything",
    "explored": "The same pose on the page and in the render, four views",
-   "found": "Skin, shirt and hood are within 10 steps of 255. Ground shadow, ankles and neck are not."
+   "found": "Face, hands, shirt and hood are within 10 steps of 255. The far end of the ground shadow, the ankles and the neck are not."
   },
   {
    "decision": "The trousers know where the leg points",

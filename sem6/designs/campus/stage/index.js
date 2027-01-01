@@ -14,7 +14,7 @@ import { sheet } from './props.js';
 
 export const ACTS = { flight, terrace, sun, keys }, OPENING = 'flight';
 const V = new URL(import.meta.url).search, dayNumber = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
-let model = null; // both scenes share one body
+let model = null, slim = null; // both scenes share one body, and the light one for weak phones
 export const picture = async p => { if (!p) return null; const img = p instanceof Element ? p : Object.assign(new Image(), { src: p.src }); await img.decode(); return { img, box: p.box, z: p.z ?? -.02 }; };
 
 export async function mount(el, o = {}) {
@@ -31,7 +31,7 @@ export async function mount(el, o = {}) {
 const foot = act.foot?.() || 0, [x0, z0, x1] = o.frame || act.camera.box; // he may leave the strip for a moment, so the canvas reaches further up than the strip
     const low = act.low || 0;
     if (act.top) canvas.style.cssText += `;height:auto;min-height:100%;aspect-ratio:${x1 - x0}/${act.top - z0 + low};margin-bottom:${-low / (x1 - x0) * 100}%`; else canvas.style.cssText += `;height:calc(${100 + (act.headroom || 0) * 100}% + ${foot}px);bottom:${-foot}px`;
-    el.append(canvas); stage = createStage(canvas, { act, model: m, quality: o.quality ?? 'auto', still: quiet, rate: o.rate ?? 1, frame: o.frame || act.top ? (w, h) => [x0, z0 - low, x1, z0 - low + h * (x1 - x0) / w] : null, onLost: remove }); live = act;
+    el.append(canvas); stage = createStage(canvas, { act, model: m, quality: o.quality ?? 'auto', still: quiet, rate: o.rate ?? 1, frame: o.frame || act.top ? (w, h) => [x0, z0 - low, x1, z0 - low + h * (x1 - x0) / w] : null, onLost: remove, lean: () => (slim ||= load(new URL('bruno-small.bin' + V, base)).catch(e => { slim = null; throw e; })) }); live = act;
     if (quiet) stage.seek(act.rest || 0); canvas.style.opacity = 1; if (still) still.style.visibility = 'hidden'; eye.observe(canvas); document.addEventListener('visibilitychange', flow);
   })().catch(e => { remove(); throw e; });
   return {

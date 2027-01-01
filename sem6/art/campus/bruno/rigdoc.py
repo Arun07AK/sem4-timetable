@@ -10,6 +10,7 @@ Everything below holds for every version. Names never change.
 | File | For |
 |---|---|
 | `v3.blend`, `v3.glb` | the live body, packed by `stage/pack.mjs` into `bruno.bin` |
+| `v3-small.glb` | the same body with a third of the triangles, packed the same way into `bruno-small.bin`. Same bones, parts, shapes and colours. `bruno.wear(model)` changes from one to the other between two drawings |
 | `v3-hero.blend` | the dense body with fabric, for stills in Cycles. Pose it with the `poses.py` beside the builder |
 | `poses.json` | the test poses as numbers, in .glb axes, with the shape values. How to read it is written inside the file |
 
@@ -62,7 +63,7 @@ In Python: `p.hold('R')` from `poses.py` does all of this, call it last. `hold` 
 On the way from `hold` or 0 to `open` pass quickly between .25 and .75: there the fingers are short points.
 
 ## Shapes that follow the thighs
-The shorts have five shapes for each thigh: `step` (about 40 degrees forward), `sit` (knee straight out in front), `wide` (out to the side), `across` (in front of the other leg), `deep` (knee up high and a bit out, as in the crouch). A thigh that swings back needs none: the cloth follows the bone there, and the table below knows that direction and keeps the others quiet. Each shape is exactly right when the thigh points its way, and slides evenly to the others. The live body does all of this by itself (`bruno.js`); for a seat set `bruno.lap = 1`.
+The shorts have six shapes for each thigh. Five of them follow the direction of the thigh alone: `step` (about 40 degrees forward), `sit` (knee straight out in front), `wide` (out to the side), `across` (in front of the other leg), `deep` (knee up high and a bit out). The sixth, `fold`, is for a low crouch, see below. A thigh that swings back needs none: the cloth follows the bone there, and the table below knows that direction and keeps the others quiet. Each shape is exactly right when the thigh points its way, and slides evenly to the others. The live body does all of this by itself (`bruno.js`); for a seat set `bruno.lap = 1`.
 
 ```js
 // d: unit vector from hip joint to knee, seen from the hips bone, in .glb axes (x his left, y up, z front). For the right leg flip the sign of d.x.
@@ -75,6 +76,9 @@ function legShapes(d) {
 ```
 Set them as `stepL sitL wideL acrossL deepL` (and `...R`) on `shorts`, and `deepL deepR` on `tee`. The shirt's own `sit` (hem over the lap, two soft folds at the waist) takes one value for both legs: with u = min(1, .25 * step + sit + deep) for each leg, `sit = max(average of the two u, .75 * the larger u)`. In Python the same thing is `poses.leg_shapes`, same name and same input as before. `legs` has no shapes any more.
 Standing, all of them are 0.
+
+**A low crouch.** With the thigh level and the shin folded back under it, the trouser leg hangs straight down over the knee. That is `foldL`, `foldR`. It takes over from the others: with d as above, c = d . (unit vector from knee to ankle, same frame), and ramp(x, a, b) a smooth 0 to 1:
+`f = ramp(-c, .03, .36) * ramp(d.z, .78, .93)`, then `fold = f * min(1, step + sit + wide + deep)`, and `step, sit, wide, deep` are multiplied by `1 - f`. `across` stays as it is. On the seat (`lap`) f is 0. `poses.leg_shapes(thigh, shin)` and `bruno.js` do this by themselves.
 
 ## Eyes
 `lookL` and `lookR` turn around a point behind the face, so the eye slides along the dome. One degree moves the eye .005. Turn both by the same angle. Keep within **+-9 degrees sideways** and **+-9 up or down**: inside that the eye stays within .002 of the surface. A natural glance is 3 to 6 degrees. Beyond about 12 sideways the outer eye starts to sink or float.
@@ -90,7 +94,7 @@ In the live body the same thing is `face.lookX`, `face.lookY` in radians: at mos
 | `cheeks` | `smile` | cheeks lift a little, drive with the same value as the mouth |
 | `armL`, `armR` | `point`, `open`, `flat`, `hold` | 0 is the relaxed mitten. Use one at a time, or blend two while changing |
 | `straps` | `tugL`, `tugR` | the strap gives where the hand pulls |
-| `shorts` | `step`, `sit`, `wide`, `across`, `deep`, each `L` and `R` | see above |
+| `shorts` | `step`, `sit`, `wide`, `across`, `deep`, `fold`, each `L` and `R` | see above |
 | `tee` | `sit`, `deepL`, `deepR` | hem over the lap with two folds at the waist; hem riding over one high knee |
 
 ## Meshes and materials

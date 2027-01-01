@@ -49,7 +49,7 @@ export function terrace({ seed = 11, x = 1.23 } = {}) {
       B.step(t, t - wink > 1.2); if (t > next) { glance = t; next = t + D.in(9, 19); }
       if (t > E.at) { E.t = t; E.k = D() < .5 ? 'L' : 'R'; E.at = t + D.in(2.6, 5.2); } // an ear flicks, one at a time
       // the eyes go first, the head comes after
-      const us = Math.max(on(t, glance, 1.7), on(t, wink, 1.15), on(t, happy, 1.5)); look(S, [mix(rad(-9), rad(-1), us), mix(rad(-7), rad(2.5), us)], { eyes: 9, head: 1.5, z: .78 });
+      const us = Math.max(on(t, glance, 1.7), on(t, wink, 1.15), on(t, happy, 1.5)); look(S, [mix(rad(-9), rad(-1), us), mix(rad(-7), rad(2.5), us)], { eyes: 9, head: 1.5, z: .78 }); S.spring('lid', t < 1.6 || us > .1 ? 0 : L.kicks.length ? .2 : .36, us > .1 ? 2.2 : .45, 1); // evening: his lids come down a little when he is settled, and open when he looks at us
       S.spring('tilt', us * rad(1.5) + on(t, wink, .62) * rad(7) + on(t, happy, 1.1) * rad(-5), 2.3, .62); S.spring('drop', on(t, wink, .5) * .012 + on(t, happy, .8) * .008, 3, .6);
       S.spring('sway', (S.get('kL') - S.get('kR')) * .02 + rad(1.1) * Math.sin(t * .53 + .7) * Math.sin(t * .19), 1.6, .7); // the shoulder on the kicking side goes back a little
     },
@@ -72,7 +72,7 @@ export function terrace({ seed = 11, x = 1.23 } = {}) {
       }
       bruno.hand.flatL = bruno.hand.flatR = bruno.lap = 1;
       const b = B.now(t), u = t - happy, j = ramp(u, .02, .12) * (1 - ramp(u, 1, 1.35)); f.blinkL = Math.max(b, j); f.blinkR = Math.max(b, winkAt(t - wink), j);
-      f.smile = .25 + .75 * Math.max(on(t, wink, .8), on(t, happy, 1.3), .25 * on(t, glance, 1.6)); gaze(S, f, a);
+      f.lidL = f.lidR = clamp(g('lid'), 0, .4); f.smile = .25 + .75 * Math.max(on(t, wink, .8), on(t, happy, 1.3), .25 * on(t, glance, 1.6)); gaze(S, f, a);
     },
     light: () => light(SUNSET, [x + .12, .3, -.2], 1),
     catchers: () => [{ quad: quads.wall, dark: [.68, .535, .41], deep: [.60, .455, .34], key: .75, sky: .5 }, { quad: quads.top, dark: [.70, .55, .42], deep: [.48, .35, .25], key: .75, sky: .8 }, { quad: quads.face, dark: [.69, .545, .42], deep: [.60, .455, .335], key: .72, sky: .5 }],
