@@ -39,6 +39,17 @@ export const LIGHT = {
   close: { colour: ['rgba(40,56,66,.34)', 'rgba(120,60,16,.36)'], blur: [1.5, .8], x: [.3, .4], y: [.7, .4] },
 };
 
+// The lean week (the second composition of the saved picture, and the page that goes with it). Sizes are points in a column of 63.
+// The name leads by weight, the room is nearly as large and nearly as dark. Crisp letters (round 0) on soft tiles; only Bruno is round.
+export const LEAN = {
+  family: 'Google Sans Flex', round: 0, widths: [100, 86, 72], type: { name: [15, 600], room: [14.5, 500], lit: [14.5, 550], small: [11, 450], hour: [11.5, 450], code: [24, 650] },
+  gap: 4, corner: 9, inset: 8, lead: 17.4, icon: 15, stroke: 2.1, // stroke on the icons' 24 grid
+  room: '#3a3c35', roomLit: '#eceee6', quiet: '#63665e', softLit: '#b9bcb2', hour: '#55584f', mark: '#8b8d84', dusk: '#6b5a48', duskInk: '#43372a', // dusk: small words on the evening end of the page
+  key: '#e3f571', // the days: a lime that stays quieter than a lab's icon. They lie flat, only classes are raised
+  depth: .8,      // how much of LIGHT's shadows a tile throws
+  sky: [[0, '#b9c5be'], [.18, '#c4cec5'], [.28, '#dddfd3'], [.37, '#f2ece1'], [.62, '#f9e9d9'], [1, '#f2cda5']], // behind a phone's clock: light enough for black digits, deep enough for white ones
+};
+
 // What this campus calls its subjects, where that differs from the data's own short code.
 export const LABEL = { CC: 'Cog', ERM: 'Ethics' };
 export const label = b => LABEL[b.tiny] || b.tiny;

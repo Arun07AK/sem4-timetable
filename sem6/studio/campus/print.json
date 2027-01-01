@@ -1,7 +1,7 @@
 {
  "decisions": [
   {
-   "title": "The typeface",
+   "title": "The typeface (first composition)",
    "level": "macro",
    "problem": "Name and room must both be read in a tile about 60 points wide, next to plump numerals and a round character.",
    "options": [
@@ -28,7 +28,7 @@
    "askAK": false
   },
   {
-   "title": "Name and room weigh the same",
+   "title": "Name and room weigh the same (first composition)",
    "level": "macro",
    "problem": "In the example the room is lighter than the name, though both are looked for equally.",
    "options": [
@@ -136,7 +136,7 @@
    "askAK": false
   },
   {
-   "title": "Rooms of several words",
+   "title": "Rooms of several words (first composition)",
    "level": "micro",
    "problem": "Seminar Hall shrank to about 10 points on one line.",
    "options": [
@@ -158,7 +158,7 @@
    "img": "print-two-lines-after.webp"
   },
   {
-   "title": "The top of the page",
+   "title": "The top of the page (first composition)",
    "level": "macro",
    "problem": "With the hero shortened to give the week more room, the section was no longer the largest thing and Bruno stood beside the campus.",
    "options": [
@@ -185,7 +185,7 @@
    "askAK": false
   },
   {
-   "title": "The foot of the page",
+   "title": "The foot of the page (first composition)",
    "level": "macro",
    "problem": "The sunset scene was faded into the page, and the fade washed out the sun.",
    "options": [
@@ -202,7 +202,7 @@
    "askAK": false
   },
   {
-   "title": "The picture on its side",
+   "title": "The picture on its side (first composition)",
    "level": "macro",
    "problem": "A laptop is wide. Turning the phone picture would leave it half empty.",
    "options": [
@@ -240,7 +240,7 @@
    "askAK": false
   },
   {
-   "title": "An elective without hours",
+   "title": "An elective without hours (first composition)",
    "level": "micro",
    "problem": "The timetable has no hours yet for Introduction to Cognitive Science. A student who chose it got a picture that left it out without a word.",
    "options": [
@@ -253,6 +253,194 @@
    "why": "The picture is kept for months, so it has to say what it does not know.",
    "tradeoff": "One more line at the top for those students.",
    "basis": "found while preparing a reading test",
+   "askAK": false
+  },
+  {
+   "title": "The week starts again, leaner",
+   "level": "macro",
+   "problem": "AK called several elements “absurdly oversized” and asked for no repetition. Our picture had a headline taller than two classes, two scenes and Bruno twice, and the week itself got what was left.",
+   "options": [
+    {
+     "name": "A line of words, no figure",
+     "note": "the strongest rival, and the one to go back to if he ever looks like a logo",
+     "img": "print-lean-a.webp"
+    },
+    {
+     "name": "The terrace at the foot",
+     "note": "gives away the end of the page, and takes height from every row",
+     "img": "print-lean-e.webp"
+    },
+    {
+     "name": "He stands where hours and days meet",
+     "note": "chosen",
+     "img": "print-lean-h.webp"
+    }
+   ],
+   "choice": "One line at the top, one at the foot, the week between them. Bruno once, 57 points tall, with his feet on the lower edge of the days.",
+   "why": "The rows are taller than before although the picture is the same size, and nothing stands beside the week that a student does not look for.",
+   "tradeoff": "Less to fall in love with at first sight.",
+   "basis": "eight drawings of the same two weeks side by side; our favourite, confirmed by the creative director",
+   "askAK": false
+  },
+  {
+   "title": "The letters, sharper",
+   "level": "macro",
+   "problem": "Round letters, round tiles and a round character are three times the same joke.",
+   "options": [
+    {
+     "name": "Roundness 100, as before",
+     "note": "friendly, a little swollen beside small words",
+     "img": "print-lean-before.webp"
+    }
+   ],
+   "choice": "The same typeface with roundness 0. Name 15 points at 600, room 14.5 at 500, lab name 11, hours 11.5.",
+   "why": "Now only Bruno is round. Agreed with the designer of the page, so both speak alike.",
+   "tradeoff": "A little less play.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Name first, then the room",
+   "level": "macro",
+   "problem": "Before, both words were equally loud, and equally loud means that neither leads.",
+   "options": [
+    {
+     "name": "Room first",
+     "note": "in this week 13 of 25 classes are in LT401, so the page shouts one word",
+     "img": "print-lean-order-room.webp"
+    },
+    {
+     "name": "Both the same",
+     "note": "calm, but the eye has no first stop",
+     "img": "print-lean-order-equal.webp"
+    },
+    {
+     "name": "Both centred",
+     "note": "every tile begins somewhere else",
+     "img": "print-lean-order-centre.webp"
+    },
+    {
+     "name": "Name first, room close behind",
+     "note": "chosen",
+     "img": "print-lean-order-name.webp"
+    }
+   ],
+   "choice": "Flush left, the name bold, the room directly below in nearly the same size and colour. Icon and lab name stand at the foot of a lab.",
+   "why": "The name is what differs from tile to tile. On one left edge the eye can run down a day.",
+   "tradeoff": "A room leads only where somebody already knows their subject.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Lime for the days",
+   "level": "micro",
+   "problem": "The first lean version made the days so pale that they looked washed out.",
+   "options": [
+    {
+     "name": "#eaf88f",
+     "note": "still faded at arm’s length",
+     "img": "print-lean-lime.webp"
+    },
+    {
+     "name": "#daf24c",
+     "note": "begins to compete with the icons of the labs",
+     "img": "print-lean-lime.webp"
+    }
+   ],
+   "choice": "#e3f571, flat, without a shadow.",
+   "why": "Fresh, and quieter than the lime of a lab icon. Days lie flat and only classes are raised, so depth now means: you have to be there.",
+   "tradeoff": "The days lost their look of a key.",
+   "basis": "three steps in the whole week, side by side",
+   "askAK": false
+  },
+  {
+   "title": "Where the words stand",
+   "level": "micro",
+   "problem": "Section, semester, days and names stood on edges of their own.",
+   "options": [
+    {
+     "name": "Each centred in its own box",
+     "note": "the way it was"
+    }
+   ],
+   "choice": "Section, “Sample classes” and “Semester 6” share one baseline. Section, Monday and the names of Monday share one left edge, measured on the ink and not on the box. “CogSci has no hours yet” moved from the top to the foot, next to the months, where the small print is.",
+   "why": "Fewer edges, so the page is quieter without removing a word.",
+   "tradeoff": "The one sentence that may worry a student is now at the foot. It is darker than its neighbours for that reason.",
+   "basis": "seen on screen, then measured in every week",
+   "askAK": false
+  },
+  {
+   "title": "He is on his way",
+   "level": "macro",
+   "problem": "On the page he arrives facing us and rests at the end. What is left for him here?",
+   "options": [
+    {
+     "name": "Only his bag",
+     "note": "nobody would know whose it is",
+     "img": "print-lean-f.webp"
+    },
+    {
+     "name": "Walking on the days",
+     "note": "stands on one day, and reads as today",
+     "img": "print-lean-g.webp"
+    },
+    {
+     "name": "Waiting in a free hour",
+     "note": "looks like an entry of the timetable",
+     "img": "print-lean-d.webp"
+    }
+   ],
+   "choice": "Walking, seen from behind at three quarters, one hand on the strap, looking along the week so that his smile shows. He stands on no day.",
+   "why": "A moment of his own, and he looks where the student should look.",
+   "tradeoff": "At arm’s length he is small, which is the intention.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Behind a clock",
+   "level": "macro",
+   "problem": "Some people will put their week on the lock screen. The gallery picture would stand behind the clock, and behind the two buttons at the foot.",
+   "options": [
+    {
+     "name": "One picture for both",
+     "note": "the clock covers Monday morning"
+    },
+    {
+     "name": "A sky as white as the page",
+     "note": "prettier, but white clock digits vanish on it",
+     "img": "print-lean-skies.webp"
+    },
+    {
+     "name": "The week between widgets and buttons",
+     "note": "chosen",
+     "img": "print-lean-lock.webp"
+    }
+   ],
+   "choice": "A second picture with the week between the widgets and the buttons, and a grey green morning above it that carries black digits easily and white ones just well enough.",
+   "why": "The phone chooses the colour of its clock, so both have to work.",
+   "tradeoff": "Smaller words: names at 13 points, 12 in a week of 13 hours. White digits have a contrast of only 1.7 to 1; they are 90 points tall, and still this is the weakest spot.",
+   "basis": "drawn with a clock, widgets and buttons on top; not yet seen on a real phone",
+   "askAK": false
+  },
+  {
+   "title": "On its side, the second time",
+   "level": "macro",
+   "problem": "The laptop picture needs to be the same family without the scene below it.",
+   "options": [
+    {
+     "name": "Days as lime blocks as tall as a row",
+     "note": "far too much lime"
+    },
+    {
+     "name": "Small signs on the level of the names",
+     "note": "chosen",
+     "img": "print-lean-wide.webp"
+    }
+   ],
+   "choice": "Hours across and days down, as before. The days are small lime signs on the level of the names, Bruno stands on the line of the hours, and the light runs from left to right.",
+   "why": "All names of a day stand on one line with the day itself.",
+   "tradeoff": "The lower part of a tile of one hour is empty.",
+   "basis": "seen on screen",
    "askAK": false
   }
  ],
@@ -454,6 +642,83 @@
     }
    ],
    "finding": "First round, two readers: the plain grid was 72 of 72 right. Ours had false breaks, two end times ten minutes early, and one reader missed two classes. Second round, six readers, 72 questions for each version, in balanced order: no false break in any version, so the smaller gap fixed that. With the seam one answer counted the time before the first class as free, with the tight one a free stretch was missed, the plain grid had no mistake. Answers marked unsure: seam 8, tight 11, plain 1, nearly all about when a class ends, so the last hour is now as strong as the others. Third round, two readers, 72 questions on the separate tiles: everything right except the ends. Nearly every end time and free stretch was read 5 to 10 minutes early, and one false break came back, so the times moved to the borders. Fourth round, four readers, 72 questions for each of two versions of the line: every answer right, also every end and free stretch, and no false break. Five answers were marked unsure, all about an end that was right. All fourteen readers were AI, so this says nothing about how fast a person reads."
+  },
+  {
+   "id": "lean",
+   "title": "Eight ways to need less",
+   "question": "How much does the saved week need besides the week?",
+   "variants": [
+    {
+     "name": "A line",
+     "img": "print-lean-a.webp",
+     "verdict": "The most height for the week and the calmest. Could belong to anybody. The strongest rival.",
+     "chosen": false
+    },
+    {
+     "name": "On his way",
+     "img": "print-lean-b.webp",
+     "verdict": "He walks to the campus. It looks like a sticker, and takes the height of nearly a class from the week.",
+     "chosen": false
+    },
+    {
+     "name": "Lock screen",
+     "img": "print-lean-c.webp",
+     "verdict": "Not a rival but a second need. It became a shape of its own.",
+     "chosen": false
+    },
+    {
+     "name": "Free hour",
+     "img": "print-lean-d.webp",
+     "verdict": "Charming, until you look for a class and find him.",
+     "chosen": false
+    },
+    {
+     "name": "Terrace",
+     "img": "print-lean-e.webp",
+     "verdict": "The warmest. It shows the end of the page before the page does.",
+     "chosen": false
+    },
+    {
+     "name": "Bag only",
+     "img": "print-lean-f.webp",
+     "verdict": "Clever for us, unclear for a student.",
+     "chosen": false
+    },
+    {
+     "name": "From day to day",
+     "img": "print-lean-g.webp",
+     "verdict": "He stands between Wednesday and Thursday, which looks like a message.",
+     "chosen": false
+    },
+    {
+     "name": "Masthead",
+     "img": "print-lean-h.webp",
+     "verdict": "He stands at the corner where the days and the hours meet, and on no day.",
+     "chosen": true
+    }
+   ],
+   "finding": "One small figure at the right corner does more than a scene. Taking both scenes away made every row higher."
+  },
+  {
+   "id": "sky",
+   "title": "A sky for two colours of clock",
+   "question": "Which sky carries black digits and white ones?",
+   "variants": [
+    {
+     "name": "From light to deeper",
+     "img": "print-lean-skies.webp",
+     "verdict": "On the white of the page and on a light mist white digits are lost. Blue was too much weather. A grey green of about 80 percent lightness carries both.",
+     "chosen": true
+    }
+   ],
+   "finding": "A sky close to the white of the page and a white clock exclude each other. We chose the clock."
+  },
+  {
+   "id": "strict2",
+   "title": "Every week again, in three shapes",
+   "question": "Does the leaner week still put every word in its place?",
+   "variants": [],
+   "finding": "1,275 weeks with 31,690 classes, read back from the printed words: 0 wrong upright, on a lock screen and on its side. A time stands at most 0.6 points off the middle of its gap upright and 1.4 on its side. New in the check: the head has one baseline, everything below the section begins on its left edge, no word touches him, and on a lock screen nothing stands behind the clock, the widgets or the buttons. Then we broke the picture on purpose, six ways, and the check refused all six."
   }
  ],
  "before_after": [
@@ -498,6 +763,12 @@
    "before": "print-wide-scene.webp",
    "after": "print-wide-week.webp",
    "what": "The words grew by 14 percent and the scene gave up the height."
+  },
+  {
+   "title": "The week gets the page",
+   "before": "print-lean-before.webp",
+   "after": "print-lean-final.webp",
+   "what": "One line of words instead of a headline and a scene, one Bruno instead of two, taller rows, and everything flush left."
   }
  ],
  "rejected": [
@@ -547,6 +818,18 @@
    "img": "print-top-halo.webp",
    "why": "It gave him a strong outline and a halo that he did not need. The sun belongs to the place.",
    "promising": false
+  },
+  {
+   "name": "Two scenes around the week",
+   "img": "print-lean-before.webp",
+   "why": "The morning and the terrace are told on the page, where they move. Told again in the picture they take the height that the rows need.",
+   "promising": false
+  },
+  {
+   "name": "Words in the middle of a tile",
+   "img": "print-lean-order-centre.webp",
+   "why": "Every word starts somewhere else, so the eye cannot run down a day.",
+   "promising": false
   }
  ],
  "defaults": [
@@ -565,6 +848,10 @@
   {
    "was": "The same weight in white and in black",
    "now": "White letters on charcoal are drawn heavier, so that they look the same"
+  },
+  {
+   "was": "Everything raised",
+   "now": "Only a class is raised. Days, hours and words lie flat on the page"
   }
  ],
  "five": [
@@ -577,6 +864,11 @@
    "decision": "Every class has its own tile",
    "explored": "Shared tiles with 7 points, 2.8 points, a line, a notch and a seam, then separate tiles at 2.8, 4 and 5 points",
    "found": "Sharing a tile was our idea and it cost more than it gave: start times had to be guessed. The separation AK asked for is clearer."
+  },
+  {
+   "decision": "The week is the picture",
+   "explored": "Eight compositions of the same two weeks, from no figure at all to the whole terrace",
+   "found": "We had been decorating the week. Taking away both scenes, the headline and one Bruno made the rows taller and the picture calmer."
   }
  ]
 }

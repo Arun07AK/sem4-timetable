@@ -1,15 +1,19 @@
-// The week as one picture to keep. One light crosses the page, from a white morning to the wall the sunset falls on, so the morning
-// scene and the evening scene stand on the same page. Every class has a tile of its own, as tall as the class is long, with the same
-// margin on all four sides. The margin is far too small to be read as minutes; a free hour is a whole empty cell.
-// Upright, the hours run down and so does the light. On its side, both run from left to right over one long ground.
-// Drawn in points (390 across a phone, 1440 across a laptop) from the student's own week.
-import { COLOUR as C, TYPE, LIGHT, LABEL, label, room, time, icon, STROKE } from '../../designs/campus/week/tokens.js';
-import { upright, across, pictures } from './scene.js';
+// The Campus picture: one student's ordinary week, Monday to Friday, on one page. A new composition, leaner than the first:
+// the week has the page, the head has one line, and Bruno appears once, small, at the corner where hours and days meet.
+//
+//   phone   the picture for the gallery, upright          lock   the same week below a phone's clock and above its buttons
+//   wide    the same week on its side, for a laptop
+//
+// How a tile speaks: the name leads (it is what differs from tile to tile), the room stands below it, as dark and nearly as large but not
+// bold. A lab is charcoal and has its icon and its own name at the foot. All names of a day, or of an hour, stand on one level.
+import { COLOUR as C, LIGHT, LABEL, LEAN as T, label, room, time, icon } from '../../designs/campus/week/tokens.js';
+import { electiveOptions } from '../../core/engine.js';
+import BRUNO from './bruno.js';
 
-const WIDTHS = TYPE.widths, CAP = .724, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), WIDTHS = [100, 86, 72], CAP = .716;
 const rgb = s => s.startsWith('#') ? [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)).concat(1) : s.match(/[\d.]+/g).map(Number);
 const mix = (a, b, t) => { const p = rgb(a), q = rgb(b), v = p.map((x, i) => x + (q[i] - x) * clamp(t)); return `rgba(${v.slice(0, 3).map(x => x.toFixed(1)).join(',')},${v[3].toFixed(3)})`; };
-// A blend laid down in whole steps of colour, each one even: a browser sprinkles a soft gradient with fine noise, and that noise alone was half the size of the saved file.
+// A blend drawn as whole steps of colour, each only a shade from the next: flat lines are what keeps a PNG of this size small.
 // from and to are where the blend starts and ends, in pixels of the file; the steps lie across the page, or stand up when it runs sideways.
 function steps(g, colours, from, to, { side = false, first = from, last = to } = {}) {
   const W = g.canvas.width, H = g.canvas.height, at = y => { const t = clamp((y + .5 - from) / (to - from)), n = Math.max(1, colours.findIndex(([a]) => a >= t)), [a, p] = colours[n - 1], [b, q] = colours[n]; return rgb(p).slice(0, 3).map((v, i) => Math.round(v + (rgb(q)[i] - v) * (t - a) / (b - a))).join(); };
@@ -17,60 +21,76 @@ function steps(g, colours, from, to, { side = false, first = from, last = to } =
 }
 // A corner that eases into its sides, as a moulded key's does, instead of a quarter circle.
 const box = (x, y, w, h, r) => { const p = new Path2D(), q = Math.min(r * 1.3, w / 2, h / 2), k = q * .37; p.moveTo(x + q, y); p.lineTo(x + w - q, y); p.bezierCurveTo(x + w - k, y, x + w, y + k, x + w, y + q); p.lineTo(x + w, y + h - q); p.bezierCurveTo(x + w, y + h - k, x + w - k, y + h, x + w - q, y + h); p.lineTo(x + q, y + h); p.bezierCurveTo(x + k, y + h, x, y + h - k, x, y + h - q); p.lineTo(x, y + q); p.bezierCurveTo(x, y + k, x + k, y, x + q, y); p.closePath(); return p; };
+const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const term = ({ dates }) => { const [y, a] = dates.first.split('-'), [, b] = dates.last.split('-'); return `${MONTH[a - 1]} to ${MONTH[b - 1]} ${y}`; };
+// An elective that the timetable has no hours for must not vanish without a word.
+const without = week => week.unscheduled.map(g => `${electiveOptions(g).find(o => o.code === week.who[g]).tiny} has no hours yet`).join(', ');
 
-// Where everything stands. cell(day, from, to) is the whole cell; a tile leaves half the gap free on each side. A time stands on the
-// border between two hours, in the middle of that gap, so it names the end of one class and the start of the next, from the first to the last.
-function plan(size, week, type, W, H) {
-  const n = week.days.length, rows = (week.to - week.from) / 50;
-  if (size === 'phone') {
-    const h = H / (W / 390), M = 12, hero = 126, foot = 113, key = 26, left = M + type.time.width('12:10', 13) + 6, w = (390 - M - left) / n, top = hero + key + 13, end = h - foot - 3, row = (end - top) / rows, s = Math.min(17.4, row * .345), Y = m => top + (m - week.from) / 50 * row, gap = [4, 4];
-    return { k: W / 390, w: 390, h, M, hero, foot, s, gap, r: 10.5, depth: 1, light: (x, y) => clamp((y - top) / (end - top)), page: [hero, h - foot - 4], scene: upright,
-      cell: (i, a, b) => [left + i * w, Y(a), w, Y(b) - Y(a)], key: i => [left + i * w + gap[0] / 2, hero, w - gap[0], key, 15.6],
-      hour: m => [left - 4, Y(m) + 13 * CAP / 2, 13, 'right'], lead: (i, m) => [left + i * w, Y(m), left + (i + 1) * w, null] };
+// Where everything stands, in points: 390 across upright, 1440 on its side. Column and row count from the edge of a tile to the edge of
+// the next, gap included; the gap is the same on all sides. An hour's label and its line stand in the middle of a gap.
+// Every word of the head, of the days and of the tiles begins on the same edge: inset points inside the column. lit: how late in the day a place is.
+function plan(size, week) {
+  const n = week.days.length, hours = (week.to - week.from) / 50;
+  if (size === 'wide') {
+    const M = 48, gap = 6, left = 126, right = 1392, top = 132, bottom = 800, col = (right - left + gap) / hours, row = (bottom - top + gap) / n, z = Math.min(24, col * .208), first = 20;
+    return { k: 1440, M, gap, r: 14, inset: 15, end: 7, top, bottom, left, right, tall: 1.4, sizes: { name: z, room: z * .955, lead: z * 1.18, lab: 15, icon: 22, hour: 15, key: 18 }, wide: true, two: true, page: [0, 1440], lit: (x, y) => clamp((x - left) / (right - left)),
+      cell: (i, a, b) => [left + (a - week.from) / 50 * col, top + i * row, (b - a) / 50 * col - gap, row - gap], key: i => [M, top + i * row + first + z * CAP / 2 - 16, 62, 32], first: () => first,
+      hour: m => [left + (m - week.from) / 50 * col - gap / 2, top - 15, 'center'], lead: (i, m) => [left + (m - week.from) / 50 * col - gap / 2, top + i * row, row - gap],
+      head: [left + 15, 80, 36, 17], foot: 20, foot1: [M, 850, 15], bruno: [50, top - 15, 88] };
   }
-  const h = H / (W / 1440), M = 40, key = 92, left = M + key + 20, w = (1440 - M - 20 - left) / rows, top = 88, row = 120, s = Math.min(28.5, w * .255), X = m => left + (m - week.from) / 50 * w, gap = [7, 7];
-  return { k: W / 1440, w: 1440, h, M, s, gap, r: 17, depth: 1.5, wide: true, end: top + n * row, light: x => clamp((x - left) / (rows * w)), page: [0, 1440], scene: across,
-    cell: (i, a, b) => [X(a), top + i * row, X(b) - X(a), row], key: i => [M, top + i * row + gap[1] / 2, key, row - gap[1], 27],
-    hour: m => [X(m), top - 12, Math.min(20, w * .18), 'center'], lead: (i, m) => [X(m), top + i * row, null, top + (i + 1) * row] };
+  const lock = size === 'lock', M = lock ? 16 : 14, left = lock ? 47 : 48, right = lock ? 376 : 378, gap = lock ? 3 : 4, top = lock ? 322 : 104, bottom = lock ? 740 : 800, col = (right - left + gap) / n, row = (bottom - top) / hours, tight = lock && row < 36;
+  const sizes = !lock ? { name: 15, room: 14.5, lead: 17.4, lab: 11, icon: 15, hour: 11.5, key: 12.5 } : tight ? { name: 12, room: 11.5, lead: 13, lab: 9, icon: 11, hour: 10.5, key: 11.5 } : { name: 13, room: 12.5, lead: 14.8, lab: 9.5, icon: 12, hour: 10.5, key: 11.5 };
+  const inset = lock ? 7 : 8, key = lock ? 18 : 22, air = lock ? 8 : 10, Y = m => top + (m - week.from) / 50 * row, one = row - gap, free = (one - sizes.name * CAP - sizes.lead) / 2;
+  return { k: 390, M, gap, r: lock ? 7 : 9, inset, end: lock ? 4.5 : 5.5, top, bottom, left, right, tall: 1, sizes, page: lock ? [0, 845] : [74, 845], sky: lock, lit: (x, y) => clamp((y - top) / (bottom - top)),
+    cell: (i, a, b) => [left + i * col, Y(a) + gap / 2, col - gap, Y(b) - Y(a) - gap], key: i => [left + i * col, top - air - key, col - gap, key], first: up => Math.max(4, free - up), foot: free * .86,
+    hour: m => [left - 7, Y(m) + sizes.hour * CAP / 2, 'right'], lead: (i, m) => [left + i * col, Y(m), col - gap],
+    head: lock ? [left + inset, 285, 18, 11] : [left + inset, 51, 24, 12], foot1: lock ? [0, 776, 10.5] : [M, 827, 11], bruno: lock ? [15, top - 7.6, 46] : [14, top - 9.6, 57], mid: lock ? 195 : 0, two: one >= sizes.name * CAP + sizes.lead * .92 + sizes.room * .92 + 7 };
 }
 
 function draw(g, week, { W, H, size, type, art }) {
-  const P = plan(size, week, type, W, H), { k, s, gap: [gx, gy], r, depth } = P, days = week.days; g.scale(k, k);
-  const shade = (c, b, x, y) => { g.shadowColor = c; g.shadowBlur = b * k; g.shadowOffsetX = x * k; g.shadowOffsetY = y * k; }, clear = () => { g.shadowColor = 'transparent'; g.shadowBlur = g.shadowOffsetX = g.shadowOffsetY = 0; };
+  const P = plan(size, week), k = W / P.k, { gap, sizes: S, inset, tall } = P, days = week.days; g.scale(k, k);
   // A word as wide as it likes, then with narrower letters, and only after that smaller.
-  const word = (kind, t, x, y, z, w, fill, align = 'center') => { const q = WIDTHS.find(q => type[kind + q].width(t, z) <= w) || 62, f = type[kind + q]; f.text(g, t, x, y, f.fit(t, w, z), { fill, align, optical: true }); };
+  const word = (kind, t, x, y, z, w, fill) => { const q = WIDTHS.find(q => type[kind + q].width(t, z) <= w) || 72, f = type[kind + q]; f.text(g, t, x, y, f.fit(t, w, z), { fill, optical: true }); };
+  const say = (t, x, y, z, fill, align = 'left') => type.quiet100.text(g, t, x, y, z, { fill, align, optical: true });
+  steps(g, P.sky ? T.sky : LIGHT.page, P.page[0] * k, P.page[1] * k, { side: P.wide, first: 0, last: P.wide ? W : H });
 
-  steps(g, LIGHT.page, P.page[0] * k, P.page[1] * k, { side: P.wide, first: 0, last: P.wide ? W : H });
-  P.scene(g, week, { art, type, P, CAP });
+  // The head: one line of words on one baseline, and he stands where the days begin.
+  const [hx, hy, big, small] = P.head, none = without(week), [bx, by, tallness] = P.bruno;
+  type.code.text(g, week.section, hx, hy, big, { fill: C.ink, optical: true }); if (week.sample) say(week.sample, hx + type.code.width(week.section, big) + small * .9, hy, small, T.quiet); say(week.term, P.right, hy, small, P.wide ? T.dusk : T.quiet, 'right'); // on its side, evening is at the right
+  const s = g.createRadialGradient(0, 0, 0, 0, 0, 1); for (const [a, o] of [[0, .34], [.5, .136], [1, 0]]) s.addColorStop(a, `rgba(60,62,56,${o})`); g.save(); g.translate(bx + tallness * .27, by - .6 * tall); g.scale(tallness * .32, tallness * .06); g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore();
+  g.drawImage(art.bruno, bx, by - tallness, tallness * BRUNO.ratio, tallness);
+  const [fx, fy, fz] = P.foot1; if (P.mid) { say('by arun ak', P.mid, fy, fz, T.dusk, 'center'); if (none) say(none, P.mid, fy - 15, fz, T.duskInk, 'center'); } // between the two buttons of a lock screen
+  else { say(term(week), fx, fy, fz, T.dusk); say('by arun ak', P.right, fy, fz, T.dusk, 'right'); if (none) say(none, fx + type.quiet100.width(term(week), fz) + fz * 1.4, fy, fz, T.duskInk); }
 
   // Every hour has a hairline to the last class that starts or ends then. It crosses open page only:
   // where a class starts, ends or goes on, the edge of its tile is the line, and the gap between two subjects stays clean.
   const on = (i, m) => !!days[i]?.blocks.some(b => b.start <= m && b.end >= m);
-  for (let m = week.from; m <= week.to; m += 50) { const [x, y, z, align] = P.hour(m); type.time.text(g, time(m), x, y, z, { align, optical: true, fill: C.ink });
-    days.forEach((d, i) => { if (on(i, m) || !days.some((e, j) => j > i && e.blocks.some(b => b.start === m || b.end === m))) return; const [x1, y1, x2, y2] = P.lead(i, m), a = i && !on(i - 1, m) ? 0 : 3.5 * depth, b = on(i + 1, m) ? 3.5 * depth : 0, t = .5 * depth; g.fillStyle = mix(...LIGHT.hair, P.light(x1, y1)); x2 ? g.fillRect(x1 + a, y1 - t / 2, x2 - x1 - a - b, t) : g.fillRect(x1 - t / 2, y1 + a, t, y2 - y1 - a - b); }); }
+  for (let m = week.from; m <= week.to; m += 50) { const [x, y, align] = P.hour(m); type.quiet86.text(g, time(m), x, y, S.hour, { align, optical: true, fill: T.hour });
+    days.forEach((d, i) => { if (on(i, m) || !days.some((e, j) => j > i && e.blocks.some(b => b.start === m || b.end === m))) return; const [x, y, l] = P.lead(i, m), a = i && !on(i - 1, m) ? gap : 0, t = .5 * tall; g.fillStyle = mix(...LIGHT.hair, P.lit(x, y)); P.wide ? g.fillRect(x - t / 2, y - a, t, l + a) : g.fillRect(x - a, y - t / 2, l + a, t); }); }
 
-  // Tiles. All the shadows first, so that no tile throws one over its neighbour.
-  const tiles = days.map((d, i) => { const [x, y, w, h, z] = P.key(i); return { x, y, w, h, z, skin: 'lime', day: d }; });
-  days.forEach((d, i) => d.blocks.forEach(b => { const [x, y, w, h] = P.cell(i, b.start, b.end); tiles.push({ x: x + gx / 2, y: y + gy / 2, w: w - gx, h: h - gy, skin: b.lab ? 'dark' : 'pale', i, block: b }); }));
-  for (const q of tiles) { q.path = box(q.x, q.y, q.w, q.h, r); const t = P.light(q.x + q.w / 2, q.y + q.h / 2); g.fillStyle = mix(...LIGHT[q.skin].low, t); for (const { colour, blur, x, y } of [LIGHT.soft, LIGHT.close]) { const at = ([a, b]) => (a + b * t) * depth; shade(mix(...colour, t), at(blur), at(x), at(y)); g.fill(q.path); } clear(); }
-  for (const q of tiles) { const c = LIGHT[q.skin], a = P.light(q.x, q.y), b = P.light(q.x + q.w, q.y + q.h), none = s => s.replace(/[\d.]+\)$/, '0)');
-    g.save(); g.clip(q.path); steps(g, [[0, mix(...c.top, P.wide ? (a + b) / 2 : a)], [1, mix(...c.low, P.wide ? (a + b) / 2 : b)]], q.y * k, (q.y + q.h) * k); const u = Math.min(q.w, q.h), e = P.wide ? g.createLinearGradient(q.x, q.y, q.x + u * .5, q.y + q.h) : g.createLinearGradient(q.x, q.y, q.x + u * .8, q.y + q.h); e.addColorStop(0, mix(...c.rim, a)); e.addColorStop(.3, none(mix(...c.rim, a))); e.addColorStop(.72, none(mix(...c.edge, b))); e.addColorStop(1, mix(...c.edge, b)); g.strokeStyle = e; g.lineWidth = 1.5 * depth; g.stroke(q.path); g.restore();
-    if (q.day) word('name', q.day.short, q.x + q.w / 2, q.y + q.h / 2 + q.z * CAP / 2, q.z, q.w, C.ink); else klass(q.block, q); }
+  // The days lie flat on the page, the classes stand on it. All the shadows first, so that no tile throws one over its neighbour.
+  days.forEach((d, i) => { const [x, y, w, h] = P.key(i); g.fillStyle = T.key; g.fill(box(x, y, w, h, Math.min(P.r, h * .34))); type.name100.text(g, d.short, x + (P.wide ? 13 : inset), y + h / 2 + S.key * CAP / 2, S.key, { fill: C.ink, optical: true }); });
+  const tiles = days.flatMap((d, i) => d.blocks.map(b => { const [x, y, w, h] = P.cell(i, b.start, b.end); return { x, y, w, h, b, path: box(x, y, w, h, P.r), skin: LIGHT[b.lab ? 'dark' : 'pale'] }; }));
+  for (const q of tiles) { const t = P.lit(q.x + q.w / 2, q.y + q.h / 2); g.fillStyle = mix(...q.skin.low, t); for (const { colour, blur, x, y } of [LIGHT.soft, LIGHT.close]) { const at = ([a, b]) => (a + b * t) * tall * T.depth * k; g.shadowColor = mix(...colour, t); g.shadowBlur = at(blur); g.shadowOffsetX = at(x); g.shadowOffsetY = at(y); g.fill(q.path); } g.shadowColor = 'transparent'; g.shadowBlur = g.shadowOffsetX = g.shadowOffsetY = 0; }
+  // When a room somewhere needs two lines, every name of the week moves up by the same amount, so that all still stand on one level.
+  const inner = q => q.w - inset - P.end, kind = b => (b.lab ? 'lit' : 'room'), halves = q => P.two && !!q.b.room && q.b.room.includes(' ') && type[`${kind(q.b)}72`].width(q.b.room, S.room) > inner(q), up = !P.wide && tiles.some(q => q.b.mins < 75 && halves(q)) ? S.room * .456 : 0;
+  for (const q of tiles) { const c = q.skin, a = P.lit(q.x, q.y), b = P.lit(q.x + q.w, q.y + q.h), mid = (a + b) / 2, gone = s => s.replace(/[\d.]+\)$/, '0)'), u = Math.min(q.w, q.h), e = g.createLinearGradient(q.x, q.y, q.x + u * .8, q.y + q.h);
+    g.save(); g.clip(q.path); steps(g, [[0, mix(...c.top, P.wide ? mid : a)], [1, mix(...c.low, P.wide ? mid : b)]], q.y * k, (q.y + q.h) * k); e.addColorStop(0, mix(...c.rim, a)); e.addColorStop(.3, gone(mix(...c.rim, a))); e.addColorStop(.72, gone(mix(...c.edge, b))); e.addColorStop(1, mix(...c.edge, b)); g.strokeStyle = e; g.lineWidth = 1.1 * tall; g.stroke(q.path); g.restore(); klass(q); }
 
-  // Name and room are the same size. A room of several words takes two smaller lines; a room or a choice still to come does too, more quietly.
-  // Every stack sits in the true middle of its tile, measured from its first capital to its last baseline. Two hours without a lab
-  // keep the lab's lines, and on its side the lab stands below its icon, so that the words of neighbours are always level.
-  function klass(b, q) { const dark = q.skin === 'dark', ink = dark ? C.labWord : C.ink, x = q.x + q.w / 2, mid = q.y + q.h / 2, inner = q.w - 5.4 * depth, where = room(b), kind = dark ? 'lit' : 'room', quiet = b.room ? ink : dark ? '#cfcfca' : C.quiet, long = b.mins > 75, tag = dark ? (b.labName ? `${b.labName} lab` : 'Lab') : '', ic = icon(b);
-    const side = P.wide && long, tight = !long && !P.wide, zT = P.wide ? s * .66 : 12.2, col = side ? Math.max(s * 1.6, tag ? type.name92.width(tag, zT) : 0) : 0, room1 = side ? inner - col - s * 1.05 : inner, slim = type[kind + 62], over = where.includes(' ') && slim.width(where, s) > room1, one = over && tight ? slim.fit(where, inner - 3, s) : 0, two = over && one < s * .63, less = two && tight, zN = less ? s * .83 : s, zR = two ? s * (less ? .68 : .78) : one || s, lines = two ? type[kind + 76].wrap(where, room1 - 2, zR) || slim.wrap(where, room1, zR) || [where] : [where], drop = lines.length > 1 ? zN * .36 + zR * CAP : s * 1.15, step = lines.length > 1 ? zR * (less ? 1 : 1.03) : 0;
-    const draw = (x, y, z) => { g.save(); g.translate(x, y); g.scale(z / 24, z / 24); g.strokeStyle = g.fillStyle = dark ? C.lime : C.ink; g.lineWidth = STROKE; g.lineCap = g.lineJoin = 'round'; g.stroke(new Path2D(ic.line)); if (ic.dot) g.fill(new Path2D(ic.dot)); g.restore(); };
-    const words = (x, y, w) => { word('name', label(b), x, y, zN, w, ink); lines.forEach((t, i) => word(kind, t, x, y + drop + i * step, zR, w, quiet)); if (tag && !side) word('name', tag, x, y + drop + step + s * .42 + zT * CAP, zT, w, C.lime); }, stack = zN * CAP + drop + step + (long ? s * .42 + zT * CAP : 0);
-    if (!long) return words(x, mid - stack / 2 + zN * CAP, inner);
-    if (side) { const z = s * 1.6, two = zN * CAP + drop + step, below = tag ? s * .3 + zT * CAP : 0, wide = Math.min(room1, Math.max(type.name92.width(label(b), zN), ...lines.map(t => type[kind + 92].width(t, zR)))), l = x - (col + s * .55 + wide) / 2, c = l + col / 2, y = mid - (z * .86 + below) / 2; draw(c - z / 2, y - z * .07, z); if (tag) word('name', tag, c, y + z * .86 + below, zT, col, C.lime); return words(l + col + s * .55 + wide / 2, mid - two / 2 + zN * CAP, room1); }
-    const z = s * 1.32, head = z * .86 + s * .42, top = mid - (head + stack) / 2; draw(x - z / 2, top - z * .07, z); words(x, top + head + zN * CAP, inner); }
+  function klass(q) {
+    const { b } = q, dark = b.lab, x = q.x + inset, w = inner(q), y = q.y + P.first(up) + S.name * CAP, two = halves(q), where = room(b), R = kind(b), z = two ? S.room * .86 : b.room ? S.room : S.room * .82;
+    const lines = two ? type[`${R}86`].wrap(where, w, z) || type[`${R}72`].wrap(where, w, z) || [where] : [where], ink = b.room ? (dark ? T.roomLit : T.room) : dark ? T.softLit : T.quiet;
+    word('name', label(b), x, y, S.name, w, dark ? C.labWord : C.ink); lines.forEach((t, i) => word(R, t, x, y + S.lead * (two ? .92 : 1) + i * z * 1.06, z, w, ink));
+    if (b.mins <= 75 && !(P.wide && dark)) return; const base = q.y + q.h - P.foot, ic = icon(b), i = S.icon, tag = dark ? (b.labName ? `${b.labName} lab` : 'Lab') : '';
+    g.save(); g.translate(x - i * .1, base - i * .93); g.scale(i / 24, i / 24); g.strokeStyle = g.fillStyle = dark ? C.lime : T.mark; g.lineWidth = T.stroke; g.lineCap = g.lineJoin = 'round'; g.stroke(new Path2D(ic.line)); if (ic.dot) g.fill(new Path2D(ic.dot)); g.restore();
+    if (tag) word('quiet', tag, x + i * 1.17, base - i * .43 + S.lab * CAP / 2, S.lab, w - i * 1.1, T.softLit);
+  }
 }
 
 export default {
-  id: 'campus', name: 'Campus', line: 'Your week on one page, from morning to sunset.', sizes: { phone: [1680, 3640], wide: [2880, 1800] }, editions: [{ id: 'light', name: 'Light', tone: '#fbf3e8' }], says: LABEL,
-  type: Object.fromEntries([...['name', 'room', 'lit'].flatMap(n => WIDTHS.map(w => n + w)), 'time', 'line'].map(n => [n, `type/${n}.json`])),
-  art: ({ week }) => pictures(week), draw,
+  id: 'campus', name: 'Campus', line: 'Your week on one page, from morning to sunset.', sizes: { phone: [1680, 3640], lock: [1680, 3640], wide: [2880, 1800] }, editions: [{ id: 'light', name: 'Light', tone: '#fbf3e8' }], says: LABEL,
+  type: Object.fromEntries([...['name', 'room', 'lit', 'quiet'].flatMap(n => WIDTHS.map(w => n + w)), 'code'].map(n => [n, `type/${n}.json`])),
+  art: () => ({ bruno: 'art/bruno.webp' }), draw,
+  // For the check: the box he fills, in points.
+  figure(size, week) { const [x, y, h] = plan(size, week).bruno; return [x, y - h, x + h * BRUNO.ratio, y]; },
 };
