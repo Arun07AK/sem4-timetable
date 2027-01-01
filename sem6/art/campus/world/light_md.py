@@ -54,13 +54,21 @@ No picture of the wall is needed. Paint these, then lay the layers on top, `ligh
 | where | colour |
 |---|---|
 | wall, **the one shared colour** | **{L.SEEN['wall']}** |
-| wall at the far right, from x = .9 to 2, soft | {L.SEEN['wall_right']} |
+| wall behind Bruno, from x = .5 to 1.9, strongest just above the ledge and gone before the top | {L.SEEN['wall_right']} |
 | ledge top, from z = 0 to {compose.LIP:.3f} | {L.SEEN['ledge_top']} |
 | its front edge, the last .012 | {L.SEEN['ledge_edge']} |
 | ledge front, just below the edge, then at z = -.6 and lower | {L.SEEN['ledge_front'][0]}, then {L.SEEN['ledge_front'][1]} |
 | a thin line where wall and ledge meet, if one is wanted | {L.SEEN['ledge_line']} |
 
-- The layer **`light`** is the streak of sun on the wall at the left. It is soft, melts into the wall on all sides and belongs under everything else. It is marked like a shadow (`shadow: true`), because it may be kept small and its transparency must not be squeezed.
+- The layer **`light`** is the evening sun on the wall at the left: a gold glow, one bright beam, three clear bands of shade. It melts into the wall on all sides and belongs under everything else. It is marked like a shadow (`shadow: true`), because it may be kept small and its transparency must not be squeezed. It ends at z = 1.24. Where the page shows less wall than that, as on a laptop, fade it out at the top, or the beams are cut off in a line.
+- **`grain`** is one tile of fine plaster (`terrace/grain.webp`, 192 pixels, shown at **64 points**, transparent, carries no colour of its own). It goes over the painted wall and ledge and under every layer: full strength on the ledge, **about half on the wall** (AK's wall is smoother than the ledge too), fading to nothing before the wall meets the week.
+- One rule does both, tested in a copy of the page on five screens. The shade behind Bruno is written a step darker here, because the same fade weakens it:
+```css
+#sunset::before {{ content: ''; position: absolute; inset: 0; --top: calc(var(--ledge) + .042 * var(--u));
+  background: url(public/world/t-grain.webp) 50% 100% / 64px, linear-gradient(to right, #e4c2a100 calc(var(--mid) + .5 * var(--u)), #e4c2a1 calc(var(--mid) + 1.9 * var(--u))) 0 0 / 100% calc(100% - var(--top)) no-repeat;
+  --fade: linear-gradient(to top, #000 var(--ledge), #0007 var(--top), #0007 calc(var(--top) + .4 * var(--u)), #0000); -webkit-mask: var(--fade); mask: var(--fade); }}
+@media (min-width: 1000px) and (min-height: 560px) {{ .evening[data-name=light] {{ --fade: linear-gradient(#0000 calc(.205 * var(--u) + 20px), #000 calc(.47 * var(--u) + 20px)); -webkit-mask: var(--fade); mask: var(--fade); }} }}
+```
 
 | ball, as rendered | upper left | centre | lower right |
 |---|---|---|---|
@@ -85,7 +93,7 @@ white #e6e6e6, ivory {L.IVORY}, charcoal {L.INK}, lime {L.LIME2}, orange {L.ORAN
 ## Small cheats in the stills
 - The building alone gets a white card from the front in the morning, strength 0.62. At sunset there is no card any more, only the sun and the sky.
 - At sunset the small tree throws no shade on the building behind it, only on the wall: that shade made the fine lattice unreadable.
-- The bars that make the streaks of sun stand outside the picture. They only shade the wall, never the things.
+- The streaks of sun are not rendered but drawn by rule, at the slope of the sun and with the soft edge it would give. They only light the wall, never the things.
 - The lime sun gives off a tenth of its own colour, so it stays the brightest thing in the morning.
 - After rendering at sunset: where the cream is far too red to show, a little of the surplus goes into blue, so the brightest lobes turn nearly white and not yellow green. Bruno is eased down a little instead, his ivory multiplied by {tone('SKIN')}, his charcoal raised by up to {tone('INK')}. The shade on the wall leans slightly to gold.
 

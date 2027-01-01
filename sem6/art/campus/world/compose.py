@@ -75,7 +75,8 @@ def scene(kind):
         if n not in meta: continue
         m = meta[n]; box, ppu = m['box'], m['ppu']; p = L.SCRATCH + '/work/%s-%s-' % (kind, n); thing = K.cut_out(grade(K.load(p + 'thing.exr'), kind, n)); h, w = thing.shape[:2]
         s = settle(K.shadow_layer(K.load(p + 'bare.exr'), K.load(p + 'dark.exr'), floor=0)); s = K.resize(s, w, h) if s.shape[1] != w else s
-        if kind == 'terrace': s[..., 1] = np.clip(s[..., 1] + .032, 0, 1)         # evening shade leans to gold, not to pink
+        if kind == 'terrace':                              # evening shade leans to gold, not to pink, and its soft border has the colour of its heart
+            a = s[..., 3:]; heart = (s[..., :3] * a * (a > .25)).sum((0, 1)) / max(1e-6, (a * (a > .25)).sum()) if (a > .25).any() else s[..., :3].mean((0, 1)); m = np.clip(a / .34, 0, 1) ** 2; s[..., :3] = np.clip(heart * (1 - m) + s[..., :3] * m + [0, .032, 0], 0, 1)
         for k, a in ((n + '-shadow', s), (n, thing)): r = K.crop_save('%s/png/%s/%s.png' % (L.SCRATCH, kind, k), a, box, ppu); rows.append(moved(r) if kind == 'morning' and n != 'bruno' else r)
     K.layout_json(L.SCRATCH + '/png/layout.json', kind, [dict(r) for r in rows]); small = []
     for r in rows:
@@ -106,28 +107,35 @@ rgb = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)])
 LIP = L.H - L.H * L.D / (L.D + L.WALL)                     # how high the far edge of the ledge is seen
 
 
-def ground(c, box, ppu):
+def ground(c, box, ppu, grain=True):
     """wall and ledge as a page paints them: flat colours and straight lines, no picture"""
-    h, w = c.shape[:2]; z = box[3] - (np.arange(h) + .5) / ppu; x = box[0] + (np.arange(w) + .5) / ppu; S = L.SEEN; c = c.copy(); k = np.clip((x - .9) / 1.1, 0, 1); k = (k * k * (3 - 2 * k))[None, :, None]; c[:] = c * (1 - k) + rgb(S['wall_right']) * k
+    h, w = c.shape[:2]; z = box[3] - (np.arange(h) + .5) / ppu; x = box[0] + (np.arange(w) + .5) / ppu; S = L.SEEN; c = c.copy(); k = np.clip(1 - np.hypot((x[None] - 2.3) / 1.9, z[:, None] / 1.0), 0, 1)[..., None]; k = np.minimum(1, k * 1.25); c[:] = c * (1 - k) + rgb(S['wall_right']) * k
     f = np.clip(-z / .6, 0, 1)[:, None, None]; front = rgb(S['ledge_front'][0]) * (1 - f) + rgb(S['ledge_front'][1]) * f; soft = lambda a, b: np.clip((z - a) / (b - a), 0, 1)[:, None, None]
-    lip = rgb(S['ledge_top']) * (1 - soft(.012, 0)) + rgb(S['ledge_edge']) * soft(.012, 0); m = soft(LIP + .001, LIP - .001); c = c * (1 - m) + lip * m; m = soft(.001, -.0035); return c * (1 - m) + front * m
+    lip = rgb(S['ledge_top']) * (1 - soft(.012, 0)) + rgb(S['ledge_edge']) * soft(.012, 0); m = soft(LIP + .001, LIP - .001); c = c * (1 - m) + lip * m; m = soft(.001, -.0035); c = c * (1 - m) + front * m; f = L.SCRATCH + '/png/terrace/grain.png'
+    if not grain or not os.path.exists(f): return c
+    n = max(8, round(.25 * ppu)); g = np.asarray(Image.open(f).convert('RGBa').resize((n, n), Image.LANCZOS)).astype(np.float32) / 255; g = np.tile(g, (h // n + 1, w // n + 1, 1))[-h:, :w]; much = np.where(z < 0, 1, .47 * np.clip((1.05 - z) / .5, 0, 1))[:, None, None]
+    return c * (1 - g[..., 3:] * much) + g[..., :3] * much                  # the tile of plaster, as large as a laptop shows it, half as strong on the wall
 
 
-def light(reach=.35):
-    """the streaks of evening sun as a layer that melts into the flat wall at every edge"""
-    box, ppu = (-3.2, -.1, 3.2, 1.5), 150.; a = K.load(L.SCRATCH + '/work/terrace-light.exr'); h, w = a.shape[:2]; x, z = box[0] + (np.arange(w) + .5) / ppu, box[3] - (np.arange(h) + .5) / ppu
-    sunny = np.median(a[(z > .3) & (z < .9)][:, (x > -.4) & (x < .6), :3].reshape(-1, 3), 0); flat = np.broadcast_to(np.array([*map(float, sunny), 1.]), a.shape); s = K.shadow_layer(flat, a, floor=.012); soft = lambda d: (lambda t: t * t * (3 - 2 * t))(np.clip(d, 0, 1))
-    s[..., 3] *= (soft((x - box[0]) / reach) * soft((-.9 - x) / .5))[None] * (soft((z - LIP) / .22) * soft((box[3] - z) / .3))[:, None]
-    k = np.hanning(15); k /= k.sum(); al = s[..., 3]
-    for ax in (0, 1): al = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 7, 'edge'), k, 'valid'), ax, al)      # no grain: this is only light
-    col = (s[..., :3] * s[..., 3:4]).sum((0, 1)) / max(1e-6, s[..., 3].sum()); s = np.concatenate([np.broadcast_to(col, s.shape[:2] + (3,)), al[..., None]], -1)
-    # the sun itself: where no bar stands in its way the wall glows gold, strongest at the left where it comes in; the bars only take a little away
-    full = al / max(1e-6, float(al.max())); glow = soft((.55 - x) / 2.1)[None] * (soft((z - LIP) / .22) * soft((box[3] - z) / .3))[:, None] * soft((x - box[0]) / reach)[None]; gold = .74 * glow * (1 - .86 * full); dim = al * .62
-    both = gold + dim * (1 - gold); s = np.concatenate([(rgb('#ffeeca') * gold[..., None] * (1 - dim[..., None]) + col * dim[..., None]) / np.maximum(both, 1e-6)[..., None], both[..., None]], -1)
-    r = dict(K.crop_save(L.SCRATCH + '/png/terrace/light.png', s, box, ppu, least=.006), name='light', shadow=True); src = L.SCRATCH + '/png/terrace/light.png'       # handled like a shadow: soft, nothing in front of it to wait for
-    o = dict(r, src='terrace/light.webp', size=web(src, L.SCRATCH + '/out/terrace/light.webp', ppu, 75, True)); o['ppu'] = round(o['size'][0] / (o['box'][2] - o['box'][0]), 2); o['bytes'] = os.path.getsize(L.SCRATCH + '/out/terrace/light.webp'); print('  %-28s %5.1f KB' % (o['src'], o['bytes'] / 1024), o['size'], 'sunny wall', K.hexof(K.enc(sunny)))
+BARS = [(.890, .030, .9), (.704, .046, .85), (.428, .044, 1.)]     # the shade between the beams: how high at x = -1.9, half its width, how deep. They fall .72 for every 1 to the right, as the sun does
+
+
+def light(ppu=150.):
+    """the streaks of evening sun on the wall: a warm glow from the left, one bright beam, clear bands of shade beside it. Light and nothing else, as a layer that melts into the flat wall at every edge.
+    Bands and tones are measured along the left edge of AK's drawing"""
+    box = (-3.2, 0., 3.2, 1.3); w, h = round((box[2] - box[0]) * ppu), round((box[3] - box[1]) * ppu); x = (box[0] + (np.arange(w) + .5) / ppu)[None]; z = (box[3] - (np.arange(h) + .5) / ppu)[:, None]
+    soft = lambda d: (lambda t: t * t * (3 - 2 * t))(np.clip(d, 0, 1)); s = z + .72 * (x + 1.9); edge = .017 + .016 * np.clip(x + 2.2, 0, 2)                  # the further the light has come along the wall, the softer
+    band = np.zeros((h, w)) + sum(k * soft((half - np.abs(s - at)) / edge / 2 + .5) for at, half, k in BARS); band = np.clip(band, 0, 1)
+    frame = soft((z - LIP) / .05) * soft((1.24 - z) / .42) * soft((x - box[0]) / .35); near = soft((-.98 - x) / .62)
+    beam = np.exp(-((s - .797) / .050) ** 2) * near + .35 * np.exp(-((s - .575) / .06) ** 2) * near; glow = soft((.45 - x) / 2.0)
+    warm, bright, dim = .40 * glow * frame * (1 - .8 * band * near), .62 * beam * frame, .125 * band * near * frame
+    c, a = np.zeros((h, w, 3)), np.zeros((h, w))
+    for col, k in (('#ffe2b2', warm), ('#fff3cd', bright), ('#a8420a', dim)): c = (rgb(col) * k[..., None] + c * (a * (1 - k))[..., None]) / np.maximum(a + k - a * k, 1e-6)[..., None]; a = a + k - a * k
+    r = dict(K.crop_save(L.SCRATCH + '/png/terrace/light.png', np.concatenate([c, a[..., None]], -1), box, ppu, least=.006), name='light', shadow=True); src = L.SCRATCH + '/png/terrace/light.png'       # handled like a shadow: soft, nothing in front of it to wait for
+    o = dict(r, src='terrace/light.webp', size=web(src, L.SCRATCH + '/out/terrace/light.webp', ppu, 100, True)); o['ppu'] = round(o['size'][0] / (o['box'][2] - o['box'][0]), 2); o['bytes'] = os.path.getsize(L.SCRATCH + '/out/terrace/light.webp'); print('  %-28s %5.1f KB' % (o['src'], o['bytes'] / 1024), o['size'])
     for d, q in (('png', r), ('out', o)):
         f = '%s/%s/layout.json' % (L.SCRATCH, d); J = json.load(open(f)); T = J['terrace']; T.pop('wall', None); T.pop('light', None); T['layers'] = [q] + [l for l in T['layers'] if l['name'] != 'light']; T['seen'] = L.SEEN; J['page']['terrace'] = L.PEACH; json.dump(J, open(f, 'w'), indent=1)
+    preview('terrace')
 
 
 def numerals(want=300):

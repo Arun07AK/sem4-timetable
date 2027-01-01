@@ -1,6 +1,6 @@
 """Both sets, built properly.
 
-python scenes.py <morning|terrace> <layer|a+b|all|light|plate> [ppu] [samples] [x0,z0,x1,z1] [tag]
+python scenes.py <morning|terrace> <layer|a+b|all|plate> [ppu] [samples] [x0,z0,x1,z1] [tag]
 Layers are kept as linear EXR in work/ so a long render can be done in pieces; compose.py turns them into pictures."""
 import glob, math, os, re, sys
 import numpy as np
@@ -83,23 +83,9 @@ def terrace_wall():
     return [a, b]
 
 
-def streak():
-    """what throws the streaks of evening light on the wall: soft bars far outside the picture that let most of the sun through. Seen only by the sun"""
-    from mathutils import Vector
-    d = Vector(L.SUNSET['dir']); out = []; m = bpy.data.materials.new('beam'); m.use_nodes = True; N, K_ = m.node_tree.nodes, m.node_tree.links; N.clear(); t = N.new('ShaderNodeBsdfTransparent'); t.inputs[0].default_value = (BEAM,) * 3 + (1,); K_.new(t.outputs[0], N.new('ShaderNodeOutputMaterial').inputs[0])
-    for n, (x0, z0, x1, z1, wide) in enumerate(STREAKS):
-        a, b = (Vector((x, L.WALL, z)) - d * 6.0 for x, z in ((x0, z0), (x1, z1))); s = Vector((-(z1 - z0), 0, x1 - x0)).normalized() * wide / 2
-        o = obj('beam%d' % n, [tuple(p) for p in (a - s, b - s, b + s, a + s)], [(0, 1, 2, 3)], m); o.visible_camera = o.visible_diffuse = o.visible_glossy = False; out.append(o)
-    return out
-
-
-# the shade between the streaks, where it falls on the wall: from x, z to x, z, width. They end before the ledge. BEAM: how much sun comes through
-STREAKS, BEAM = [(-2.5, 1.02, -1.52, .30, .20), (-2.5, .62, -1.60, -.02, .12), (-2.2, 1.12, -1.28, .50, .07)], .50
-
-
 def terrace(quick=False):
     K.sun(L.SUNSET); P = L.PLACES['terrace']; rec = terrace_wall()
-    cream = '#f5e2c8'; cast = mat('cast', '#f5dcb7', .88, bump=[('noise', 240, .18, .0014)], inner=(.055, .033, .012)); house = [mat('plaster', cream, .9, bump=[('noise', 150, .16, .0016), ('noise', 30, .08, .005)], var=(9, .025)), mat('deep', '#c6955f', .9), mat('railing', '#f9e9d0', .6)]
+    cream = '#f5e2c8'; cast = mat('cast', '#f5dcb7', .88, bump=[('noise', 240, .18, .0014)], inner=(.055, .033, .012)); house = [mat('plaster', cream, .9, bump=[('noise', 150, .16, .0016), ('noise', 30, .08, .005)], var=(9, .025)), mat('deep', '#c6955f', .9), mat('railing', '#f9e9d0', .6), mat('tan', '#d9ae7c', .9)]
     c = [building.long_campus(house)]; hall = c[0]
     c += G.smooth_tree('oak', G.OAK, (-1.545, .105, 0), .795, cast) + G.smooth_tree('elm', G.ELM, (.046, .048, 0), .500, cast, seed=8)
     spare(hall, c[-2:])                                   # the small tree keeps its shade on the wall, off the fine lattice behind it
@@ -225,8 +211,7 @@ def main(kind, what, ppu=300, spp=32, box=None, tag=''):
     if 'bruno' in what: os.environ.setdefault('BRUNO', '1')
     rec, groups = globals()[kind](quick=ppu < 260); w = '%s/work/%s%s-%s.exr' % (L.SCRATCH, kind, tag, what); os.makedirs(L.SCRATCH + '/work', exist_ok=True)
     box = tuple(float(v) for v in box.split(',')) if box and box != '-' else L.MORNING if kind == 'morning' else (-2.0, -.44, 2.0, 1.0)
-    if what == 'plate': streak() if kind == 'terrace' else 0; K.render(w, box, ppu, spp); return
-    if what == 'light': streak(); K.hide([o for g in groups.values() for o in g]); K.render(w, box, ppu, spp); return      # the bare wall with the streaks of sun
+    if what == 'plate': K.render(w, box, ppu, spp); return
     for n in groups if what == 'all' else what.split('+'): shoot(kind, n, groups[n], rec, groups, *(FINAL[kind][n] if final else (box, ppu)), spp, tag)
 
 

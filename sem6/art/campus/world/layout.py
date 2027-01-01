@@ -47,4 +47,4 @@ fitted = lambda x, z, k=MORNING_FIT: (k[1] + (x - k[1]) * k[0], z * k[0])
 INK, IVORY, LIME, LIME2 = '#2b2b2b', '#f3ece2', '#d8fb2c', '#b9dc10'
 PEACH, ORANGE, PAGE = '#fae1c7', '#d9601f', '#fdfdfd'
 # the wall and the ledge as they are seen: what a page or a picture paints behind the layers
-SEEN = dict(wall=PEACH, wall_right='#f4dbc0', ledge_top='#ffe8c9', ledge_edge='#fff3dd', ledge_front=('#f2d4b5', '#efcfae'), ledge_line='#dcb592')
+SEEN = dict(wall=PEACH, wall_right='#f0d3b6', ledge_top='#ffe8c9', ledge_edge='#fff3dd', ledge_front=('#f2d4b5', '#efcfae'), ledge_line='#dcb592')

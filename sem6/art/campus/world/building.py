@@ -139,7 +139,7 @@ class Wing:
         k0, k1 = w.size(a), w.size(b); q = (k1 / k0) ** (1 / n); g = np.array([q ** i for i in range(n)]); return a + (b - a) * np.concatenate([[0], np.cumsum(g)]) / g.sum()
 
 
-def wing(b, w, end, pier, cols, columns, rows=5, rib=.31):
+def wing(b, w, end, pier, cols, columns, rows=7, rib=.34):
     """end: width of the closed bay at the near corner, pier: the one at the far end. One unbroken lattice, clean columns under it"""
     to, W, Ln = w.at, w.W, w.L; zl, zt, zs = .878, .545, .455; bv = .010
     lifts = [-.15, .25, .5, .75, 1.0]
@@ -147,13 +147,13 @@ def wing(b, w, end, pier, cols, columns, rows=5, rib=.31):
         for j in range(2): b.box((0, W * j / 2, lifts[i]), (end, W * (j + 1) / 2, lifts[i + 1]), to, .0035)
     b.box((end, 0, zl), (Ln, W, 1), to, bv); b.box((end, 0, zs), (Ln, W, zt), to, bv); b.box((Ln - pier, 0, -.15), (Ln, W, 1), to, bv)
     b.box((-.004, -.014, .985), (Ln + .004, W, 1.018), to, .005)     # a thin coping that catches the sun
-    b.box((end - .02, .125, zt - .02), (Ln - pier + .02, .17, zl + .02), to, 0)                      # a pale back close behind the lattice
+    b.box((end - .02, .062, zt - .02), (Ln - pier + .02, .17, zl + .02), to, 3)                     # a tan back close behind the lattice, so near that the sun still finds it
     b.box((end - .02, .56, -.15), (Ln - pier + .02, .60, zs + .02), to, 1)                           # the back of the open hall, deep in the shade
     a, e = end, Ln - pier; X = w.even(a, e, cols)
     for i in range(1, cols):
-        r = rib * (X[i] - X[i - 1]) / 2; b.box((X[i] - r, .012, zt - .004), (X[i] + r, .115, zl + .004), to, .0035)
+        r = rib * (zl - zt) / rows / 2 * 1.12 * w.size(X[i]); b.box((X[i] - r, .012, zt - .004), (X[i] + r, .066, zl + .004), to, .0028)
     for j in range(1, rows):
-        z = zt + (zl - zt) * j / rows; r = rib * (zl - zt) / rows / 2; b.box((a - .004, .016, z - r), (e + .004, .112, z + r), to, .0035)
+        z = zt + (zl - zt) * j / rows; r = rib * (zl - zt) / rows / 2; b.box((a - .004, .016, z - r), (e + .004, .066, z + r), to, .0028)
     c = w.even(a, e, columns)
     for i in range(1, columns):
         r = .062 * w.size(c[i]); b.box((c[i] - r, .035, -.15), (c[i] + r, .035 + 2 * r, zs + .01), to, .008)

@@ -530,6 +530,72 @@
    "tradeoff": "Soon after, the flight was taken out of the opening. The number is kept in case it returns. The dark patch under the tail in these tests is the old shadow.",
    "basis": "seen on screen",
    "askAK": false
+  },
+  {
+   "title": "Grain on the ledge",
+   "level": "micro",
+   "problem": "The ledge under his shoes was one flat colour. That gave the page away as a page.",
+   "options": [
+    {
+     "name": "Flat colour",
+     "note": "calm, but not a material",
+     "img": "world-plaster-before.webp"
+    },
+    {
+     "name": "One small tile of plaster",
+     "note": "chosen",
+     "img": "world-plaster-after.webp"
+    }
+   ],
+   "choice": "One tile of 5 KB, repeated at 64 points. Full strength on the ledge, about half on the wall, nothing where the wall meets the week.",
+   "why": "It is measured on AK’s ledge, which is rougher than AK’s wall. In the first try the grain was twice as strong and, on a phone, looked like leather.",
+   "tradeoff": "It is so faint that many will never notice it. That is its job.",
+   "basis": "measured",
+   "askAK": false
+  },
+  {
+   "title": "Streaks of sun, drawn instead of rendered",
+   "level": "meso",
+   "problem": "The sun on the wall was so soft that it read as a stain, not as evening.",
+   "options": [
+    {
+     "name": "Rendered behind soft bars",
+     "note": "too faint, no edge",
+     "img": "world-streak-before.webp"
+    },
+    {
+     "name": "Drawn by rule",
+     "note": "chosen",
+     "img": "world-streak-after.webp"
+    }
+   ],
+   "choice": "A warm glow, one bright beam and three clear bands of shade, at the slope of the sun. Places, widths and tones come from the left edge of AK’s drawing.",
+   "why": "In a render every band depends on bars outside the picture. Drawn, each can be set exactly, and it needs no render at all.",
+   "tradeoff": "If the sun ever moves, the slope has to be changed by hand.",
+   "basis": "measured",
+   "askAK": false
+  },
+  {
+   "title": "Finer openings in the lattice",
+   "level": "micro",
+   "problem": "The openings were larger and darker than AK’s, so the front looked like a grille.",
+   "options": [
+    {
+     "name": "Five rows, deep",
+     "note": "dark holes",
+     "img": "world-lattice-before.webp"
+    },
+    {
+     "name": "Seven rows, shallow, tan behind",
+     "note": "chosen",
+     "img": "world-lattice-after.webp"
+    }
+   ],
+   "choice": "Seven rows instead of five, bars of one thickness both ways, and the back close behind them so that the sun reaches it.",
+   "why": "The dark places now have nearly the tone of AK’s. On a phone the front stays one calm surface.",
+   "tradeoff": "On a small phone the single openings are only just visible.",
+   "basis": "measured",
+   "askAK": false
   }
  ],
  "experiments": [
