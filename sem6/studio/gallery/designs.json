@@ -58,11 +58,26 @@
   "leaf": {
    "name": "Leaf",
    "line": "A wall calendar with one leaf for every day.",
-   "philosophy": "",
-   "special": "",
-   "try": [],
-   "good": [],
-   "weak": []
+   "philosophy": "The tear-off calendar in every Indian kitchen already solved this: today is on top, tomorrow is underneath, and the block gets thinner. Leaf is that block, one sheet for each day of the semester. The date is pressed into the paper without ink. Ink is kept for what is left of your day.",
+   "special": "You can lift the corner of today and look at tomorrow, then let it fall back.",
+   "try": [
+    "Drag up from the bottom of the leaf, slowly, then let go",
+    "Pull further and tear the day off",
+    "Run your finger along the edge of the block: the semester flicks past",
+    "Look in the evening: the leaf has rolled over by itself",
+    "On a laptop, the whole week lies beside the block"
+   ],
+   "good": [
+    "Anyone’s grandmother could use it",
+    "A finished class is only a dent in the paper, so what matters is what is dark",
+    "The semester has a thickness you can see going down"
+   ],
+   "weak": [
+    "The paper is the heaviest thing here for a weak phone to draw",
+    "Finished classes are faint on purpose, too faint for some eyes",
+    "The list rows are a little small for a thumb",
+    "A calendar on a wall is a familiar picture"
+   ]
   },
   "whitespace": {
    "name": "Whitespace",
