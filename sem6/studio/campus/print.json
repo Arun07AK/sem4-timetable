@@ -599,6 +599,70 @@
    "tradeoff": "His left arm is hidden behind the bag.",
    "basis": "five angles side by side, then all three pictures at real size",
    "askAK": false
+  },
+  {
+   "title": "Every subject of a week looks the same",
+   "level": "macro",
+   "problem": "CorpFin no longer looked like another typeface, but in the longest week it was still an eighth smaller than the names beside it. One subject must not look less important than another.",
+   "options": [
+    {
+     "name": "Each name fits itself into its tile",
+     "note": "CorpFin an eighth smaller than its neighbours",
+     "img": "print-lean-long-after.webp"
+    },
+    {
+     "name": "One size for all, normal letters",
+     "note": "equal, but in the longest week every name gets 15 percent smaller",
+     "img": "print-lean-same-small.webp"
+    },
+    {
+     "name": "One size and one width of letters for all, set by the longest name",
+     "note": "chosen",
+     "img": "print-lean-same-after.webp"
+    }
+   ],
+   "choice": "The longest name of a week decides the size and the width of the letters for every subject in that picture. Letters stay normal where that costs next to nothing, otherwise the whole week is set slightly narrower. All names stand one percent closer together. The rooms follow in the same proportion.",
+   "why": "Nobody sees that a whole week is set a little narrower. Everybody sees it when one name is.",
+   "tradeoff": "With CorpFin in the week, all names are 14.6 instead of 15 points upright. On its side they are 25.4 instead of 26.7, and 20.8 instead of 22.6 in a week of thirteen hours. The lock screen does not change. Two students can therefore have slightly different sizes.",
+   "basis": "two AI readers, then 1,275 weeks measured in each of the three shapes",
+   "askAK": false
+  },
+  {
+   "title": "Is Friday too far from the times?",
+   "level": "macro",
+   "problem": "The times stand at the left and Friday at the right. Somebody holds the phone at arm's length and asks: when is Friday's ML lab?",
+   "options": [
+    {
+     "name": "The lines as they are",
+     "note": "chosen",
+     "img": "print-lean-far-now.webp"
+    },
+    {
+     "name": "Every second line stronger",
+     "note": "an hour lasts 50 minutes, so the strong lines mark nothing that a student knows, and they look random",
+     "img": "print-lean-far-two.webp"
+    },
+    {
+     "name": "All lines stronger",
+     "note": "still calm, but it answers nothing that the quiet lines leave open",
+     "img": "print-lean-far-all.webp"
+    },
+    {
+     "name": "The starting time in every tile",
+     "note": "a third line in every tile, and the name and the room lose their calm",
+     "img": "print-lean-far-tile.webp"
+    },
+    {
+     "name": "The times again at the right",
+     "note": "close to Friday, but every tile gets narrower, and names and rooms get smaller for it",
+     "img": "print-lean-far-edge.webp"
+    }
+   ],
+   "choice": "The quiet lines stay, and nothing is added.",
+   "why": "In all weeks together, 78 percent of the classes on Thursday and Friday have their hour as a line or as the edge of a tile through every day before them. For 18 percent a tile of two hours covers it on one day, for 4 percent on two. At 60 centimetres we expect the eye to keep 11 to 13 percent of a line's contrast, which is quiet but easy to see.",
+   "tradeoff": "The way to the time stays long. Whoever made the picture read 24 of 24 starting times right at that size, nine of them behind such a tile, but that is not a test. Readers who have not seen it get exactly this question next.",
+   "basis": "five versions side by side at the size of a phone at arm's length, 14,079 starting times counted",
+   "askAK": false
   }
  ],
  "experiments": [
@@ -1020,7 +1084,7 @@
   },
   {
    "was": "Long names shrink",
-   "now": "Long names get slightly narrower letters, and only then a little smaller"
+   "now": "The longest name sets one size and one width of letters for the whole week"
   },
   {
    "was": "The same weight in white and in black",
