@@ -1,24 +1,57 @@
 // node build.mjs            builds every design into dist/<name>
 // node build.mjs leaf       builds one
 // node build.mjs openings/fold   builds one opening study from studio/openings/fold
+// The gallery carries a live copy of every design and every opening study, and the pictures and notes from studio/.
 import { build } from 'esbuild';
+import qrcode from 'qrcode-generator';
 import { readdirSync, existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const names = process.argv[2] ? [process.argv[2]] : readdirSync(join(root, 'designs')).filter(n => existsSync(join(root, 'designs', n, 'main.js')));
+const json = (...p) => JSON.parse(readFileSync(join(root, ...p), 'utf8')), has = (...p) => existsSync(join(root, ...p));
+const designs = readdirSync(join(root, 'designs')).filter(n => n !== 'gallery' && has('designs', n, 'main.js') && has('designs', n, 'design.json'));
+const openings = has('studio', 'openings') ? readdirSync(join(root, 'studio', 'openings')).filter(n => has('studio', 'openings', n, 'main.js') && has('studio', 'openings', n, 'study.json')) : [];
 
+// Everything the gallery shows, gathered from the folders, so the gallery can't say something the work doesn't.
+const studio = {
+  name: 'studio',
+  setup(b) {
+    b.onResolve({ filter: /^studio$/ }, () => ({ path: 'studio', namespace: 'studio' }));
+    b.onLoad({ filter: /.*/, namespace: 'studio' }, () => {
+      const log = (...p) => (has('studio', ...p, 'log.json') ? json('studio', ...p, 'log.json') : null), about = json('studio', 'gallery', 'designs.json'), qr = url => { const q = qrcode(0, 'M'); q.addData(url); q.make(); return Array.from({ length: q.getModuleCount() }, (_, y) => Array.from({ length: q.getModuleCount() }, (_, x) => +q.isDark(y, x)).join('')); };
+      const data = {
+        designs: about.order.filter(n => designs.includes(n)).map(n => ({ id: n, ...json('designs', n, 'design.json'), ...about.designs[n], url: `https://sem6-${n}.vercel.app`, qr: qr(`https://sem6-${n}.vercel.app`), log: log(n) })),
+        openings: openings.map(n => ({ id: n, ...json('studio', 'openings', n, 'design.json'), ...json('studio', 'openings', n, 'study.json'), log: log('openings', n) })),
+        verdict: has('studio', 'gallery', 'verdict.json') ? json('studio', 'gallery', 'verdict.json') : null,
+      };
+      return { contents: JSON.stringify(data), loader: 'json' };
+    });
+  },
+};
+
+const all = [...designs, 'gallery'], names = process.argv[2] ? [process.argv[2]] : all;
 for (const name of names) {
-  const src = join(root, name.includes('/') ? 'studio' : 'designs', name), out = join(root, 'dist', name);
+  await make(name, join(root, 'dist', name));
+  if (name !== 'gallery') continue;
+  const live = join(root, 'dist', 'gallery', 'live'), img = join(root, 'dist', 'gallery', 'img');
+  for (const n of [...designs, ...openings.map(o => 'openings/' + o)]) {
+    await make(n, join(live, n));
+    const from = join(root, 'studio', n); if (existsSync(join(from, 'img'))) cpSync(join(from, 'img'), join(img, n), { recursive: true });
+    for (const p of ['poster.webp', 'phone.webp', 'desktop.webp']) if (existsSync(join(from, p))) cpSync(join(from, p), join(img, n, p));
+  }
+}
+
+async function make(name, out) {
+  const src = join(root, name.includes('/') ? 'studio' : 'designs', name);
   rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'assets'), { recursive: true });
   const meta = JSON.parse(readFileSync(join(src, 'design.json'), 'utf8')); // { title, short, description, theme, background }
   const result = await build({
     entryPoints: { app: join(src, 'main.js'), style: join(src, 'style.css') },
     bundle: true, minify: true, format: 'esm', target: ['es2022', 'safari16'], outdir: join(out, 'assets'),
     entryNames: '[name]-[hash]', assetNames: '[name]-[hash]', write: true, metafile: true, logLevel: 'warning',
-    loader: { '.woff2': 'file', '.glsl': 'text', '.svg': 'text', '.png': 'file', '.webp': 'file', '.avif': 'file' },
+    plugins: [studio], loader: { '.woff2': 'file', '.glsl': 'text', '.svg': 'text', '.png': 'file', '.webp': 'file', '.avif': 'file' },
   });
   const files = Object.keys(result.metafile.outputs).map(f => f.split('/').pop());
   const js = files.find(f => /^app-.*\.js$/.test(f)), css = files.find(f => /^style-.*\.css$/.test(f));

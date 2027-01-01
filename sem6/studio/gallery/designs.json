@@ -1,0 +1,14 @@
+{ "order": ["loupe", "sill", "leaf", "whitespace", "cuecards", "bagh"],
+  "designs": {
+    "loupe": { "name": "Loupe", "line": "The whole week on one page. What is near is large.",
+      "philosophy": "A timetable makes you choose between seeing today and seeing the week. Loupe refuses. The week never leaves the screen; the present moment is simply much bigger than the rest of it. There are no boxes and no icons, only the names of the rooms, stretched to exactly the time they take.",
+      "special": "The large room number is also the clock. As a class runs out it is pressed flat, and the next room grows into the space.",
+      "try": ["Put your thumb on any small word and slide across the week", "Press the same word twice to open it", "Play the day and watch the room being pressed", "Flick left for next week", "Change section: your week is inside the number you press"],
+      "good": ["Answers 'where now' and 'what about Thursday' without a tap", "Every state has its own poster: HOLI, MST, OVER", "Nothing to learn twice"],
+      "weak": ["Other days show only subject codes until you touch them", "Some people will find it loud", "It can't show two people's weeks"] },
+    "sill": { "name": "Sill", "line": "The sun writes your room on the wall.", "philosophy": "", "special": "", "try": [], "good": [], "weak": [] },
+    "leaf": { "name": "Leaf", "line": "A wall calendar with one leaf for every day.", "philosophy": "", "special": "", "try": [], "good": [], "weak": [] },
+    "whitespace": { "name": "Whitespace", "line": "Classes in ink, free time in white.", "philosophy": "", "special": "", "try": [], "good": [], "weak": [] },
+    "cuecards": { "name": "Bruno", "line": "Bruno holds up what you need to know.", "philosophy": "", "special": "", "try": [], "good": [], "weak": [] },
+    "bagh": { "name": "Bagh", "line": "The semester, stitched one class at a time.", "philosophy": "", "special": "", "try": [], "good": [], "weak": [] }
+  } }
