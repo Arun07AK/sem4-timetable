@@ -131,6 +131,7 @@ def pack(at, turn, size=1.0):
 
 
 # ---------------------------------------------------------------- rendering
+KEY = {('terrace', n): (.98, .85, .90) for n in ('bruno', 'props')}   # the evening sun on Bruno and his things: on the wall's own yellower key his ivory turned to butter
 ONTO = dict(campus=('sun',), bruno=())                     # which earlier layers a shadow also falls on
 
 
@@ -144,7 +145,8 @@ def shoot(kind, name, objs, rec, groups, box, ppu, spp, tag=''):
     w = '%s/work/%s%s-%s-' % (L.SCRATCH, kind, tag, name); os.makedirs(L.SCRATCH + '/work', exist_ok=True); every = [o for g in groups.values() for o in g]
     K.hide(every); K.hide(objs, False); K.hide(rec, False)
     for o in rec: o.is_holdout = True
-    K.render(w + 'thing.exr', box, ppu, spp)
+    key = bpy.data.objects['key'].data; c = tuple(key.color); own = os.environ.get('FACE') if name == 'bruno' else None; key.color = [float(v) for v in own.split(',')] if own else KEY.get((kind, name), c)
+    K.render(w + 'thing.exr', box, ppu, spp); key.color = c
     for o in rec: o.is_holdout = False
     if not tag: note(kind, name, box, ppu)
     behind = [o for n in ONTO.get(name, ()) for o in groups.get(n, [])]; K.hide(behind, False); q = ppu / 2

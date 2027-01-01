@@ -1,0 +1,436 @@
+{
+ "decisions": [
+  {
+   "title": "One camera for both scenes",
+   "level": "macro",
+   "problem": "Morning and sunset, the live Bruno and the saved picture all have to show the same place.",
+   "options": [
+    {
+     "name": "A camera for each picture",
+     "note": "every size on the page would need matching by hand"
+    }
+   ],
+   "choice": "One long lens, 85 mm, nine Brunos away, never tilted. Pictures only shift sideways or up. 1 unit is one Bruno.",
+   "why": "Every layer can be placed with one sum: left edge, right edge, pixels for a unit. Live and still fall on top of each other.",
+   "tradeoff": "No dramatic angles.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The building is built already in perspective",
+   "level": "macro",
+   "problem": "With a long lens from straight ahead a real building looks like a flat box. AK draws it running away to the right.",
+   "options": [
+    {
+     "name": "A true building, camera turned",
+     "note": "then the ground line is no longer level and Bruno stands askew"
+    }
+   ],
+   "choice": "The model itself narrows to the right, like a stage set, only about a third of a Bruno deep.",
+   "why": "The facade runs away as in AK’s art while the ground stays level for the numerals.",
+   "tradeoff": "It only looks right from the front. It can never be turned around.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The pattern of the sunscreen",
+   "level": "macro",
+   "problem": "The pierced wall is what makes this building this campus. At phone size it is 20 pixels tall.",
+   "options": [
+    {
+     "name": "Even grid",
+     "note": "AK’s own, correct, a little mechanical",
+     "img": "world-screen-grid.webp"
+    },
+    {
+     "name": "Weave",
+     "note": "lively, but restless beside the numerals",
+     "img": "world-screen-weave.webp"
+    },
+    {
+     "name": "Tall louvres",
+     "note": "could be any office",
+     "img": "world-screen-tall.webp"
+    },
+    {
+     "name": "Basket",
+     "note": "too loud, draws the eye from Bruno",
+     "img": "world-screen-basket.webp"
+    },
+    {
+     "name": "Breathing grid",
+     "note": "chosen",
+     "img": "world-screen-beat.webp"
+    }
+   ],
+   "choice": "A fine grid whose openings widen towards the middle of each bay and narrow again. Five bays.",
+   "why": "Calm at phone size, and a rhythm to find when you look closer. Five bays for five weekdays.",
+   "tradeoff": "Nobody will count the bays without being told.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "No edge anywhere in the morning",
+   "level": "macro",
+   "problem": "A picture with a rectangle around it looks pasted on a white page.",
+   "options": [
+    {
+     "name": "A photo of a white floor",
+     "note": "its white is never quite the page’s white"
+    }
+   ],
+   "choice": "Each thing is cut out, and its shadow is a second picture that is only darkness.",
+   "why": "The page can be any colour and the set still stands on it.",
+   "tradeoff": "Twice as many files. The shadows are half size to make up for it.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The numerals are drawn, not set in a font",
+   "level": "macro",
+   "problem": "Section codes need to be plump and still readable. Blown up fonts close their holes.",
+   "options": [
+    {
+     "name": "First drawing",
+     "note": "the Q’s tail was a bump, and the charcoal too grey",
+     "img": "world-q-first.webp"
+    },
+    {
+     "name": "Final drawing",
+     "note": "chosen",
+     "img": "world-q-bar.webp"
+    }
+   ],
+   "choice": "Ten figures and a Q, drawn by hand in code and inflated like cushions, 0.62 of a Bruno tall.",
+   "why": "The holes stay open and 3Q11 can be read at a glance.",
+   "tradeoff": "Any new letter has to be drawn too.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Every code is equally wide",
+   "level": "micro",
+   "problem": "3Q11 is naturally much narrower than 3Q24. The campus beside it cannot move for every student.",
+   "options": [
+    {
+     "name": "Natural width",
+     "note": "a hole beside 3Q11, a collision beside 3Q24"
+    }
+   ],
+   "choice": "All codes are 1.615 units wide. The figures in 3Q11 are drawn wider, not stretched.",
+   "why": "One layout works for all 15 sections.",
+   "tradeoff": "The same 3 is a little wider in 3Q11 than in 3Q24.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The tail of the Q",
+   "level": "micro",
+   "problem": "If the Q reads as an O or a 0, the section code is wrong.",
+   "options": [
+    {
+     "name": "A bump",
+     "note": "reads as a dent in a 0",
+     "img": "world-q-first.webp"
+    },
+    {
+     "name": "A notch",
+     "note": "better, still looks like damage",
+     "img": "world-q-notch.webp"
+    },
+    {
+     "name": "A bar that starts inside the hole",
+     "note": "chosen",
+     "img": "world-q-bar.webp"
+    }
+   ],
+   "choice": "A bar from the middle of the hole to below the line.",
+   "why": "It is a Q even at phone size.",
+   "tradeoff": "The hole is busier.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Plain suns, no stitches",
+   "level": "macro",
+   "problem": "I had sewn a running stitch around both felt suns.",
+   "options": [
+    {
+     "name": "With stitches",
+     "note": "a dotted ring on a phone",
+     "img": "world-sun-sewn.webp"
+    },
+    {
+     "name": "Plain felt",
+     "note": "chosen",
+     "img": "world-sun-plain.webp"
+    }
+   ],
+   "choice": "Plain felt with a soft, slightly furry edge.",
+   "why": "At phone size the stitches became a dotted ring that looked like part of an icon. The furry edge says felt without them.",
+   "tradeoff": "In the large picture the stitches were charming. That is lost.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "One paper plane, not two",
+   "level": "macro",
+   "problem": "A tiny second plane was stuck in the big tree, as something to find.",
+   "options": [
+    {
+     "name": "Plane in the tree",
+     "note": "a few white and green pixels on a phone",
+     "img": "world-tree-plane.webp"
+    },
+    {
+     "name": "Only the one beside the bag",
+     "note": "chosen",
+     "img": "world-tree-clear.webp"
+    }
+   ],
+   "choice": "The trees are only trees.",
+   "why": "The lead took the little plane for a rendering fault twice. Students would too.",
+   "tradeoff": "The hidden detail is gone.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The same trees twice",
+   "level": "micro",
+   "problem": "Morning and sunset should be one place, in two materials.",
+   "options": [],
+   "choice": "One skeleton for each tree. Paper leaves in the morning, small plaster balls at sunset.",
+   "why": "You recognise the tree, and the place, when you reach the end of the page.",
+   "tradeoff": "A tree that is good in both is harder to shape.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "The right end of the campus",
+   "level": "micro",
+   "problem": "The building ended in a straight cut to the right of the small tree.",
+   "options": [
+    {
+     "name": "First version",
+     "note": "cut off",
+     "img": "world-morning-first.webp"
+    },
+    {
+     "name": "A third tree and bushes",
+     "note": "chosen",
+     "img": "world-morning-final.webp"
+    }
+   ],
+   "choice": "A smaller tree and a bush close the picture.",
+   "why": "It can stand alone on a white page, also where Bruno does not cover it.",
+   "tradeoff": "One more tree than in AK’s art.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A little smaller, a little further right",
+   "level": "micro",
+   "problem": "The big tree touched the last figure of the code.",
+   "options": [],
+   "choice": "The morning campus stands at 92 percent of its first size.",
+   "why": "Code and campus are two things again.",
+   "tradeoff": "The building is smaller than in AK’s art.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The evening sun has two colours",
+   "level": "micro",
+   "problem": "The light that is right for the peach wall turned Bruno’s ivory yellow.",
+   "options": [],
+   "choice": "The wall keeps its light. Bruno, his bag and the plane get a pinker one.",
+   "why": "His forehead is now 254 237 216. In AK’s drawing it is 252 236 217. Before it was 254 247 216.",
+   "tradeoff": "Not how real light works. Nobody has to know.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Smooth shadows cost bytes",
+   "level": "micro",
+   "problem": "The soft shadows were packed so small that they showed steps, like lines on a map.",
+   "options": [
+    {
+     "name": "Packed hard",
+     "note": "steps on the wall",
+     "img": "world-shadow-steps.webp"
+    },
+    {
+     "name": "Packed gently",
+     "note": "chosen",
+     "img": "world-shadow-smooth.webp"
+    }
+   ],
+   "choice": "Their transparency is no longer squeezed.",
+   "why": "The long shadow on the wall is the feeling of the evening. Steps in it look broken.",
+   "tradeoff": "About 13 KB more for the sunset.",
+   "basis": "seen on screen",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "screen",
+   "title": "Five sunscreens in the same light",
+   "question": "Which pattern is still a pierced wall at phone size, and worth a second look when large?",
+   "variants": [
+    {
+     "name": "Even grid",
+     "img": "world-screen-grid.webp",
+     "verdict": "Right, and a little mechanical.",
+     "chosen": false
+    },
+    {
+     "name": "Weave",
+     "img": "world-screen-weave.webp",
+     "verdict": "Lively, but restless.",
+     "chosen": false
+    },
+    {
+     "name": "Tall louvres",
+     "img": "world-screen-tall.webp",
+     "verdict": "Reads as ordinary blinds.",
+     "chosen": false
+    },
+    {
+     "name": "Basket",
+     "img": "world-screen-basket.webp",
+     "verdict": "Too loud.",
+     "chosen": false
+    },
+    {
+     "name": "Breathing grid",
+     "img": "world-screen-beat.webp",
+     "verdict": "Calm, with a rhythm. It was made finer afterwards.",
+     "chosen": true
+    }
+   ],
+   "finding": "The openings must be small and many. The rhythm may only be in their width."
+  },
+  {
+   "id": "q",
+   "title": "Three tails for the Q",
+   "question": "When does it stop being a 0?",
+   "variants": [
+    {
+     "name": "Bump",
+     "img": "world-q-first.webp",
+     "verdict": "A dented 0.",
+     "chosen": false
+    },
+    {
+     "name": "Notch",
+     "img": "world-q-notch.webp",
+     "verdict": "Looks damaged.",
+     "chosen": false
+    },
+    {
+     "name": "Bar",
+     "img": "world-q-bar.webp",
+     "verdict": "A Q.",
+     "chosen": true
+    }
+   ],
+   "finding": "The tail has to start inside the hole, as a bar with two clear sides."
+  },
+  {
+   "id": "sun",
+   "title": "Stitches or plain",
+   "question": "Do the stitches survive on a phone?",
+   "variants": [
+    {
+     "name": "Stitched",
+     "img": "world-sun-sewn.webp",
+     "verdict": "A dotted ring.",
+     "chosen": false
+    },
+    {
+     "name": "Plain",
+     "img": "world-sun-plain.webp",
+     "verdict": "Quiet, still felt.",
+     "chosen": true
+    }
+   ],
+   "finding": "Detail on an edge turns into a pattern when it gets small. Detail in the surface just gets softer."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "The terrace",
+   "before": "world-terrace-first.webp",
+   "after": "world-terrace-final.webp",
+   "what": "Trees with branches, a felt sun, a real backpack, and no black line under the building. The first one had a wooden test figure in it."
+  },
+  {
+   "title": "The morning campus",
+   "before": "world-morning-first.webp",
+   "after": "world-morning-final.webp",
+   "what": "Real leaves and grass, a finished right end, and no grey plate under it."
+  },
+  {
+   "title": "The section code",
+   "before": "world-q-first.webp",
+   "after": "world-q-bar.webp",
+   "what": "A clear Q with a lime wedge to lean on, smoother shoulders, deeper charcoal."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "A paper plane stuck in the tree",
+   "img": "world-tree-plane.webp",
+   "why": "On a phone it looks like a fault. It was the one joke in the set.",
+   "promising": true
+  },
+  {
+   "name": "Stitched suns",
+   "img": "world-sun-sewn.webp",
+   "why": "A dotted ring on a phone. In the large saved picture they were good.",
+   "promising": true
+  }
+ ],
+ "defaults": [
+  {
+   "was": "Ball shaped trees",
+   "now": "Flat crowns on forked branches, after the trees in AK’s art."
+  },
+  {
+   "was": "Adding a small detail everywhere",
+   "now": "The stitches and the plane in the tree are gone again. What stays is in the surfaces."
+  },
+  {
+   "was": "A separate light for each thing that looked dull",
+   "now": "One card for the building only. With more of them the trees went grey."
+  }
+ ],
+ "five": [
+  {
+   "decision": "The breathing sunscreen",
+   "explored": "Five patterns in the same light.",
+   "found": "Rhythm in the width is enough. A change of pattern is too much."
+  },
+  {
+   "decision": "Drawn numerals",
+   "explored": "Three rounds of the Q, all 15 codes, all ten figures.",
+   "found": "The holes and the tail decide whether it can be read, not the plumpness."
+  },
+  {
+   "decision": "Shadows as their own pictures",
+   "explored": "Hard and gentle packing, side by side.",
+   "found": "Shadows suffer most from packing, and they make the evening."
+  },
+  {
+   "decision": "Plain suns",
+   "explored": "Stitched and plain at phone size and large.",
+   "found": "What is charming large can be noise when small."
+  },
+  {
+   "decision": "One camera and one light, written down as numbers",
+   "explored": "Calibration balls in both lights, compared with AK’s colours.",
+   "found": "The wall and the skin need two different evening suns."
+  }
+ ]
+}

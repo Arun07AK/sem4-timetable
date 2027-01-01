@@ -75,13 +75,10 @@ def tee_sit(V):
     d += out*((.0062*bump(z, zc + .022, .016) - .0085*bump(z, zc, .0125) + .0070*bump(z, zc - .024, .015))*belly)[:, None]
     up = low**1.4*(front*(.0040 + .0095*lap) + .002); return V + d + A([0, 0, 1.])*up[:, None]
 
-def tee_deep(V):
+def tee_deep(V, s):
     """A knee comes up high: the hem rides over the thigh on that side and the cloth gathers above it."""
-    x, y, z = V.T; T = V.copy(); out = unit((V - A([0, -.032, 0]))*A([1, 1, 0]))
-    for s in (1, -1):
-        a = np.degrees(np.arctan2(-(y + .034), x*s)); g = np.exp(-((a - 42)/52)**2); f = sstep(.445, .300, z)
-        T += A([0, 0, 1.])*(.050*g*f**1.15)[:, None] + out*((.0110*f + .0060*bump(z, .372, .018) - .0060*bump(z, .396, .012) + .0050*bump(z, .418, .014))*g)[:, None]
-    return T
+    x, y, z = V.T; out = unit((V - A([0, -.032, 0]))*A([1, 1, 0])); a = np.degrees(np.arctan2(-(y + .034), x*s)); g = np.exp(-((a - 42)/52)**2); f = sstep(.445, .300, z)
+    return V + A([0, 0, 1.])*(.050*g*f**1.15)[:, None] + out*((.0110*f + .0060*bump(z, .372, .018) - .0060*bump(z, .396, .012) + .0050*bump(z, .418, .014))*g)[:, None]
 
 def direction(ring, c, q):
     """Each point's place on a squarish unit oval, found by looking out from the middle, so two outlines blend without dents."""

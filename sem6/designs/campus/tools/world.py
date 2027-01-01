@@ -2,8 +2,8 @@
     python world.py <folder of the set builder> <folder written by still.mjs>
 That one command is the whole swap when new layers arrive. New Bruno: node still.mjs <folder> first.
 Bruno comes from the living stage (still.mjs), so nothing jumps when he wakes up.
-Shadows are soft, so they are kept small. The terrace is made twice: once for phones, once for large screens."""
-import io, json, os, sys, glob
+Shadows are soft, so they are kept small, but their transparency is not squeezed: that shows as steps, like the lines on a map. The terrace is made twice: once for phones, once for large screens."""
+import hashlib, io, json, os, sys, glob
 import numpy as np
 from PIL import Image, ImageFilter
 
@@ -12,9 +12,9 @@ L = json.load(open(src + '/layout.json')); N = L.get('numerals', {})
 total, files = {}, {}
 
 
-def put(im, name, ppu, want, q):
+def put(im, name, ppu, want, q, soft=90):
     k = min(1, want / ppu); im = im if k == 1 else im.convert('RGBa').resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS).convert('RGBA')
-    f = io.BytesIO(); im.save(f, 'webp', quality=q, method=6, alpha_quality=90); files[name] = f.getvalue(); total[name] = len(files[name]); return f'world/{name}.webp'
+    f = io.BytesIO(); im.save(f, 'webp', quality=q, method=6, alpha_quality=soft); files[name] = f.getvalue(); total[name] = len(files[name]); return f'world/{name}.webp?v={hashlib.sha1(files[name]).hexdigest()[:8]}'
 
 
 # How the page stages the morning: the campus and its sun together, (size, move right). The left edge stays. On a phone there is clear air after the
@@ -41,7 +41,7 @@ def bare(im, l, scene):
 def layer(l, scene, big):
     im = Image.open(f"{src}/{l['src']}").convert('RGBA'); name = l['name'].replace('-shadow', ''); file = scene[0] + '-' + l['name']; ppu = l['ppu']; sh = l['shadow']
     if sh: im = bare(im, l, scene)
-    d = dict(name=name, src=put(im, file, ppu, (150 if scene == 'morning' else 100) if sh else (500 if name == 'sun' else 300) if scene == 'morning' else 210, 62 if sh else 80), box=[round(v, 4) for v in l['box']])
+    d = dict(name=name, src=put(im, file, ppu, (150 if scene == 'morning' else 100) if sh else 300 if scene == 'morning' else 210, 62 if sh else 80, 100 if sh else 90), box=[round(v, 4) for v in l['box']])
     if sh: d['shadow'] = 1
     elif big and ppu > 260: d['big'] = put(im, file + '-2', ppu, 420, 80)
     return d

@@ -13,7 +13,7 @@ const breath = t => { const w = t * .27 + .03 * Math.sin(t * .41) + .02 * Math.s
 
 export function terrace({ seed = 11, x = 1.23 } = {}) {
   let S, B, D, L, E, glance, wink, happy, next, quads;
-  const seat = { y: .05, z: -.06, thigh: 1.25, shin: 1.3, slope: 66, hand: [.312, .021, -.09] };
+  const seat = { y: .062, z: -.058, thigh: 1.25, shin: 1.3, slope: 66, hand: [.210, .057, -.10] };
   const head = (a = 1) => [rad(9) - S.get('headY', a) + S.get('drop', a) * 4, S.get('headX', a) + rad(13), rad(15) + S.get('tilt', a) + S.get('sway', a) * .8];
   const bout = first => { L.left = first ? 6 : 3 + Math.floor(D() * 6); L.size = first ? 1 : D.in(.55, 1.05); L.beat = D.in(.52, .62); L.both = !first && D() < .16; };
   const kick = t => {
@@ -55,19 +55,19 @@ export function terrace({ seed = 11, x = 1.23 } = {}) {
     },
     pose({ bruno, rig }, t, a) {
       const g = n => S.get(n, a), f = bruno.face, br = breath(t), h = head(a), sw = g('sway'); bruno.packed = false;
-      rig.s[rig.at.spine] = .78; rig.s[rig.at.chest] = .85; // he settles into himself when he sits
+      rig.shift('spine', [0, -.042, 0]).shift('chest', [0, -.041, 0]); // he settles into himself when he sits
       rig.t = [x, seat.y - rig.rest('hips')[1], seat.z];
-      rig.turn('hips', rad(-9)).turn('spine', rad(-3) - br * rad(.8), sw * .6, rad(1.5) - sw * .5).turn('chest', rad(-3) - br * rad(1.9), sw, rad(1.5) + sw * .4).turn('neck', rad(6) + br * rad(1)).turn('head', h[0] + br * rad(1), h[1], h[2]);
+      rig.turn('hips', rad(-12)).turn('spine', rad(-3) - br * rad(.8), sw * .6, rad(.8) - sw * .5).turn('chest', rad(-3) - br * rad(1.9), sw, rad(.8) + sw * .4).turn('neck', rad(9) + br * rad(1)).turn('head', h[0] + br * rad(1), h[1], h[2]);
       { const u = t - E.t, k = Math.exp(-5 * u) * Math.sin(u * 17); if (u < 1.2) rig.turn('ear' + E.k, k * rad(-7), 0, k * rad(E.k === 'L' ? -15 : 15)); }
       for (const [k, s] of [['L', 1], ['R', -1]]) {
         const knee = g('k' + k), foot = g('f' + k), th = rad(-seat.slope) - g('thigh' + k); rig.s[rig.at['thigh' + k]] = seat.thigh; rig.s[rig.at['shin' + k]] = seat.shin;
         rig.turn('thigh' + k, th + rad(5), s * rad(9), 0).turn('shin' + k, -th - knee, 0, 0);
         const droop = rad(38) * (1 - clamp(foot / rad(70)) * .9) - g('lift' + k) * rad(10); rig.turn('foot' + k, droop - (foot - knee) * .9, s * rad(4), 0).turn('toe' + k, clamp((knee - foot) * .5, rad(-14), rad(14)));
-        rig.pin('hand' + k, [x + s * seat.hand[0], seat.hand[1], seat.hand[2]], palm(k, [s * 1, -.1, .62], [0, -1, 0]), [s * .55, -.1, -1]); rig.pins['hand' + k].give = 1.75; // palms stay; the elbow gives as the shoulder rises
+        rig.pin('hand' + k, [x + s * seat.hand[0], seat.hand[1], seat.hand[2]], palm(k, [s * 1, -.34, .62], [0, -1, 0]), [s * .55, -.1, -1]); rig.pins['hand' + k].give = 1.3; // palms stay; the elbow takes up what the shoulder does
       }
       bruno.hand.flatL = bruno.hand.flatR = 1;
       const b = B.now(t), u = t - happy, j = ramp(u, .02, .12) * (1 - ramp(u, 1, 1.35)); f.blinkL = Math.max(b, j); f.blinkR = Math.max(b, winkAt(t - wink), j);
-      f.sit = seat.slope / 90; f.smile = .25 + .75 * Math.max(on(t, wink, .8), on(t, happy, 1.3), .25 * on(t, glance, 1.6)); gaze(S, f, a);
+      f.smile = .25 + .75 * Math.max(on(t, wink, .8), on(t, happy, 1.3), .25 * on(t, glance, 1.6)); gaze(S, f, a);
     },
     light: () => light(SUNSET, [x + .12, .3, -.2], 1),
     catchers: () => [{ quad: quads.wall, dark: [.79, .62, .45], deep: [.72, .52, .35], key: .75, sky: .5 }, { quad: quads.top, dark: [.80, .62, .45], deep: [.55, .38, .25], key: .75, sky: .8 }, { quad: quads.face, dark: [.79, .60, .42], deep: [.66, .46, .30], key: .72, sky: .6 }],

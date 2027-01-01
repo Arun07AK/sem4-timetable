@@ -67,9 +67,10 @@ Picture: `light/chart-morning.png`.
 ## Paint used for the balls
 white #e6e6e6, ivory {L.IVORY}, charcoal {L.INK}, lime {L.LIME2}, orange {L.ORANGE}; all rough (0.6).
 
-## Small cheats in the stills (Bruno never sees them)
+## Small cheats in the stills
 - The building alone gets a white card from the front, like a reflector in a model shoot: strength 0.62 in the morning, 0.40 at sunset.
 - The lime sun gives off a tenth of its own colour, so it stays the brightest thing in the morning.
+- At sunset Bruno, his bag and the parked plane are lit with a pinker key, (0.98, 0.85, 0.90) at the same strength. On the wall's own key his ivory came out yellow: brow 254 247 216, now 254 237 216.
 - The big plates use wall paint #f5e4d3, a touch darker than on the chart, so the wall ends near {L.PEACH}.
 
 ## Where things stand (x, or x and y)

@@ -2,8 +2,8 @@
 :root {
   --page: #fdfdfd; --ink: #1b1c1a; --quiet: #5c605a; --early: #f9faf8; --dawn: #f4f2ec; --noon: #f9e8d7; --dusk: #f6dcc2; /* LIGHT.page in week/tokens.js */ --lime: #d8fb2c; --peach: #f3d3b0; --char: #2b2c2b; --hair: #2b2c2b1c;
   --lit: linear-gradient(#dffd45, #cdf01f); --paper: linear-gradient(#fff, #fffefbe8); --spring: cubic-bezier(.3, 1.5, .5, 1);
-  --m: 16px; --g: 38px; --gap: 4px; --keys: 32px; --top: 6px; --side: 8px; --u: min(25vw, 13.4svh, 140px); --strip: calc(var(--u) * 1.47); --rows: 11;
-  --rh: clamp(44px, calc((100svh - var(--strip) - 104px) / var(--rows)), 50px);
+  --m: 16px; --g: 38px; --gap: 4px; --keys: 32px; --top: 12px; --side: 8px; --u: min(25vw, 13.4svh, 140px); --strip: calc(var(--u) * 1.47); --rows: 11;
+  --rh: clamp(44px, calc((100svh - var(--strip) - 110px) / var(--rows)), 50px);
   --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); color-scheme: light;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +48,7 @@ h1 { font: inherit; position: absolute; z-index: 1; left: 0; bottom: 0; }
 #week { position: relative; display: grid; grid-template-columns: var(--g) minmax(0, 1fr); touch-action: pan-y; }
 #info { position: absolute; z-index: 2; left: 0; top: calc(var(--keys) / 2 - 22px); width: 44px; height: 44px; padding-right: 7px; display: grid; place-items: center; } #info svg { width: 21px; height: 21px; stroke-width: 1.9; } #info .d { stroke-width: 2.6; }
 #hours { position: relative; height: calc(var(--keys) + var(--top) + var(--rows) * var(--rh) + 8px); }
-#hours span { position: absolute; right: 6px; top: calc(var(--keys) + var(--top) + var(--r) * var(--rh) + var(--rh) / 2 - 9px); font-size: 13.5px; font-weight: 600; font-stretch: 76%; line-height: 0; color: #3c3e39; } #hours span:last-child { margin-top: calc(1px - var(--rh) / 2); }
+#hours span { position: absolute; right: 6px; top: calc(var(--keys) + var(--top) + var(--r) * var(--rh)); font-size: 13.5px; font-weight: 600; font-stretch: 76%; line-height: 0; color: #3c3e39; }
 #days { position: relative; min-width: 0; margin-left: -4px; overflow: clip visible; }
 .pane { position: absolute; top: 0; bottom: 0; left: 4px; right: var(--side); container-type: inline-size; }
 .pane > * { --cw: calc((100cqw - var(--gap) * (var(--cols) - 1)) / var(--cols)); } .pane > .day { position: absolute; top: 0; bottom: 0; left: calc(var(--c) * (var(--cw) + var(--gap))); width: calc(var(--w, 1) * (var(--cw) + var(--gap)) - var(--gap)); }
@@ -57,7 +57,7 @@ h1 { font: inherit; position: absolute; z-index: 1; left: 0; bottom: 0; }
 .well, .t, .free, .off { position: absolute; left: 0; right: 0; top: calc(var(--keys) + var(--top) + var(--a, 0) * var(--rh)); height: calc((var(--b, var(--rows)) - var(--a, 0)) * var(--rh)); }
 .well { background: #4a3f2c14; border-radius: 13px; margin-top: 2px; height: calc((var(--b, var(--rows)) - var(--a, 0)) * var(--rh) - 4px); }
 .t, .free { margin-top: calc(var(--gap) / 2); height: calc((var(--b) - var(--a)) * var(--rh) - var(--gap)); border-radius: 13px; }
-.hair { position: absolute; height: 1px; left: calc(var(--c) * (var(--cw) + var(--gap)) + 1px); width: calc(var(--w) * (var(--cw) + var(--gap)) - var(--gap) - 4px); top: calc(var(--keys) + var(--top) + var(--r) * var(--rh) + var(--rh) / 2 - 9px); }
+.hair { position: absolute; height: 1px; left: calc(var(--c) * (var(--cw) + var(--gap)) + 1px); width: calc(var(--w) * (var(--cw) + var(--gap)) - var(--gap) - 4px); top: calc(var(--keys) + var(--top) + var(--r) * var(--rh) - .5px); }
 .t { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; text-align: center; background: var(--face); box-shadow: var(--lift); transition: transform .22s var(--spring), opacity .25s; }
 .t b, .t u, .t em { display: block; white-space: nowrap; text-decoration: none; font-style: normal; } .t b { font-weight: 720; line-height: max(18px, calc(var(--cw) * .285)); } .t u { font-weight: 550; line-height: max(17px, calc(var(--cw) * .285)); } .lab u { font-weight: 610; } .t em { font-weight: 720; line-height: 14px; margin-top: 2px; }
 @supports (width: 1cqw) { .t b, .t u { line-height: min(calc(var(--cw) * .3), calc(var(--rh) * .41)); } }
@@ -146,11 +146,11 @@ h2[tabindex]:focus-visible { outline: none; }
 
 /* ---------- a wide screen is its own composition: the world on the left, the week on the right, the terrace under both ---------- */
 @media (min-width: 1000px) and (min-height: 560px) {
-  :root { --m: 40px; --g: 62px; --gap: 7px; --keys: 42px; --top: 9px; --side: 40px; --col: max(400px, 37vw); --u: min(calc(var(--col) / 3.36), 19vh); --strip: calc(var(--u) * 2.12 + 8px); --rh: clamp(42px, calc((100vh - 142px) / var(--rows)), 66px); }
-  .hair { margin-top: -3px; } #page { --fade: 76px; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); grid-template-rows: var(--strip) auto 1fr auto; padding-top: 0; --end: calc(32px + var(--keys) + var(--top) + var(--rows) * var(--rh)); }
+  :root { --m: 40px; --g: 62px; --gap: 7px; --keys: 42px; --top: 14px; --side: 40px; --col: max(400px, 37vw); --u: min(calc(var(--col) / 3.36), 19vh); --strip: calc(var(--u) * 2.12 + 8px); --rh: clamp(42px, calc((100vh - 147px) / var(--rows)), 66px); }
+  #page { --fade: 76px; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); grid-template-rows: var(--strip) auto 1fr auto; padding-top: 0; --end: calc(32px + var(--keys) + var(--top) + var(--rows) * var(--rh)); }
   #top { grid-area: 1 / 1; } #bar { grid-area: 2 / 1; } #gift { grid-area: 3 / 1 / 5 / 2; } #week { grid-area: 1 / 2 / 4 / 3; } #turn { grid-area: 4 / 2; } #terrace { grid-area: 5 / 1 / 6 / 3; }
   #week { padding-top: 32px; } #info { top: calc(32px + var(--keys) / 2 - 22px); left: 12px; } #info svg { width: 24px; height: 24px; }
-  #hours span { font-size: 15px; right: 12px; font-stretch: 96%; } #hours span { margin-top: -3px; } #hours span:last-child { margin-top: calc(-3px - var(--rh) / 2); }
+  #hours span { font-size: 15px; right: 12px; font-stretch: 96%; }
   .well, .t, .free { border-radius: 15px; } .key { border-radius: 13px; }
   .t em { line-height: 18px; } .tall { --em: 18px; } .free { font-size: 14.5px; line-height: 19px; } .off p { font-size: 15px; line-height: 20px; padding: 16px 8px; } .off.wide b { font-size: 30px; line-height: 36px; } .off.wide p { font-size: 18px; line-height: 26px; padding-top: 60px; }
   .t:hover { transform: scale(1.025); }

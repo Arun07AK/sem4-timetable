@@ -26,10 +26,13 @@ const mix = ([a, b], k) => { const p = parts(a), q = parts(b), v = p.map((x, i) 
 const fall = ({ colour, blur, x, y }, k) => `${[x, y, blur].map(([a, b]) => (a + b * k).toFixed(1) + 'px').join(' ')} ${mix(colour, k)}`;
 export const lit = (kind, k) => { const f = LIGHT[kind]; return `--face:linear-gradient(${mix(f.top, k)},${mix(f.low, k)});--lift:${fall(LIGHT.soft, k)},${fall(LIGHT.close, k)},inset .7px .7px 0 ${mix(f.rim, k)},inset -.6px -.6px 0 ${mix(f.edge, k)}`; };
 
-// A thin line leads from each hour to the last class that starts then. It crosses empty page only.
+// Every hour stands on the boundary between two tiles, and a thin line leads from it to the last class that starts or ends then.
+// It crosses open page only: where a tile ends or begins at that hour, the edge of the tile is the line.
 function lines(days, rows, now) {
-  const col = days.map(d => { const c = new Set(); for (const b of d.blocks) for (let r = Math.floor(row(b.start)); r < row(b.end); r++) c.add(r); if (!d.blocks.length) for (let r = 0; r < rows; r++) c.add(r); if (d.iso === now.iso) for (const g of d.gaps) for (let r = Math.floor(row(g.start)); r < row(g.end); r++) c.add(r); return c; });
-  let out = ''; for (let r = 0; r < rows; r++) { const last = days.findLastIndex(d => d.blocks.some(b => row(b.start) === r)); for (let c = 0; c < last; c++) { if (col[c].has(r)) continue; let w = 1; while (c + w < last && !col[c + w].has(r)) w++; out += `<i class="hair" style="--c:${c};--w:${w};--r:${r};background:${mix(LIGHT.hair, r / rows)}"></i>`; c += w - 1; } } return out;
+  const all = Array.from({ length: rows + 2 }, (_, i) => i - 1), cells = (a, z) => all.filter(r => r + 1 > row(a) && r < row(z));
+  const busy = days.map(d => new Set(d.blocks.length ? [...d.blocks, ...(d.iso === now.iso ? d.gaps : [])].flatMap(b => cells(b.start, b.end)) : all));
+  let out = ''; for (let r = 0; r <= rows; r++) { const last = days.findLastIndex(d => d.blocks.some(b => row(b.start) === r || row(b.end) === r)), open = c => c < last && !busy[c].has(r - 1) && !busy[c].has(r);
+    for (let c = 0; c < last; c++) { if (!open(c)) continue; let w = 1; while (open(c + w)) w++; out += `<i class="hair" style="--c:${c};--w:${w};--r:${r};background:${mix(LIGHT.hair, r / rows)}"></i>`; c += w - 1; } } return out;
 }
 
 // The space between two tiles, both ways, for a week this wide. A wide column does not need more of it than a phone in landscape.

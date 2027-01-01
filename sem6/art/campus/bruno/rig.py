@@ -58,7 +58,7 @@ def weights(p):
             a, b = p.tags['sleeve'+k]; X = V[a:b]*A([s, 1, 1]); d = unit(limbs.EL - limbs.SH); t = (X - limbs.SH) @ d
             w = sstep(-.052, .040, t)
             for q in W: W[q][a:b] = 0
-            f = .85*spline([(-.1, 0), (.0682, 0), (.0924, .16), (.1089, .48), (.1240, .80), (.16, 1)], t)[:, 0]      # the cuff goes along with the elbow, as the arm in it does
+            f = spline([(-.1, 0), (.0682, 0), (.0924, .18), (.1089, .52), (.1240, .84), (.16, 1)], t)[:, 0]      # the cuff goes along with the elbow, as the arm in it does
             W['chest'][a:b] = 1 - w; W['upperArm'+k][a:b] = w*(1 - f); W.setdefault('forearm'+k, np.zeros(len(V)))[a:b] = w*f
         return norm(W)
     if n == 'shorts':
@@ -97,7 +97,10 @@ def back(M, t, T): return np.linalg.solve(M, (T - t)[..., None])[..., 0]
 def add_shapes(P):
     """Shapes that follow the thighs: sit, wide, deep. Each is designed where it will be seen, then taken back through the bones, so it lands exactly when the thigh is there."""
     import poses; by = {p.name: p for p in P}
-    if 'tee' in by: p = by['tee']; p.S['sit'] = cloth.tee_sit(p.V); p.S['deep'] = cloth.tee_deep(p.V); sides(p, 'deep')
+    if 'tee' in by:
+        p = by['tee']; p.S['sit'] = cloth.tee_sit(p.V); p.S['deepL'] = cloth.tee_deep(p.V, 1); p.S['deepR'] = cloth.tee_deep(p.V, -1)
+        for a, b in (p.tags['sleeveL'], p.tags['sleeveR']):
+            for S in p.S.values(): S[a:b] = p.V[a:b]      # sleeves only follow the arms
     for name in poses.ANCHOR:
         q = poses.ANCHOR[name](); hr, hp = q.fk('hips'); hp = hp - hr @ A(SK['hips'][1]); G = {}
         for b in SK:

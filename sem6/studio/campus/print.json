@@ -82,6 +82,33 @@
    "askAK": false
   },
   {
+   "title": "A time stands on the border",
+   "level": "macro",
+   "problem": "The times stood level with the names, a quarter of an hour's height below the top of a tile. So every class ended visibly above the time that should name its end.",
+   "options": [
+    {
+     "name": "Level with the name",
+     "note": "easy to start from, but ends were read 5 to 10 minutes early",
+     "img": "print-time-level.webp"
+    },
+    {
+     "name": "On the border, lines on open page only",
+     "note": "honest, but 11:20 has no line here although five classes end then",
+     "img": "print-time-border-open.webp"
+    },
+    {
+     "name": "On the border, lines through the gaps",
+     "note": "chosen",
+     "img": "print-time-border.webp"
+    }
+   ],
+   "choice": "Each time is centred on the border between two hours, in the middle of the gap between two tiles, upright and on its side. The line stands there too. The first time has 13 points of air under the day names, and the last one stands on the last edge like all the others.",
+   "why": "Two new readers, both AI, answered 72 questions. Rooms, starts, first classes, labs, counts and order were all right. Nearly every end and free stretch was early: 11:20 was read as about 11:15, 1:00 as about 12:50. One break was seen that is not there. A time on the border names an end and a start at once.",
+   "tradeoff": "A time is no longer on one line with the name of the class. The eye goes from the time to the top edge of the tile. Whether the ends are now read right is for the next readers to say.",
+   "basis": "ten AI readers so far, then seen on screen",
+   "askAK": false
+  },
+  {
    "title": "An empty hour",
    "level": "micro",
    "problem": "29 empty hours in the example, each with a dot.",
@@ -102,8 +129,8 @@
      "img": "print-b.webp"
     }
    ],
-   "choice": "Open page, crossed by one very faint line that runs from the time to the last class that starts then.",
-   "why": "Free time stays one clear shape, and a late class keeps its link to the hour. The line stops at every tile.",
+   "choice": "Open page, crossed by one very faint line at each hour, from the time to the last class that starts or ends then.",
+   "why": "Free time stays one clear shape, and a late class keeps its link to the hour. The line stops at a class that is still going on.",
    "tradeoff": "About one class in five stands two or more empty days away from its time. The line is there for those.",
    "basis": "seen on screen",
    "askAK": false
@@ -307,17 +334,29 @@
     {
      "name": "A line on each hour",
      "img": "print-hour-edge.webp",
-     "verdict": "The lines fall between two times, so they read as stripes and not as a path.",
+     "verdict": "The lines fell between two times, because the times stood lower, so they read as stripes. The fault was in the times and not in the lines.",
      "chosen": false
     },
     {
      "name": "A line from the time to the class",
      "img": "print-hour-lead.webp",
-     "verdict": "Starts at the time, ends at the class name. It disappears when you do not look for it.",
+     "verdict": "Starts at the time, ends at the class name. Our choice by eye, until readers showed what it does to the end of a class.",
+     "chosen": false
+    },
+    {
+     "name": "Time and line on the border, open page only",
+     "img": "print-time-border-open.webp",
+     "verdict": "The calmest of the honest ones. But an hour where many classes end together has no line at all.",
+     "chosen": false
+    },
+    {
+     "name": "Time and line on the border, through the gaps",
+     "img": "print-time-border.webp",
+     "verdict": "The line can be followed from the time to the edge of every tile that starts or ends then. Inside a gap it is hardly visible.",
      "chosen": true
     }
    ],
-   "finding": "Six unseen sections, 42 questions, answers written before the key was opened: 14 of 14 right for each version, so the count does not separate them. The reader was the designer, and speed was not measured. The choice was made by eye."
+   "finding": "For the first three: six unseen sections, 42 questions, 14 of 14 right for each version. The reader was the designer, and the questions did not ask enough about when a class ends. New readers found that later. The last two were compared by eye, and no reader has seen them yet."
   },
   {
    "id": "weight",
@@ -350,7 +389,7 @@
    "title": "Every week there is",
    "question": "Does each word stand in the right day and hour, for every section and every choice of electives?",
    "variants": [],
-   "finding": "1,275 weeks with 31,690 classes and 31,870 free hours, read back from the printed words: 0 wrong, upright and on its side. It also looks for a visible gap between any two classes, for a line that should not be there in a class of two hours, for words that are not level with their neighbours and for words too close to the side of a tile. The check could not see a class that the data leaves out, so an elective without hours slipped through until we looked for it. It is checked now."
+   "finding": "1,275 weeks with 31,690 classes and 31,870 free hours, read back from the printed words: 0 wrong, upright and on its side. It also looks for a visible gap between any two classes, for a time that is not in the middle of the gap it names (at most 0.6 points off upright and 1.4 on its side, measured from the edges of the tiles), for a line that should not be there in a class of two hours, for words that are not level with their neighbours and for words too close to the side of a tile. The check could not see a class that the data leaves out, so an elective without hours slipped through until we looked for it. It is checked now."
   },
   {
    "id": "noise",
@@ -362,7 +401,7 @@
   {
    "id": "minutes",
    "title": "A gap that looked like ten minutes",
-   "question": "Two fresh readers answered twelve questions on each of six weeks. Why did they read breaks that are not there?",
+   "question": "Two fresh readers, both AI, answered twelve questions on each of six weeks. Why did they read breaks that are not there?",
    "variants": [
     {
      "name": "As it was, 7 points between two classes",
@@ -389,7 +428,7 @@
      "chosen": true
     }
    ],
-   "finding": "First round, two readers: the plain grid was 72 of 72 right. Ours had false breaks, two end times ten minutes early, and one reader missed two classes. Second round, six readers, 72 questions for each version, in balanced order: no false break in any version, so the smaller gap fixed that. With the seam one answer counted the time before the first class as free, with the tight one a free stretch was missed, the plain grid had no mistake. Answers marked unsure: seam 8, tight 11, plain 1, nearly all about when a class ends, so the last hour is now as strong as the others. The six readers were AI, so this says nothing about how fast a person reads."
+   "finding": "First round, two readers: the plain grid was 72 of 72 right. Ours had false breaks, two end times ten minutes early, and one reader missed two classes. Second round, six readers, 72 questions for each version, in balanced order: no false break in any version, so the smaller gap fixed that. With the seam one answer counted the time before the first class as free, with the tight one a free stretch was missed, the plain grid had no mistake. Answers marked unsure: seam 8, tight 11, plain 1, nearly all about when a class ends, so the last hour is now as strong as the others. Third round, two readers, 72 questions on the separate tiles: everything right except the ends. Nearly every end time and free stretch was read 5 to 10 minutes early, and one false break came back, so the times moved to the borders. All ten readers were AI, so this says nothing about how fast a person reads."
   }
  ],
  "before_after": [
@@ -410,6 +449,12 @@
    "before": "print-gap-7.webp",
    "after": "print-gap-final.webp",
    "what": "One tile for each class, the same margin on all sides, a softer shadow, and the last hour as strong as the others."
+  },
+  {
+   "title": "A time names an end and a start",
+   "before": "print-time-level.webp",
+   "after": "print-time-border.webp",
+   "what": "Times and lines moved up to the border between two hours. The classes ending at 11:20 now end at 11:20."
   },
   {
    "title": "One ground, one campus",
@@ -452,6 +497,12 @@
   {
    "name": "A dark edition",
    "why": "The picture is one day of light, from a white morning to a sunset wall, and both scenes are lit for it. In the dark that idea is gone. Decided without drawing one.",
+   "promising": false
+  },
+  {
+   "name": "Times level with the names",
+   "img": "print-time-level.webp",
+   "why": "It looked tidy and we chose it by eye. Readers then gave nearly every end time 5 to 10 minutes too early, because a tile ended above its time.",
    "promising": false
   }
  ],

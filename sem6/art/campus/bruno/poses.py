@@ -38,14 +38,14 @@ class Pose:
         R1 = frame(J-P, po) @ frame(b0-a0, p0).T; R2 = frame(E-J, po) @ frame(c0-b0, p0).T
         s.r[a] = Rp.T @ R1; s.r[b] = R1.T @ R2; s.t[b] = R1.T @ (J-P) - (b0-a0); s.t[c] = R2.T @ (E-J) - (c0-b0); s.r[c] = R2.T @ endR
         s.stretch = (np.linalg.norm(J-P)/np.linalg.norm(b0-a0), np.linalg.norm(E-J)/np.linalg.norm(c0-b0)); return s
-    def s_toe(s, k, pitch): s.r['toe'+k] = rx(pitch); return s
+    def s_toe(s, k, pitch): s.r['toe'+k] = rx(-pitch); return s
     def leg(s, k, ankle, footR, knee=(0, -1, .2), **q): return s.limb('thigh'+k, 'shin'+k, 'foot'+k, ankle, knee, footR, pole0=(0, -1, 0), **q)
     def arm(s, k, wrist, handR=None, elbow=(0, 1, 0), **q): return s.limb('upperArm'+k, 'forearm'+k, 'hand'+k, wrist, elbow, handR, pole0=(0, 1, 0), **q)
     def sole(s, k, x, y, z=0., yaw=0, pitch=0, knee=(0, -1, .2), roll=0, **q):
         """Foot on the ground: x, y is where the ankle stands. yaw turns the toes out, pitch lifts the heel."""
-        g = 1 if k == 'L' else -1; R = rz(yaw*g) @ rx(-pitch) @ ry(roll*g); an = s.rest('foot'+k); ball = s.rest('toe'+k)*A([1, 1, 0]); off = R @ (an - ball) + ball
+        g = 1 if k == 'L' else -1; R = rz(yaw*g) @ rx(pitch) @ ry(roll*g); an = s.rest('foot'+k); ball = s.rest('toe'+k)*A([1, 1, 0]); off = R @ (an - ball) + ball
         # pivot over the ball of the foot
-        base = A([x - an[0], y - an[1], z]); s.leg(k, ball + base + R @ (an - ball), R, knee, **q); s.r['toe'+k] = rx(pitch) if pitch > 0 else np.eye(3); return s
+        base = A([x - an[0], y - an[1], z]); s.leg(k, ball + base + R @ (an - ball), R, knee, **q); s.r['toe'+k] = rx(-pitch) if pitch > 0 else np.eye(3); return s
     def palm(s, k, x, y, z, yaw=0, tip=0, elbow=(0, 1, 0), lift=.030, **q):
         """Palm planted: fingers point forward turned out by yaw; x, y is where the middle of the hand rests."""
         g = 1 if k == 'L' else -1; h0 = unit(s.rest('hand'+k) * 0 + A(SK['hand'+k][2]) - A(SK['hand'+k][1])); f = rz(yaw*g) @ rx(tip) @ A([0, -1., 0])
@@ -63,15 +63,15 @@ class Pose:
 
 def crouch():
     """Low on both feet, one hand on the ground: the first frame of AK's flight sheet. Thighs and shins stretch, the knees are full and high."""
-    p = Pose(); p.t['hips'] = A([-.01, .050, -.098]); p.turn('hips', lean=20, turn=-4).turn('spine', lean=16).turn('chest', lean=18, tilt=6, turn=6).turn('neck', lean=-16); p.face('head', eul(lean=-2, tilt=-4, turn=8))
-    for k, g, kn, an, yaw, pitch in (('L', 1, (.040, -.105, .050), (.158, -.105, .072), 14, 0), ('R', -1, (-.078, -.070, .030), (-.182, .020, .088), 22, 14)):
-        h = p.fk('thigh'+k)[1]; p.chain('thigh'+k, 'shin'+k, 'foot'+k, h + A(kn), an, (0, -1., 1.), rz(yaw*g) @ rx(-pitch), (0, -1, 0)); p.s_toe(k, pitch)
-    p.palm('L', .040, -.250, 0, yaw=-4, elbow=(.5, .6, 0)); p.aim('R', (-.300, .070, .330), (-.75, .25, -.45), (.2, .5, -.9), elbow=(-.1, .5, .9)); return p.morph(flatL=1)
+    p = Pose(); p.t['hips'] = A([-.01, .050, -.098]); p.turn('hips', lean=22, turn=-4).turn('spine', lean=18).turn('chest', lean=20, tilt=10, turn=4).turn('neck', lean=-16); p.face('head', eul(lean=-2, tilt=-4, turn=8))
+    for k, g, kn, an, yaw, pitch in (('L', 1, (.040, -.105, .050), (.158, -.105, .072), 14, 0), ('R', -1, (-.078, -.070, .030), (-.182, .020, .096), 22, 14)):
+        h = p.fk('thigh'+k)[1]; p.chain('thigh'+k, 'shin'+k, 'foot'+k, h + A(kn), an, (0, -1., 1.), rz(yaw*g) @ rx(pitch), (0, -1, 0)); p.s_toe(k, pitch)
+    p.palm('L', .062, -.215, 0, yaw=-4, elbow=(.5, .6, 0), maxs=1.5); p.aim('R', (-.300, .070, .330), (-.75, .25, -.45), (.2, .5, -.9), elbow=(-.1, .5, .9)); return p.morph(flatL=1)
 def surf():
     """Wide on the plane: front knee up and bent, back leg long, arms out, head turned. Second frame of AK's flight sheet."""
     p = Pose(); p.t['hips'] = A([0, 0, -.045]); p.turn('hips', lean=8, turn=-20).turn('spine', lean=3, turn=8).turn('chest', lean=2, turn=8, tilt=-3); p.face('head', eul(lean=2, tilt=7, turn=6))
     for k, g, kn, an, yaw, pitch in (('L', 1, (.072, -.076, .030), (.196, -.100, .072), 40, 0), ('R', -1, (-.098, .030, -.052), (-.222, .060, .078), 12, 4)):
-        h = p.fk('thigh'+k)[1]; p.chain('thigh'+k, 'shin'+k, 'foot'+k, h + A(kn), an, (0, -1., 1.), rz(yaw*g) @ rx(-pitch), (0, -1, 0)); p.s_toe(k, pitch)
+        h = p.fk('thigh'+k)[1]; p.chain('thigh'+k, 'shin'+k, 'foot'+k, h + A(kn), an, (0, -1., 1.), rz(yaw*g) @ rx(pitch), (0, -1, 0)); p.s_toe(k, pitch)
     p.aim('L', (.335, -.060, .525), (1, -.12, .16), (0, -.3, -1), elbow=(0, .3, -1)); p.aim('R', (-.325, .020, .475), (-1, -.05, -.02), (0, -.3, -1), elbow=(0, .3, -1)); return p.morph(pointL=1, flatR=.8)
 def press():
     p = Pose(); p.t['hips'] = A([0, .09, -.055]); p.turn('hips', lean=34).turn('spine', lean=16).turn('chest', lean=10).turn('neck', lean=-14); p.face('head', eul(lean=8, tilt=-10, turn=0))

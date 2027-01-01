@@ -16,9 +16,11 @@ export class Rig {
   }
   depth(i) { let d = 0; for (let p = this.bones[i].parent; p >= 0; p = this.bones[p].parent) d++; return d; }
   rest(name) { return this.bones[this.at[name]].pos; }
-  clear() { this.q = this.bones.map(() => null); this.s = new Float64Array(this.n).fill(1); this.t = [0, 0, 0]; this.r = Q.id(); this.hips = [0, 0, 0]; this.pins = {}; this.abs = {}; this.tails = null; return this; }
+  clear() { this.q = this.bones.map(() => null); this.s = new Float64Array(this.n).fill(1); this.t = [0, 0, 0]; this.r = Q.id(); this.hips = [0, 0, 0]; this.move = {}; this.pins = {}; this.abs = {}; this.tails = null; return this; }
   // Turn a bone: nod, turn, tip, in radians. Calls add up in order.
   turn(name, x = 0, y = 0, z = 0) { const i = this.at[name], q = Q.euler(x, y, z); this.q[i] = this.q[i] ? Q.mul(this.q[i], q) : q; return this; }
+  // Shift a bone away from its place on its parent, in the parent's own space. For settling into a seat.
+  shift(name, v) { this.move[this.at[name]] = v; return this; }
   // Hold a hand or foot: p is where the wrist or ankle goes, q its turn in the world, pole the way the elbow or knee points.
   // Instead of values, give a function of the rig that works them out once the body is in place.
   pin(name, p, q, pole) { this.pins[name] = typeof p === 'function' ? p : { p, q, pole }; return this; }
@@ -28,7 +30,7 @@ export class Rig {
   #one(i) {
     const b = this.bones[i], p = b.parent;
     if (p < 0) { this.P[i] = V.add(this.t, Q.turn(this.r, this.off[i])); this.G[i] = this.q[i] ? Q.mul(this.r, this.q[i]) : this.r; return; }
-    let o = this.off[i]; if (b.name === 'hips') o = V.add(o, this.hips);
+    let o = this.off[i]; if (b.name === 'hips') o = V.add(o, this.hips); if (this.move[i]) o = V.add(o, this.move[i]);
     const s = this.s[p]; if (s !== 1) o = V.mad(o, this.dir[p], V.dot(o, this.dir[p]) * (s - 1));
     this.P[i] = V.add(this.P[p], Q.turn(this.G[p], o)); this.G[i] = this.abs[i] || (this.q[i] ? Q.mul(this.G[p], this.q[i]) : this.G[p]);
   }
