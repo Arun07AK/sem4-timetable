@@ -21,7 +21,7 @@ def checker(src, w, h, page):
 def contact():
     W = 1800; rows = [scene('morning', W / 4.0), scene('terrace', W / 3.8)]; cells = []
     for k in ('morning', 'terrace'):
-        for l in J[k]['layers']: cells.append((l['name'] + ' ' + k, checker(S + '/png/' + l['src'], 292, 190, (253, 253, 253) if k == 'morning' else (243, 211, 176))))
+        for l in J[k]['layers']: cells.append((l['name'] + ' ' + k, checker(S + '/png/' + l['src'], 292, 190, (253, 253, 253) if k == 'morning' else tuple(int(L.PEACH[i:i + 2], 16) for i in (1, 3, 5)))))
     codes = [checker(S + '/png/numerals/%s.png' % c, 352, 140, (253, 253, 253)) for c in N if c.startswith('3Q')]; figs = [checker(S + '/png/numerals/%s.png' % c, 158, 130, (253, 253, 253)) for c in N if len(c) == 1]
     def grid(ims, n, names=None):
         w, h = ims[0].size; t = 20 if names else 0; g = Image.new('RGB', (W, (h + t + 8) * -(-len(ims) // n)), '#ffffff'); d = ImageDraw.Draw(g)
@@ -37,7 +37,7 @@ def contact():
 
 def beside(ref):
     """reference above, ours below, 1500 wide and again 390 wide"""
-    for name, kind, file in (('morning', 'morning', '01-Paper-Flight.png'), ('terrace', 'terrace', '04-Sunset-Terrace.png')):
+    for name, kind, file in (('terrace', 'terrace', '04-Sunset-Terrace.png'),):
         a = Image.open(ref + '/' + file).convert('RGB'); b = getattr(L, kind.upper()); big = [a.resize((1500, 500), Image.LANCZOS), scene(kind, 1500 / (b[2] - b[0]))]; small = [x.resize((390, 130), Image.LANCZOS) for x in big]
         o = Image.new('RGB', (1500, 1160), '#ffffff'); o.paste(big[0], (0, 0)); o.paste(big[1], (0, 505)); o.paste(small[0], (0, 1020)); o.paste(small[1], (400, 1020)); o.save(S + '/beside-%s.png' % name)
 

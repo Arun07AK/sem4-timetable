@@ -110,3 +110,67 @@ def campus(mats, ox, hb, k, y0, screen='beat', flat=False, second=3.95, tail=5.0
     walk = face((-.20, -.34), math.radians(20), False, to)
     ramp(b, walk, [(0, .02), (2.75, .235), (3.35, .235), (tail, .02)], 0, .30)
     return b.build('campus', mats)
+
+
+# ---------------------------------------------------------------- the terrace campus: long, low and calm
+# Drawn by where its corners stand in the picture, with true depth behind them. The first relief was so shallow that every
+# face looked straight at us and took the same light. Here the long front turns away from the sun, as in AK's drawing.
+import layout as L
+
+
+def out(X, Z, y):
+    """the point that is seen at X, Z and lies y behind the edge of the ledge"""
+    q = (L.D + y) / L.D; return (X * q, y, L.H + (Z - L.H) * q)
+
+
+class Wing:
+    """near, far, back: (X, height, depth) of the three standing edges. Inside: S along the front, T into the house, Z up, all in heights of the near edge"""
+    DEEP = .538
+    def __init__(w, near, far, back):
+        w.n, w.f, w.b = (np.array(v, float) for v in (near, far, back)); w.h = w.n[1]; w.L = abs(w.f[0] - w.n[0]) / w.h; w.W = .9
+    def size(w, S): return 1 + (w.f[1] / w.n[1] - 1) * S / w.L          # how tall things still are at S
+    def at(w, p):
+        S, T, Z = p; v, t = S / w.L, T / w.W; k = w.size(S); g = 1 + (w.b[1] / w.n[1] - 1) * t
+        X = w.n[0] + (w.f[0] - w.n[0]) * v + (w.b[0] - w.n[0]) * t * k; y = w.n[2] + (w.f[2] - w.n[2]) * v + (w.b[2] - w.n[2]) * t * k
+        if y > w.DEEP - .05: y = w.DEEP - .05 * math.exp(-(y - w.DEEP + .05) / .05)       # never through the wall
+        return out(X, w.h * Z * k * g, y)
+    def even(w, a, b, n):
+        """n + 1 places between a and b whose gaps shrink just as the height does, so every cell keeps its shape"""
+        k0, k1 = w.size(a), w.size(b); q = (k1 / k0) ** (1 / n); g = np.array([q ** i for i in range(n)]); return a + (b - a) * np.concatenate([[0], np.cumsum(g)]) / g.sum()
+
+
+def wing(b, w, end, pier, cols, columns, rows=5, rib=.31):
+    """end: width of the closed bay at the near corner, pier: the one at the far end. One unbroken lattice, clean columns under it"""
+    to, W, Ln = w.at, w.W, w.L; zl, zt, zs = .878, .545, .455; bv = .010
+    lifts = [-.15, .25, .5, .75, 1.0]
+    for i in range(4):                                              # the closed bay, cast in lifts, with the finest of joints
+        for j in range(2): b.box((0, W * j / 2, lifts[i]), (end, W * (j + 1) / 2, lifts[i + 1]), to, .0035)
+    b.box((end, 0, zl), (Ln, W, 1), to, bv); b.box((end, 0, zs), (Ln, W, zt), to, bv); b.box((Ln - pier, 0, -.15), (Ln, W, 1), to, bv)
+    b.box((-.004, -.014, .985), (Ln + .004, W, 1.018), to, .005)     # a thin coping that catches the sun
+    b.box((end - .02, .125, zt - .02), (Ln - pier + .02, .17, zl + .02), to, 0)                      # a pale back close behind the lattice
+    b.box((end - .02, .56, -.15), (Ln - pier + .02, .60, zs + .02), to, 1)                           # the back of the open hall, deep in the shade
+    a, e = end, Ln - pier; X = w.even(a, e, cols)
+    for i in range(1, cols):
+        r = rib * (X[i] - X[i - 1]) / 2; b.box((X[i] - r, .012, zt - .004), (X[i] + r, .115, zl + .004), to, .0035)
+    for j in range(1, rows):
+        z = zt + (zl - zt) * j / rows; r = rib * (zl - zt) / rows / 2; b.box((a - .004, .016, z - r), (e + .004, .112, z + r), to, .0035)
+    c = w.even(a, e, columns)
+    for i in range(1, columns):
+        r = .062 * w.size(c[i]); b.box((c[i] - r, .035, -.15), (c[i] + r, .035 + 2 * r, zs + .01), to, .008)
+
+
+def slope(b, pts, y0, y1, rail, post, mat=RAIL):
+    """a long ramp with two thin rails; pts in the picture"""
+    bm = [(pts[0][0], -.06)] + list(pts) + [(pts[-1][0], -.06)]; b.prism(bm, (y0, y1), lambda p: out(p[0], p[2], p[1]), .0022)
+    P = np.array(pts); t = np.linspace(P[0, 0] + .006, P[-1, 0] - .006, 61); z = np.interp(t, P[:, 0], P[:, 1]); k = np.hanning(7); k /= k.sum(); z = np.convolve(np.pad(z, 3, 'edge'), k, 'valid')
+    for up, r in ((rail, .0046), (rail * .52, .0032)): b.tube([out(x, v + up, y0 + .012) for x, v in zip(t, z)], r, lambda p: tuple(p), mat)
+    for x in np.linspace(t[0], t[-1], post): v = float(np.interp(x, t, z)); b.tube([out(x, v - .004, y0 + .012), out(x, v + rail, y0 + .012)], .0038, lambda p: tuple(p), mat)
+
+
+def long_campus(mats):
+    b = Boxes()
+    wing(b, Wing((-1.262, .530, .165), (-.190, .305, .500), (-1.585, .430, .440)), .30, .07, 31, 6)
+    wing(b, Wing((.545, .318, .175), (-.185, .212, .470), (.700, .268, .440)), .24, .07, 26, 7)
+    slope(b, [(-1.300, .018), (-.215, .116), (-.10, .116), (.455, .014)], .085, .150, .046, 30)
+    return b.build('campus', mats)
+

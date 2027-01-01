@@ -11,9 +11,10 @@ def main():
              camera=dict(position=[0, -L.D, L.H], looks_along=[0, 1, 0], lens_mm=L.LENS, distance_to_plane_y0=L.D, note='never tilted, framed by shift only'),
              planes=dict(ledge_front_y=L.LEDGE_FRONT, ledge_top_z=L.LEDGE_TOP, wall_y=L.WALL, floor_z=L.FLOOR), frames=dict(morning=frame(L.MORNING), terrace=frame(L.TERRACE), terrace_wide=frame(L.TERRACE_WIDE)))
     for n, s in (('morning', L.DAY), ('terrace', L.SUNSET)):
-        J[n] = dict(key_travels=[round(c, 4) for c in s['dir']], key_travels_three=three(s['dir']), key_color_linear=s['color'], key_strength=s['strength'], key_angle_degrees=s['angle'],
+        J[n] = dict(**(dict(seen=L.SEEN, sky=dict(from_direction=s['sky'][0], least=s['sky'][1], most=s['sky'][2])) if 'sky' in s else {}), key_travels=[round(c, 4) for c in s['dir']], key_travels_three=three(s['dir']), key_color_linear=s['color'], key_strength=s['strength'], key_angle_degrees=s['angle'],
                     world_color_linear=s['world'], world_strength=s['world_strength'], three=dict(directional_intensity=s['strength'], ambient_intensity=round(s['world_strength'] * math.pi, 3)), measured=meas.get(n), places={k: v for k, v in L.PLACES[n].items()})
     json.dump(J, open(L.SCRATCH + '/light.json', 'w'), indent=1)
+    import compose; tone = lambda n: v(getattr(compose, n))
     d, m = L.SUNSET, L.DAY; el = lambda s: math.degrees(math.asin(-s['dir'][2])); t = meas.get('terrace', {}); g = meas.get('morning', {})
     v = lambda c: '(%s)' % ', '.join('%g' % round(x, 4) for x in c)
     fovh = 2 * math.degrees(math.atan((L.TERRACE[2] - L.TERRACE[0]) / 2 / L.D))
@@ -42,10 +43,24 @@ View transform **Standard**, look None, exposure 0, gamma 1: linear light, then 
 ## Sunset terrace
 - **Key** travels along {v(d['dir'])}, in three.js {v(three(d['dir']))}. From the upper left, {el(d):.0f} degrees above the horizon. A point 0.1 in front of the wall throws its shadow {0.1 * d['dir'][0] / d['dir'][1]:.3f} right and {-0.1 * d['dir'][2] / d['dir'][1]:.3f} down.
 - Colour (linear) {v(d['color'])}, Blender sun strength **{d['strength']:g}**, angular size **{d['angle']:g} degrees**: the edge of a shadow is as wide as {2 * math.tan(math.radians(d['angle'] / 2)):.3f} times the distance the light travelled. Small shoes near the ledge cast crisp shadows, the head a soft one.
-- **Fill**: even world light, linear {v(d['world'])}, strength **{d['world_strength']:g}**. Peach bounces off the wall on top of that.
+- **Fill**: weak and warm, linear {v(d['world'])}, strength **{d['world_strength']:g}**. It is a sky, not an even glow: a side that looks towards {v(d['sky'][0])} gets {d['sky'][2]:g} times as much, the opposite side {d['sky'][1]:g} times. That is what makes a shaded side clearly darker than a lit one.
 - three.js (r155 or later): `DirectionalLight` intensity = {d['strength']:g}; `AmbientLight` intensity = {d['world_strength'] * math.pi:.2f} with the world colour (a little less from below, more from the wall side, if you want the bounce).
 - **Planes that catch shadows**: ledge front y = {L.LEDGE_FRONT:g}, ledge top z = {L.LEDGE_TOP:g} (from y = 0 to y = {L.WALL:g}, front edge rounded by 0.014), wall y = {L.WALL:g}. Bruno sits with his seat at z = 0 on the edge, x = {L.PLACES['terrace']['bruno'][0]:g}, his legs in front of y = 0.
-- Paint: wall {L.WALL_PAINT}. It **looks** {t.get('wall_lit', '?')} lit, the ledge front {t.get('ledge_front_lit', '?')}, the ledge top {t.get('ledge_top_lit', '?')}. The flat colour behind the strip is {L.PEACH} and the wall reaches it at every outer edge.
+- Paint: wall {L.WALL_PAINT}, ledge {L.LEDGE_PAINT}.
+
+### What the page and the picture paint themselves
+No picture of the wall is needed. Paint these, then lay the layers on top, `light` first:
+
+| where | colour |
+|---|---|
+| wall, **the one shared colour** | **{L.SEEN['wall']}** |
+| wall at the far right, from x = .9 to 2, soft | {L.SEEN['wall_right']} |
+| ledge top, from z = 0 to {compose.LIP:.3f} | {L.SEEN['ledge_top']} |
+| its front edge, the last .012 | {L.SEEN['ledge_edge']} |
+| ledge front, just below the edge, then at z = -.6 and lower | {L.SEEN['ledge_front'][0]}, then {L.SEEN['ledge_front'][1]} |
+| a thin line where wall and ledge meet, if one is wanted | {L.SEEN['ledge_line']} |
+
+- The layer **`light`** is the streak of sun on the wall at the left. It is soft, melts into the wall on all sides and belongs under everything else. It is marked like a shadow (`shadow: true`), because it may be kept small and its transparency must not be squeezed.
 
 | ball, as rendered | upper left | centre | lower right |
 |---|---|---|---|
@@ -68,10 +83,11 @@ Picture: `light/chart-morning.png`.
 white #e6e6e6, ivory {L.IVORY}, charcoal {L.INK}, lime {L.LIME2}, orange {L.ORANGE}; all rough (0.6).
 
 ## Small cheats in the stills
-- The building alone gets a white card from the front, like a reflector in a model shoot: strength 0.62 in the morning, 0.40 at sunset.
+- The building alone gets a white card from the front in the morning, strength 0.62. At sunset there is no card any more, only the sun and the sky.
+- At sunset the small tree throws no shade on the building behind it, only on the wall: that shade made the fine lattice unreadable.
+- The bars that make the streaks of sun stand outside the picture. They only shade the wall, never the things.
 - The lime sun gives off a tenth of its own colour, so it stays the brightest thing in the morning.
-- After rendering, the sunlit cream at sunset (campus, trees, birds, plane, Bruno) is eased down where it is brighter than white, with its hue kept, and Bruno's ivory is cooled by (1.07, 1.09, 1.20). Without that his face is too orange: middle 232 207 175, now 239 215 190, on AK's sheet 241 219 198. See grade() in compose.py.
-- The big plates use wall paint #f5e4d3, a touch darker than on the chart, so the wall ends near {L.PEACH}.
+- After rendering at sunset: where the cream is far too red to show, a little of the surplus goes into blue, so the brightest lobes turn nearly white and not yellow green. Bruno is eased down a little instead, his ivory multiplied by {tone('SKIN')}, his charcoal raised by up to {tone('INK')}. The shade on the wall leans slightly to gold.
 
 ## Where things stand (x, or x and y)
 - Morning: campus around x = {L.fitted(L.PLACES['morning']['campus'][0], 0)[0]:.2f}, lime sun centre {v(L.fitted(*L.PLACES['morning']['sun'][:2]))} radius {L.PLACES['morning']['sun'][2] * L.MORNING_FIT[0]:.3f}, Bruno x = {L.PLACES['morning']['bruno'][0]:g}, figures start at x = {L.PLACES['morning']['numerals']['x0']:g}, {L.PLACES['morning']['numerals']['cap']:g} tall.

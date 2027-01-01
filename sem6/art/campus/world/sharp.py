@@ -1,30 +1,30 @@
-"""Has every layer at least the pixels it is drawn at in the two saved pictures? Reads the sizes from prints/campus/scene.js.
-   python sharp.py            pixels for one unit: what the picture needs, what the big layer has, what the phone layer has"""
-import json, os, re, sys
-import numpy as np
+"""Is every terrace layer sharp enough for the page? Reads what the page loads (designs/campus/world.json and its files) and my masters.
+   python sharp.py            pixels for one unit: what each screen needs, what the page serves there, what the master could give
+
+The saved picture has no scenes any more, so only the page counts. How large the page draws one unit is set in designs/campus/terrace.css (--u),
+which file it takes in designs/campus/scene.js (`large`). Both rules are repeated here; change them here when they change there."""
+import json, os
 from PIL import Image
 import layout as L
-SCENE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../prints/campus/scene.js')).read()
-J = json.load(open(L.SCRATCH + '/png/layout.json')); num = J.get('numerals', {})
-part = lambda name: re.search(r'export function %s\(.*?\n}' % name, SCENE, re.S).group(0)
-def seen(f):
-    b = Image.open(f).getchannel('A').point(lambda v: 255 if v > 2 else 0).getbbox(); return b
-worst = 9
-for name, px in (('upright', 1680 / 390), ('across', 2880 / 1440)):
-    t = part(name); u = {}
-    lay = {k: {l['name'] + ('-shadow' if l.get('shadow') else '') if not l['name'].endswith('-shadow') else l['name']: l for l in J[k]['layers']} for k in ('morning', 'terrace')}
-    def width(l): b = seen('%s/png/%s' % (L.SCRATCH, l['src'])); return (b[2] - b[0]) / l['ppu']
-    u['terrace'] = float(re.search(r'terrace\(.*?u: ([\d.]+)', t).group(1)) * px
-    u['code'] = float(re.search(r'width: ([\d.]+)', t).group(1)) / 1.615 * px
-    m = re.search(r'sun: \[(.*?)\]', t); u['sun'] = float(m.group(1).split(',')[-1]) * 2 / width(lay['morning']['sun']) * px if m else 0
-    c = re.search(r'campus: {.*?w: ([\d.]+)', t); u['campus'] = float(c.group(1)) / width(lay['morning']['campus']) * px if c else 0
-    b = re.search(r'bruno: {.*?w: ([\d.]+), h: ([\d.]+)', t)
-    if 'bruno' in lay['morning']: u['bruno'] = float(b.group(1)) / width(lay['morning']['bruno']) * px
-    for k in lay:
-        for n, l in lay[k].items():
-            base = n.replace('-shadow', ''); need = u['terrace'] if k == 'terrace' else u.get(base, 0)
-            if not need: continue
-            im = Image.open('%s/png/%s' % (L.SCRATCH, l['src'])); have = im.width / (l['box'][2] - l['box'][0]); soft = n.endswith('-shadow'); ok = have >= need * (.5 if soft else 1); worst = min(worst, have / need * (2 if soft else 1)); print(f"{name:8} {k}/{n:14} needs {need:4.0f}  big {have:4.0f}  {'ok' if ok else 'TOO SOFT'}{'  (shadow, half is enough)' if soft else ''}")
-    if num:
-        have = min(Image.open('%s/png/%s' % (L.SCRATCH, v['src'])).width / (v['box'][2] - v['box'][0]) for v in num.values()); worst = min(worst, have / u['code']); print(f"{name:8} codes                  needs {u['code']:4.0f}  big {have:4.0f}  {'ok' if have >= u['code'] else 'TOO SOFT'}")
-print(f'tightest: {worst:.2f} times what is needed')
+
+PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../designs/campus/'); ART = json.load(open(PAGE + 'world.json')); MINE = {l['name']: l for l in json.load(open(L.SCRATCH + '/png/layout.json'))['terrace']['layers']}
+SCREENS = dict(phone=(390, 844, 3), large_phone=(430, 932, 3), tablet=(820, 1180, 2), laptop=(1440, 900, 2), desktop=(1920, 1080, 1), dense_desktop=(1920, 1080, 2))
+
+
+def unit(w, h):
+    if w >= 1000 and h >= 560: return max(230, .175 * w)
+    if w >= 600 and h >= 700: return .24 * w
+    return 150 if w > h and h <= 559 else w / 3.8
+
+
+def width(f): return Image.open(PAGE + 'public/' + f.split('?')[0]).width
+
+
+if __name__ == '__main__':
+    for s, (w, h, d) in SCREENS.items():
+        need = unit(w, h) * d; large = w * d > 1300; row = []
+        for l in ART['terrace']:
+            if l.get('shadow'): continue                   # soft by nature: 100 pixels are plenty
+            have = width(l['big'] if large and 'big' in l else l['src']) / (l['box'][2] - l['box'][0]); best = MINE[l['name']]['ppu'] if l['name'] in MINE else 0; row.append(f"{l['name']} {have / need:.2f} (master {best / need:.2f})")
+        print(f"{s:14} {w} x {h} @{d}  one unit is {need:3.0f} pixels, {'large' if large else 'small'} files:  " + ',  '.join(row))
+    print('1.00 is as sharp as the screen. Below about 0.8 the lattice of the building looks soft.')

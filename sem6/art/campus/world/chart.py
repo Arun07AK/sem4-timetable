@@ -28,7 +28,6 @@ def run(kind):
     img = K.enc(a[..., :3]) if kind == 'terrace' else K.over(np.full(a.shape[:2] + (3,), .992), K.cut_out(a))
     K.save(s + '/light/chart-%s.png' % kind, np.clip(img, 0, 1))
     for i, n in enumerate(PAINT): x = -.9 + .45 * i; out['ball_%s' % n] = dict(centre=K.hexof(K.enc(at(a, x, .15))), upper_left=K.hexof(K.enc(at(a, x - .065, .235))), lower_right=K.hexof(K.enc(at(a, x + .085, .06))))
-    if kind == 'terrace': out['wall_in_shadow'] = K.hexof(K.enc(np.min(a[int((box[3] - .12) * ppu) - 3:int((box[3] - .12) * ppu) + 3, :, :3].mean(0)[int(1.14 * ppu):int(1.2 * ppu)], 0)))
     json.dump(out, open(s + '/light/%s.json' % kind, 'w'), indent=1); print(json.dumps(out, indent=1))
 
 

@@ -66,11 +66,16 @@ def sun(spec, name='key'):
     w = bpy.data.worlds.new('world'); C.scene.world = w; w.use_nodes = True
     bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND')
     bg.inputs[0].default_value = (*spec['world'], 1); bg.inputs[1].default_value = spec['world_strength']
+    if spec.get('sky'):                                   # the sky is not the same all round: (direction of its bright side, least, most)
+        N, K = w.node_tree.nodes, w.node_tree.links; d, lo, hi = spec['sky']; g = N.new('ShaderNodeNewGeometry'); v = N.new('ShaderNodeVectorMath'); v.operation = 'DOT_PRODUCT'; v.inputs[1].default_value = Vector(d).normalized()[:]
+        K.new(g.outputs['Incoming'], v.inputs[0]); r = N.new('ShaderNodeMapRange'); K.new(v.outputs['Value'], r.inputs['Value'])
+        for n, x in zip(('From Min', 'From Max', 'To Min', 'To Max'), (1, -1, lo * spec['world_strength'], hi * spec['world_strength'])): r.inputs[n].default_value = x      # Incoming points back to us
+        K.new(r.outputs[0], bg.inputs[1])
     return o
 
 
 # ---------------------------------------------------------------- materials
-def mat(name, color, rough=.7, bump=None, sheen=0, spec=.5, var=None, subsurface=0, extra=None):
+def mat(name, color, rough=.7, bump=None, sheen=0, spec=.5, var=None, subsurface=0, extra=None, inner=None):
     """bump: list of (kind, scale, strength, distance). var: (scale, amount) gentle colour change."""
     m = bpy.data.materials.get(name)
     if m: return m
@@ -84,8 +89,9 @@ def mat(name, color, rough=.7, bump=None, sheen=0, spec=.5, var=None, subsurface
     if sheen:
         p.inputs['Sheen Weight'].default_value = sheen; p.inputs['Sheen Roughness'].default_value = .45
         p.inputs['Sheen Tint'].default_value = (*[min(1, c * 1.6 + .05) for c in col[:3]], 1)
+    if inner: p.inputs['Emission Color'].default_value = (*inner, 1); p.inputs['Emission Strength'].default_value = 1      # the warm light that wanders about inside a pale thing
     if subsurface:
-        p.inputs['Subsurface Weight'].default_value = subsurface; p.inputs['Subsurface Scale'].default_value = .02
+        p.inputs['Subsurface Weight'].default_value = subsurface; p.inputs['Subsurface Scale'].default_value = .02; p.inputs['Subsurface Radius'].default_value = (1, .55, .25)      # light that goes in white comes out warm
     tc = N.new('ShaderNodeTexCoord')
     last = None
     for kind, scale, strength, dist in bump or []:

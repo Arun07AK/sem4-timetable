@@ -68,3 +68,17 @@ def build(mats, length=LEN, span=SPAN, keel=KEEL, th=TH, lift=.055, curl=.012, n
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
     o.data.shade_smooth(); o.data.set_sharp_from_angle(angle=math.radians(28))
     return o
+
+
+def dart(mats, at=(0, 0), k=1.0, name='parked', th=.0016):
+    """the same sheet, folded sharp and left standing on its keel: clean flat faces, real creases, lime below. Corners are set where the picture needs them (x, height, depth), nose to the left"""
+    import building
+    P = dict(nose=(0, .004, .012), far=(.158, .116, .078), back=(.196, .098, .058), near=(.214, .046, .022), heel=(.226, .004, .046), fold=(.150, .0560, .0315))
+    V, F, M = [], [], []
+    def sheet(names, seen, other, lift=0):
+        p = [np.array(building.out(at[0] + P[n][0] * k, P[n][1] * k, at[1] + P[n][2] * k)) for n in names]; n = sum(np.cross(p[i] - p[0], p[i + 1] - p[0]) for i in range(1, len(p) - 1)); n /= np.linalg.norm(n); n = n if n[1] < 0 else -n      # towards us
+        p = [v + n * lift for v in p]; j = len(V); m = len(p); V.extend([tuple(v) for v in p] + [tuple(v - n * th) for v in p]); F.append(tuple(range(j, j + m))); M.append(seen); F.append(tuple(range(j + 2 * m - 1, j + m - 1, -1))); M.append(other)
+        for i in range(m): q = (i + 1) % m; F.append((j + i, j + m + i, j + m + q, j + q)); M.append(0)
+    sheet(['nose', 'back', 'far'], 0, 1); sheet(['nose', 'near', 'back'], 0, 1); sheet(['nose', 'fold', 'back'], 0, 0, th * 1.1); sheet(['nose', 'heel', 'back'], 1, 0)
+    o = obj(name, V, F, None, False); [o.data.materials.append(m) for m in mats]; o.data.polygons.foreach_set('material_index', M)
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); return o

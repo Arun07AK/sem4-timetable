@@ -113,6 +113,93 @@ def plaster_bush(name, at, w, material, seed=5, flat=.7):
     return [scatter(name, florets(material), P, R, rng)]
 
 
+# ---------------------------------------------------------------- sunset, as AK draws it: a smooth trunk that forks low, round florets in flat clouds
+# rows: florets set out like tiles on a roof, from (x, z) to (x, z), how far the middle rises, how many, how deep (front is less). Height 1.
+OAK = dict(trunk=[((0, 0, -.02), .0350), ((-.002, 0, .10), .0285), ((.002, 0, .26), .0250), ((-.002, 0, .40), .0238)],
+           limbs=[([(-.004, 0, .36), (-.045, .01, .525), (-.195, .0, .548)], (.0150, .0108, .0062)), ([(-.002, 0, .49), (-.035, 0, .668), (-.220, .0, .712)], (.0150, .0105, .0062)),
+                  ([(0, 0, .39), (.010, .01, .610), (.016, 0, .850)], (.0226, .0162, .0085)), ([(.004, 0, .41), (.080, 0, .560), (.222, 0, .782)], (.0172, .0124, .0070)),
+                  ([(.010, 0, .640), (-.008, .01, .765), (-.075, 0, .865)], (.0104, .0082, .0058)), ([(.012, 0, .670), (.045, -.01, .800), (.120, 0, .870)], (.0100, .0078, .0058)),
+                  ([(-.055, 0, .625), (-.095, 0, .720), (-.130, 0, .785)], (.0086, .0070, .0052)), ([(.108, 0, .606), (.180, -.01, .685), (.305, 0, .738)], (.0090, .0072, .0052))],
+           rows=[((-.338, .543), (-.090, .562), .022, 5, -.05), ((-.292, .594), (-.112, .598), .020, 4, .01), ((-.236, .632), (-.166, .634), .004, 2, .05),
+                 ((-.366, .696), (-.032, .764), .022, 7, -.09), ((-.318, .772), (-.100, .816), .014, 5, -.03), ((-.276, .822), (-.152, .852), .006, 3, .03),
+                 ((-.232, .884), (-.100, .908), .006, 3, .05), ((-.096, .866), (.172, .884), .020, 6, -.06), ((-.088, .926), (.240, .922), .026, 7, .00), ((-.022, .972), (.142, .970), .014, 4, .05),
+                 ((.080, .792), (.380, .758), .032, 7, -.11), ((.142, .846), (.392, .808), .022, 6, -.04), ((.226, .888), (.338, .872), .004, 3, .02), ((.112, .716), (.222, .706), 0, 2, .07)], r=.0500)
+ELM = dict(trunk=[((0, 0, -.02), .0420), ((.004, 0, .11), .0322), ((.000, 0, .30), .0285), ((.002, 0, .43), .0285)],
+           limbs=[([(-.002, 0, .41), (-.060, 0, .585), (-.285, 0, .628)], (.0190, .0135, .0080)), ([(.002, 0, .43), (-.030, .01, .600), (-.110, 0, .748)], (.0172, .0126, .0078)),
+                  ([(.006, 0, .43), (.020, -.01, .620), (.034, 0, .810)], (.0172, .0126, .0078)), ([(.010, 0, .41), (.085, 0, .555), (.305, 0, .712)], (.0185, .0132, .0080)),
+                  ([(.060, 0, .530), (.110, 0, .645), (.168, 0, .765)], (.0112, .0090, .0064))],
+           rows=[((-.352, .652), (.080, .690), .042, 6, -.10), ((-.300, .758), (-.070, .778), .014, 4, -.02), ((-.180, .852), (.140, .826), .030, 5, -.07), ((.165, .760), (.398, .726), .026, 4, -.10),
+                 ((.215, .840), (.410, .808), .018, 3, -.03), ((-.120, .925), (.292, .902), .042, 6, .02), ((.005, .984), (.108, .984), 0, 2, .06), ((.228, .640), (.228, .640), 0, 1, .07),
+                 ((.020, .768), (.205, .862), 0, 3, .01), ((-.250, .712), (.020, .746), .01, 4, .04), ((.060, .735), (.190, .730), .01, 2, .02), ((-.050, .880), (.190, .880), 0, 3, .05)], r=.0700)
+
+
+def round_florets(material, count=6, res=.032):
+    """cauliflower, sculpted soft: one full dome, finely wrinkled by some sixty small lobes"""
+    out = []
+    for s in range(count):
+        cache = L.SCRATCH + '/cache/floret14_%d.npz' % s
+        if os.path.exists(cache): z = np.load(cache); V, Q = z['v'], z['q']
+        else:
+            rng = np.random.default_rng(s + 70); ax, G = K.grid([-1.15] * 3, [1.15] * 3, res); F = np.linalg.norm(G, axis=-1) - .85; n = 62; i = np.arange(n) + .5; ph = np.arccos(1 - 2 * i / n); th = math.pi * (1 + 5 ** .5) * i
+            for p, t in zip(ph, th): d = np.array([math.sin(p) * math.cos(t), math.sin(p) * math.sin(t), math.cos(p)]) + rng.normal(0, .07, 3); d /= np.linalg.norm(d); R = rng.uniform(.17, .27); F = smin(F, np.linalg.norm(G - d * (1.0 - R), axis=-1) - R, .060)
+            V, Q = K.nets(F.astype(np.float32), ax); np.savez(cache, v=V, q=Q)
+        me = bpy.data.meshes.new('round%d' % s); K._fast(me, V, Q); me.shade_smooth(); me.materials.append(material); out.append(me)
+    return out
+
+
+def rows(R_, r, rng):
+    """one floret after the other along each row, a little uneven as by hand"""
+    P, R = [], []
+    for a, b, up, n, y in R_:
+        u = np.linspace(0, 1, n) if n > 1 else np.array([.5]); u = u + rng.normal(0, .10, n) / max(n, 1); k = 4 * u * (1 - u)
+        P.append(np.stack([a[0] + (b[0] - a[0]) * u, y - .03 * k + rng.normal(0, .008, n), a[1] + (b[1] - a[1]) * u + up * k + rng.normal(0, .10 * r, n)], 1)); R.append(r * rng.uniform(.88, 1.14, n) * (.90 + .14 * k))
+    return np.concatenate(P), np.concatenate(R)
+
+
+def smooth_tree(name, t, at, h, material, seed=3, flat=.60):
+    """trunk and limbs in one smooth piece, florets in clouds"""
+    cache = L.SCRATCH + '/cache/trunk10_%s.npz' % name; rng = np.random.default_rng(seed); C, R = rows(t['rows'], t['r'], rng)
+    if os.path.exists(cache): z = np.load(cache); V, Q = z['v'], z['q']
+    else:
+        ways = [(np.array([p for p, _ in t['trunk']], float), [r for _, r in t['trunk']])]
+        for pts, rad in t['limbs']: p = np.array(pts, float); u = np.linspace(0, 1, 13); ways.append(((1 - u)[:, None] ** 2 * p[0] + (2 * u * (1 - u))[:, None] * p[1] + u[:, None] ** 2 * p[2], np.interp(u, [0, .5, 1], rad)))
+        S, T = [], []                                      # twigs: from the nearest place further down a limb up into every floret that we see from below
+        for q, _ in ways[1:]: S.append(q[5:-1]); d = np.diff(q, axis=0)[5:]; T.append(d / np.linalg.norm(d, axis=1)[:, None])
+        S, T = np.concatenate(S), np.concatenate(T)
+        for c in C:
+            d = np.linalg.norm(c - S, axis=1); k = int(np.argmin(np.abs(d - .135) * 1.6 + 9 * (S[:, 2] > c[2] - .070) + 1.2 * np.maximum(0, .5 - ((c - S) * T).sum(1) / d) * d))
+            if d[k] > .19: continue
+            u = np.linspace(0, 1, 9); m = S[k] + T[k] * d[k] * .45; ways.append(((1 - u)[:, None] ** 2 * S[k] + (2 * u * (1 - u))[:, None] * m + u[:, None] ** 2 * c, np.interp(u, [0, 1], [.0066, .0044]) * (1.25 if t['r'] > .05 else 1)))
+        P = np.concatenate([w[0] for w in ways]); lo, hi = P.min(0) - .08, P.max(0) + .08; res = .0030; ax, G = K.grid(lo, hi, res); F = np.full(G.shape[:3], 1., np.float32)
+        for q, r in ways:
+            l, u = q.min(0) - .07, q.max(0) + .07; c = tuple(slice(max(0, int((l[i] - lo[i]) / res)), int((u[i] - lo[i]) / res) + 2) for i in range(3)); g = G[c]; f = np.full(g.shape[:3], 1., np.float32)
+            for a, b, ra, rb in zip(q, q[1:], r, r[1:]): f = np.minimum(f, cone(g, a, b, ra, rb))
+            F[c] = smin(F[c], f, .016)
+        ang = np.arctan2(G[..., 1], G[..., 0]); F -= .013 * np.clip(1 - G[..., 2] / .085, 0, 1) ** 2 * (1 + .55 * np.cos(ang * 5 + .6)) * (G[..., 2] > -.03); V, Q = K.nets(F, ax); np.savez(cache, v=V, q=Q)
+    o = obj(name + '-trunk', V * [h, h * .9, h] + np.array(at), Q, material); m = o.modifiers.new('s', 'SMOOTH'); m.iterations = 3; m.factor = .5
+    return [o, scatter(name + '-crown', round_florets(material), C * [h, h * .9, h] + np.array(at), R * h, rng, squash=.68)]
+
+
+def mound(name, at, w, top, r, material, seed=5, flat=.42, lean=0):
+    """a bush: the same florets, heaped row on row. lean: where the top sits, left to right"""
+    rng = np.random.default_rng(seed); k = max(1, round((top - r * .7) / (r * .92))); R_ = []
+    for i in range(k + 1):
+        u = i / max(k, 1); hw = max(0, (w / 2 - r) * (1 - u ** 1.9 * .93)); n = max(1, round(2 * hw / (r * 1.38)) + 1); x = lean * u * w / 2; z = r * .60 + (top - r * 1.3) * u; R_.append(((x - hw, z - .10 * r * (i > 0)), (x + hw, z - .10 * r * (i > 0)), .22 * r * (i > 0), n, r * (.75 * i - 1.0)))
+    p, R = rows(R_, r, rng); return [scatter(name, round_florets(material), p * [1, 1, 1] + np.array(at), R, rng, squash=.74)]
+
+
+def gull(at, span, tilt, flap, material):
+    """a full little clay gull with broad round wings, held off the wall by its back"""
+    a = math.radians(tilt); c, s = math.cos(a), math.sin(a); S = span / 2
+    def f(P):
+        G = np.stack([(P[..., 0] * c + P[..., 2] * s) / S, P[..., 1] / S * 1.25, (-P[..., 0] * s + P[..., 2] * c) / S], -1)
+        D = cone(G, (-.16, 0, -.13), (.14, -.12, .005), .095, .190); D = smin(D, cone(G, (.16, -.11, .02), (.30, -.13, .015), .115, .040), .05); D = smin(D, cone(G, (-.14, 0, -.12), (-.34, .02, -.20), .075, .030), .08)
+        for side, e, t in ((-1, (-.40, -.02, .25 * flap), (-.96, .03, .10 * flap)), (1, (.40, -.02, .30 * flap), (.94, .03, .24 * flap))):
+            n = np.array([0, 1., .35]); H = G * [1, 1.9, 1]; D = smin(D, cone(H, (.03 * side, -.05, .02), (e[0], e[1], e[2]), .195, .172) * .8, .11); D = smin(D, cone(H, e, t, .172, .055) * .8, .08)
+        return D * S
+    o = K.clay('bird', f, (-S * 1.15, -S * .45, -S * .6), (S * 1.15, S * .30, S * .75), S * .020, material, 4); o.location = at; return o
+
+
 # ---------------------------------------------------------------- morning: folded paper leaves
 def leaf_material(name='leaf'):
     m = bpy.data.materials.get(name)

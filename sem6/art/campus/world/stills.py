@@ -24,7 +24,7 @@ def legs(thigh):
 def bruno(pose, file, wink=None, smile=None, sit=0, packed=None, fix=None):
     """link him in, bend him, freeze him. Returns his meshes."""
     import scenes
-    wink = float(os.environ.get('WINK', 1)) if wink is None else wink          # WINK=0: both eyes open, as the living one rests
+    wink = float(os.environ.get('WINK', 0)) if wink is None else wink          # open eyes, as the living one rests; WINK=1 for a picture that answers a tap
     J = json.load(open(os.environ.get('POSES', L.SCRATCH + '/poses/stage.json')))[pose]; out = []; face, hand = J['face'], J['hand']; packed = J['pack'] if packed is None else packed
     val = dict(blinkL=0, blinkR=wink, smile=face['smile'] if smile is None else smile, oh=0, **(dict(sit=sit) if sit else {})); S = {n: ours(b['skin']) for n, b in J['bones'].items()}
     if fix: fix(S)

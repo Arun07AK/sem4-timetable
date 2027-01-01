@@ -200,7 +200,7 @@
    "problem": "Morning and sunset should be one place, in two materials.",
    "options": [],
    "choice": "One skeleton for each tree. Paper leaves in the morning, small plaster balls at sunset.",
-   "why": "You recognise the tree, and the place, when you reach the end of the page.",
+   "why": "You recognise the tree, and the place, when you reach the end of the page. Later changed: at sunset the trees were built new, after AK’s drawing. Place and outline stayed, the branches did not.",
    "tradeoff": "A tree that is good in both is harder to shape.",
    "basis": "taste",
    "askAK": false
@@ -277,7 +277,7 @@
    ],
    "choice": "Only the brightest tones are eased down, with their hue kept.",
    "why": "Building, trees, birds and paper plane are one material again. The sunlit wall is now 255 234 201, in AK’s art 253 231 203. Before it was 255 243 209.",
-   "tradeoff": "The brightest spots are a little less bright.",
+   "tradeoff": "The brightest spots are a little less bright. Later changed for the scene, see “The brightest cream turns white, not green”.",
    "basis": "seen on screen",
    "askAK": false
   },
@@ -337,16 +337,172 @@
     },
     {
      "name": "Both eyes open",
-     "note": "no jump when the living one takes over",
+     "note": "chosen, now with both feet down",
      "img": "world-open-eyes.webp"
     }
    ],
-   "choice": "Both are made. The wink is the layer, the open eyes lie beside it.",
-   "why": "The saved picture never moves, so a wink is safe there. On the page the open eyes can be used.",
-   "tradeoff": "Two pictures to keep.",
+   "choice": "Both eyes open, both feet down. The wink is only his answer when someone taps him.",
+   "why": "The still is exactly how the living Bruno begins, so nothing jumps. A wink means more when it answers you.",
+   "tradeoff": "The picture is a little quieter than AK’s drawing until he moves.",
+   "basis": "the lead’s decision",
+   "askAK": false
+  },
+  {
+   "title": "A low sun instead of even light",
+   "level": "macro",
+   "problem": "Our evening was lit from everywhere. Every side of the building had nearly the same colour, so it looked flat beside AK’s drawing.",
+   "options": [
+    {
+     "name": "Light from everywhere",
+     "note": "all sides equally pale",
+     "img": "world-evening-light-before.webp"
+    },
+    {
+     "name": "One low sun, little else",
+     "note": "chosen",
+     "img": "world-evening-light-after.webp"
+    }
+   ],
+   "choice": "One small warm sun from the upper left, 28 degrees above the ground, and a weak sky that is more than twice as strong on the sunny side.",
+   "why": "Lit fronts, darker sides, and shadows that are crisp near a thing and soft further away. I measured AK’s drawing at fifteen places and compared ours at the same places again and again.",
+   "tradeoff": "Dark places are really dark now, so each thing has to stand where the sun finds it.",
+   "basis": "measured against AK’s drawing",
+   "askAK": false
+  },
+  {
+   "title": "A lighter wall, one colour for everything",
+   "level": "macro",
+   "problem": "The old peach was darker than in AK’s drawing and made the whole end of the page heavy.",
+   "options": [
+    {
+     "name": "Old peach, 243 211 176",
+     "note": "heavy",
+     "img": "world-evening-before.webp"
+    },
+    {
+     "name": "250 225 199",
+     "note": "chosen, a little darker at the far right",
+     "img": "world-evening-after.webp"
+    }
+   ],
+   "choice": "The wall is 250 225 199. Page and scene use the same number.",
+   "why": "In AK’s drawing it is 250 225 200 in the middle and 244 215 188 at the far right.",
+   "tradeoff": "Less contrast between the last classes of the day and the wall behind them. The page has to check that.",
+   "basis": "measured against AK’s drawing",
+   "askAK": false
+  },
+  {
+   "title": "Streaks of sun on the wall",
+   "level": "micro",
+   "problem": "AK’s wall has soft diagonal streaks at the left. With a flat wall that was missing.",
+   "options": [
+    {
+     "name": "Darker stripes",
+     "note": "the corner looked dirty",
+     "img": "world-evening-round-1.webp"
+    },
+    {
+     "name": "Gold light between faint stripes",
+     "note": "chosen",
+     "img": "world-evening-light-after.webp"
+    }
+   ],
+   "choice": "A small picture of its own, only light, 3.6 KB. It lies under everything else.",
+   "why": "In AK’s drawing the streaks are brighter than the wall, and the stripes between them are hardly darker.",
+   "tradeoff": "One more file.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The building, long and low",
+   "level": "macro",
+   "problem": "Ours ran away steeply, its openings were too big, and it fell apart into pieces.",
+   "options": [
+    {
+     "name": "Steep, with large openings",
+     "note": "restless",
+     "img": "world-evening-before.webp"
+    },
+    {
+     "name": "Long, low, one fine band",
+     "note": "chosen",
+     "img": "world-evening-after.webp"
+    }
+   ],
+   "choice": "Built new: a gentler perspective, one even lattice band with 31 by 5 openings, clean columns below, a ramp with two thin rails, and a second wing behind it.",
+   "why": "The fine band is what you recognise from far away. On a phone it now reads as a texture and not as windows.",
+   "tradeoff": "The breathing rhythm of the old sunscreen is gone at sunset. It stays in the morning building.",
+   "basis": "AK’s drawing",
+   "askAK": false
+  },
+  {
+   "title": "Trees built from rows",
+   "level": "macro",
+   "problem": "Round balls scattered on a crown never became a tree. They looked like popcorn.",
+   "options": [
+    {
+     "name": "Scattered balls",
+     "note": "grey and lumpy",
+     "img": "world-evening-tree-balls.webp"
+    },
+    {
+     "name": "Denser, warmer balls",
+     "note": "one big lump",
+     "img": "world-evening-tree-lumps.webp"
+    },
+    {
+     "name": "Flat florets in rows",
+     "note": "chosen",
+     "img": "world-evening-tree-rows.webp"
+    }
+   ],
+   "choice": "Each crown is laid by hand in rows, like tiles on a roof. Every floret is a wide, flat dome with about sixty soft wrinkles. Trunk and branches are one smooth piece.",
+   "why": "In AK’s trees the florets are wider than high and lie in rows with dark gaps between them. More of the same balls did not help, the shape and the order did.",
+   "tradeoff": "The sunset trees are no longer the same trees as in the morning.",
+   "basis": "AK’s drawing, seen side by side",
+   "askAK": false
+  },
+  {
+   "title": "Cloth, zip, paper",
+   "level": "micro",
+   "problem": "The bag was a dark spot, the paper plane was blunt, the birds were thin.",
+   "options": [
+    {
+     "name": "Before",
+     "note": "no cloth to see",
+     "img": "world-evening-bag-before.webp"
+    },
+    {
+     "name": "Woven cloth, metal teeth, a sharp fold",
+     "note": "chosen",
+     "img": "world-evening-bag-after.webp"
+    }
+   ],
+   "choice": "The bag has a weave, a zip with single metal teeth and a warmer charcoal. The plane has flat faces and real creases. The birds have full wings.",
+   "why": "They are small, but they stand beside Bruno, where everyone looks.",
+   "tradeoff": "On a phone the teeth of the zip are only a fine glint.",
    "basis": "taste",
-   "askAK": true,
-   "ask": "At the sunset, should Bruno greet you with a wink or with both eyes open?"
+   "askAK": false
+  },
+  {
+   "title": "The brightest cream turns white, not green",
+   "level": "micro",
+   "problem": "Sunlit cream is redder than a screen can show. Cut off, it turned yellow green on the florets.",
+   "options": [
+    {
+     "name": "Darken the brightest places",
+     "note": "the crowns went flat"
+    },
+    {
+     "name": "Let the surplus red lighten the blue, as film does",
+     "note": "chosen"
+    }
+   ],
+   "choice": "The brightest lobes go to nearly white.",
+   "why": "The crowns keep their sparkle. The brightest places are 255 246 223 now, in AK’s drawing 254 249 230.",
+   "tradeoff": "This replaces the earlier step that eased bright tones down. Bruno still uses that one.",
+   "basis": "measured against AK’s drawing",
+   "askAK": false
   },
   {
    "title": "How high he flies",
@@ -486,9 +642,47 @@
     }
    ],
    "finding": "When a thing is lifted, its shadow has to be made again. The old one shows where it used to stand."
+  },
+  {
+   "id": "evening",
+   "title": "Four of fifteen rounds of the evening",
+   "question": "What makes AK’s terrace feel like evening, and ours not?",
+   "variants": [
+    {
+     "name": "First round",
+     "img": "world-evening-round-1.webp",
+     "verdict": "Building long and calm at once. Wall too orange, stripes like dirt.",
+     "chosen": false
+    },
+    {
+     "name": "Fourth round",
+     "img": "world-evening-round-2.webp",
+     "verdict": "The wall has the right colour. Trees grey, bag black.",
+     "chosen": false
+    },
+    {
+     "name": "Tenth round",
+     "img": "world-evening-round-3.webp",
+     "verdict": "Warm, but the crowns are lumps.",
+     "chosen": false
+    },
+    {
+     "name": "Fifteenth round",
+     "img": "world-evening-after.webp",
+     "verdict": "Crowns in rows, gold on the wall, shade with a direction.",
+     "chosen": true
+    }
+   ],
+   "finding": "The light came first. Every other fault could only be seen once one side was really darker than the other."
   }
  ],
  "before_after": [
+  {
+   "title": "The evening, built again",
+   "before": "world-evening-before.webp",
+   "after": "world-evening-after.webp",
+   "what": "Low sun, lighter wall, a long calm building, trees in rows, cloth you can see."
+  },
   {
    "title": "The terrace",
    "before": "world-terrace-first.webp",
@@ -526,6 +720,12 @@
    "img": "world-face-pink.webp",
    "why": "Right on the forehead, pink in the rest of the face.",
    "promising": false
+  },
+  {
+   "name": "Scattered balls as leaves",
+   "img": "world-evening-tree-balls.webp",
+   "why": "More, smaller and denser balls, over several rounds. They never became a crown.",
+   "promising": false
   }
  ],
  "defaults": [
@@ -540,9 +740,18 @@
   {
    "was": "A separate light for each thing that looked dull",
    "now": "One card for the building only. With more of them the trees went grey."
+  },
+  {
+   "was": "Light that shows everything equally well",
+   "now": "One sun. What it does not reach stays dark."
   }
  ],
  "five": [
+  {
+   "decision": "A low sun instead of even light",
+   "explored": "Fifteen test pictures, twelve of them directly beside AK’s drawing, large and at phone size.",
+   "found": "Measure the shaded sides, not the lit ones. That is where the evening is."
+  },
   {
    "decision": "The breathing sunscreen",
    "explored": "Five patterns in the same light.",
@@ -557,11 +766,6 @@
    "decision": "Shadows as their own pictures",
    "explored": "Hard and gentle packing, side by side.",
    "found": "Shadows suffer most from packing, and they make the evening."
-  },
-  {
-   "decision": "Plain suns",
-   "explored": "Stitched and plain at phone size and large.",
-   "found": "What is charming large can be noise when small."
   },
   {
    "decision": "One camera and one light, written down as numbers",

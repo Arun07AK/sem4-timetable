@@ -20,10 +20,15 @@ def settle(s, zero=.016, edge=26):
 
 def ease(a, much=.6, knee=.86):
     """the sunlit cream is redder than white can be. Cut off, only its red is lost and it turns yellow green, so the brightest tones are eased down with their hue"""
-    top = np.maximum(a[..., :3].max(-1), 1e-5); soft = np.where(top > knee, knee + (1 - knee) * (1 - np.exp(-(top - knee) / (1 - knee))), top); o = a.copy(); o[..., :3] *= (1 - much + much * soft / top)[..., None]; return o
+    top = np.maximum(a[..., :3].max(-1), 1e-5); soft = np.where(top > knee, knee + (1 - knee) * (1 - np.exp(-(top - knee) / (1 - knee))), top); o = a.copy(); o[..., :3] *= (1 - much + much * soft / np.maximum(top, 1e-5))[..., None]; return o
 
 
-SKIN, INK = np.array([1.07, 1.09, 1.20]), np.array([1.15, 1.0, .90])      # evening: how much his ivory is lifted and cooled, and how much charcoal gains so that it is not black
+def spill(a, blue=.9, green=-.09):
+    """the other way, as film does it: what is far too red to show makes the blue a little stronger, so the brightest cream goes to white instead of yellow green, and keeps its sparkle"""
+    o = a.copy(); o[..., 2] = a[..., 2] + blue * np.clip(a[..., 0] - 1.12, 0, .2) * np.clip(a[..., 1], 0, 1); o[..., 1] = a[..., 1] + green * np.clip(a[..., 0] - .97, 0, .5); return o
+
+
+SKIN, INK = np.array([1.0, 1.035, 1.03]), np.array([.62, .36, .20])      # evening: how much his ivory is lifted and cooled, and how much charcoal gains so that it is not black
 
 
 def grade(a, kind, name):
@@ -31,8 +36,8 @@ def grade(a, kind, name):
     if kind == 'terrace' and name in ('campus', 'birds', 'props', 'bruno'):
         top = np.maximum(a[..., :3].max(-1), 1e-5); c = (top - a[..., :3].min(-1)) / top; o = a.copy(); dark = np.clip((.10 - top) / .05, 0, 1)[..., None]
         if name == 'bruno': pale = (np.clip((.80 - c) / .12, 0, 1) * np.clip((top - .12) / .12, 0, 1))[..., None]; o[..., :3] *= 1 + pale * (SKIN - 1)
-        o = ease(o, .6)
-        if name in ('props', 'bruno'): o[..., :3] *= 1 + dark * INK * (.6 if name == 'props' else .25)
+        o = ease(o, .45, .93) if name == 'bruno' else spill(o)
+        if name == 'bruno': o[..., :3] *= 1 + dark * INK
         return o
     if (kind, name) != ('morning', 'campus'): return a
     r, g, b = a[..., 0], a[..., 1], a[..., 2]; top = np.maximum(a[..., :3].max(-1), 1e-5); c = (top - a[..., :3].min(-1)) / top; leaf = np.clip((c - .45) / .25, 0, 1) * np.clip((g / np.maximum(r, 1e-5) - 1.0) / .25, 0, 1); pale = np.clip((.22 - c) / .12, 0, 1) * np.clip(top / .5, 0, 1)
@@ -70,6 +75,7 @@ def scene(kind):
         if n not in meta: continue
         m = meta[n]; box, ppu = m['box'], m['ppu']; p = L.SCRATCH + '/work/%s-%s-' % (kind, n); thing = K.cut_out(grade(K.load(p + 'thing.exr'), kind, n)); h, w = thing.shape[:2]
         s = settle(K.shadow_layer(K.load(p + 'bare.exr'), K.load(p + 'dark.exr'), floor=0)); s = K.resize(s, w, h) if s.shape[1] != w else s
+        if kind == 'terrace': s[..., 1] = np.clip(s[..., 1] + .032, 0, 1)         # evening shade leans to gold, not to pink
         for k, a in ((n + '-shadow', s), (n, thing)): r = K.crop_save('%s/png/%s/%s.png' % (L.SCRATCH, kind, k), a, box, ppu); rows.append(moved(r) if kind == 'morning' and n != 'bruno' else r)
     K.layout_json(L.SCRATCH + '/png/layout.json', kind, [dict(r) for r in rows]); small = []
     for r in rows:
@@ -82,7 +88,8 @@ def preview(kind, box=None, ppu=474, skip=(), file=None, page=None):
     """lay the masters over the flat page colour, as the page and the picture do"""
     J = json.load(open(L.SCRATCH + '/png/layout.json'))[kind]; box = box or (L.MORNING if kind == 'morning' else L.TERRACE); W, H = round((box[2] - box[0]) * ppu), round((box[3] - box[1]) * ppu)
     c = np.tile(np.array([int((page or (L.PAGE if kind == 'morning' else L.PEACH))[i:i + 2], 16) / 255 for i in (1, 3, 5)]), (H, W, 1))
-    if kind == 'terrace' and os.path.exists(L.SCRATCH + '/png/terrace/wall.png'): c = place(c, L.SCRATCH + '/png/terrace/wall.png', (-3.2, -.6, 3.2, 1.5), box, ppu)
+    if kind == 'terrace':
+        c = ground(c, box, ppu)
     for l in J['layers']:
         if l['name'].split('-')[0] not in skip: c = place(c, L.SCRATCH + '/png/' + l['src'], l['box'], box, ppu)
     K.save(file or L.SCRATCH + '/png/%s-preview.png' % kind, c); return c
@@ -95,22 +102,32 @@ def place(c, src, b, box, ppu):
     return c
 
 
-def open_eyes(kind='terrace'):
-    """the same still with both eyes open, for a page where the living Bruno takes his place. Not a layer: layout.json has it as `open`, with the box of `bruno`"""
-    m = json.load(open(L.SCRATCH + '/work/%s.json' % kind))['bruno']; a = K.cut_out(grade(K.load(L.SCRATCH + '/work/%sopen-bruno-thing.exr' % kind), kind, 'bruno')); r = K.crop_save('%s/png/%s/bruno-open.png' % (L.SCRATCH, kind), a, m['box'], m['ppu'])
-    src = L.SCRATCH + '/png/' + r['src']; o = dict(r, src=r['src'].replace('.png', '.webp')); o['size'] = web(src, L.SCRATCH + '/out/' + o['src'], r['ppu'], WEB[kind], False); o['ppu'] = round(o['size'][0] / (o['box'][2] - o['box'][0]), 2); o['bytes'] = os.path.getsize(L.SCRATCH + '/out/' + o['src']); big(o, src)
-    for d, v in (('png', r), ('out', o)): f = L.SCRATCH + '/%s/layout.json' % d; J = json.load(open(f)); J[kind]['open'] = v; json.dump(J, open(f, 'w'), indent=1)
-    print('open eyes %.1f KB' % (o['bytes'] / 1024))
+rgb = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)])
+LIP = L.H - L.H * L.D / (L.D + L.WALL)                     # how high the far edge of the ledge is seen
 
 
-def wall(reach=.45):
-    """the empty wall and ledge, melting into the flat page colour at every outer edge"""
-    box, ppu = (-3.2, -.6, 3.2, 1.5), 240.; a = np.clip(K.enc(K.load(L.SCRATCH + '/work/terrace-wall.exr')[..., :3]), 0, 1); h, w = a.shape[:2]; p = np.array([int(L.PEACH[i:i + 2], 16) / 255 for i in (1, 3, 5)])
-    x, z = box[0] + (np.arange(w) + .5) / ppu, box[3] - (np.arange(h) + .5) / ppu; e = lambda d: np.clip(d / reach, 0, 1); f = np.minimum(e(x - box[0]), e(box[2] - x))[None] * np.minimum(e(box[3] - z), np.clip((z - box[1]) / .2, 0, 1))[:, None]; f = f * f * (3 - 2 * f)
-    a = p * (1 - f[..., None]) + a * f[..., None]; K.save(L.SCRATCH + '/png/terrace/wall.png', a); os.makedirs(L.SCRATCH + '/out/terrace', exist_ok=True); Image.fromarray((a * 255 + .5).astype(np.uint8)).save(L.SCRATCH + '/out/terrace/wall.webp', 'WEBP', quality=60, method=6)
-    for d, x in (('png', 'png'), ('out', 'webp')):
-        q = '%s/%s/layout.json' % (L.SCRATCH, d); J = json.load(open(q)); J['terrace']['wall'] = dict(src='terrace/wall.' + x, box=list(box), ppu=ppu); json.dump(J, open(q, 'w'), indent=1)
-    print('wall', os.path.getsize(L.SCRATCH + '/out/terrace/wall.webp') // 1024, 'KB')
+def ground(c, box, ppu):
+    """wall and ledge as a page paints them: flat colours and straight lines, no picture"""
+    h, w = c.shape[:2]; z = box[3] - (np.arange(h) + .5) / ppu; x = box[0] + (np.arange(w) + .5) / ppu; S = L.SEEN; c = c.copy(); k = np.clip((x - .9) / 1.1, 0, 1); k = (k * k * (3 - 2 * k))[None, :, None]; c[:] = c * (1 - k) + rgb(S['wall_right']) * k
+    f = np.clip(-z / .6, 0, 1)[:, None, None]; front = rgb(S['ledge_front'][0]) * (1 - f) + rgb(S['ledge_front'][1]) * f; soft = lambda a, b: np.clip((z - a) / (b - a), 0, 1)[:, None, None]
+    lip = rgb(S['ledge_top']) * (1 - soft(.012, 0)) + rgb(S['ledge_edge']) * soft(.012, 0); m = soft(LIP + .001, LIP - .001); c = c * (1 - m) + lip * m; m = soft(.001, -.0035); return c * (1 - m) + front * m
+
+
+def light(reach=.35):
+    """the streaks of evening sun as a layer that melts into the flat wall at every edge"""
+    box, ppu = (-3.2, -.1, 3.2, 1.5), 150.; a = K.load(L.SCRATCH + '/work/terrace-light.exr'); h, w = a.shape[:2]; x, z = box[0] + (np.arange(w) + .5) / ppu, box[3] - (np.arange(h) + .5) / ppu
+    sunny = np.median(a[(z > .3) & (z < .9)][:, (x > -.4) & (x < .6), :3].reshape(-1, 3), 0); flat = np.broadcast_to(np.array([*map(float, sunny), 1.]), a.shape); s = K.shadow_layer(flat, a, floor=.012); soft = lambda d: (lambda t: t * t * (3 - 2 * t))(np.clip(d, 0, 1))
+    s[..., 3] *= (soft((x - box[0]) / reach) * soft((-.9 - x) / .5))[None] * (soft((z - LIP) / .22) * soft((box[3] - z) / .3))[:, None]
+    k = np.hanning(15); k /= k.sum(); al = s[..., 3]
+    for ax in (0, 1): al = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 7, 'edge'), k, 'valid'), ax, al)      # no grain: this is only light
+    col = (s[..., :3] * s[..., 3:4]).sum((0, 1)) / max(1e-6, s[..., 3].sum()); s = np.concatenate([np.broadcast_to(col, s.shape[:2] + (3,)), al[..., None]], -1)
+    # the sun itself: where no bar stands in its way the wall glows gold, strongest at the left where it comes in; the bars only take a little away
+    full = al / max(1e-6, float(al.max())); glow = soft((.55 - x) / 2.1)[None] * (soft((z - LIP) / .22) * soft((box[3] - z) / .3))[:, None] * soft((x - box[0]) / reach)[None]; gold = .74 * glow * (1 - .86 * full); dim = al * .62
+    both = gold + dim * (1 - gold); s = np.concatenate([(rgb('#ffeeca') * gold[..., None] * (1 - dim[..., None]) + col * dim[..., None]) / np.maximum(both, 1e-6)[..., None], both[..., None]], -1)
+    r = dict(K.crop_save(L.SCRATCH + '/png/terrace/light.png', s, box, ppu, least=.006), name='light', shadow=True); src = L.SCRATCH + '/png/terrace/light.png'       # handled like a shadow: soft, nothing in front of it to wait for
+    o = dict(r, src='terrace/light.webp', size=web(src, L.SCRATCH + '/out/terrace/light.webp', ppu, 75, True)); o['ppu'] = round(o['size'][0] / (o['box'][2] - o['box'][0]), 2); o['bytes'] = os.path.getsize(L.SCRATCH + '/out/terrace/light.webp'); print('  %-28s %5.1f KB' % (o['src'], o['bytes'] / 1024), o['size'], 'sunny wall', K.hexof(K.enc(sunny)))
+    for d, q in (('png', r), ('out', o)):
+        f = '%s/%s/layout.json' % (L.SCRATCH, d); J = json.load(open(f)); T = J['terrace']; T.pop('wall', None); T.pop('light', None); T['layers'] = [q] + [l for l in T['layers'] if l['name'] != 'light']; T['seen'] = L.SEEN; J['page']['terrace'] = L.PEACH; json.dump(J, open(f, 'w'), indent=1)
 
 
 def numerals(want=300):
@@ -124,5 +141,5 @@ def numerals(want=300):
 
 
 if __name__ == '__main__':
-    extra = dict(numerals=numerals, wall=wall, open=open_eyes)
+    extra = dict(numerals=numerals, light=light)
     for k in sys.argv[1:]: extra[k]() if k in extra else scene(k)
