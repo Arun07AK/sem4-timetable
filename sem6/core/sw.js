@@ -7,7 +7,9 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Prom
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (e.request.mode !== 'navigate') return e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
+  // A picture's letters and art are kept the first time someone looks at it. Their folder is renamed whenever they change.
+  const keep = url.pathname.includes('/prints/');
+  if (e.request.mode !== 'navigate') return e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => { if (keep && r.ok) { const copy = r.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(e.request, copy))); } return r; })));
   const saved = () => caches.match('./');
   const fresh = fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put('./', copy))); } return r; });
   const slow = new Promise(r => setTimeout(r, SLOW_MS)).then(saved).then(hit => hit || fresh);

@@ -32,6 +32,30 @@ const studio = {
   },
 };
 
+// The downloadable pictures. A page that imports 'prints' gets the list, and its folder gets each picture's code, letters and art,
+// under a name that changes when the picture does.
+const shelfOf = async () => {
+  const out = [];
+  for (const id of json('prints', 'shelf.json').order.filter(n => has('prints', n, 'print.js'))) {
+    const src = join(root, 'prints', id), { outputFiles: [js] } = await build({ entryPoints: [join(src, 'print.js')], bundle: true, minify: true, write: false, format: 'esm', target: ['es2022', 'safari16'], logLevel: 'warning' });
+    const tmp = join(root, 'dist', `.print-${id}-${process.pid}.mjs`); mkdirSync(dirname(tmp), { recursive: true }); writeFileSync(tmp, js.text);
+    const { default: def } = await import(tmp + '?' + Date.now()).finally(() => rmSync(tmp));
+    const files = ['type', 'art'].filter(d => has('prints', id, d)).flatMap(d => readdirSync(join(src, d)).filter(f => /\.(json|webp|png|jpg|svg)$/.test(f)).map(f => `${d}/${f}`));
+    const h = createHash('sha1').update(js.text); for (const f of files) h.update(readFileSync(join(src, f)));
+    const base = `prints/${id}-${h.digest('hex').slice(0, 8)}/`;
+    out.push({ id, code: js.text, files, meta: { id, name: def.name, line: def.line, sizes: def.sizes, editions: def.editions, base, module: base + 'print.js' } });
+  }
+  return out;
+};
+let shelf = null;
+const prints = {
+  name: 'prints',
+  setup(b) {
+    b.onResolve({ filter: /^prints$/ }, () => ({ path: 'prints', namespace: 'prints' }));
+    b.onLoad({ filter: /.*/, namespace: 'prints' }, async () => ({ contents: `export const shelf = ${JSON.stringify((await (shelf ??= shelfOf())).map(p => p.meta))}`, loader: 'js' }));
+  },
+};
+
 const all = [...designs, 'gallery'], names = process.argv[2] ? [process.argv[2]] : all;
 for (const name of names) {
   await make(name, join(root, 'dist', name));
@@ -54,7 +78,7 @@ async function make(name, out) {
     entryPoints: { app: join(src, 'main.js'), style: join(src, 'style.css') },
     bundle: true, minify: true, format: 'esm', target: ['es2022', 'safari16'], outdir: join(out, 'assets'),
     entryNames: '[name]-[hash]', assetNames: '[name]-[hash]', write: true, metafile: true, logLevel: 'warning',
-    plugins: [studio], loader: { '.woff2': 'file', '.glsl': 'text', '.svg': 'text', '.png': 'file', '.webp': 'file', '.avif': 'file' },
+    plugins: [studio, prints], loader: { '.woff2': 'file', '.glsl': 'text', '.svg': 'text', '.png': 'file', '.webp': 'file', '.avif': 'file' },
   });
   const files = Object.keys(result.metafile.outputs).map(f => f.split('/').pop());
   const js = files.find(f => /^app-.*\.js$/.test(f)), css = files.find(f => /^style-.*\.css$/.test(f));
@@ -69,6 +93,10 @@ async function make(name, out) {
   if (/Sem(ester)? VI?\b/.test(page)) console.warn(`${name}: says ${page.match(/Sem(ester)? VI?\b/)[0]} somewhere, use TERM.name (${TERM.name})`);
   writeFileSync(join(out, 'index.html'), page);
   rmSync(join(out, 'assets', js)); rmSync(join(out, 'assets', css));
+  if (Object.keys(result.metafile.inputs).some(f => f.startsWith('prints:'))) for (const p of await shelf) {
+    const to = join(out, p.meta.base); mkdirSync(to, { recursive: true }); writeFileSync(join(to, 'print.js'), p.code);
+    for (const f of p.files) { mkdirSync(dirname(join(to, f)), { recursive: true }); cpSync(join(root, 'prints', p.id, f), join(to, f)); }
+  }
   if (existsSync(join(src, 'public'))) cpSync(join(src, 'public'), out, { recursive: true });
   const icons = ['icon-192.png', 'icon-512.png'].filter(f => existsSync(join(out, f)));
   writeFileSync(join(out, 'manifest.json'), JSON.stringify({ name: meta.title, short_name: meta.short, description: meta.description, start_url: './', scope: './', display: 'standalone', background_color: meta.background, theme_color: meta.theme, icons: icons.flatMap(f => ['any', 'maskable'].map(purpose => ({ src: f, sizes: f.match(/\d+/)[0] + 'x' + f.match(/\d+/)[0], type: 'image/png', purpose }))) }));
