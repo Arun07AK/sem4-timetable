@@ -82,13 +82,15 @@ export function typeset(canvas, spec, W, H, dpr) {
   for (const it of spec.items) {
     const big = it.key === spec.big, past = it.state === 'past', gone = past && m.hidePast && !big, top = y, h = big ? m.bigH(it.lines.length) : gone ? 0 : line;
     if (big) {
-      const o = { font: rozha(Math.min(m.room, (right - left) / (T.width(it.bigText, rozha(100)) / 100 - .012 * it.bigText.length))), track: -m.room * .012, optical: true, deep: .9, wall: 1.5 * u, ink: past ? .54 : 1 };
-      const by = y + 22 * u * m.air + m.cap, cut = by - m.cap * 1.02 + m.cap * 1.04 * it.drain;
+      // Letters that hang below the line (Graphs, Physics Lab) are set a little smaller and higher, clear of the words under them.
+      const hang = /[gjpqy]/.test(it.bigText), size = Math.min(m.room, (right - left) / (T.width(it.bigText, rozha(100)) / 100 - .012 * it.bigText.length)) * (hang ? .88 : 1), lift = hang * size * .12;
+      const o = { font: rozha(size), track: -m.room * .012, optical: true, deep: .9, wall: 1.5 * u, ink: past ? .54 : 1 };
+      const by = y + 22 * u * m.air + m.cap - lift, cut = by - m.cap * 1.02 + m.cap * 1.04 * it.drain;
       if (it.drain > 0) {
         c.save(); c.beginPath(); c.rect(0, cut, W, H); c.clip(); T.text(it.bigText, left, by, o); c.restore();
         c.save(); c.beginPath(); c.rect(0, 0, W, cut); c.clip(); T.text(it.bigText, left, by, { ...o, ink: .54 }); c.restore();
       } else T.text(it.bigText, left, by, o);
-      it.lines.forEach((l, i) => T.text(l, left, by + 31 * u + 26 * u * i, { font: fitted(T, l, 20.5 * u, i ? 400 : 500, right - left), deep: .35, wall: .6 }));
+      it.lines.forEach((l, i) => T.text(l, left, by + lift + 31 * u + 26 * u * i, { font: fitted(T, l, 20.5 * u, i ? 400 : 500, right - left), deep: .35, wall: .6 }));
     } else if (!gone) {
       const by = y + line * .5 + fs * .34, o = { font: anek(fs), ink: past ? 0 : 1, deep: past ? .85 : .35, wall: past ? .7 : .5 }, [hh, mm] = it.time.split(':');
       T.text(hh, colon, by, { ...o, align: 'right' }); T.text(':' + mm, colon, by, o);

@@ -31,7 +31,7 @@ function page(monday) {
   let days = t.week(monday); days = days.slice(0, days[5].blocks.length ? 6 : 5);
   const last = Math.max(12, ...days.flatMap(d => d.blocks.map(b => slot(b.end))));
   const boxes = days.flatMap((d, i) => [
-    ...d.blocks.map(b => ({ id: d.iso + b.id, i, to: i + 1, a: slot(b.start), b: slot(b.end), day: d, block: b, code: word(b.undecided ? (b.elective === 'PE' ? 'Elective' : 'Generic') : b.tiny), big: word(b.undecided ? '?' : b.room), time: clock(b.start).text, title: b.undecided ? `${b.title}, not chosen yet` : b.title, short: b.undecided ? 'Not chosen yet' : b.short })),
+    ...d.blocks.map(b => ({ id: d.iso + b.id, i, to: i + 1, a: slot(b.start), b: slot(b.end), day: d, block: b, code: word(b.undecided ? (b.elective === 'PE' ? 'Elective' : 'Generic') : b.tiny), big: word(b.undecided ? '?' : b.room), time: clock(b.start).text, title: b.undecided ? `${b.title}, not chosen yet` : b.title, told: !b.undecided && !b.room && `${b.title}, no room yet`, short: b.undecided ? 'Not chosen yet' : b.short })),
     ...d.gaps.map(g => ({ id: `${d.iso}-free-${g.start}`, i, to: i + 1, a: slot(g.start), b: slot(g.end), day: d, gap: g, code: '', big: 'FREE', words: true, time: '', title: '' })),
   ]);
   // Holidays, tests and breaks fill their days from top to bottom, side by side days of the same kind as one.

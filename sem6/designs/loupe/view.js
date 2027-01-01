@@ -32,7 +32,7 @@ export function cell(g, ctx, b, x, y, w, h, { say, k = 1, room = 0, tone, heat =
   if (w < 3 || h < 2.5) return;
   const open = form.open.x * smooth(50, 110, w), tall = form.tall.x * open * smooth(30 * k, 84 * k, h), roomy = form.roomy.x * smooth(90 * k, 140 * k, h), o = b.sure ? 1 : open, t = b.sure ? 1 : tall, // sure: it's the answer, so it is the room from the first frame
      px = lerp(Math.min(4, w * 0.1), 7, open), ix = x + px, iw = w - 2 * px, ink = a => { g.ink = tone(heat * a); };
-  const size = 19 * k, line = 21 * k, title = tall > 0 && b.title ? wrap(ctx, b.title, size, Math.max(iw, form.w - 14)) : [];
+  const size = 19 * k, line = 21 * k, title = tall > 0 && b.title ? wrap(ctx, b.told || b.title, size, Math.max(iw, form.w - 14)) : [];
   const foot = tall * (lerp(25 * k, line * title.length + 29 * k, roomy) + room), iy = y + lerp(Math.min(5, h * 0.1), 6, tall), ih = Math.max(2, y + h - foot - lerp(Math.min(5, h * 0.1), 8 * k, tall) - iy);
   const split = b.code ? (b.big ? lerp(1, b.time ? 0.34 : 0.45, o) * (1 - t) : 1) : 0, last = b.big && b.time ? 0.24 * o * (1 - t) : 0, gap = Math.min(18, 8 + Math.max(0, h - 30) * 0.12) * o * (1 - t);
   if (b.code && split > 0.02) { const a = b.big ? 1 - smooth(0.1, 0.6, t) : 1, cw = iw * split - (b.big ? gap / 2 : 0); if (a > 0.01) { ink(a); fill(g, b.code, ix, iy, cw, ih, HEAVY, arrange(b, b.code, cw, ih)); } }

@@ -3,7 +3,7 @@
 // A font's width axis runs out long before a timetable cell does.
 
 // Letters draw in a box of w by h, with vertical stems v thick and horizontal bars b thick.
-const WIDE = { M: 1.38, W: 1.45, 1: 0.62, I: 0.34, L: 0.84, T: 0.94, F: 0.88, E: 0.9, J: 0.86, ':': 0.36, '–': 0.7, ' ': 0.36, '.': 0.34, "’": 0.34 };
+const WIDE = { M: 1.38, W: 1.45, 1: 0.62, I: 0.34, L: 0.84, T: 0.94, F: 0.88, E: 0.9, J: 0.86, ':': 0.36, '–': 0.7, '-': 0.5, ' ': 0.36, '.': 0.34, "’": 0.34 };
 
 // Parts may overlap freely: each one is printed on its own. g is a press (see press.js).
 function pen(g, x, y, w, h, v, b) {
@@ -68,6 +68,7 @@ const GLYPHS = {
   9: (p, w, h, v, b) => { const m = waist(h, b, 0.56); p.loop(0, h, 'left', h * 0.28, h - b - (h - b - m - b) * 0.58, v + 2); p.bowl(0, 0, w, m + b, 1, 1, 0, 1); },
   ':': (p, w, h, v, b) => { const q = (w - v) / 2; p.rect(q, h * 0.3 - b / 2, q + v, h * 0.3 + b / 2); p.rect(q, h * 0.74 - b / 2, q + v, h * 0.74 + b / 2); },
   '–': (p, w, h, v, b) => p.bar(waist(h, b)),
+  '-': (p, w, h, v, b) => p.bar(waist(h, b)),
   '.': (p, w, h, v, b) => p.rect((w - v) / 2, h - b, (w + v) / 2, h),
   '’': (p, w, h, v, b) => p.rect((w - v) / 2, 0, (w + v) / 2, b * 1.5),
   '&': (p, w, h, v, b) => { const m = waist(h, b, 0.46); p.bowl(w * 0.06, 0, w * 0.8, m + b); p.bowl(0, m, w * 0.86, h); p.slash(w * 0.5, h * 0.5, w - v * 0.5, h); },
