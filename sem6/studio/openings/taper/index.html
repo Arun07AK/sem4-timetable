@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+<script>/* The first pixel already has the colour of the hour. */(function () { var q = /at=\d+-\d+-\d+T(\d+)/.exec(location.search), h = q ? +q[1] : new Date(Date.now() + 198e5).getUTCHours(); document.documentElement.style.setProperty('--g', h < 6 || h >= 19 ? '#121b3a' : h < 8 ? '#aeb6d5' : h < 15 ? '#97b5dc' : h < 17 ? '#bcb4cd' : '#d2b2a9'); })();</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+  <h1 id="say" class="sr" aria-live="polite"></h1>
+  <div id="far">
+    <p id="why"></p>
+    <h2 id="day"></h2>
+    <ol id="list"></ol>
+  </div>
+  <header id="top"><p id="who"></p><button id="back" hidden></button><button id="note"></button></header>
+  <nav id="week" aria-label="Days of this week"></nav>
+</main>
+<dialog id="about"><p id="long"></p><ul id="moments"></ul><button id="shut">Close</button></dialog>
+<!--script-->
+</body>
+</html>

@@ -1,0 +1,1 @@
+familjen.woff2: Familjen Grotesk, Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk). SIL Open Font License 1.1, http://scripts.sil.org/OFL. Subset to the characters used.

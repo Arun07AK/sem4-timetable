@@ -1,0 +1,17 @@
+@font-face { font-family: I; src: url(fonts/imbue.woff2) format('woff2'); font-weight: 300 500; font-display: block; }
+@font-face { font-family: Y; src: url(fonts/ysabeau.woff2) format('woff2'); font-weight: 1 1000; font-display: block; }
+:root { --g: #24443a; --t: #f1ecd9; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--g); color: var(--t); }
+body { font: 450 18px/1.3 Y, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 1.5px solid currentColor; outline-offset: -2px; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100dvh; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#top { position: fixed; left: 12px; right: 12px; top: calc(env(safe-area-inset-top) + 6px); height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: 16px; } #top > * { padding: 0 12px; white-space: nowrap; } #top button { height: 44px; } [hidden] { display: none !important; }
+#week { position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 8px); height: 68px; display: flex; }
+#week button { flex: 1; min-width: 44px; }
+dialog { margin: auto; max-width: 340px; border: 0; padding: 24px; background: #f1ecd9; color: #1b352d; }
+dialog ul { list-style: none; margin: 14px 0; } dialog li button, #shut { min-height: 44px; text-align: left; width: 100%; }
+#shut { position: sticky; bottom: calc(-1 * 24px); background: #f1ecd9; } dialog::backdrop { background: #10221caa; }
+@media (min-width: 900px) { #top { left: calc(6.67vw - 12px); right: auto; top: 38px; font-size: 19px; gap: 12px; } #week { left: 6.67vw; right: auto; width: 660px; bottom: 30px; height: 84px; } }

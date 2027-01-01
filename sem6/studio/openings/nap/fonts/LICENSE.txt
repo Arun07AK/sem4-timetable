@@ -1,0 +1,2 @@
+imbue.woff2: Imbue, Copyright 2020 The Imbue Project Authors (https://github.com/Etcetera-Type-Co/Imbue). SIL Open Font License 1.1, http://scripts.sil.org/OFL. Optical size fixed at 100, subset.
+ysabeau.woff2: Ysabeau Office, Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau). SIL Open Font License 1.1. Subset.

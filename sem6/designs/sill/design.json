@@ -1,0 +1,9 @@
+{
+  "title": "Sill",
+  "short": "Sill",
+  "description": "The sun writes your room on the wall, and sets when the class is over.",
+  "theme": "#808b93",
+  "background": "#808b93",
+  "statusBar": "black-translucent",
+  "preload": ["ysabeau-office"]
+}

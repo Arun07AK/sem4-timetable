@@ -1,0 +1,746 @@
+{
+ "decisions": [
+  {
+   "title": "What shape a day is",
+   "level": "macro",
+   "problem": "Time is always drawn as a ring, a bar or a list. None of them says how long you have got without being read.",
+   "options": [
+    {
+     "name": "Ring family: fan and coil",
+     "note": "you cannot point at a class, and everyone has one",
+     "img": "form-coil.webp"
+    },
+    {
+     "name": "Fill the screen",
+     "note": "clear, and a list again",
+     "img": "form-fill.webp"
+    },
+    {
+     "name": "Slopes on a horizon",
+     "note": "height is the time left",
+     "img": "form-taper.webp"
+    }
+   ],
+   "choice": "Right-angled slopes at 45 degrees. Height and width are both the minutes left, at the same scale.",
+   "why": "A glance gives the size of what is left before the eye has found the number.",
+   "tradeoff": "Short stretches are small, so five minutes is a very small shape.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Free time goes below the line",
+   "level": "macro",
+   "problem": "A free hour is usually an empty space, so it looks like nothing. To a student it is the best part of the day.",
+   "options": [
+    {
+     "name": "A slope below the line, in near-white",
+     "note": "there from the first sketch, no other way was tried",
+     "img": "state-gap.webp"
+    }
+   ],
+   "choice": "Class above, free below. In class the horizon sits about three quarters of the way down the phone, in free time at 38.5%.",
+   "why": "You know which one you are in from across the room.",
+   "tradeoff": "The whole screen turns over at the bell, which is a big movement. It happens a few times a day.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The number stands on the class",
+   "level": "macro",
+   "problem": "A big number and a shape side by side are two things to read.",
+   "options": [
+    {
+     "name": "The number rides the edge",
+     "note": "there from the first build, no other place was tried",
+     "img": "state-lab.webp"
+    }
+   ],
+   "choice": "The figure stands 6.5% of its size above the edge and moves one to one with it. In free time it hangs from the tip.",
+   "why": "The number and the picture cannot disagree, and its height on the screen starts to mean something after a week.",
+   "tradeoff": "It is not always in the same place, so the room stays fixed in the top left corner.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "How a minute changes",
+   "level": "micro",
+   "problem": "It happens up to a hundred times in one lab.",
+   "options": [
+    {
+     "name": "Drum",
+     "note": "what the first build had. Squashed figures and a ghost below",
+     "img": "turn-3.webp"
+    },
+    {
+     "name": "Crossfade",
+     "note": "two figures on top of each other",
+     "img": "turn-1.webp"
+    },
+    {
+     "name": "Odometer",
+     "note": "a borrowed machine with a hard edge",
+     "img": "turn-2.webp"
+    },
+    {
+     "name": "The slope cuts through it",
+     "note": "made from the design’s own angle",
+     "img": "turn-8.webp"
+    }
+   ],
+   "choice": "A cut at 45 degrees with a 3 px gap passes through only the figures that change, over the middle 76% of the minute’s travel. Under a finger it is shorter, 28%.",
+   "why": "It stays sharp at every moment and points the way the class is going.",
+   "tradeoff": "For a moment the figure is half one number and half the next.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Should the minute change be noticed, like this cut, or should it happen so quietly that you never see it?"
+  },
+  {
+   "title": "Words change the same way",
+   "level": "micro",
+   "problem": "Room and title have to change when you drag into the next class.",
+   "options": [
+    {
+     "name": "Slide in 28 px and fade",
+     "note": "what the first build had. It needed its own rule and looked like any other app"
+    },
+    {
+     "name": "The same cut",
+     "note": "nothing new to learn"
+    }
+   ],
+   "choice": "The same 45 degree cut passes through room and title together in 460 ms. Dragging back runs it backwards.",
+   "why": "One rule for everything that changes.",
+   "tradeoff": "A long title shows a diagonal seam for a moment.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "Numerals",
+   "level": "micro",
+   "problem": "The figures are the largest thing on the screen.",
+   "options": [
+    {
+     "name": "Jost, light",
+     "note": "too thin beside solid shapes",
+     "img": "num-jost.webp"
+    },
+    {
+     "name": "Instrument Sans",
+     "note": "could be any app",
+     "img": "num-instrument.webp"
+    },
+    {
+     "name": "Familjen Grotesk",
+     "note": "diagonals that answer the slope",
+     "img": "num-familjen.webp"
+    }
+   ],
+   "choice": "Familjen Grotesk 400, each figure in a slot of the same width, 10 KB.",
+   "why": "L104 cannot be misread because the 1 has a foot.",
+   "tradeoff": "It is a little wide at small sizes.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Three tones, one hue",
+   "level": "macro",
+   "problem": "Class has to be dark and free has to be light, so the ground must sit between them.",
+   "options": [
+    {
+     "name": "Steel",
+     "note": "what the first build had. Correct and cold",
+     "img": "ground-steel.webp"
+    },
+    {
+     "name": "Clay",
+     "note": "the richest one, heavy for a morning",
+     "img": "ground-clay.webp"
+    },
+    {
+     "name": "Mustard",
+     "note": "loud",
+     "img": "ground-mustard.webp"
+    },
+    {
+     "name": "Blue",
+     "note": "fresh, and the strongest white",
+     "img": "ground-blue.webp"
+    }
+   ],
+   "choice": "Blue by day (#97b5dc, #0c2a68, #f5f8fe).",
+   "why": "Free time is the brightest thing on the screen.",
+   "tradeoff": "Blue is the most expected colour for a tool.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Blue by day, or the clay one all day?"
+  },
+  {
+   "title": "The ground follows the hour",
+   "level": "macro",
+   "problem": "One colour all day makes 7:10 and 5 o’clock look alike.",
+   "options": [
+    {
+     "name": "One grey palette and a separate one for night",
+     "note": "what the first build had. 7:10 and 5 o’clock looked alike",
+     "img": "ground-steel.webp"
+    },
+    {
+     "name": "Drift through the day",
+     "note": "it changes as you drag too"
+    }
+   ],
+   "choice": "Lilac at 6:00, blue from 8:40 to 2:40, lilac-rose at 4:50, clay at 6:40, navy from 7:30 pm to 5:30 am.",
+   "why": "Dragging to the afternoon shows afternoon, and a dark room stays dark.",
+   "tradeoff": "AK will see different colours at different times and may think it is a fault.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "What the first visit shows",
+   "level": "macro",
+   "problem": "It has to be worth watching once and never be in the way.",
+   "options": [
+    {
+     "name": "First round",
+     "note": "slopes stretched like rubber and room names were cut off inside them",
+     "img": "film-first-before.webp"
+    },
+    {
+     "name": "Last round",
+     "note": "each slope grows in its own proportion",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "The day rises in 900 ms while the clock runs from your first class to now in 1180 ms. The answer is readable from frame one.",
+   "why": "By the time it stops you have seen your day go by once and know how the picture works.",
+   "tradeoff": "The last half second is a slow settling that only the eye in the corner notices.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What coming back shows",
+   "level": "macro",
+   "problem": "Students open this many times a day, and the same movement gets dull.",
+   "options": [
+    {
+     "name": "Always the last 46 minutes",
+     "note": "the first version. The same movement every time"
+    },
+    {
+     "name": "Only the time you were away",
+     "note": "different every time"
+    }
+   ],
+   "choice": "The clock starts where you left it, between 10 and 46 minutes back, and arrives in 620 ms.",
+   "why": "It shows what has changed since you last looked.",
+   "tradeoff": "After a minute away it still plays ten minutes, so that there is a movement at all.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The opening depends on the hour",
+   "level": "macro",
+   "problem": "The same show at 7:10, in a lab and at night would be a greeting, not information.",
+   "options": [
+    {
+     "name": "Five moments, side by side",
+     "note": "morning, lecture, free hour, last class, done",
+     "img": "film-moments.webp"
+    },
+    {
+     "name": "Waking up",
+     "note": "the first class is still ahead, free time hangs below",
+     "img": "state-morning.webp"
+    }
+   ],
+   "choice": "One rule, no special cases: the clock runs to now and the day passes underneath. In class the number comes down onto the slope, in free time it is pulled up to hang from it, and after the last class the page opens on tomorrow with its list.",
+   "why": "You know which kind of moment it is from the direction of the movement.",
+   "tradeoff": "In the morning and at night there is little movement, because little of the day has passed.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The far view",
+   "level": "macro",
+   "problem": "You also need the whole day and the exact rooms.",
+   "options": [
+    {
+     "name": "Stand back from the same horizon",
+     "note": "the slopes stay themselves and get small. No separate page was tried",
+     "img": "state-done.webp"
+    }
+   ],
+   "choice": "On a phone you drag up, tap a day, or finish your classes. The horizon moves to 31.5% of the height and the list comes underneath.",
+   "why": "Evenings and weekends need this view, so they open in it.",
+   "tradeoff": "Two levels of zoom have to be discovered. The days along the bottom are the obvious way in.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The week is the same drawing",
+   "level": "micro",
+   "problem": "Moving between days needed something to press.",
+   "options": [
+    {
+     "name": "The day drawn small",
+     "note": "there from the first build. Heavy and light are visible"
+    }
+   ],
+   "choice": "Five small horizons at the bottom. Past time lies flat.",
+   "why": "You see that Thursday is the long one before pressing it.",
+   "tradeoff": "At phone size a single class is about 6 px wide.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "A computer gets a longer horizon",
+   "level": "macro",
+   "problem": "On a wide screen the phone’s far view is not needed: the whole day already fits.",
+   "options": [
+    {
+     "name": "The same picture, more of it",
+     "note": "class, free time and the rest of the day in one line",
+     "img": "desktop.webp"
+    }
+   ],
+   "choice": "From 900 px wide the scale is the largest at which 420 minutes and the number both fit. Every slope carries its hours and its room, and names are written out where there is space.",
+   "why": "You see all of today without moving anything.",
+   "tradeoff": "The next day comes into view at the right edge with nothing but its distance to say that it is another day.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Where “min left” sits",
+   "level": "micro",
+   "problem": "Beside the foot of the number it was cut by the next class.",
+   "options": [
+    {
+     "name": "At the foot",
+     "note": "crossed by an edge in every lecture",
+     "img": "label-before.webp"
+    },
+    {
+     "name": "At the top, away from the line",
+     "note": "almost always clear",
+     "img": "state-lecture.webp"
+    }
+   ],
+   "choice": "Level with the top of the figures in class, with the foot in free time.",
+   "why": "The smallest words on the screen stay whole.",
+   "tradeoff": "When a lab is two classes away its tip can still reach them.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "One useful line under the picture",
+   "level": "micro",
+   "problem": "There is space below the horizon in class, and a temptation to fill it.",
+   "options": [
+    {
+     "name": "Nothing",
+     "note": "what the first build had. It never told you that you can stay in your seat"
+    },
+    {
+     "name": "A line only when it changes what you do",
+     "note": "usually empty",
+     "img": "state-last.webp"
+    }
+   ],
+   "choice": "“Stay here for the next one”, “Last one today” or “Monday’s classes today”. Otherwise nothing.",
+   "why": "It answers the question you have when a class ends.",
+   "tradeoff": "Most of the time the space is empty, on purpose.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Where the name goes",
+   "level": "micro",
+   "problem": "Semester 6 and the section have to be readable without becoming a header.",
+   "options": [
+    {
+     "name": "One button that took turns",
+     "note": "the sample note disappeared as soon as you looked at another time"
+    },
+    {
+     "name": "One quiet line at the top",
+     "note": "there from the first frame, never moves"
+    }
+   ],
+   "choice": "“Semester 6, 3Q11” on the left at 15 px, “Sample classes” on the right. When you look at another time, “Back to now” takes the left place.",
+   "why": "You can tell it is your timetable, and that the classes are a sample, without either being announced.",
+   "tradeoff": "The heading moved down 18 px to make room.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Words take the colour of where you are going",
+   "level": "micro",
+   "problem": "Jumping from day to evening left dark blue words on navy. I found it while clicking through the sample moments at the end.",
+   "options": [
+    {
+     "name": "Colour of the last frame drawn",
+     "note": "one step behind, so unreadable after a jump"
+    },
+    {
+     "name": "Colour of the destination",
+     "note": "right from the first moment"
+    }
+   ],
+   "choice": "Heading, list and the browser’s own bar take the destination’s palette at once. An open page also turns to night at 7:30 and to the next day at midnight by itself.",
+   "why": "The evening screen can be read.",
+   "tradeoff": "None that I know of.",
+   "basis": "seen on screen",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "form",
+   "title": "Twelve shapes for a college day",
+   "question": "Which shape tells a heavy day from a light one, and shows this minute, before you read a word? Each picture shows Tuesday in a lab, Tuesday in the free hour and a light Wednesday.",
+   "variants": [
+    {
+     "name": "Taper: height is the minutes left",
+     "img": "form-taper.webp",
+     "verdict": "Reads from the corner of the eye. Free time and class can never be confused, because one is below the line.",
+     "chosen": true
+    },
+    {
+     "name": "Nap: one blade a minute",
+     "img": "form-nap.webp",
+     "verdict": "The only one where this minute is visibly different from the rest without a pointer.",
+     "chosen": false
+    },
+    {
+     "name": "Loop: a springy wire holds the minutes",
+     "img": "form-loop.webp",
+     "verdict": "Charming, and the week looks like handwriting. The time left is hard to judge from a loop’s size.",
+     "chosen": false
+    },
+    {
+     "name": "Roll: what is left is still rolled up",
+     "img": "form-roll.webp",
+     "verdict": "Needs explaining. Light and heavy days look too alike.",
+     "chosen": false
+    },
+    {
+     "name": "Sag: classes hang on a thread",
+     "img": "form-sag.webp",
+     "verdict": "Pretty, but you cannot see how long you have.",
+     "chosen": false
+    },
+    {
+     "name": "Moiré: two rulers that agree at now",
+     "img": "form-moire.webp",
+     "verdict": "Striped patterns can hurt to look at, and there is no room for words.",
+     "chosen": false
+    },
+    {
+     "name": "Balance: the pivot stands at now",
+     "img": "form-balance.webp",
+     "verdict": "Says whether the day is more behind or ahead. Not the question a student asks.",
+     "chosen": false
+    },
+    {
+     "name": "Float: done rises, next waits",
+     "img": "form-float.webp",
+     "verdict": "Ends up as a stack of rounded bars.",
+     "chosen": false
+    },
+    {
+     "name": "Fill: the screen is what is left of today",
+     "img": "form-fill.webp",
+     "verdict": "Very clear, but it is a list with coloured rows.",
+     "chosen": false
+    },
+    {
+     "name": "Fan: blades swept by the thumb",
+     "img": "form-fan.webp",
+     "verdict": "Good under a thumb, and still a ring in the end.",
+     "chosen": false
+    },
+    {
+     "name": "Tide: how full the next hour is",
+     "img": "form-tide.webp",
+     "verdict": "A lovely line that hides where a class starts and ends.",
+     "chosen": false
+    },
+    {
+     "name": "Coil: a mainspring wound by the day",
+     "img": "form-coil.webp",
+     "verdict": "Another ring. You cannot point at a class in it.",
+     "chosen": false
+    }
+   ],
+   "finding": "Three survived a quick look: a plane (taper), a field (nap) and a line (loop). Taper and nap were finished."
+  },
+  {
+   "id": "turn",
+   "title": "Ten ways to turn a minute",
+   "question": "Which change can be seen a hundred times in one lab without getting on your nerves?",
+   "variants": [
+    {
+     "name": "Crossfade",
+     "img": "turn-1.webp",
+     "verdict": "Two numbers at once. Muddy exactly when you look.",
+     "chosen": false
+    },
+    {
+     "name": "Odometer",
+     "img": "turn-2.webp",
+     "verdict": "A slot nobody drew. It belongs to a machine.",
+     "chosen": false
+    },
+    {
+     "name": "Drum",
+     "img": "turn-3.webp",
+     "verdict": "Squashed figures and a ghost below.",
+     "chosen": false
+    },
+    {
+     "name": "Sinks behind the class",
+     "img": "turn-4.webp",
+     "verdict": "The idea fits, but the number is missing for a moment.",
+     "chosen": false
+    },
+    {
+     "name": "Falls one step and hands over",
+     "img": "turn-5.webp",
+     "verdict": "Gentle. Half transparent, so it looks unsharp.",
+     "chosen": false
+    },
+    {
+     "name": "Flap",
+     "img": "turn-6.webp",
+     "verdict": "A station board. Someone else’s object.",
+     "chosen": false
+    },
+    {
+     "name": "Cut from below",
+     "img": "turn-7.webp",
+     "verdict": "Sharp all the way, but runs against the fall.",
+     "chosen": false
+    },
+    {
+     "name": "Cut from above",
+     "img": "turn-8.webp",
+     "verdict": "Sharp, and it travels the way the class does.",
+     "chosen": true
+    },
+    {
+     "name": "Slides down the slope",
+     "img": "turn-9.webp",
+     "verdict": "Loses the figure completely in the middle.",
+     "chosen": false
+    },
+    {
+     "name": "Cut and slip",
+     "img": "turn-10.webp",
+     "verdict": "More movement than a minute deserves.",
+     "chosen": false
+    }
+   ],
+   "finding": "The winner is made from the one angle the design already has, so nothing new enters. In free time it is mirrored."
+  },
+  {
+   "id": "numerals",
+   "title": "Which numerals",
+   "question": "The number is the biggest thing on the screen and changes hundreds of times. Which figures belong to this form, and is the 1 in L104 safe from being read as an I?",
+   "variants": [
+    {
+     "name": "Familjen Grotesk",
+     "img": "num-familjen.webp",
+     "verdict": "Flat tops and straight diagonals on 2, 4 and 7 that answer the slope. The 1 has a foot.",
+     "chosen": true
+    },
+    {
+     "name": "Familjen Grotesk, heavier",
+     "img": "num-familjen-medium.webp",
+     "verdict": "Fights the dark shapes for attention.",
+     "chosen": false
+    },
+    {
+     "name": "Radio Canada Big",
+     "img": "num-radio.webp",
+     "verdict": "Solid, but the 1 has no foot.",
+     "chosen": false
+    },
+    {
+     "name": "Geologica, light",
+     "img": "num-geologica.webp",
+     "verdict": "Wide and soft. Two figures fill the phone.",
+     "chosen": false
+    },
+    {
+     "name": "Ysabeau Office",
+     "img": "num-ysabeau.webp",
+     "verdict": "Quiet and very readable small.",
+     "chosen": false
+    },
+    {
+     "name": "Jost, light",
+     "img": "num-jost.webp",
+     "verdict": "Matched the wire idea, too thin for a plane.",
+     "chosen": false
+    },
+    {
+     "name": "Imbue",
+     "img": "num-imbue.webp",
+     "verdict": "Narrow, thick and hairline strokes: each figure is drawn like a blade.",
+     "chosen": false
+    },
+    {
+     "name": "Afacad Flux",
+     "img": "num-afacad.webp",
+     "verdict": "Friendly, a little too chatty at this size.",
+     "chosen": false
+    },
+    {
+     "name": "Instrument Sans",
+     "img": "num-instrument.webp",
+     "verdict": "Clean and could be any app.",
+     "chosen": false
+    }
+   ],
+   "finding": "The figures have to be built from the same strokes as the picture. That ruled out the good general-purpose ones."
+  },
+  {
+   "id": "ground",
+   "title": "Eight grounds",
+   "question": "Which ground lets class be clearly dark and free time clearly light, and can be looked at ten times a day?",
+   "variants": [
+    {
+     "name": "Steel",
+     "img": "ground-steel.webp",
+     "verdict": "Right in contrast, no mood.",
+     "chosen": false
+    },
+    {
+     "name": "Clay",
+     "img": "ground-clay.webp",
+     "verdict": "The most luxurious. Kept for the evening.",
+     "chosen": false
+    },
+    {
+     "name": "Mustard",
+     "img": "ground-mustard.webp",
+     "verdict": "Loud.",
+     "chosen": false
+    },
+    {
+     "name": "Lilac",
+     "img": "ground-lilac.webp",
+     "verdict": "Quiet and early. Kept for the morning.",
+     "chosen": false
+    },
+    {
+     "name": "Sea",
+     "img": "ground-sea.webp",
+     "verdict": "Hospital.",
+     "chosen": false
+    },
+    {
+     "name": "Blue",
+     "img": "ground-blue.webp",
+     "verdict": "Fresh, and white shines on it.",
+     "chosen": true
+    },
+    {
+     "name": "Stone",
+     "img": "ground-stone.webp",
+     "verdict": "Close to the cream paper everyone uses.",
+     "chosen": false
+    },
+    {
+     "name": "Rose",
+     "img": "ground-rose.webp",
+     "verdict": "Warm, but red ink looks like a warning.",
+     "chosen": false
+    }
+   ],
+   "finding": "Three of them fit different hours, so the ground now moves between them."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "First visit",
+   "before": "film-first-before.webp",
+   "after": "film-first-after.webp",
+   "what": "Shapes used to stretch up like rubber and room names were cut off inside them. Now each slope grows in its own proportion and the name comes when there is room."
+  },
+  {
+   "title": "The smallest words",
+   "before": "label-before.webp",
+   "after": "state-lecture.webp",
+   "what": "“min left” moved from the foot of the number, where the next class cut it, to the top."
+  },
+  {
+   "title": "The minute turn",
+   "before": "turn-short.webp",
+   "after": "turn-long.webp",
+   "what": "The cut was over before you could see what it was. It now takes the middle three quarters of the travel."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Loop: the day as a springy wire",
+   "img": "loop.webp",
+   "why": "The week as five lines of handwriting is the most charming picture I made, but a loop does not tell you whether you have 20 or 35 minutes, and the number never found a place. Two finished studies were worth more than three.",
+   "promising": true
+  },
+  {
+   "name": "Ideas dropped before drawing them",
+   "why": "Another team would have had these too, or they belonged to someone else’s territory: a slide rule or sliding tape (too near the fisheye week), a zipper, a key’s teeth, a stone cairn, an abacus, a spirit level, a flight horizon, a road in perspective (too near the camera study).",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "A red accent for the present, in the rough forms",
+   "now": "None. The left edge is now, and what is before it is gone."
+  },
+  {
+   "was": "One palette for the day and a separate one for the night",
+   "now": "One scale that follows the clock, with night as its last step"
+  },
+  {
+   "was": "Figures on a drum, and words that slide and fade in",
+   "now": "The 45 degree cut, for both"
+  },
+  {
+   "was": "Blue, because it is a tool",
+   "now": "Kept, after eight grounds were rendered, because white shines on it. It is only this blue in the middle of the day."
+  },
+  {
+   "was": "Days along the bottom, where every app has its tabs",
+   "now": "Kept. They are the day drawn small, so they say something before you press them."
+  }
+ ],
+ "five": [
+  {
+   "decision": "Height is the minutes left",
+   "explored": "twelve shapes for a day",
+   "found": "A plane is read faster than a line or a ring."
+  },
+  {
+   "decision": "Free time hangs below the line",
+   "explored": "the free hour in all twelve forms, and then on the finished page",
+   "found": "It turned the gap into the friendliest screen of the design."
+  },
+  {
+   "decision": "The minute is cut at 45 degrees",
+   "explored": "ten ways to change a figure",
+   "found": "Anything transparent looks unsharp. A cut never does."
+  },
+  {
+   "decision": "The ground follows the hour",
+   "explored": "eight palettes in two states",
+   "found": "The losing palettes were right, at other times of day."
+  },
+  {
+   "decision": "Coming back plays only what you missed",
+   "explored": "first a fixed 46 minutes, then the real time away, looked at in the morning, in the last class, in the evening and on a Sunday",
+   "found": "The opening becomes information instead of a greeting."
+  }
+ ]
+}

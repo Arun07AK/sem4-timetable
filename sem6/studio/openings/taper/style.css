@@ -1,0 +1,28 @@
+@font-face { font-family: F; src: url(fonts/familjen.woff2) format('woff2'); font-weight: 400 700; font-display: block; }
+:root { --g: #97b5dc; --ink: #0c2a68; --l: #f5f8fe; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--g); color: var(--ink); }
+body { font: 400 17px/1.3 F, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100dvh; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#far { position: fixed; inset: 0; padding: var(--top) var(--nx) 0; opacity: 0; visibility: hidden; }
+#far.on { visibility: visible; }
+#why { font-size: 17px; }
+#day { font-weight: 400; font-size: clamp(38px, 11.9vw, 48px); white-space: nowrap; line-height: 1; letter-spacing: -.02em; margin: 3px 0 0 -3px; }
+#list { position: absolute; left: var(--nx); right: var(--nx); top: var(--list); list-style: none; }
+#list button { display: grid; grid-template-columns: 62px 74px 1fr; width: 100%; height: var(--row); align-items: center; text-align: left; white-space: nowrap; }
+#list span { overflow: hidden; text-overflow: ellipsis; }
+#top { position: fixed; left: 12px; right: 12px; top: calc(env(safe-area-inset-top) + 4px); height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; } #top > * { padding: 0 12px; white-space: nowrap; } #top button { height: 44px; } [hidden] { display: none !important; }
+#week { position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 10px); height: 62px; display: flex; }
+#week button { flex: 1; min-width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px; font-size: 15px; line-height: 1; padding-bottom: 8px; }
+#week svg { display: block; width: 100%; height: 26px; overflow: visible; }
+#week [aria-current] { font-weight: 700; }
+dialog { margin: auto; max-width: 340px; border: 0; padding: 24px; background: var(--l); color: var(--ink); }
+dialog ul { list-style: none; margin: 14px 0; } dialog li button, #shut { min-height: 44px; text-align: left; width: 100%; }
+#shut { position: sticky; bottom: calc(-1 * 24px); background: var(--l); } dialog::backdrop { background: #0c2a6866; }
+@media (min-width: 900px) {
+  #list { display: none; } #day { font-size: 76px; letter-spacing: -.025em; margin-top: 2px; } #why { font-size: 22px; }
+  #top { left: auto; right: calc(var(--nx) - 12px); top: 46px; font-size: 18px; gap: 12px; } #week { left: var(--nx); right: var(--nx); height: 120px; }
+}

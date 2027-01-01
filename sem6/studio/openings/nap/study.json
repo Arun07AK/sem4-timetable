@@ -1,0 +1,23 @@
+{
+ "name": "Nap",
+ "line": "One blade of grass for every minute of class. The ones standing are still to come, the ones lying down are behind you, and the one falling is now.",
+ "opens": "First visit: the field lies flat with the answer already above it, then the rest of your day stands up from the last class back to this one, and the present rises last and tallest. Coming back: the minutes since you last looked lie down.",
+ "signature": "Stroke the day. Wherever your finger is, everything before it lies down and the top tells you the time and the room there. Let go and the field gets up again, back to now.",
+ "motion": "One wave, and a faster hand bends a wider patch. It overshoots by a breath when it lets go, the way grass does. The old figure falls over and the next one stands up.",
+ "knows": "A lab stands twice as thick. A free hour is short stubble under open space. The last class is one tall sweep with nothing below it. After the semester the whole field lies flat. From January to April the blades ripen from green to gold, and nobody is told.",
+ "becomes": "The field that stood up is the timetable: each class is a row with its time, room and name. Tap a day and a hand lays this one down and raises the other. On a computer the whole day stands on one line and gives way under the mouse.",
+ "good": [
+  "This minute needs no pointer: it is the one that is moving",
+  "The opening is the same gesture as letting go of the field, so it teaches the interaction",
+  "Every class still to come today is on screen with its room and name",
+  "Between 1 and 2 ms of work a frame with the processor slowed six times, and nothing running at rest"
+ ],
+ "weak": [
+  "Exact minutes come from the number. The blades tell you roughly",
+  "On a 1× computer screen one blade stands for two minutes, because thinner ones flicker",
+  "It is one dark green day and night. That is calm, but it does not follow the hour the way taper does",
+  "Stroking needs to be found. The opening hints at it and nothing says it",
+  "It paints more than taper does. On the crowded test machine some frames took over 50 ms, so it has to be tried on a cheap Android phone"
+ ],
+ "poster": "poster.webp"
+}

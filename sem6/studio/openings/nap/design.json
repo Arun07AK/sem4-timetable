@@ -1,0 +1,1 @@
+{ "title": "Nap", "short": "Nap", "description": "A college day with one blade standing for every minute of class.", "theme": "#24443a", "background": "#24443a", "statusBar": "black-translucent", "preload": ["imbue", "ysabeau"] }

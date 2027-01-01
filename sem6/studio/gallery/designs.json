@@ -34,11 +34,26 @@
   "sill": {
    "name": "Sill",
    "line": "The sun writes your room on the wall.",
-   "philosophy": "",
-   "special": "",
-   "try": [],
-   "good": [],
-   "weak": []
+   "philosophy": "The calmest clock there is has no hands: a patch of sun crossing a wall. Here the sun falls through a stencil of your room number. It stands on the sill when class starts and sinks behind it as the class runs out, so the light that is left is the time that is left. At night the sun hands over to a lamp.",
+   "special": "The room number is sunlight, and it sets when your class ends.",
+   "try": [
+    "Play the day and watch the light sink, then the lamp come on",
+    "Drag up or down on the wall: the light goes with you through the day",
+    "Tap Week, then Semester, and the same light shrinks onto today",
+    "Look at a free hour: the tea goes down with the time",
+    "On a holiday, tap the window"
+   ],
+   "good": [
+    "The most restful of them, morning to midnight",
+    "Gives the room, the minutes and the rest of the day without a tap",
+    "Nothing in it is an icon, a box or a button"
+   ],
+   "weak": [
+    "When a class is nearly over, half the number is in shade",
+    "Around sunrise and sunset the contrast drops a little",
+    "The wall is slow to appear the first time on a weak phone",
+    "The laptop week is small print"
+   ]
   },
   "leaf": {
    "name": "Leaf",

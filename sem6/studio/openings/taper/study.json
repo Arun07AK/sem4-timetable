@@ -1,0 +1,22 @@
+{
+ "name": "Taper",
+ "line": "A day is a horizon. Every class is a slope above it, every free hour a slope below it, and the height in front of you is the minutes you have left.",
+ "opens": "First visit: the day comes up out of a flat line while the clock runs from your first class to now. The answer is there from the first frame, and the number waits in the air until your class arrives under it. Coming back: only the time you were away goes by.",
+ "signature": "The number stands on the class and rides down with it, minute by minute, pixel for minute. In free time everything turns over and the number hangs underneath.",
+ "motion": "One spring moves the clock and everything else follows from it. Figures change with a cut at the same 45 degrees as the slopes. Nothing bounces. Nothing runs at rest.",
+ "knows": "Free time is below the line and white, class is above it and dark. The ground follows the hour: lilac in the morning, blue by day, clay towards evening, navy at night. It also says when to stay in the same room, when it is the last class and when a day runs another day’s classes.",
+ "becomes": "The horizon is what you drag: sideways to look ahead in time, up to stand back and see the whole day with its list. The small days along the bottom are the same drawing.",
+ "good": [
+  "You can read it without reading it: class or free, a lot or a little",
+  "Free time looks like a place, not like a gap in a list",
+  "The opening, the live minute and dragging are one and the same movement",
+  "About 1 ms of work a frame with the processor slowed six times"
+ ],
+ "weak": [
+  "In a few positions the next lab’s edge runs through the number or through “min left”. It changes colour and stays readable, but it is busy",
+  "The phone shows only what is coming. What is already over today is a tap away",
+  "Flat shapes can look severe next to warmer designs",
+  "The 45 degree slopes need width: on a phone a long free time runs out of the picture"
+ ],
+ "poster": "poster.webp"
+}

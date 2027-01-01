@@ -1,0 +1,792 @@
+{
+ "decisions": [
+  {
+   "title": "What shape a day is",
+   "level": "macro",
+   "problem": "Time is always drawn as a ring, a bar or a list, and now always needs an arrow.",
+   "options": [
+    {
+     "name": "Ring family: fan and coil",
+     "note": "everyone has one",
+     "img": "form-coil.webp"
+    },
+    {
+     "name": "A wire with loops",
+     "note": "charming, the time left is unclear",
+     "img": "form-loop.webp"
+    },
+    {
+     "name": "A field with one blade a minute",
+     "note": "now is the one that is falling",
+     "img": "form-nap.webp"
+    }
+   ],
+   "choice": "One blade for every minute of class. Standing is to come, lying is over.",
+   "why": "The present is visible as movement caught halfway, so it needs no mark and no label.",
+   "tradeoff": "Nobody counts blades. The number gives the exact minutes.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How the day is laid out on a phone",
+   "level": "macro",
+   "problem": "A field can be one big picture or a readable day.",
+   "options": [
+    {
+     "name": "Half-width rows beside the text",
+     "note": "two columns that compete",
+     "img": "layout-pale.webp"
+    },
+    {
+     "name": "One tall field",
+     "note": "a poster, and no timetable",
+     "img": "layout-tall.webp"
+    },
+    {
+     "name": "Dense rows without words",
+     "note": "beautiful, and useless",
+     "img": "layout-dense.webp"
+    },
+    {
+     "name": "Full rows, words underneath",
+     "note": "each class is a place",
+     "img": "layout-dark.webp"
+    }
+   ],
+   "choice": "Every class is a full-width row with time, room and name under it. The current one takes what is left of the height, up to 480 px.",
+   "why": "All of today is on the screen without opening anything.",
+   "tradeoff": "On a crowded day on a small phone the blades shrink, to 22% of their height at the worst.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "What a lab looks like",
+   "level": "micro",
+   "problem": "Labs are twice as long, and rows are equally wide.",
+   "options": [
+    {
+     "name": "Two rows",
+     "note": "one lab became two classes",
+     "img": "layout-dense.webp"
+    },
+    {
+     "name": "Twice as many blades in the same row",
+     "note": "thicker, slower",
+     "img": "state-lab.webp"
+    },
+    {
+     "name": "A lecture, to compare",
+     "note": "half as many",
+     "img": "state-lecture.webp"
+    }
+   ],
+   "choice": "100 blades instead of 50 in the same width.",
+   "why": "A lab looks heavy and its wave crosses at half the speed, which is how it feels.",
+   "tradeoff": "You have to compare to notice.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Free time",
+   "level": "macro",
+   "problem": "A free hour should not look like another class.",
+   "options": [
+    {
+     "name": "No row at all",
+     "note": "the time between 11:20 and 1:00 disappeared",
+     "img": "layout-dark.webp"
+    },
+    {
+     "name": "A row two thirds as high as a class",
+     "note": "the first build. It claimed space for nothing"
+    },
+    {
+     "name": "Short stubble",
+     "note": "calm",
+     "img": "state-gap.webp"
+    }
+   ],
+   "choice": "Blades 8 px high on a phone, 26 px when it is now.",
+   "why": "The emptiest screen belongs to the emptiest hour.",
+   "tradeoff": "The picture is less spectacular in a gap. That is the point.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "What is over",
+   "level": "micro",
+   "problem": "Past classes still belong to the day but should not take space.",
+   "options": [
+    {
+     "name": "Keep the rows where they were",
+     "note": "the present started in the middle of the screen",
+     "img": "layout-dense.webp"
+    },
+    {
+     "name": "Fold to single lines",
+     "note": "a stack that grows"
+    }
+   ],
+   "choice": "One line each, 6 px apart, under the heading.",
+   "why": "You see how much you have done without reading it.",
+   "tradeoff": "To read a past class you stroke back or tap the day.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The first visit",
+   "level": "macro",
+   "problem": "The first version ran the wave through the whole day from eight o’clock.",
+   "options": [
+    {
+     "name": "From the first class forward",
+     "note": "a quarter of a second of nothing, then past classes you no longer need",
+     "img": "film-first-before.webp"
+    },
+    {
+     "name": "From the end of the day back to now",
+     "note": "only what is still to come stands up",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "The field lies flat and rises back to front in 1250 ms, with an overshoot of .08. The answer is there from frame one.",
+   "why": "It ends on the class you are in, and it is exactly what happens when you let go of the field.",
+   "tradeoff": "It runs against the clock, which only makes sense once you have stroked the field yourself.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The wave hurries through free time",
+   "level": "micro",
+   "problem": "Crossing a free hour of 100 minutes, nothing visible moved for 250 ms.",
+   "options": [
+    {
+     "name": "Same speed everywhere",
+     "note": "a hole in the opening",
+     "img": "film-first-middle.webp"
+    },
+    {
+     "name": "Free minutes at 22% of the time",
+     "note": "a breath of about 100 ms",
+     "img": "film-first-after.webp"
+    }
+   ],
+   "choice": "Free minutes cost 0.22 of a class minute while the field gets up.",
+   "why": "The eye always has something to follow.",
+   "tradeoff": "The speed of the opening is not strictly true to the clock.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Coming back",
+   "level": "macro",
+   "problem": "Students open this many times a day, and the same movement gets dull.",
+   "options": [
+    {
+     "name": "Always the last 44 minutes",
+     "note": "the first version. The same movement every time"
+    },
+    {
+     "name": "Only the minutes you missed lie down",
+     "note": "small and true"
+    }
+   ],
+   "choice": "The wave starts where you last looked, between 12 and 44 minutes back, and takes 640 ms.",
+   "why": "It answers “how much has gone?” by showing it.",
+   "tradeoff": "After a very short absence it still shows 12 minutes.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "The opening depends on the hour",
+   "level": "macro",
+   "problem": "The same show at 7:10, in a lab and at night would be a greeting, not information.",
+   "options": [
+    {
+     "name": "Five moments, side by side",
+     "note": "morning, lecture, free hour, last class, done",
+     "img": "film-moments.webp"
+    },
+    {
+     "name": "Waking up",
+     "note": "the whole field rises, nothing has fallen yet",
+     "img": "state-morning.webp"
+    },
+    {
+     "name": "The last class",
+     "note": "one tall sweep with nothing below it",
+     "img": "state-last.webp"
+    }
+   ],
+   "choice": "One rule: only what is still to come stands up. In the morning that is the whole day, in the last class a single sweep, in the evening tomorrow’s field, and when the semester is over nothing rises at all.",
+   "why": "How long the opening has to travel is how much day you have left.",
+   "tradeoff": "After the last class the big number gives way to a time, so the top of the page looks different in the evening.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Stroking the day",
+   "level": "macro",
+   "problem": "Looking ahead should feel like touching the thing, not like operating it.",
+   "options": [
+    {
+     "name": "Let go and it returns at once",
+     "note": "the first version. A tap was over before you could read the answer"
+    },
+    {
+     "name": "A tap holds for a moment",
+     "note": "long enough to read it"
+    }
+   ],
+   "choice": "Each point of a row is a minute. Time and room at the top follow the finger. Lifting it lets the field rise in 900 ms with an overshoot of .1, and a tap holds for 1.5 seconds.",
+   "why": "You can sweep from now to the last class in one movement, and you always come back to now without a button.",
+   "tradeoff": "A finger covers what it touches, so the answer is at the top.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "A faster hand bends a wider patch",
+   "level": "micro",
+   "problem": "At a fixed width the wave looked like a wiper.",
+   "options": [
+    {
+     "name": "One width",
+     "note": "the first version. The wave looked the same at any speed"
+    },
+    {
+     "name": "Wider with speed",
+     "note": "like a hand over cloth"
+    }
+   ],
+   "choice": "The bend reaches about 58 px to each side at rest and up to twice that.",
+   "why": "The field answers how you move, not only where.",
+   "tradeoff": "None that I could see.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How a minute changes",
+   "level": "micro",
+   "problem": "The figures should follow the rule of the field.",
+   "options": [
+    {
+     "name": "The new one leans in from the left",
+     "note": "ran into its neighbour",
+     "img": "turn-before.webp"
+    },
+    {
+     "name": "The old one falls, the new one grows upright",
+     "note": "clear of everything",
+     "img": "turn-after.webp"
+    }
+   ],
+   "choice": "The old figure goes over to the right in the first half, the next stands up in the second, 520 ms in all. Only figures that change move.",
+   "why": "A minute falling over is the whole idea, in the number too.",
+   "tradeoff": "The two cross for a moment, and the figure is hard to read while they do.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Numerals",
+   "level": "micro",
+   "problem": "The figures had to look as if they grew in the same field.",
+   "options": [
+    {
+     "name": "Ysabeau Office",
+     "note": "too even at this size",
+     "img": "num-ysabeau.webp"
+    },
+    {
+     "name": "Jost, light",
+     "note": "one thickness, no blade",
+     "img": "num-jost.webp"
+    },
+    {
+     "name": "Imbue",
+     "note": "thick stems and hairlines",
+     "img": "num-imbue.webp"
+    }
+   ],
+   "choice": "Imbue for the number and rooms, Ysabeau Office for everything small. 33 KB together.",
+   "why": "Narrow figures leave room for the room number beside them at 150 px.",
+   "tradeoff": "Hairlines are thin. Imbue is never used below 38 px.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The ground",
+   "level": "macro",
+   "problem": "Dark or light decides whether the blades glow or are drawn.",
+   "options": [
+    {
+     "name": "Pale sage",
+     "note": "looks like print, and close to what everyone does",
+     "img": "ground-sage.webp"
+    },
+    {
+     "name": "Ochre",
+     "note": "hot and heavy",
+     "img": "ground-ochre.webp"
+    },
+    {
+     "name": "Indigo",
+     "note": "night all day",
+     "img": "ground-indigo.webp"
+    },
+    {
+     "name": "Plum",
+     "note": "the closest rival",
+     "img": "ground-plum.webp"
+    },
+    {
+     "name": "Green",
+     "note": "a field at dusk",
+     "img": "ground-green.webp"
+    }
+   ],
+   "choice": "#24443a with cream words #f1ecd9.",
+   "why": "The blades can ripen on it, and the densest part of the wave is the brightest spot of the screen.",
+   "tradeoff": "It is dark at noon.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Green, or the plum one?"
+  },
+  {
+   "title": "The field ripens",
+   "level": "micro",
+   "problem": "The same picture for four months is a lot of sameness.",
+   "options": [
+    {
+     "name": "From green to gold",
+     "note": "the only version, looked at on different dates"
+    }
+   ],
+   "choice": "The blades move from #a9c48a to #d8b765 in the 100 days from January 4.",
+   "why": "It changes too slowly to notice and is different when you think back.",
+   "tradeoff": "No explanation anywhere, so most will never know.",
+   "basis": "taste",
+   "askAK": true,
+   "ask": "Keep it a secret, or should it be mentioned somewhere?"
+  },
+  {
+   "title": "The days along the bottom",
+   "level": "micro",
+   "problem": "My first marks were a stack of lines, and they looked like the button for aligning text.",
+   "options": [
+    {
+     "name": "Lines",
+     "note": "a word processor",
+     "img": "week-lines.webp"
+    },
+    {
+     "name": "Blades in their places",
+     "note": "how much, and when",
+     "img": "week-blades.webp"
+    },
+    {
+     "name": "Blades without the gaps",
+     "note": "how much only",
+     "img": "week-packed.webp"
+    },
+    {
+     "name": "One bar",
+     "note": "a signal meter",
+     "img": "week-bar.webp"
+    },
+    {
+     "name": "Blocks",
+     "note": "another language",
+     "img": "week-slab.webp"
+    }
+   ],
+   "choice": "One blade for every 50 minutes, standing where it is in the day. Past ones lie down.",
+   "why": "Thursday’s long hole is visible before you go there.",
+   "tradeoff": "Small: 4.4 px a slot.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "A computer gets another picture",
+   "level": "macro",
+   "problem": "Rows across 1440 px would be a stretched phone.",
+   "options": [
+    {
+     "name": "The whole day on one line, first round",
+     "note": "uneven stripes, doubled rooms, names running into each other",
+     "img": "desktop-before.webp"
+    },
+    {
+     "name": "Last round",
+     "note": "gaps look like gaps",
+     "img": "desktop.webp"
+    }
+   ],
+   "choice": "One horizon for the day, with a single wave in it. It bends under the mouse without pressing.",
+   "why": "On a big screen you see the shape of the day at once.",
+   "tradeoff": "Blades closer than 3 screen pixels flickered, so there one blade stands for two minutes.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Where the name goes",
+   "level": "micro",
+   "problem": "Semester 6 and the section have to be readable without becoming a header.",
+   "options": [
+    {
+     "name": "One button that took turns",
+     "note": "“Done for today” or “Back to today” pushed the sample note away"
+    },
+    {
+     "name": "One quiet line at the top",
+     "note": "there from the first frame, never moves",
+     "img": "state-done.webp"
+    }
+   ],
+   "choice": "“Semester 6, 3Q11” on the left at 16 px, “Sample classes” always on the right. On another day “Back to today” takes the left place. “Done for today” moved down to just above the room.",
+   "why": "Both can always be found and neither is announced.",
+   "tradeoff": "The top line is the one part of the design that is like other apps.",
+   "basis": "usability",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "form",
+   "title": "Twelve shapes for a college day",
+   "question": "Which shape tells a heavy day from a light one, and shows this minute, before you read a word? Each picture shows Tuesday in a lab, Tuesday in the free hour and a light Wednesday.",
+   "variants": [
+    {
+     "name": "Taper: height is the minutes left",
+     "img": "form-taper.webp",
+     "verdict": "Reads from the corner of the eye. Free time and class can never be confused, because one is below the line.",
+     "chosen": false
+    },
+    {
+     "name": "Nap: one blade a minute",
+     "img": "form-nap.webp",
+     "verdict": "The only one where this minute is visibly different from the rest without a pointer.",
+     "chosen": true
+    },
+    {
+     "name": "Loop: a springy wire holds the minutes",
+     "img": "form-loop.webp",
+     "verdict": "Charming, and the week looks like handwriting. The time left is hard to judge from a loop’s size.",
+     "chosen": false
+    },
+    {
+     "name": "Roll: what is left is still rolled up",
+     "img": "form-roll.webp",
+     "verdict": "Needs explaining. Light and heavy days look too alike.",
+     "chosen": false
+    },
+    {
+     "name": "Sag: classes hang on a thread",
+     "img": "form-sag.webp",
+     "verdict": "Pretty, but you cannot see how long you have.",
+     "chosen": false
+    },
+    {
+     "name": "Moiré: two rulers that agree at now",
+     "img": "form-moire.webp",
+     "verdict": "Striped patterns can hurt to look at, and there is no room for words.",
+     "chosen": false
+    },
+    {
+     "name": "Balance: the pivot stands at now",
+     "img": "form-balance.webp",
+     "verdict": "Says whether the day is more behind or ahead. Not the question a student asks.",
+     "chosen": false
+    },
+    {
+     "name": "Float: done rises, next waits",
+     "img": "form-float.webp",
+     "verdict": "Ends up as a stack of rounded bars.",
+     "chosen": false
+    },
+    {
+     "name": "Fill: the screen is what is left of today",
+     "img": "form-fill.webp",
+     "verdict": "Very clear, but it is a list with coloured rows.",
+     "chosen": false
+    },
+    {
+     "name": "Fan: blades swept by the thumb",
+     "img": "form-fan.webp",
+     "verdict": "Good under a thumb, and still a ring in the end.",
+     "chosen": false
+    },
+    {
+     "name": "Tide: how full the next hour is",
+     "img": "form-tide.webp",
+     "verdict": "A lovely line that hides where a class starts and ends.",
+     "chosen": false
+    },
+    {
+     "name": "Coil: a mainspring wound by the day",
+     "img": "form-coil.webp",
+     "verdict": "Another ring. You cannot point at a class in it.",
+     "chosen": false
+    }
+   ],
+   "finding": "Three survived a quick look: a plane (taper), a field (nap) and a line (loop). Taper and nap were finished."
+  },
+  {
+   "id": "layout",
+   "title": "Four ways to lay out the field",
+   "question": "How much picture can it be before it stops being a timetable?",
+   "variants": [
+    {
+     "name": "Field and half rows, pale",
+     "img": "layout-pale.webp",
+     "verdict": "Friendly, but the rest of the day is a side note.",
+     "chosen": false
+    },
+    {
+     "name": "Full rows, dark",
+     "img": "layout-dark.webp",
+     "verdict": "Every class has a place and a name.",
+     "chosen": true
+    },
+    {
+     "name": "One tall field",
+     "img": "layout-tall.webp",
+     "verdict": "The best poster, the worst timetable.",
+     "chosen": false
+    },
+    {
+     "name": "All rows, no words",
+     "img": "layout-dense.webp",
+     "verdict": "Rich and unreadable.",
+     "chosen": false
+    }
+   ],
+   "finding": "The dark one with words under each row, with the height of the tall one for the class you are in."
+  },
+  {
+   "id": "ground",
+   "title": "Five grounds in the finished page",
+   "question": "On which ground does the falling minute glow?",
+   "variants": [
+    {
+     "name": "Green",
+     "img": "ground-green.webp",
+     "verdict": "The blades look alive and can ripen.",
+     "chosen": true
+    },
+    {
+     "name": "Indigo",
+     "img": "ground-indigo.webp",
+     "verdict": "Elegant and a little sleepy.",
+     "chosen": false
+    },
+    {
+     "name": "Pale sage",
+     "img": "ground-sage.webp",
+     "verdict": "An engraving. The wave loses its light.",
+     "chosen": false
+    },
+    {
+     "name": "Ochre",
+     "img": "ground-ochre.webp",
+     "verdict": "Dry grass. Too hot to live with.",
+     "chosen": false
+    },
+    {
+     "name": "Plum",
+     "img": "ground-plum.webp",
+     "verdict": "The closest rival, and the warmest.",
+     "chosen": false
+    }
+   ],
+   "finding": "Light blades on a dark ground make the crossing lines brighter where they meet, and that bright edge is now."
+  },
+  {
+   "id": "week",
+   "title": "Five marks for a day",
+   "question": "What is the smallest thing that still says how heavy a day is?",
+   "variants": [
+    {
+     "name": "Stacked lines",
+     "img": "week-lines.webp",
+     "verdict": "Looks like an align-text button.",
+     "chosen": false
+    },
+    {
+     "name": "Blades in their places",
+     "img": "week-blades.webp",
+     "verdict": "How much and when.",
+     "chosen": true
+    },
+    {
+     "name": "Blades without gaps",
+     "img": "week-packed.webp",
+     "verdict": "Thursday’s hole disappears.",
+     "chosen": false
+    },
+    {
+     "name": "One bar",
+     "img": "week-bar.webp",
+     "verdict": "Looks like a signal meter.",
+     "chosen": false
+    },
+    {
+     "name": "Blocks",
+     "img": "week-slab.webp",
+     "verdict": "Accurate, and from another design.",
+     "chosen": false
+    }
+   ],
+   "finding": "The gaps matter as much as the classes."
+  },
+  {
+   "id": "numerals",
+   "title": "Which numerals",
+   "question": "The number is the biggest thing on the screen and changes hundreds of times. Which figures belong to this form, and is the 1 in L104 safe from being read as an I?",
+   "variants": [
+    {
+     "name": "Familjen Grotesk",
+     "img": "num-familjen.webp",
+     "verdict": "Flat tops and straight diagonals on 2, 4 and 7 that answer the slope. The 1 has a foot.",
+     "chosen": false
+    },
+    {
+     "name": "Familjen Grotesk, heavier",
+     "img": "num-familjen-medium.webp",
+     "verdict": "Fights the dark shapes for attention.",
+     "chosen": false
+    },
+    {
+     "name": "Radio Canada Big",
+     "img": "num-radio.webp",
+     "verdict": "Solid, but the 1 has no foot.",
+     "chosen": false
+    },
+    {
+     "name": "Geologica, light",
+     "img": "num-geologica.webp",
+     "verdict": "Wide and soft. Two figures fill the phone.",
+     "chosen": false
+    },
+    {
+     "name": "Ysabeau Office",
+     "img": "num-ysabeau.webp",
+     "verdict": "Quiet and very readable small. Used here for the small words.",
+     "chosen": false
+    },
+    {
+     "name": "Jost, light",
+     "img": "num-jost.webp",
+     "verdict": "Matched the wire idea, too thin for a plane.",
+     "chosen": false
+    },
+    {
+     "name": "Imbue",
+     "img": "num-imbue.webp",
+     "verdict": "Narrow, thick and hairline strokes: each figure is drawn like a blade.",
+     "chosen": true
+    },
+    {
+     "name": "Afacad Flux",
+     "img": "num-afacad.webp",
+     "verdict": "Friendly, a little too chatty at this size.",
+     "chosen": false
+    },
+    {
+     "name": "Instrument Sans",
+     "img": "num-instrument.webp",
+     "verdict": "Clean and could be any app.",
+     "chosen": false
+    }
+   ],
+   "finding": "The figures have to be built from the same strokes as the picture. That ruled out the good general-purpose ones."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "First visit, first round",
+   "before": "film-first-before.webp",
+   "after": "film-first-middle.webp",
+   "what": "From a wave through the whole morning to the rest of the day standing up, back to front."
+  },
+  {
+   "title": "First visit, second round",
+   "before": "film-first-middle.webp",
+   "after": "film-first-after.webp",
+   "what": "The quarter second of nothing over the free hour is gone, and the names brighten with their row."
+  },
+  {
+   "title": "The minute turn",
+   "before": "turn-before.webp",
+   "after": "turn-after.webp",
+   "what": "The new figure no longer leans into its neighbour."
+  },
+  {
+   "title": "A long day on a computer",
+   "before": "desktop-before.webp",
+   "after": "desktop-after.webp",
+   "what": "Uneven stripes, doubled rooms and colliding names, all three fixed."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Loop: the day as a springy wire",
+   "img": "loop.webp",
+   "why": "The week as five lines of handwriting is the most charming picture I made, but a loop does not tell you whether you have 20 or 35 minutes, and the number never found a place. Two finished studies were worth more than three.",
+   "promising": true
+  },
+  {
+   "name": "Ideas dropped before drawing them",
+   "why": "Another team would have had these too, or they belonged to someone else’s territory: a slide rule or sliding tape (too near the fisheye week), a zipper, a key’s teeth, a stone cairn, an abacus, a spirit level, a flight horizon, a road in perspective (too near the camera study).",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "A red accent for the present, in the rough forms",
+   "now": "None. The blade that is falling is now."
+  },
+  {
+   "was": "A stack of small lines as the icon for each day",
+   "now": "The field again, drawn small"
+  },
+  {
+   "was": "A dark green ground, the easy choice for anything that grows",
+   "now": "Kept, after five grounds were rendered, because the blades can ripen on it and the wave glows"
+  },
+  {
+   "was": "A tall serif, because it looks expensive",
+   "now": "Kept, because its thick and thin strokes are the blades. Compared with eight others."
+  },
+  {
+   "was": "Days along the bottom, where every app has its tabs",
+   "now": "Kept. Each one is that day’s field, with its gaps in the right places."
+  }
+ ],
+ "five": [
+  {
+   "decision": "One blade a minute",
+   "explored": "twelve shapes for a day",
+   "found": "The present can be shown by what it does instead of by a pointer."
+  },
+  {
+   "decision": "The day stands up back to front",
+   "explored": "three versions of the first visit as film strips",
+   "found": "Opening the page and letting go of the field can be the same movement."
+  },
+  {
+   "decision": "Words under every row",
+   "explored": "four layouts",
+   "found": "The picture got better when it had to be useful."
+  },
+  {
+   "decision": "The number falls over",
+   "explored": "two versions of the fold, frame by frame",
+   "found": "The new figure has to grow upright, or it runs into the one beside it."
+  },
+  {
+   "decision": "Green ground",
+   "explored": "five grounds in the finished page",
+   "found": "The bright edge at now only exists on a dark ground."
+  }
+ ]
+}

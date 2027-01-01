@@ -1,0 +1,783 @@
+{
+ "decisions": [
+  {
+   "title": "What the sunlight is",
+   "level": "macro",
+   "problem": "The light has to carry the answer, not decorate it.",
+   "options": [
+    {
+     "name": "A full list, one row lit",
+     "note": "Useful, but it is a list with a highlight",
+     "img": "light-list.webp"
+    },
+    {
+     "name": "A lit patch behind a painted word",
+     "note": "Strong, but the light only points at the answer",
+     "img": "light-big-word.webp"
+    },
+    {
+     "name": "A beam as long as the time left",
+     "note": "Clear, but reads as a progress bar",
+     "img": "light-shaft.webp"
+    },
+    {
+     "name": "Standing white letters with shadows",
+     "note": "Striking, hard to read quickly",
+     "img": "light-standing.webp"
+    },
+    {
+     "name": "The sun writes the room number",
+     "note": "The light is the answer",
+     "img": "light-sunwritten.webp"
+    }
+   ],
+   "choice": "The room number is made of sunlight, as if cut out of a shutter. Everything else is painted lettering.",
+   "why": "The thing a student opens the site for is the brightest thing on the screen, and nothing has to point at it.",
+   "tradeoff": "Six characters at most fit well, so a class without a room shows its subject code instead and says \"no room yet\".",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How the minutes left are shown",
+   "level": "macro",
+   "problem": "The time left should be felt before it is read.",
+   "options": [
+    {
+     "name": "The shadow of a nail",
+     "note": "Poetic, but you have to learn it",
+     "img": "light-nail.webp"
+    },
+    {
+     "name": "A disc of sun crossing a line",
+     "note": "The same problem",
+     "img": "light-pinhole.webp"
+    },
+    {
+     "name": "The number sinks past the windowsill",
+     "note": "Full at the start, a sliver at the end",
+     "img": "light-sunwritten.webp"
+    }
+   ],
+   "choice": "The number stands on the sill when class starts and sinks behind its shadow as the class runs out. The minutes are also lettered above it.",
+   "why": "You can tell nearly done from just started without reading a digit.",
+   "tradeoff": "The effect is slow, so the lettered minutes have to stay.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How much of the sunk part stays visible",
+   "level": "micro",
+   "problem": "Ten minutes before the end the room still has to be readable.",
+   "options": [
+    {
+     "name": "Nothing stays",
+     "note": "The room is gone just when a latecomer needs it",
+     "img": "trace-none.webp"
+    },
+    {
+     "name": "A faint trace",
+     "note": "Readable if you look for it",
+     "img": "trace-faint.webp"
+    },
+    {
+     "name": "About a third",
+     "note": "Room and time both read",
+     "img": "trace-third.webp"
+    },
+    {
+     "name": "Half",
+     "note": "The room reads best, the time hardly at all",
+     "img": "trace-half.webp"
+    }
+   ],
+   "choice": "A third of the light stays (0.3).",
+   "why": "Both facts survive: where, and how long.",
+   "tradeoff": "In the last minutes the room is quieter than at the start.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Near the end of a class, should the room stay as clear as possible, or should you see the time running out?"
+  },
+  {
+   "title": "The colour of the wall",
+   "level": "macro",
+   "problem": "Warm light only looks warm beside something cooler.",
+   "options": [
+    {
+     "name": "Grey green",
+     "note": "Muddy, and the light looked beige",
+     "img": "shade-now.webp"
+    },
+    {
+     "name": "Slate",
+     "note": "Cool enough, and still a wall",
+     "img": "shade-slate.webp"
+    },
+    {
+     "name": "Lilac",
+     "note": "Pretty, turned the page into a theme",
+     "img": "shade-lilac.webp"
+    },
+    {
+     "name": "Sage",
+     "note": "Close, duller light",
+     "img": "shade-sage.webp"
+    },
+    {
+     "name": "Blue",
+     "note": "Became a blue app",
+     "img": "shade-blue.webp"
+    }
+   ],
+   "choice": "Slate by day. Every hour has its own colour from there: violet before sunrise, lamp brown in the evening, blue black at midnight.",
+   "why": "The sun is the only warm thing on the page, so the eye goes to the room.",
+   "tradeoff": "By day it is a grey page. Some will call it cold.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Is the slate wall right, or would you like it closer to sage?"
+  },
+  {
+   "title": "Free hours and days off",
+   "level": "macro",
+   "problem": "There is no room number to write when there is no class.",
+   "options": [
+    {
+     "name": "The shadow of a branch",
+     "note": "Looked like a stock photo effect",
+     "img": "free-branch-weekend.webp"
+    },
+    {
+     "name": "An empty patch",
+     "note": "Honest, but it could be a mistake",
+     "img": "free-plain-weekend.webp"
+    },
+    {
+     "name": "A lattice",
+     "note": "Lovely, and far too much",
+     "img": "free-jali-weekend.webp"
+    },
+    {
+     "name": "A window with something on the sill",
+     "note": "Reads as a window at once",
+     "img": "free-thing-weekend.webp"
+    }
+   ],
+   "choice": "An open window. In a free hour a glass of tea stands on the sill and its level goes down as the hour goes. On a day off there is a sparrow.",
+   "why": "A free hour feels different from a class before you read the word Free.",
+   "tradeoff": "The small things had to be drawn twice. The first bird looked like a logo and the first glass like a bin.",
+   "basis": "seen on screen",
+   "askAK": true,
+   "ask": "Should the sparrow and the glass stay, or is the empty window enough?"
+  },
+  {
+   "title": "The time of day is real",
+   "level": "macro",
+   "problem": "A made up morning would look made up.",
+   "options": [
+    {
+     "name": "Four fixed themes",
+     "note": "Not built: they would jump"
+    }
+   ],
+   "choice": "The height of the sun over Patiala is worked out for every minute, and it sets the colour, the slant and the softness of the edge.",
+   "why": "On 12 January the wall turns warm at about 7:26, when the sun does. In May that is before 6.",
+   "tradeoff": "A little more code, and more states to check.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "After dark",
+   "level": "macro",
+   "problem": "What writes the room when there is no sun?",
+   "options": [
+    {
+     "name": "Pull the light and see tomorrow by daylight",
+     "note": "An earlier plan, dropped: noon in your face at midnight"
+    }
+   ],
+   "choice": "A lamp in the evening, the moon after half past eleven. They stay on whichever day you look at.",
+   "why": "Most people look up tomorrow in bed.",
+   "tradeoff": "Tomorrow morning is never shown in its own light at night.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "When home becomes tomorrow",
+   "level": "macro",
+   "problem": "At eight in the evening nobody needs today.",
+   "options": [
+    {
+     "name": "Stay on today until midnight",
+     "note": "It would say \"Done for today\" all evening"
+    }
+   ],
+   "choice": "Once the last class is over and the sun is down, the wall shows the next day, with its first room and how many classes there are.",
+   "why": "The evening question is where and when tomorrow starts, and it is answered with no tap.",
+   "tradeoff": "Today is one day back if you still want it.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Typeface",
+   "level": "macro",
+   "problem": "It has to work as stencil capitals, as small lettering and as figures.",
+   "options": [
+    {
+     "name": "Marcellus",
+     "note": "Its 1 reads as an I, fatal for L104"
+    },
+    {
+     "name": "Commissioner, Alegreya Sans, Rosario, Gafata, Anek Latin, Reem Kufi",
+     "note": "Set on the same wall, plainer or fussier"
+    }
+   ],
+   "choice": "Ysabeau Office in one weight range, cut down to 13 KB.",
+   "why": "It feels hand lettered without being decorative, and 1, L and I stay apart.",
+   "tradeoff": "One family has to do everything.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "Bridges in the big letters",
+   "level": "micro",
+   "problem": "A real stencil would drop the middle out of a 0 and a 4.",
+   "options": [
+    {
+     "name": "Solid letters",
+     "note": "Simpler, less like something cut out"
+    }
+   ],
+   "choice": "Thin gaps in the letters that have a closed middle.",
+   "why": "They are the detail that makes it look cut out and lit, not typed.",
+   "tradeoff": "The 4 is slightly less plain.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "One direction for time",
+   "level": "macro",
+   "problem": "Dragging, waiting and the key presses should all agree.",
+   "options": [
+    {
+     "name": "Sideways for hours",
+     "note": "Clashes with sideways for days"
+    }
+   ],
+   "choice": "Down is later. The light slides down the day, past classes leave the wall, and the next days are to the right.",
+   "why": "Once you have dragged once you know all of it.",
+   "tradeoff": "You have to drag up to see what you already had.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "When the next room takes over",
+   "level": "micro",
+   "problem": "In a gap, when does the page stop saying Free?",
+   "options": [
+    {
+     "name": "At the start of class",
+     "note": "Too late to walk there"
+    }
+   ],
+   "choice": "Fifteen minutes before.",
+   "why": "It is the walk across campus.",
+   "tradeoff": "The free hour looks a little shorter than it is, so the minutes say what is left.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "An elective that is not chosen yet",
+   "level": "micro",
+   "problem": "Some students will not have decided by the first week.",
+   "options": [
+    {
+     "name": "A question mark in the light",
+     "note": "Was there first. It asked nothing you could answer"
+    }
+   ],
+   "choice": "The light writes \"Choose\". Tap it, pick, and the same light writes the room.",
+   "why": "It is asked at the slot where it matters, with the room and teacher beside each option.",
+   "tradeoff": "A long list for Elective-I.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The first ten seconds",
+   "level": "macro",
+   "problem": "A timetable has to be reached without a form.",
+   "options": [
+    {
+     "name": "Three lists in a row",
+     "note": "Not built"
+    }
+   ],
+   "choice": "Two digits. The wall is in first light. The first digit lets in a little more, and the second opens the window.",
+   "why": "Two taps after opening, and the last one is the best moment in the product.",
+   "tradeoff": "Electives are left for later.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "How the page opens",
+   "level": "macro",
+   "problem": "The opening has to be light arriving, and never make you wait.",
+   "options": [
+    {
+     "name": "The light fades up",
+     "note": "The usual fade, nothing happened",
+     "img": "opening-return-round1.webp"
+    },
+    {
+     "name": "The shutter swings open",
+     "note": "The light comes across from the side the sun is on",
+     "img": "opening-lab-now.webp"
+    }
+   ],
+   "choice": "The shutter swings open while the light slides down to where the time is. The room is readable at about 150 to 200 ms when you come back.",
+   "why": "It tells you what the page is about to do for the rest of the semester.",
+   "tradeoff": "It only works because the painted words are there from the first frame.",
+   "basis": "seen on screen",
+   "askAK": false
+  },
+  {
+   "title": "The laptop",
+   "level": "macro",
+   "problem": "A phone layout in the middle of a big screen is a waste.",
+   "options": [
+    {
+     "name": "The phone screen, larger",
+     "note": "Not built"
+    }
+   ],
+   "choice": "The whole week is lettered across the wall and the light stands over the day you are on. Arrow keys move it.",
+   "why": "On a laptop people plan, on a phone they check.",
+   "tradeoff": "The light is smaller compared with the page.",
+   "basis": "taste",
+   "askAK": false
+  },
+  {
+   "title": "Where the semester is written",
+   "level": "micro",
+   "problem": "It must be there in every state without becoming a bar.",
+   "options": [
+    {
+     "name": "Under the section",
+     "note": "Not built: by measure it meets the holiday notes on a small phone"
+    }
+   ],
+   "choice": "\"Semester 6\" in lighter ink just before the section at the top. On the first screen it stands where the class name will be.",
+   "why": "It is next to the one word it belongs with, and nothing else moved.",
+   "tradeoff": "The top line is full on a 320 px phone.",
+   "basis": "usability",
+   "askAK": false
+  },
+  {
+   "title": "Contrast of the light",
+   "level": "micro",
+   "problem": "By day the sunlit number was 2.7 to 2.8 to 1 against the wall. Large text needs 3.",
+   "options": [
+    {
+     "name": "As it was",
+     "note": "Pretty, and below the line",
+     "img": "r2-lab-contrast.webp"
+    },
+    {
+     "name": "Darker wall, brighter sun",
+     "note": "Passes, and looks sunnier",
+     "img": "now-lab.webp"
+    }
+   ],
+   "choice": "About 3.2 to 1 through the day, small lettering 4.7 or more. For roughly ten minutes around sunrise and sunset it dips below those.",
+   "why": "Readable outside, in actual sunlight.",
+   "tradeoff": "The wall is a little darker than I first wanted.",
+   "basis": "usability",
+   "askAK": false
+  }
+ ],
+ "experiments": [
+  {
+   "id": "light",
+   "title": "Eleven ways for light to meet the lettering",
+   "question": "What is the patch of light, and how do you read the time from it?",
+   "variants": [
+    {
+     "name": "A list, one row lit",
+     "img": "light-list.webp",
+     "verdict": "Useful, but a list with a highlight.",
+     "chosen": false
+    },
+    {
+     "name": "One big class in a patch",
+     "img": "light-big-word.webp",
+     "verdict": "Strong, and the light only points.",
+     "chosen": false
+    },
+    {
+     "name": "Words grow in the light",
+     "img": "light-swell.webp",
+     "verdict": "Very usable. The growing was kept for dragging through the day.",
+     "chosen": false
+    },
+    {
+     "name": "A beam as long as the time",
+     "img": "light-shaft.webp",
+     "verdict": "A progress bar in costume.",
+     "chosen": false
+    },
+    {
+     "name": "A door left ajar",
+     "img": "light-door.webp",
+     "verdict": "Good mood, unclear time.",
+     "chosen": false
+    },
+    {
+     "name": "The shadow of a nail",
+     "img": "light-nail.webp",
+     "verdict": "Poetic. You would have to be taught it.",
+     "chosen": false
+    },
+    {
+     "name": "The sun writes the room",
+     "img": "light-sunwritten.webp",
+     "verdict": "The light is the answer.",
+     "chosen": true
+    },
+    {
+     "name": "Standing white letters",
+     "img": "light-standing.webp",
+     "verdict": "Striking, slow to read.",
+     "chosen": false
+    },
+    {
+     "name": "The corner of a room",
+     "img": "light-corner.webp",
+     "verdict": "The bend fights the lettering.",
+     "chosen": false
+    },
+    {
+     "name": "A small disc of sun",
+     "img": "light-pinhole.webp",
+     "verdict": "Promising, too subtle for a glance.",
+     "chosen": false
+    },
+    {
+     "name": "A sunny wall, shade as the marker",
+     "img": "light-shade-marker.webp",
+     "verdict": "Bright, and the answer was the darkest thing on it.",
+     "chosen": false
+    }
+   ],
+   "finding": "The light stopped being a highlight and became the room number. That decided the whole design."
+  },
+  {
+   "id": "trace",
+   "title": "How much of a sunk number stays",
+   "question": "With ten minutes left, can you still read the room and also see the time?",
+   "variants": [
+    {
+     "name": "Nothing",
+     "img": "trace-none.webp",
+     "verdict": "The room is lost.",
+     "chosen": false
+    },
+    {
+     "name": "0.15",
+     "img": "trace-faint.webp",
+     "verdict": "Only if you look for it.",
+     "chosen": false
+    },
+    {
+     "name": "0.3",
+     "img": "trace-third.webp",
+     "verdict": "Both read.",
+     "chosen": true
+    },
+    {
+     "name": "0.5",
+     "img": "trace-half.webp",
+     "verdict": "Good room, weak time.",
+     "chosen": false
+    }
+   ],
+   "finding": "It stayed at 0.3."
+  },
+  {
+   "id": "things",
+   "title": "The glass and the sparrow, first try",
+   "question": "Can something this small be read as a shadow?",
+   "variants": [
+    {
+     "name": "First bird",
+     "img": "free-bird-first.webp",
+     "verdict": "Looked like a logo we all know.",
+     "chosen": false
+    },
+    {
+     "name": "Second bird",
+     "img": "free-thing-weekend.webp",
+     "verdict": "Smaller, softer, standing on the sill.",
+     "chosen": true
+    },
+    {
+     "name": "First glass",
+     "img": "free-glass-first.webp",
+     "verdict": "Looked like a bin.",
+     "chosen": false
+    },
+    {
+     "name": "Second glass",
+     "img": "free-thing-gap.webp",
+     "verdict": "A glass, with the tea showing.",
+     "chosen": true
+    }
+   ],
+   "finding": "Small, soft and a little see-through. The tea now goes down with the hour."
+  },
+  {
+   "id": "shade",
+   "title": "Five colours of shade",
+   "question": "Which wall makes the light look warm?",
+   "variants": [
+    {
+     "name": "Grey green",
+     "img": "shade-now.webp",
+     "verdict": "Muddy.",
+     "chosen": false
+    },
+    {
+     "name": "Slate",
+     "img": "shade-slate.webp",
+     "verdict": "The light looks like sun.",
+     "chosen": true
+    },
+    {
+     "name": "Lilac",
+     "img": "shade-lilac.webp",
+     "verdict": "A theme, not a wall.",
+     "chosen": false
+    },
+    {
+     "name": "Sage",
+     "img": "shade-sage.webp",
+     "verdict": "Close, duller.",
+     "chosen": false
+    },
+    {
+     "name": "Blue",
+     "img": "shade-blue.webp",
+     "verdict": "A blue app.",
+     "chosen": false
+    }
+   ],
+   "finding": "The wall went from grey green to slate, and all the other hours were mixed again from there."
+  },
+  {
+   "id": "free",
+   "title": "Seven free hours",
+   "question": "What does the light do when there is no room to write?",
+   "variants": [
+    {
+     "name": "A branch",
+     "img": "free-branch-gap.webp",
+     "verdict": "Stock photo.",
+     "chosen": false
+    },
+    {
+     "name": "Plain",
+     "img": "free-plain-gap.webp",
+     "verdict": "Could be a mistake.",
+     "chosen": false
+    },
+    {
+     "name": "One bar",
+     "img": "free-bar-gap.webp",
+     "verdict": "Now it is a window.",
+     "chosen": false
+    },
+    {
+     "name": "One bar and a glass",
+     "img": "free-thing-gap.webp",
+     "verdict": "A window somebody sits at.",
+     "chosen": true
+    },
+    {
+     "name": "A lattice",
+     "img": "free-jali-gap.webp",
+     "verdict": "Too much.",
+     "chosen": false
+    },
+    {
+     "name": "Slats",
+     "img": "free-slats-gap.webp",
+     "verdict": "An office.",
+     "chosen": false
+    },
+    {
+     "name": "A door ajar",
+     "img": "free-door-gap.webp",
+     "verdict": "Somebody left.",
+     "chosen": false
+    }
+   ],
+   "finding": "The leaves were thrown out and the glass and the sparrow came in."
+  }
+ ],
+ "before_after": [
+  {
+   "title": "The wall found its colour",
+   "before": "r1-lab.webp",
+   "after": "now-lab.webp",
+   "what": "Grey green became slate, the sun got brighter, and the semester joined the section."
+  },
+  {
+   "title": "The free hour lost its leaves",
+   "before": "r1-gap.webp",
+   "after": "now-gap.webp",
+   "what": "A borrowed effect made way for a glass of tea that tells the time."
+  },
+  {
+   "title": "The day off got a sparrow",
+   "before": "r1-weekend.webp",
+   "after": "now-weekend.webp",
+   "what": "The leaf shadow even had a hard edge where its picture ended."
+  },
+  {
+   "title": "The first screen says what it is",
+   "before": "r2-first.webp",
+   "after": "now-first.webp",
+   "what": "Semester 6 stands where your class name will be a moment later."
+  },
+  {
+   "title": "Coming back",
+   "before": "opening-return-round1.webp",
+   "after": "opening-lab-now.webp",
+   "what": "From a fade to a shutter swinging open."
+  },
+  {
+   "title": "The first visit",
+   "before": "opening-first-round2.webp",
+   "after": "opening-first-now.webp",
+   "what": "The colours in between are now the real ones from that morning, violet, then pink, then white."
+  },
+  {
+   "title": "The tap on your section",
+   "before": "tap-round1.webp",
+   "after": "tap-now.webp",
+   "what": "The light used to run through the whole morning to reach your class. Now your section sinks and your room takes its place."
+  },
+  {
+   "title": "Night, coming back",
+   "before": "opening-night-round2.webp",
+   "after": "opening-night-now.webp",
+   "what": "The glow used to be there before the lamp was. Now the lamp brings it."
+  },
+  {
+   "title": "A free hour, coming back",
+   "before": "opening-gap-round2.webp",
+   "after": "opening-gap-now.webp",
+   "what": "The word Free used to arrive late. It is there from the first frame now."
+  },
+  {
+   "title": "A six day week on a laptop",
+   "before": "r5-desktop-sixday.webp",
+   "after": "r6-desktop-sixday.webp",
+   "what": "Rooms and names ran into each other. Short rows now use one line."
+  },
+  {
+   "title": "The week on a phone held sideways",
+   "before": "r5-landscape-week.webp",
+   "after": "r6-landscape-week.webp",
+   "what": "The same fault, worse."
+  }
+ ],
+ "rejected": [
+  {
+   "name": "The shadow of a nail as a clock hand",
+   "img": "light-nail.webp",
+   "why": "You would have to explain it, and a timetable should not need explaining.",
+   "promising": true
+  },
+  {
+   "name": "A disc of sun crossing the wall",
+   "img": "light-pinhole.webp",
+   "why": "Beautiful, but the room had to be lettered separately.",
+   "promising": true
+  },
+  {
+   "name": "A leaf shadow",
+   "img": "free-branch-weekend.webp",
+   "why": "It is the first thing everyone does with light on a wall.",
+   "promising": false
+  },
+  {
+   "name": "A carved lattice",
+   "img": "free-jali-weekend.webp",
+   "why": "It turned a free hour into a pattern.",
+   "promising": false
+  }
+ ],
+ "defaults": [
+  {
+   "was": "A gradient for light",
+   "now": "Light is worked out on a rough wall: slant, soft edge by distance, glow around it"
+  },
+  {
+   "was": "A progress bar or ring for the time left (the usual answer, only the beam was rendered)",
+   "now": "The room number itself sinks"
+  },
+  {
+   "was": "Cards, lines and boxes around classes (the usual answer, never built)",
+   "now": "None. Size and place do that work"
+  },
+  {
+   "was": "Icons in a bar at the bottom (the usual answer, never built)",
+   "now": "Three words at the foot of the wall"
+  },
+  {
+   "was": "A dark mode switch (the usual answer, never built)",
+   "now": "Night comes when it is night"
+  },
+  {
+   "was": "A fade when the page opens",
+   "now": "A shutter"
+  },
+  {
+   "was": "A leaf shadow overlay",
+   "now": "A glass of tea and a sparrow"
+  },
+  {
+   "was": "A settings page (the usual answer, never built)",
+   "now": "Tap your section; it is another wall round the corner"
+  },
+  {
+   "was": "Only the subject code in the light when no room is announced, which reads as a room",
+   "now": "\"no room yet\" in words"
+  }
+ ],
+ "five": [
+  {
+   "decision": "The sun writes the room",
+   "explored": "Eleven versions of the screen",
+   "found": "As long as the light pointed at the answer it was decoration. As the answer it is the design."
+  },
+  {
+   "decision": "The number sinks with the time",
+   "explored": "Nail, disc, beam, and four strengths of trace",
+   "found": "People need both facts to the end, so a third of the light stays."
+  },
+  {
+   "decision": "The opening is a shutter",
+   "explored": "Five rounds filmed frame by frame in six moments",
+   "found": "Moving sideways while time moves down is what makes it read as light and not as an effect."
+  },
+  {
+   "decision": "The sun is the real one",
+   "explored": "11:00 to 19:00 run at high speed, and the sunrise and sunset times checked for January and May",
+   "found": "The best screens are the ones nobody draws: 7:10 in violet, and the sliver left at 5:30."
+  },
+  {
+   "decision": "Free time is a window",
+   "explored": "Seven versions on a free hour and a weekend",
+   "found": "One bar across the light is enough to turn a white box into a window."
+  }
+ ]
+}
