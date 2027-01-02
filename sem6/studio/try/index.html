@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Semester 6, to try</title><meta name="theme-color" content="#fdfdfb"><link rel="icon" href="data:,"><link rel="preload" href="gsf.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: G; src: url(gsf.woff2) format('woff2'); font-weight: 500 900; font-stretch: 60% 100%; font-display: block; }
+* { box-sizing: border-box; margin: 0; } html { -webkit-text-size-adjust: 100%; background: #fdfdfb; color: #1b1c1a; }
+body { --k: 1; --u: calc(var(--k) * min(100vw / 390, 100vh / 640)); --u: calc(var(--k) * min(100vw / 390, 100svh / 640)); min-height: 100vh; min-height: 100svh; width: min(100vw, 520px); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 20 * var(--u)) calc(20 * var(--u)) calc(env(safe-area-inset-bottom, 0px) + 16 * var(--u)); font: 560 calc(15 * var(--u))/1.35 G, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+h1 { font-size: calc(38 * var(--u)); line-height: 1.04; font-weight: 790; letter-spacing: -.022em; text-wrap: balance; }
+button { font: inherit; color: inherit; border: 0; background: none; appearance: none; cursor: pointer; padding: 0; text-align: left; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.lead { font-size: calc(17 * var(--u)); line-height: 1.35; margin-top: calc(8 * var(--u)); color: #3d3f39; text-wrap: pretty; }
+.play { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: calc(92 * var(--u)); padding: calc(12 * var(--u)) calc(22 * var(--u)); border-radius: calc(26 * var(--u)); background: #eceae1; margin-top: calc(10 * var(--u)); transition: transform .12s; } .play:active { transform: scale(.985); }
+.play b { display: block; font-size: calc(25 * var(--u)); line-height: 1.15; font-weight: 760; letter-spacing: -.012em; } .play span span { display: block; font-size: calc(15 * var(--u)); font-weight: 580; color: #55574f; margin-top: calc(2 * var(--u)); } .play i { font-style: normal; font-weight: 720; font-size: calc(17 * var(--u)); flex: none; }
+.play.now { background: #d6f424; } .play.now span span { color: #33391a; }
+#plays { margin-top: auto; padding-top: calc(16 * var(--u)); }
+.line { align-self: flex-start; white-space: nowrap; min-height: 44px; font-weight: 660; font-size: calc(16 * var(--u)); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.small { font-size: calc(13 * var(--u)); color: #5c5e57; font-weight: 560; } .foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: calc(8 * var(--u)); } #start > .small { margin-top: auto; }
+#start, #result { display: flex; flex-direction: column; flex: 1; } [hidden] { display: none !important; }
+#result h1 { font-size: calc(36 * var(--u)); } #result .lead { font-size: calc(15 * var(--u)); margin-top: calc(5 * var(--u)); line-height: 1.3; }
+section { margin-top: calc(10 * var(--u)); } section h2 { font-size: calc(18 * var(--u)); line-height: 1.2; font-weight: 560; letter-spacing: -.01em; } section h2 span { margin-right: .3em; } section h2 b { font-weight: 760; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: calc(3 * var(--u)); font-size: calc(13 * var(--u)); line-height: 1.32; font-variant-numeric: tabular-nums; } td, th { text-align: right; padding: 0; font-weight: 560; } th:first-child, td:first-child { text-align: left; width: 33%; } td:nth-child(2), th:nth-child(2) { width: 20%; } th { color: #5c5e57; font-size: calc(11.5 * var(--u)); } tr.bad td { font-weight: 780; } tr.bad td:first-child { text-decoration: underline; text-decoration-color: #d6f424; text-decoration-thickness: .42em; text-underline-offset: -.12em; text-decoration-skip-ink: none; }
+dl { margin-top: auto; padding-top: calc(10 * var(--u)); display: grid; grid-template-columns: auto 1fr; column-gap: calc(12 * var(--u)); font-size: calc(12.5 * var(--u)); line-height: 1.34; } dt { color: #5c5e57; } dd { overflow-wrap: anywhere; }
+#result .foot { justify-content: space-between; margin-top: calc(4 * var(--u)); gap: 4px 12px; flex-wrap: nowrap; }
+</style>
+<script src="try.js?v=1dde237"></script></head>
+<body>
+<main id="start" hidden><h1>Try these three</h1><p class="lead">Play each one as often as you like. At the end you get one screen with the result. Please send a screenshot of it.</p><div id="plays"></div><div class="foot"><button type="button" class="line" id="all">Let them all play by themselves</button><button type="button" class="line" id="show" hidden>Show the result</button></div><p class="small">Nothing is sent and nothing is saved. Close the tab and it is gone.</p></main>
+<main id="result" hidden></main>
+<script src="start.js?v=1dde237"></script>
+</body></html>
