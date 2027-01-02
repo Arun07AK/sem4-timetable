@@ -304,3 +304,40 @@ def bird(at, span, tilt, flap, material):
             D = smin(D, cone(G, (.02 * side, .0, -.01), e, .110, .088), .09); D = smin(D, cone(G, e, t, .088, .020), .05)
         return D * S
     o = K.clay('bird', f, (-S * 1.15, -S * .30, -S * .6), (S * 1.15, S * .22, S * .75), S * .020, material, 3); o.location = at; return o
+
+
+# ---------------------------------------------------------------- morning: the same tree, round on every side, because there we walk past it and rise above it
+ROUND = dict(trunk=[((0, 0, -.02), .0400), ((.004, 0, .11), .0300), ((-.002, .004, .27), .0265), ((.002, 0, .40), .0265)],
+             pads=[((.020, .030, .915), .165), ((.290, .070, .800), .150), ((.090, .310, .790), .140), ((-.250, .150, .830), .155), ((-.235, -.200, .735), .150), ((.110, -.285, .745), .150), ((.400, -.160, .655), .105), ((-.430, .000, .665), .105)], r=.36, n=(13, 2))
+YOUNG = dict(trunk=[((0, 0, -.02), .0380), ((-.003, 0, .11), .0290), ((.003, .003, .28), .0255), ((0, 0, .42), .0255)],
+             pads=[((-.030, .010, .910), .175), ((.250, -.100, .800), .155), ((.130, .260, .780), .145), ((-.270, .150, .775), .150), ((-.150, -.270, .745), .150), ((.385, .110, .660), .105)], r=.36, n=(14, 2))
+
+
+def round_tree(name, t, at, h, leaf, bark, seed=3, squash=.50):
+    """trunk and limbs in one smooth piece, florets heaped on flat clouds. From above it is a round crown, from the side the tree of the terrace"""
+    rng = np.random.default_rng(seed); cache = L.SCRATCH + '/cache/round2_%s.npz' % name; C, R = [], []
+    for c, r in t['pads']:
+        for n, k, drop in ((t['n'][0], 1, 0), (t['n'][1], .5, -.05)): p, d = dome((0, 0, 0), r * k, n, rng, squash=squash); C.append(p + np.array(c) + [0, 0, drop * r - r * squash * .55]); R.append(r * t['r'] * rng.uniform(.88, 1.14, len(p)))
+    C, R = np.concatenate(C), np.concatenate(R)
+    if os.path.exists(cache): z = np.load(cache); V, Q = z['v'], z['q']
+    else:
+        ways = [(np.array([p for p, _ in t['trunk']], float), [r for _, r in t['trunk']])]
+        for i, (c, r) in enumerate(t['pads']):
+            c = np.array(c); e = c - [0, 0, r * squash * .5]; far = np.linalg.norm(e[:2]); s = np.array(t['trunk'][-1][0]) - [0, 0, .05 * (far > .3)]; m = s + (e - s) * [.34, .34, .56]; u = np.linspace(0, 1, 13)[:, None]; q = (1 - u) ** 2 * s + 2 * u * (1 - u) * m + u ** 2 * e; ways.append((q, np.interp(u[:, 0], [0, .5, 1], [.0185, .0128, .0074])))
+            for a in rng.uniform(0, 6.3) + np.arange(4) * 1.57: g = c + [math.cos(a) * r * .62, math.sin(a) * r * .62, -r * squash * .25]; k = q[7]; u2 = np.linspace(0, 1, 7)[:, None]; m = k + (g - k) * [.4, .4, .7]; ways.append(((1 - u2) ** 2 * k + 2 * u2 * (1 - u2) * m + u2 ** 2 * g, np.linspace(.0076, .0044, 7)))
+        P = np.concatenate([w[0] for w in ways]); lo, hi = P.min(0) - .07, P.max(0) + .07; res = .0042; ax, G = K.grid(lo, hi, res); F = np.full(G.shape[:3], 1., np.float32)
+        for q, r in ways:
+            for a, b, ra, rb in zip(q, q[1:], r, r[1:]):
+                l, u = np.minimum(a, b) - .06, np.maximum(a, b) + .06; c = tuple(slice(max(0, int((l[i] - lo[i]) / res)), int((u[i] - lo[i]) / res) + 2) for i in range(3)); F[c] = smin(F[c], cone(G[c], a, b, ra, rb), .010)
+        ang = np.arctan2(G[..., 1], G[..., 0]); F -= .012 * np.clip(1 - G[..., 2] / .085, 0, 1) ** 2 * (1 + .5 * np.cos(ang * 5 + .6)) * (G[..., 2] > -.03); V, Q = K.nets(F, ax); np.savez(cache, v=V, q=Q)
+    o = obj(name + '-trunk', V * h + np.array(at), Q, bark); m = o.modifiers.new('s', 'SMOOTH'); m.iterations = 4; m.factor = .5
+    return [o] + copies(name + '-crown', round_florets(leaf), C * h + np.array(at), R * h, rng, squash=.80)
+
+
+def copies(name, meshes, pts, rad, rng, squash=.86):
+    """like scatter, but every floret is a copy of one of a few shapes: hundreds of them cost nothing"""
+    from mathutils import Matrix, Vector
+    out = []
+    for p, r in zip(pts, rad):
+        o = bpy.data.objects.new(name, meshes[rng.integers(len(meshes))]); M = Matrix([list(map(float, x)) for x in np.diag([1, 1, squash]) @ rot(rng) * r]); o.matrix_world = Matrix.Translation(Vector([float(x) for x in p])) @ M.to_4x4(); K.C.scene.collection.objects.link(o); out.append(o)
+    return out
