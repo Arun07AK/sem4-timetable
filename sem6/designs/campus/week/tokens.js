@@ -42,11 +42,11 @@ export const LIGHT = {
 // The lean week (the second composition of the saved picture, and the page that goes with it). Sizes are points in a column of 63.
 // The name leads by weight, the room is nearly as large and nearly as dark. Crisp letters (round 0) on soft tiles; only Bruno is round.
 export const LEAN = {
-  family: 'Google Sans Flex', round: 0, widths: [100, 86, 72], type: { name: [15, 600], room: [14.5, 500], lit: [14.5, 550], small: [11, 450], hour: [11.5, 450], code: [24, 650] },
-  gap: 4, corner: 9, inset: 8, lead: 17.4, icon: 15, stroke: 2.1, // stroke on the icons' 24 grid
-  room: '#3a3c35', roomLit: '#eceee6', quiet: '#63665e', softLit: '#b9bcb2', hour: '#55584f', dusk: '#6b5a48', duskInk: '#43372a', // dusk: small words on the evening end of the page
+  family: 'Google Sans Flex', round: 0, widths: [100, 86, 72], type: { name: [15, 600], room: [14.5, 500], lit: [14.5, 550], small: [11, 450], lab: [12, 550], hour: [12.5, 550], code: [24, 650] },
+  gap: 4, corner: 9, inset: 7.5, lead: 17.4, icon: 15, stroke: 2.1, // stroke on the icons' 24 grid
+  room: '#3a3c35', roomLit: '#eceee6', quiet: '#63665e', softLit: '#b9bcb2', labLit: '#dcdfd5', hour: '#3a3c35', dusk: '#6b5a48', duskInk: '#43372a', // dusk: small words on the evening end of the page
   key: '#e3f571', // the days: a lime that stays quieter than a lab's icon. They lie flat, only classes are raised
-  hair: ['rgba(70,84,80,.19)', 'rgba(140,84,38,.27)'], // the line of an hour, morning and evening: through every free cell, never through a tile or between two classes that touch
+  hair: ['rgba(70,84,80,.30)', 'rgba(140,84,38,.43)'], // the line of an hour, morning and evening: from its time to the last day, also in the gap between two classes. Only a class that goes on covers it
   depth: .8,      // how much of LIGHT's shadows a tile throws
   // Behind a phone's clock: dawn, soft blue, then cream, the white of the page behind the week, and its evening. The phone picks the colour of its
   // digits: white ones have 2 to 1 or more down to the foot of the clock (.225), black ones 8 to 1. Deeper helps the one and costs the other.

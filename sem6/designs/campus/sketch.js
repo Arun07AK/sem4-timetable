@@ -4,7 +4,7 @@ import { LIGHT, LEAN } from './week/tokens.js';
 import { lit } from './week/view.js';
 
 export function sketch(week, [W, H]) {
-  const h = H / (W / 390), n = week.days.length, rows = (week.to - week.from) / 50, left = 48, gap = 4, top = 104, w = (378 - left + gap) / n, row = (800 - top) / rows, pc = (v, of) => `${(v / of * 100).toFixed(2)}%`;
+  const h = H / (W / 390), n = week.days.length, rows = (week.to - week.from) / 50, left = 50, gap = 4, top = 104, w = (378 - left + gap) / n, row = (800 - top) / rows, pc = (v, of) => `${(v / of * 100).toFixed(2)}%`;
   const box = (x, y, a, b, css, r = 9) => `<i style="left:${pc(x, 390)};top:${pc(y, h)};width:${pc(a, 390)};height:${pc(b, h)};border-radius:${pc(r, a)}/${pc(r, b)};${css}"></i>`;
   const stop = ([t, c]) => `${c} ${pc(74 + t * (845 - 74), h)}`; let out = '';
   week.days.forEach((d, i) => {

@@ -623,7 +623,7 @@
    ],
    "choice": "The longest name of a week decides the size and the width of the letters for every subject in that picture. Letters stay normal where that costs next to nothing, otherwise the whole week is set slightly narrower. All names stand one percent closer together. The rooms follow in the same proportion.",
    "why": "Nobody sees that a whole week is set a little narrower. Everybody sees it when one name is.",
-   "tradeoff": "With CorpFin in the week, all names are 14.6 instead of 15 points upright. On its side they are 25.4 instead of 26.7, and 20.8 instead of 22.6 in a week of thirteen hours. The lock screen does not change. Two students can therefore have slightly different sizes.",
+   "tradeoff": "With CorpFin in the week, all names are 14.4 instead of 15 points upright. On its side they are 25.4 instead of 26.7, and 20.8 instead of 22.6 in a week of thirteen hours. The lock screen does not change. Two students can therefore have slightly different sizes.",
    "basis": "two AI readers, then 1,275 weeks measured in each of the three shapes",
    "askAK": false
   },
@@ -662,6 +662,82 @@
    "why": "In all weeks together, 78 percent of the classes on Thursday and Friday have their hour as a line or as the edge of a tile through every day before them. For 18 percent a tile of two hours covers it on one day, for 4 percent on two. At 60 centimetres we expect the eye to keep 11 to 13 percent of a line's contrast, which is quiet but easy to see.",
    "tradeoff": "The way to the time stays long. Whoever made the picture read 24 of 24 starting times right at that size, nine of them behind such a tile, but that is not a test. Readers who have not seen it get exactly this question next.",
    "basis": "five versions side by side at the size of a phone at arm's length, 14,079 starting times counted",
+   "askAK": false
+  },
+  {
+   "title": "The longest name stands in the middle",
+   "level": "micro",
+   "problem": "Every name had the same size, but CorpFin had 13 points of air on its left and 7 on its right. It looked as if it nearly did not fit.",
+   "options": [
+    {
+     "name": "The left edge never moves",
+     "note": "13 points on the left, 7 on the right",
+     "img": "print-lean-air-before.webp"
+    },
+    {
+     "name": "13 points on both sides",
+     "note": "even, but every name of that week gets 9 percent smaller",
+     "img": "print-lean-air-small.webp"
+    },
+    {
+     "name": "The longest name decides the left edge too",
+     "note": "chosen",
+     "img": "print-lean-air-after.webp"
+    }
+   ],
+   "choice": "The longest name of a week stands in the middle of its tile, and every other name, room, icon and the section above begin on the same edge. In the longest week that is 10 points on both sides instead of 13 and 7.",
+   "why": "The edge stays as calm as before, because everything still begins on one line. Only the line has moved.",
+   "tradeoff": "The edge lies up to 3 points further left in one week than in another. Nobody sees two weeks side by side.",
+   "basis": "three versions side by side, then 1,275 weeks measured in each of the three shapes",
+   "askAK": false
+  },
+  {
+   "title": "The times are information",
+   "level": "macro",
+   "problem": "Two AI readers found every starting time, and both said without being asked that the times took the most effort: small, grey, only on the left, and most of the faint line is covered by tiles.",
+   "options": [
+    {
+     "name": "Grey times, quiet lines",
+     "note": "all answers right, but it took effort",
+     "img": "print-lean-read-before.webp"
+    },
+    {
+     "name": "Dark times, stronger lines on open page only",
+     "note": "easier, but the eye still loses the line wherever two classes meet",
+     "img": "print-lean-read-open.webp"
+    },
+    {
+     "name": "The line also shows between two classes",
+     "note": "chosen",
+     "img": "print-lean-read-after.webp"
+    }
+   ],
+   "choice": "The times are as dark as the rooms, heavier, and larger: 12.5 instead of 11.5 points upright, 12 instead of 10.5 on the lock screen, 18 instead of 15.5 on its side. The lines are more than half as strong again, and each runs from its time to Friday, also through the gap between two classes. Only a class that goes on through that hour covers it.",
+   "why": "This takes back two earlier decisions of ours, the quiet lines and no line beside a class. Right answers were not enough, it has to be easy. The classes now lie on the page like cards on ruled paper.",
+   "tradeoff": "The first day begins 2 points further right upright, so a tile is half a point narrower. The gaps between two classes are a little less empty. Whether it really takes less effort is a question for new readers.",
+   "basis": "two AI readers, five sizes and two rules side by side at arm's length",
+   "askAK": false
+  },
+  {
+   "title": "The name of a lab is no small print",
+   "level": "micro",
+   "problem": "Both readers called the names of the labs the smallest and faintest words, thin and grey.",
+   "options": [
+    {
+     "name": "Grey, beside the icon",
+     "note": "there is no room for larger letters beside the icon",
+     "img": "print-lean-lab-before.webp"
+    },
+    {
+     "name": "Nearly white, under the icon",
+     "note": "chosen",
+     "img": "print-lean-lab-after.webp"
+    }
+   ],
+   "choice": "The names of the labs are nearly white, heavier and larger: 12 instead of 11 points upright, 10.8 instead of 9.5 on the lock screen, 17 instead of 16.5 on its side. Upright they stand under the icon, where the tile has room. All of them in one picture share one width of letters.",
+   "why": "The room is what a student looks for first, but the lab tells them which door.",
+   "tradeoff": "The icon stands 13 points higher upright. On the lock screen both stay on one line, because the tiles are low.",
+   "basis": "two AI readers, contrast measured in all weeks: at least 8 to 1 for every time and every lab",
    "askAK": false
   }
  ],
@@ -960,6 +1036,13 @@
    "question": "The same kind of questions on the picture for a laptop. Two AI readers, neither of whom had seen the design.",
    "variants": [],
    "finding": "144 answers, 144 right, none marked unsure. Both saw that CorpFin stands in narrower letters, and that Thursday and Friday are far from the times at the top. The first was changed afterwards. For the second we tried one more line and left it out. The gallery picture and the lock screen were not read again after the change of lines and icons, and no person has been tested yet."
+  },
+  {
+   "id": "readers7",
+   "title": "Is it easy, or only right?",
+   "question": "Starting times on Thursday and Friday, far from the hours, on a phone at arm's length. Two AI readers, neither of whom had seen the design.",
+   "variants": [],
+   "finding": "36 of 36 right, among them 18 of 18 where a class of two hours hides the line on the way. One whole week on the lock screen was read without a doubt. Both said that the times took the most effort and that the names of the labs were the faintest words. Both were changed afterwards, and new readers get the same question. No person has been tested yet."
   }
  ],
  "before_after": [
