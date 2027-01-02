@@ -18,13 +18,16 @@ export function open(buf) {
       const [x, y, z, k] = m.box, mid = [x, y, z]; m.pos = new Float32Array(get(m.pos, c, 3)); for (let i = 0; i < m.pos.length; i++) m.pos[i] = m.pos[i] / m.most * k + mid[i % 3];
       if (m.ao) m.ao = new Uint8Array(get(m.ao, c).map(v => v * 2 + (v >> 6))); if (m.uv) m.uv = new Uint16Array(get(m.uv, c, 2).map(v => v * 8));
       const T = m.bones && get(m.weights, c, m.bones.length), n = m.bones?.length, one = m.bone || 0; m.joints = new Uint8Array(c * 4); m.weights = new Uint8Array(c * 4);
-      for (let i = 0; i < c; i++) { if (!T) { m.joints[i * 4] = one; m.weights[i * 4] = 255; continue; } let u = 0; for (let j = 0; j < n; j++) if (T[i * n + j] && u < 4) { m.joints[i * 4 + u] = m.bones[j]; m.weights[i * 4 + u++] = T[i * n + j]; } }
+      for (let i = 0; i < c; i++) { if (!T) { m.joints[i * 4] = one; m.weights[i * 4] = 255; continue; } let u = 0; for (let j = 0; j < n; j++) if (T[i * n + j] && u < 4) { m.joints[i * 4 + u] = m.bones[j]; m.weights[i * 4 + u++] = T[i * n + j]; } } whole(m.weights);
       m.idx = new (c > 65535 ? Uint32Array : Uint16Array)(get(m.idx, m.tris, 3)); if (m.morphs) for (const q of m.morphs) { q.dp = new Float32Array(get(q.dp, c, 3)); for (let i = 0; i < q.dp.length; i++) q.dp[i] *= q.s / 1023; }
     }
     m.box = [0, 0, 0, 1]; m.nrm = round(m.pos, m.idx); done[m.name] = m;
   }
   head.props = head.meshes.filter(m => m.prop); head.meshes = head.meshes.filter(m => !m.prop); return head;
 }
+// The four weights of a point add up to exactly 255. What rounding left over goes to the largest. One part too few, and the point hangs a little on the middle
+// of the world: the further he runs, the further it is pulled out of him.
+export function whole(w) { for (let i = 0; i < w.length; i += 4) { let s = 0, k = i; for (let j = i; j < i + 4; j++) { s += w[j]; if (w[j] > w[k]) k = j; } if (s) w[k] += 255 - s; } return w; }
 // Which way every point faces, from the faces around it. Big faces count more.
 // Small functions on purpose: a browser makes a short function fast after a few calls, a long loop only much later.
 export function round(P, I, N = new Float32Array(P.length)) {
